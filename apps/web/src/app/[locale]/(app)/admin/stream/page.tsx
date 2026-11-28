@@ -5,6 +5,7 @@ import { adminStreamEn } from '@/shared/i18n/messages/pages/admin-stream/en';
 import { AdminStreamView } from '@/features/admin-stream/ui/AdminStreamView';
 import {
   getStreamAudit,
+  getStreamCommands,
   getStreamSettings,
   getStreamStatus,
 } from '@/features/admin-stream/server/stream.server';
@@ -27,10 +28,11 @@ export default async function AdminStreamPage() {
 
   const messages = (await getTranslations()) as AdminStreamPageMessages;
   const t = messages.pages?.adminStream ?? {};
-  const [settings, status, audit] = await Promise.all([
+  const [settings, status, audit, commands] = await Promise.all([
     orNull(getStreamSettings),
     orNull(getStreamStatus),
     orNull(getStreamAudit),
+    orNull(getStreamCommands),
   ]);
 
   return (
@@ -47,6 +49,7 @@ export default async function AdminStreamPage() {
         initialSettings={settings}
         initialStatus={status}
         initialAudit={audit}
+        initialCommands={commands}
       />
     </div>
   );

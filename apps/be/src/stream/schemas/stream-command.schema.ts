@@ -32,6 +32,8 @@ export class StreamCommand {
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   requestedBy!: Types.ObjectId;
 
+  /** Set when the director first fetched it (GET /stream/commands). */
+  @Prop({ type: Date }) pickedUpAt?: Date;
   @Prop({ type: Date }) ackedAt?: Date;
   @Prop({ type: String }) message?: string;
 }

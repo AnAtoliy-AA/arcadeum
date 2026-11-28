@@ -1,6 +1,46 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Usage:
+#   scripts/setup-vm.sh                 fresh VM: everything below
+#   scripts/setup-vm.sh --stream-only   existing VM: only the live stream
+#                                       packages (safe to re-run; does NOT touch
+#                                       env files, nginx, MongoDB or pm2)
+
+# Packages for the 24/7 stream director (apps/stream-director): ffmpeg with
+# libx264, a virtual X screen, PulseAudio and Playwright Chromium + its system
+# libraries. Idempotent: apt skips installed packages, Playwright skips a
+# browser that is already downloaded.
+install_stream_packages() {
+  local repo_dir="${1:-/opt/arcadeum}"
+  echo "==> Installing live stream packages (ffmpeg, xvfb, pulseaudio)..."
+  sudo apt-get update -y
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ffmpeg xvfb xauth pulseaudio pulseaudio-utils fonts-noto-color-emoji
+  if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+    echo "WARNING: this ffmpeg has no libx264 encoder; the stream needs it."
+  fi
+
+  if [ -d "$repo_dir/apps/stream-director" ]; then
+    echo "==> Installing Playwright Chromium for the stream director..."
+    (
+      cd "$repo_dir"
+      pnpm install --frozen-lockfile
+      local pw="$repo_dir/apps/stream-director/node_modules/.bin/playwright"
+      sudo env "PATH=$PATH" "$pw" install-deps chromium
+      pnpm --filter stream-director exec playwright install chromium
+    )
+  else
+    echo "==> $repo_dir/apps/stream-director not found, skipping Playwright Chromium."
+  fi
+  echo "==> Stream packages ready. One-time owner steps: apps/stream-director/README.md (Deploy)."
+}
+
+if [ "${1:-}" = "--stream-only" ]; then
+  install_stream_packages "${2:-/opt/arcadeum}"
+  exit 0
+fi
+
 echo "==> Installing Node.js 22..."
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
@@ -47,6 +87,8 @@ pnpm install
 echo "==> Building apps..."
 pnpm --filter be build
 pnpm --filter tg-bot build
+
+install_stream_packages "$DEPLOY_DIR"
 
 echo "==> Creating env files..."
 cp apps/be/.env.example apps/be/.env
@@ -188,6 +230,9 @@ echo "   cd ${DEPLOY_DIR}"
 echo "   pm2 start \"node apps/be/dist/src/main.js\" --name arcadeum-be-dev"
 echo "   pm2 start \"node bots/tg-bot/dist/src/main.js\" --name arcadeum-tg-bot-dev"
 echo ""
-echo "8. Save and enable PM2 on boot:"
+echo "8. Live stream (optional, off until you set it up):"
+echo "   see apps/stream-director/README.md, section 'Deploy (OCI VM)'"
+echo ""
+echo "9. Save and enable PM2 on boot:"
 echo "   pm2 save"
 echo "   pm2 startup   # follow the output"

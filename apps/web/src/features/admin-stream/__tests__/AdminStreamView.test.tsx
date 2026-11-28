@@ -34,6 +34,7 @@ const actions = vi.hoisted(() => ({
   loadStreamStatusAction: vi.fn(),
   loadStreamAuditAction: vi.fn(),
   loadStreamSettingsAction: vi.fn(),
+  loadStreamCommandsAction: vi.fn(),
 }));
 vi.mock('../server/stream.actions', () => actions);
 
@@ -56,6 +57,7 @@ function renderView(over: Partial<Parameters<typeof AdminStreamView>[0]> = {}) {
       initialSettings={makeView()}
       initialStatus={makeStatus()}
       initialAudit={audit}
+      initialCommands={[]}
       {...over}
     />,
   );
@@ -67,6 +69,7 @@ beforeEach(() => {
     data: makeStatus(),
   });
   actions.loadStreamAuditAction.mockResolvedValue({ ok: true, data: audit });
+  actions.loadStreamCommandsAction.mockResolvedValue({ ok: true, data: [] });
   actions.loadStreamSettingsAction.mockResolvedValue({
     ok: true,
     data: makeView(),

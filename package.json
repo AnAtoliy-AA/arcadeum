@@ -1,6 +1,6 @@
 {
   "name": "aicoapp-monorepo",
-  "version": "1.32.20",
+  "version": "1.32.22",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "scripts": {
@@ -49,8 +49,8 @@
     "release": "standard-version"
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "auto-changelog": "^2.7.0",

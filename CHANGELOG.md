@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.18] - 2026-11-28
+
+### Fixed
+- patch known vulnerabilities (next 16.4.6, transitive overrides)
+
+
 ## [1.32.17] - 2026-11-28
 
 ### Added

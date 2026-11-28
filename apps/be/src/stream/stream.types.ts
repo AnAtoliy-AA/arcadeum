@@ -23,12 +23,26 @@ export interface StreamAuditView {
   changes: { path: string; from: unknown; to: unknown }[];
 }
 
+/**
+ * What the admin sees for a queued command. `picked_up` = the director fetched
+ * it but has not acked yet; a `pending` command older than the TTL is shown as
+ * `expired` even before a director poll marks it so in the database.
+ */
+export type StreamCommandState =
+  'pending' | 'picked_up' | 'done' | 'failed' | 'expired';
+
 export interface StreamCommandView {
   id: string;
   type: StreamCommandType;
   graceful: boolean;
-  status: string;
+  status: StreamCommandState;
   createdAt: string;
+  /** When an unpicked command stops being eligible to run. */
+  expiresAt: string;
+  pickedUpAt: string | null;
+  ackedAt: string | null;
+  /** Director message on ack (e.g. why it failed). */
+  message: string | null;
 }
 
 export interface StreamStatusView {

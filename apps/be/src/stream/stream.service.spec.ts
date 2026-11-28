@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { Types } from 'mongoose';
-import { StreamService, COMMAND_TTL_MS } from './stream.service';
+import { StreamService, COMMAND_TTL_MS, commandState } from './stream.service';
 import {
   defaultSettings,
   normalizeSettings,
@@ -65,8 +65,27 @@ describe('StreamService', () => {
         commands.push(c);
         return Promise.resolve({ toObject: () => c });
       }),
-      find: jest.fn(() => q(commands.filter((c) => c.status === 'pending'))),
-      updateMany: jest.fn(() => Promise.resolve({})),
+      find: jest.fn((f: { status?: string }) =>
+        q(
+          f.status
+            ? commands.filter((c) => c.status === f.status)
+            : [...commands].reverse(),
+        ),
+      ),
+      updateMany: jest.fn(
+        (
+          f: { _id?: { $in: Types.ObjectId[] } },
+          upd: { $set: Record<string, unknown> },
+        ) => {
+          const ids = f._id?.$in.map(String);
+          if (ids) {
+            commands
+              .filter((c) => ids.includes(String(c._id)))
+              .forEach((c) => Object.assign(c, upd.$set));
+          }
+          return Promise.resolve({});
+        },
+      ),
       updateOne: jest.fn(
         (
           f: { _id: Types.ObjectId },
@@ -217,6 +236,73 @@ describe('StreamService', () => {
       );
       expect(COMMAND_TTL_MS).toBeGreaterThan(0);
     });
+
+    it('shows pending -> picked up -> done with an expiry time', async () => {
+      const c = await service.enqueueCommand({ type: 'start' }, admin);
+      expect(c.status).toBe('pending');
+      expect(new Date(c.expiresAt).getTime()).toBe(
+        new Date(c.createdAt).getTime() + COMMAND_TTL_MS,
+      );
+      expect((await service.listCommands())[0]).toMatchObject({
+        id: c.id,
+        status: 'pending',
+        pickedUpAt: null,
+      });
+
+      await service.pollCommands();
+      const picked = (await service.listCommands())[0];
+      expect(picked.status).toBe('picked_up');
+      expect(picked.pickedUpAt).not.toBeNull();
+
+      await service.ackCommand(c.id, { result: 'done' });
+      expect((await service.listCommands())[0]).toMatchObject({
+        status: 'done',
+        message: null,
+      });
+    });
+
+    it('lists the newest commands first', async () => {
+      await service.enqueueCommand({ type: 'skip' }, admin);
+      await service.enqueueCommand({ type: 'restart_browser' }, admin);
+      const list = await service.listCommands(5);
+      expect(list.map((c) => c.type)).toEqual(['restart_browser', 'skip']);
+    });
+  });
+
+  describe('commandState', () => {
+    const now = Date.parse('2026-11-29T12:00:00Z');
+    const ago = (ms: number) => new Date(now - ms);
+
+    it('is pending while fresh and nobody fetched it', () => {
+      expect(
+        commandState({ status: 'pending', createdAt: ago(1000) }, now),
+      ).toBe('pending');
+    });
+
+    it('is expired once the TTL passed without a director', () => {
+      expect(
+        commandState(
+          { status: 'pending', createdAt: ago(COMMAND_TTL_MS + 1) },
+          now,
+        ),
+      ).toBe('expired');
+    });
+
+    it('is picked_up once the director fetched it', () => {
+      expect(
+        commandState(
+          { status: 'pending', createdAt: ago(1000), pickedUpAt: ago(500) },
+          now,
+        ),
+      ).toBe('picked_up');
+    });
+
+    it.each(['done', 'failed', 'expired'] as const)(
+      'keeps the final state %s',
+      (status) => {
+        expect(commandState({ status, createdAt: ago(1) }, now)).toBe(status);
+      },
+    );
   });
 
   describe('status', () => {

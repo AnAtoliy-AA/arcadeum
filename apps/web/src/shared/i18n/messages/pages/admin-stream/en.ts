@@ -26,7 +26,6 @@ export const adminStreamEn = {
     lastError: 'Last error',
     noError: 'No recent errors',
     lastReport: 'Last report {{time}}',
-    neverReported: 'The stream server has not reported yet.',
     dryRun: 'Dry run (no real broadcast)',
     appliedVersion: 'Applied config version',
     savedVersion: 'Saved version',
@@ -42,7 +41,6 @@ export const adminStreamEn = {
     stop: 'Stop stream',
     skip: 'Skip current game',
     restartBrowser: 'Restart browser',
-    sent: 'Command sent. The stream server runs it within a few seconds.',
     failed: 'Could not send the command.',
     forbidden: 'You do not have permission to control the stream.',
     confirmTitle: 'Stop the live stream?',
@@ -53,6 +51,71 @@ export const adminStreamEn = {
       'When off, the stream stops within seconds, like the kill switch file.',
     confirmStop: 'Stop stream',
     cancel: 'Cancel',
+    queueStart: 'Queue start',
+    offlineHint:
+      'The stream server is offline. Start is saved and only runs when the server connects.',
+    sentCommand:
+      'Command sent ({{command}}). The stream server runs it within a few seconds.',
+    queuedCommand:
+      '{{command}} is queued, but the stream server is offline, so nothing runs it yet.',
+    startSaved:
+      'Start is saved: the stream begins automatically as soon as the server connects.',
+    stopSaved: 'Stop is saved: the stream stays off when the server connects.',
+    dismiss: 'Dismiss',
+  },
+  offline: {
+    title: 'Stream server is offline: commands are queued until it connects',
+    neverReported:
+      'The stream server (stream director) has never connected to this backend, so nothing is broadcasting and nobody runs the buttons below.',
+    stale:
+      'The stream server last reported at {{time}} and has stopped reporting since, so nobody runs commands right now.',
+    meaning:
+      'What this means: Start, Stop, Skip and Restart browser are only saved in a queue here. The stream server is a separate program on the VM that fetches this queue every few seconds.',
+    expiry:
+      'Queued commands expire after 2 minutes if nobody picks them up. Start and Stop are also saved as the desired state, so the stream follows them once the server connects.',
+    setupTitle: 'How to bring the stream server online',
+    setupIntro: 'An operator with access to the VM sets this up once:',
+    show: 'Show steps',
+    hide: 'Hide steps',
+    docLink: 'Open the full setup guide (apps/stream-director/README.md)',
+    steps: {
+      packages:
+        'Install packages: sudo apt install ffmpeg xvfb pulseaudio pulseaudio-utils; pnpm --filter web exec playwright install --with-deps chromium',
+      build: 'Build the stream server: pnpm --filter stream-director build',
+      user: 'Create the stream user: STREAM_BOT_PASSWORD=... node apps/stream-director/dist/setup-stream-user.js',
+      env: 'Create /etc/arcadeum-stream/stream.env (chmod 600) with STREAM_BE_URL, STREAM_WEB_URL, STREAM_BOT_PASSWORD and STREAM_SERVICE_TOKEN (the same value as the backend env). Leave STREAM_RTMP_URL unset for a dry run first.',
+      music:
+        'Put licensed music tracks in the folder set by STREAM_MUSIC_DIR (optional).',
+      service:
+        'Install systemd/arcadeum-stream.service into /etc/systemd/system/ and start it: sudo systemctl enable --now arcadeum-stream',
+      check:
+        'Check on the VM: curl -s localhost:9477. This page shows the server online within about 10 seconds.',
+    },
+  },
+  commands: {
+    title: 'Queued commands',
+    loading: 'Loading commands...',
+    loadError: 'Could not load the commands.',
+    empty: 'No commands yet.',
+    graceful: '(after the current game)',
+    queuedAt: 'Queued {{time}}',
+    expiresAt: 'expires {{time}}',
+    expiredAt: 'expired {{time}}',
+    pickedUpAt: 'picked up {{time}}',
+    finishedAt: 'finished {{time}}',
+    state: {
+      pending: 'Waiting for the stream server',
+      picked_up: 'Picked up',
+      done: 'Done',
+      failed: 'Failed',
+      expired: 'Expired',
+    },
+    type: {
+      start: 'Start',
+      stop: 'Stop',
+      skip: 'Skip game',
+      restart_browser: 'Restart browser',
+    },
   },
   form: {
     save: 'Save settings',

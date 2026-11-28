@@ -7,38 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.20] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.19] - 2026-11-28
+
+### Added
+
+- explain offline stream server and show queued commands
+
 ## [1.32.18] - 2026-11-28
 
 ### Fixed
-- patch known vulnerabilities (next 16.4.6, transitive overrides)
 
+- patch known vulnerabilities (next 16.4.6, transitive overrides)
 
 ## [1.32.17] - 2026-11-28
 
 ### Added
-- navigate move history on the board with keyboard support (ARC-000) (ARC-000)
 
+- navigate move history on the board with keyboard support (ARC-000) (ARC-000)
 
 ## [1.32.16] - 2026-11-28
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.15] - 2026-11-28
 
 ### Added
+
 - show real players, results and links in home activity feed
 
 ### Fixed
-- use a div for the feed heading block
 
+- use a div for the feed heading block
 
 ## [1.32.14] - 2026-11-28
 
 ### Added
-- localized square labels, settings switches and coordinates toggle (ARC-000) (ARC-000)
 
+- localized square labels, settings switches and coordinates toggle (ARC-000) (ARC-000)
 
 ## [1.32.13] - 2026-11-28
 

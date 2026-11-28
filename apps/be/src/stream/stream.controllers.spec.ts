@@ -34,6 +34,7 @@ describe('Stream controllers', () => {
     getStatus: jest.fn(),
     getAudit: jest.fn(),
     enqueueCommand: jest.fn(),
+    listCommands: jest.fn(),
     getConfig: jest.fn(),
     pollCommands: jest.fn(),
     ackCommand: jest.fn(),
@@ -110,10 +111,20 @@ describe('Stream controllers', () => {
       ['get', '/admin/stream/audit'],
       ['put', '/admin/stream/settings'],
       ['post', '/admin/stream/command'],
+      ['get', '/admin/stream/commands'],
     ] as const)('%s %s is 403 for a non-admin', async (method, url) => {
       role = 'moderator';
       await request(server())[method](url).send({}).expect(403);
       Object.values(svc).forEach((m) => expect(m).not.toHaveBeenCalled());
+    });
+
+    it('GET commands returns the recent commands with a clamped limit', async () => {
+      svc.listCommands.mockResolvedValue([{ id: 'c1', status: 'pending' }]);
+      const res = await request(server())
+        .get('/admin/stream/commands?limit=5')
+        .expect(200);
+      expect(res.body).toEqual([{ id: 'c1', status: 'pending' }]);
+      expect(svc.listCommands).toHaveBeenCalledWith(5);
     });
 
     it('GET settings returns the view for an admin', async () => {

@@ -36,6 +36,7 @@ base.describe('stream admin API is never public (live backend)', () => {
     ['GET', '/admin/stream/status'],
     ['GET', '/admin/stream/audit'],
     ['POST', '/admin/stream/command'],
+    ['GET', '/admin/stream/commands'],
   ];
   for (const [method, path] of adminRoutes) {
     base(`${method} ${path} rejects anonymous callers`, async ({ request }) => {

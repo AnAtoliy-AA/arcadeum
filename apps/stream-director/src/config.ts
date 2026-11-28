@@ -101,7 +101,16 @@ export const envSchema = z.object({
     blankToUndefined,
     z.coerce.number().int().min(500).max(8000).optional(),
   ),
-  STREAM_SERVICE_TOKEN: optStr,
+  // Same minimum as the BE guard (MIN_TOKEN_LENGTH): a shorter token is
+  // ignored there, so every poll would be rejected. Fail fast instead.
+  STREAM_SERVICE_TOKEN: z.preprocess(
+    blankToUndefined,
+    z
+      .string()
+      .trim()
+      .min(24, 'STREAM_SERVICE_TOKEN must be at least 24 characters')
+      .optional(),
+  ),
   STREAM_CONTROL: optBool,
   STREAM_CONTROL_POLL_SECONDS: optInt,
   STREAM_STATUS_REPORT_SECONDS: optInt,

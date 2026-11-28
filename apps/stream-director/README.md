@@ -115,6 +115,12 @@ texas_holdem and glimworm are excluded.
 
 Admins control the stream from `/admin/stream` in the web app (Start, Stop,
 Skip, settings, audit trail). The director polls the backend and applies it.
+Buttons only **queue** a command in the BE: if no director is running (never
+reported, or silent for 45 s) the page shows "Stream server is offline", Start
+becomes "Queue start", and the command list shows each command as pending,
+picked up, done, failed or expired (unpicked commands expire after 2 minutes;
+Start/Stop are also saved as `enabled`, so a director that connects later
+follows them).
 The stream key and RTMP URL are **never** stored in the BE or returned by any
 API: they stay in this VM's environment (`STREAM_RTMP_URL`, `STREAM_KEY_FILE`).
 
@@ -158,6 +164,10 @@ stream runs without music and logs a warning.
 
 Backend env (see `apps/be/.env.example`): `STREAM_SERVICE_TOKEN` (the same
 secret), optional `STREAM_BOT_USERNAME` (default `arcadeum_live`).
+The token must be at least 24 characters: the BE ignores shorter ones, and the
+director refuses to start with one (both sides use the same name,
+`STREAM_SERVICE_TOKEN`, and the same `Authorization: Bearer` header; see
+`src/beContract.spec.ts`).
 Generate a token with `openssl rand -hex 32`, put it in the BE environment and
 in `/etc/arcadeum-stream/stream.env` (chmod 600). Rotate by changing both and
 restarting both services.

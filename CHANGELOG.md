@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.18] - 2026-11-28
+
+### Fixed
+- patch known vulnerabilities (next 16.4.6, transitive overrides)
+
+
+## [1.32.17] - 2026-11-28
+
+### Added
+- navigate move history on the board with keyboard support (ARC-000) (ARC-000)
+
+
+## [1.32.16] - 2026-11-28
+
+### Changed
+- Internal improvements and maintenance
+
+
 ## [1.32.15] - 2026-11-28
 
 ### Added
@@ -25,32 +43,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.32.13] - 2026-11-28
 
 ### Added
-- use authoritative clock milliseconds and show tenths when low (ARC-000) (ARC-000)
 
+- use authoritative clock milliseconds and show tenths when low (ARC-000) (ARC-000)
 
 ## [1.32.12] - 2026-11-28
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.11] - 2026-11-28
 
 ### Fixed
-- validate puzzle solutions server side and lock down import endpoints
 
+- validate puzzle solutions server side and lock down import endpoints
 
 ## [1.32.10] - 2026-11-28
 
 ### Improved
-- run bot search in worker threads with natural pacing
 
+- run bot search in worker threads with natural pacing
 
 ## [1.32.9] - 2026-11-28
 
 ### Fixed
-- low-time clock alert and correct analysis board FEN (ARC-000) (ARC-000)
 
+- low-time clock alert and correct analysis board FEN (ARC-000) (ARC-000)
 
 ## [1.32.8] - 2026-11-28
 

@@ -1,93 +1,9 @@
-export type TermsMessages = {
-  title?: string;
+export type LegalDocsUiMessages = {
+  badge?: string;
   lastUpdated?: string;
-  sections?: {
-    agreement?: {
-      title?: string;
-      content?: string;
-    };
-    companyInfo?: {
-      title?: string;
-      companyName?: string;
-      legalName?: string;
-      idCode?: string;
-      contactEmail?: string;
-      workingHours?: string;
-    };
-    services?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    accounts?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    delivery?: {
-      title?: string;
-      content?: string;
-    };
-    payment?: {
-      title?: string;
-      content?: string;
-    };
-    refund?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        virtualCurrency?: string;
-        subscriptions?: string;
-        technicalIssues?: string;
-        processingTime?: string;
-      };
-      contact?: string;
-    };
-    acceptableUse?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    intellectualProperty?: {
-      title?: string;
-      content?: string;
-    };
-    liability?: {
-      title?: string;
-      content?: string;
-    };
-    governingLaw?: {
-      title?: string;
-      content?: string;
-    };
-    contact?: {
-      title?: string;
-      content?: string;
-    };
-    crypto?: {
-      title?: string;
-      content?: string;
-    };
-    arcPayments?: {
-      title?: string;
-      content?: string;
-      items?: string[];
-    };
-    noCashout?: {
-      title?: string;
-      content?: string;
-    };
-    notSecurity?: {
-      title?: string;
-      content?: string;
-    };
-    taxes?: {
-      title?: string;
-      content?: string;
-      items?: string[];
-      important?: string;
-    };
-  };
+  version?: string;
+  onThisPage?: string;
+  notProvided?: string;
 };
 
 export type PrivacyMessages = {
@@ -290,7 +206,7 @@ export type LegalMessages = {
     privacy?: string;
     contact?: string;
   };
-  terms?: TermsMessages;
+  docsUi?: LegalDocsUiMessages;
   privacy?: PrivacyMessages;
   contact?: ContactMessages;
 };

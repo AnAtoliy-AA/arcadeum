@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.30] - 2026-11-29
+
+### Fixed
+- explicit String type on literal-union schema props for swc
+
+
+## [1.32.29] - 2026-11-29
+
+### Added
+- sanctions geo-block for all payments and compliance switches
+
+
+## [1.32.28] - 2026-11-29
+
+### Fixed
+- remove unverifiable support claims and fix FAQ answers
+
+
 ## [1.32.27] - 2026-11-29
 
 ### Fixed

@@ -11,12 +11,14 @@ import { AuthModule } from '../auth/auth.module';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { AdminPaymentNotesController } from './admin-payment-notes.controller';
 import { PaypalGateway } from './lib/paypal.gateway';
+import { GeoBlockModule } from '../common/geo/geo-block.module';
 
 @Module({
   imports: [
     ConfigModule,
     AuthModule,
     JwtModule,
+    GeoBlockModule,
     MongooseModule.forFeature([
       { name: PaymentNote.name, schema: PaymentNoteSchema },
       { name: User.name, schema: UserSchema },

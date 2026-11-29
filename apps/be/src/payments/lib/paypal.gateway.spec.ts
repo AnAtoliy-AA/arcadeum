@@ -155,7 +155,7 @@ describe('PaypalGateway', () => {
       expect(body.purchase_units[0].amount.value).toBe('10.00');
       expect(body.application_context.return_url).toBe(validInput.returnUrl);
       expect(body.application_context.cancel_url).toBe(validInput.cancelUrl);
-      expect(body.application_context.brand_name).toBe('AicoApp');
+      expect(body.application_context.brand_name).toBe('Arcadeum');
     });
 
     it('uses PAYPAL_BRAND_NAME from config when provided', async () => {

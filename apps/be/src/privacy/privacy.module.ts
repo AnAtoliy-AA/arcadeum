@@ -17,6 +17,14 @@ import { AccountDeletionController } from './account-deletion.controller';
 import { AdminAccountDeletionController } from './admin-account-deletion.controller';
 import { AccountDeletionCron } from './account-deletion.cron';
 import { RolesGuard } from '../auth/guards/roles.guard';
+import {
+  DataExportRequest,
+  DataExportRequestSchema,
+} from './schemas/data-export-request.schema';
+import { UserDataCollectorService } from './export/user-data-collector.service';
+import { DataExportService } from './data-export.service';
+import { DataExportController } from './data-export.controller';
+import { DataExportCron } from './data-export.cron';
 
 /** Data subject rights: account deletion (and later export / retention). */
 @Module({
@@ -28,16 +36,24 @@ import { RolesGuard } from '../auth/guards/roles.guard';
       },
       { name: User.name, schema: UserSchema },
       { name: RefreshToken.name, schema: RefreshTokenSchema },
+      { name: DataExportRequest.name, schema: DataExportRequestSchema },
     ]),
     EconomyModule,
     MailerModule,
   ],
-  controllers: [AccountDeletionController, AdminAccountDeletionController],
+  controllers: [
+    AccountDeletionController,
+    AdminAccountDeletionController,
+    DataExportController,
+  ],
   providers: [
     AccountErasureService,
     AccountDeletionService,
     AccountDeletionCron,
     RolesGuard,
+    UserDataCollectorService,
+    DataExportService,
+    DataExportCron,
   ],
   exports: [AccountDeletionService, AccountErasureService],
 })

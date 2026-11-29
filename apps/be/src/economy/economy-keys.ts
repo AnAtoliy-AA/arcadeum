@@ -77,6 +77,16 @@ export const ECONOMY_KEYS_CONFIG = {
     env: 'ACCOUNT_DELETION_REAUTH_WINDOW_MINUTES',
     default: 15,
   },
+  // Hours an export download link stays valid before the file is deleted.
+  data_export_link_ttl_hours: {
+    env: 'DATA_EXPORT_LINK_TTL_HOURS',
+    default: 48,
+  },
+  // Minimum hours between two export requests from the same user.
+  data_export_cooldown_hours: {
+    env: 'DATA_EXPORT_COOLDOWN_HOURS',
+    default: 24,
+  },
 } as const;
 
 export type EconomyKey = keyof typeof ECONOMY_KEYS_CONFIG;

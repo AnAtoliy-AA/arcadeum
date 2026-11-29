@@ -35,6 +35,7 @@ import { EconomySettingsService } from '../economy/economy-settings.service';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
+import { GeoBlockGuard } from '../common/guards/geo-block.guard';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -70,6 +71,8 @@ describe('SolanaController', () => {
         { provide: ArcHealthService, useValue: { getHealth: jest.fn() } },
       ],
     })
+      .overrideGuard(GeoBlockGuard)
+      .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({
         canActivate: (ctx: ExecutionContext) => {

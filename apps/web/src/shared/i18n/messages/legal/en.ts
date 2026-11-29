@@ -264,27 +264,19 @@ export const en: LegalMessages = {
         email: 'Email',
         workingHours: 'Working Hours',
         responseTime: 'Response Time',
-        responseValue: 'Within 24-48 hours',
+        responseValue: 'Up to 2 business days',
       },
       hero: {
         eyebrow: 'Player support',
         title: "We're on the same team.",
         tagline:
           'Drop a question, report a bug, hand us a feature idea - we read every message and the whole team plays the games we ship.',
-        statusOk: 'All systems operational',
-        medianReply: '~ {{hours}} hr median reply',
-        humansOnline: '{{count}} humans online',
         languages: '{{count}} languages',
       },
       stats: {
-        ticketsResolved: 'Tickets resolved this month',
-        avgRating: 'Avg. support rating',
+        matchesPlayed: 'Matches played',
         languagesSupported: 'Languages supported',
-        slaHit: 'SLA hit rate',
-        ticketsResolvedValue: '2,840',
-        avgRatingValue: '4.9 ★',
         languagesSupportedValue: '5',
-        slaHitValue: '98%',
       },
       channels: {
         discord: {
@@ -319,7 +311,7 @@ export const en: LegalMessages = {
         submitting: 'Sending…',
         successTitle: 'Message away.',
         successBody:
-          'Expect a reply within 4 hours. We sent a copy to your email.',
+          'Thanks for writing. We aim to reply within 2 business days to the email you entered.',
         sendAnother: 'Send another',
         openMail: 'Open in your mail app',
         errorTitle: "We couldn't send your message",
@@ -330,26 +322,16 @@ export const en: LegalMessages = {
           "✓ Thank you! Your message has been sent. We'll get back to you soon.",
       },
       side: {
-        onCall: 'On call right now',
-        onCallTeam: 'Maria, Anatoliy +{{extra}}',
-        onCallRegion: 'Support · EU + LATAM',
-        medianFirstReply: 'Median first reply',
-        medianFirstReplyValue: '4 hr',
+        responseTime: 'Typical reply time',
+        responseTimeValue: 'Up to 2 business days',
         workingHours: 'Working hours',
-        coverage: 'Coverage',
-        coverageValue: 'GMT-5 → GMT+8',
         devsLabel: 'For developers',
         devsTitle: 'Bugs & integration',
         devsBody:
-          'Reproducible bugs, API issues, and SDK questions are tracked in GitHub. We triage within 24 hours.',
+          'Reproducible bugs, API issues, and SDK questions are tracked in GitHub.',
         openIssue: 'Open an issue',
         press: 'Press & partnerships',
-        pressEmail: 'hello@arcadeum.games',
         pressBody: 'For media, creators, and partner studios.',
-        statusLabel: 'System status',
-        statusTitle: 'All systems operational',
-        statusBody: '99.98% uptime over the last 30 days.',
-        statusLinkLabel: 'View status page',
       },
       common: {
         questionsLabel: 'Common questions',
@@ -365,14 +347,11 @@ export const en: LegalMessages = {
         account:
           'For login or account issues, include the email you registered with so we can match the account.',
         urgent:
-          "Time-sensitive? Add 'urgent' to the subject and we'll route it to the on-call team.",
+          "Time-sensitive? Add 'urgent' to the subject so we can prioritize it.",
         language:
           'Write in whichever language you think in - we answer in EN, RU, ES, FR, BY.',
         footer:
           'Every message is read by a human on our team - no chatbots, no autoresponders.',
-      },
-      ticker: {
-        label: 'HQ live feed',
       },
       faq: {
         title: 'Maybe we already answered this',
@@ -380,7 +359,7 @@ export const en: LegalMessages = {
         refund: {
           question: 'Can I get a refund on a purchase?',
           answer:
-            "Refund eligibility depends on the item and the time since purchase. Reach out to {{email}} with your order ID and we'll get back to you within one business day.",
+            'Refunds depend on the item and on consumer law in your country. Email {{email}} with your order ID and we will review your request.',
         },
         password: {
           question: 'How do I reset my password?',
@@ -390,17 +369,17 @@ export const en: LegalMessages = {
         deleteAccount: {
           question: 'How can I delete my account?',
           answer:
-            'Account deletion is permanent and removes your stats, friends list, and game history. Email {{email}} from the address tied to your account to begin the process.',
+            'Email {{email}} from the address linked to your account and ask us to delete it. Deletion is permanent and removes your profile, stats, friends list, and game history, except records we must keep by law (for example, payment records).',
         },
         multiplayerLag: {
           question: 'Why is my game laggy in multiplayer?',
           answer:
-            'Most lag is region routing. Switch your matchmaking region in Settings → Network, or check status.arcadeum.games to see if any servers are degraded.',
+            'Lag usually comes from the network connection. Try a wired or more stable Wi-Fi connection, close other apps that use the internet, and reload the game. If it continues, send us a message with your browser, device, and approximate location.',
         },
         reportPlayer: {
           question: 'How do I report another player?',
           answer:
-            "Use the in-game ⋯ menu next to the player's name → Report. Our moderation team reviews reports within 24 hours and takes action when our community guidelines are broken.",
+            "Email {{email}} with the player's username, what happened, and when. Screenshots help. You can also block a player and manage blocked players in Settings.",
         },
       },
     },

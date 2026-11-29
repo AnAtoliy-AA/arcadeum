@@ -14,6 +14,10 @@ import { GemPurchasesController } from './gem-purchases.controller';
 import { GemPurchasesService } from '../services/gem-purchases.service';
 import { JwtAuthGuard } from '../../auth/jwt/jwt.guard';
 import type { AuthenticatedUser } from '../../auth/jwt/jwt.strategy';
+import {
+  GeoBlockGuard,
+  PaymentsGeoGuard,
+} from '../../common/guards/geo-block.guard';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -40,6 +44,10 @@ describe('GemPurchasesController (integration)', () => {
       controllers: [GemPurchasesController],
       providers: [{ provide: GemPurchasesService, useValue: purchasesService }],
     })
+      .overrideGuard(GeoBlockGuard)
+      .useValue({ canActivate: () => true })
+      .overrideGuard(PaymentsGeoGuard)
+      .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({
         canActivate: (ctx: ExecutionContext) => {
@@ -86,6 +94,10 @@ describe('GemPurchasesController (integration)', () => {
           { provide: GemPurchasesService, useValue: purchasesService },
         ],
       })
+        .overrideGuard(GeoBlockGuard)
+        .useValue({ canActivate: () => true })
+        .overrideGuard(PaymentsGeoGuard)
+        .useValue({ canActivate: () => true })
         .overrideGuard(JwtAuthGuard)
         .useValue({ canActivate: () => false })
         .compile();

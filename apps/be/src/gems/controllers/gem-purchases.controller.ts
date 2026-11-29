@@ -12,6 +12,10 @@ import { GemPurchasesService } from '../services/gem-purchases.service';
 import { CreateGemOrderDto } from '../dto/create-gem-order.dto';
 import { PurchaseGemsWithArcDto } from '../dto/purchase-gems-with-arc.dto';
 import type { AuthenticatedUser } from '../../auth/jwt/jwt.strategy';
+import {
+  GeoBlockGuard,
+  PaymentsGeoGuard,
+} from '../../common/guards/geo-block.guard';
 
 @Controller('payments/gems/orders')
 @UseGuards(JwtAuthGuard)
@@ -19,6 +23,7 @@ export class GemPurchasesController {
   constructor(private readonly service: GemPurchasesService) {}
 
   @Post()
+  @UseGuards(PaymentsGeoGuard)
   create(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: CreateGemOrderDto,
@@ -27,6 +32,7 @@ export class GemPurchasesController {
   }
 
   @Post('arc')
+  @UseGuards(GeoBlockGuard)
   purchaseWithArc(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: PurchaseGemsWithArcDto,

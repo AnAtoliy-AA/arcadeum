@@ -185,20 +185,12 @@ export type ContactMessages = {
       eyebrow?: string;
       title?: string;
       tagline?: string;
-      statusOk?: string;
-      medianReply?: string;
-      humansOnline?: string;
       languages?: string;
     };
     stats?: {
-      ticketsResolved?: string;
-      avgRating?: string;
+      matchesPlayed?: string;
       languagesSupported?: string;
-      slaHit?: string;
-      ticketsResolvedValue?: string;
-      avgRatingValue?: string;
       languagesSupportedValue?: string;
-      slaHitValue?: string;
     };
     channels?: {
       discord?: { title?: string; sub?: string; memberCount?: string };
@@ -237,25 +229,15 @@ export type ContactMessages = {
       success?: string;
     };
     side?: {
-      onCall?: string;
-      onCallTeam?: string;
-      onCallRegion?: string;
-      medianFirstReply?: string;
-      medianFirstReplyValue?: string;
+      responseTime?: string;
+      responseTimeValue?: string;
       workingHours?: string;
-      coverage?: string;
-      coverageValue?: string;
       devsTitle?: string;
       devsBody?: string;
       devsLabel?: string;
       openIssue?: string;
       press?: string;
-      pressEmail?: string;
       pressBody?: string;
-      statusLabel?: string;
-      statusTitle?: string;
-      statusBody?: string;
-      statusLinkLabel?: string;
     };
     common?: {
       questionsLabel?: string;
@@ -270,9 +252,6 @@ export type ContactMessages = {
       urgent?: string;
       language?: string;
       footer?: string;
-    };
-    ticker?: {
-      label?: string;
     };
     faq?: {
       title?: string;

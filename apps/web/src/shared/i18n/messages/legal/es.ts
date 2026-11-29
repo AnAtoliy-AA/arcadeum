@@ -266,27 +266,19 @@ export const es: LegalMessages = {
         email: 'Correo Electrónico',
         workingHours: 'Horario de Atención',
         responseTime: 'Tiempo de Respuesta',
-        responseValue: 'Dentro de 24-48 horas',
+        responseValue: 'Hasta 2 días hábiles',
       },
       hero: {
         eyebrow: 'Soporte de jugadores',
         title: 'Estamos en el mismo equipo.',
         tagline:
           'Lánzanos una pregunta, reporta un bug o cuéntanos una idea - leemos cada mensaje y todo el equipo juega los juegos que enviamos.',
-        statusOk: 'Todos los sistemas operativos',
-        medianReply: '~ {{hours}} h de respuesta media',
-        humansOnline: '{{count}} personas en línea',
         languages: '{{count}} idiomas',
       },
       stats: {
-        ticketsResolved: 'Tickets resueltos este mes',
-        avgRating: 'Valoración media de soporte',
+        matchesPlayed: 'Partidas jugadas',
         languagesSupported: 'Idiomas soportados',
-        slaHit: 'Cumplimiento de SLA',
-        ticketsResolvedValue: '2.840',
-        avgRatingValue: '4,9 ★',
         languagesSupportedValue: '5',
-        slaHitValue: '98%',
       },
       channels: {
         discord: {
@@ -324,7 +316,7 @@ export const es: LegalMessages = {
         submitting: 'Enviando…',
         successTitle: 'Mensaje enviado.',
         successBody:
-          'Espera una respuesta en menos de 4 horas. Te enviamos una copia a tu email.',
+          'Gracias por escribirnos. Intentamos responder en un plazo de 2 días hábiles al correo que indicaste.',
         sendAnother: 'Enviar otro',
         openMail: 'Abrir en tu app de correo',
         errorTitle: 'No pudimos enviar tu mensaje',
@@ -335,26 +327,16 @@ export const es: LegalMessages = {
           '✓ ¡Gracias! Su mensaje ha sido enviado. Nos pondremos en contacto pronto.',
       },
       side: {
-        onCall: 'En servicio ahora',
-        onCallTeam: 'Maria, Anatoliy +{{extra}}',
-        onCallRegion: 'Soporte · EU + LATAM',
-        medianFirstReply: 'Mediana de primera respuesta',
-        medianFirstReplyValue: '4 h',
+        responseTime: 'Tiempo de respuesta habitual',
+        responseTimeValue: 'Hasta 2 días hábiles',
         workingHours: 'Horario de trabajo',
-        coverage: 'Cobertura',
-        coverageValue: 'GMT-5 → GMT+8',
         devsLabel: 'Para desarrolladores',
         devsTitle: 'Bugs e integración',
         devsBody:
-          'Los bugs reproducibles, problemas de API y dudas del SDK se gestionan en GitHub. Triamos en menos de 24 horas.',
+          'Los errores reproducibles, los problemas de API y las preguntas sobre el SDK se gestionan en GitHub.',
         openIssue: 'Abrir un issue',
         press: 'Prensa y partnerships',
-        pressEmail: 'hello@arcadeum.games',
         pressBody: 'Para medios, creadores y estudios partner.',
-        statusLabel: 'Estado de los sistemas',
-        statusTitle: 'Todos los sistemas operativos',
-        statusBody: 'Uptime del 99,98 % en los últimos 30 días.',
-        statusLinkLabel: 'Ver página de estado',
       },
       common: {
         questionsLabel: 'Preguntas comunes',
@@ -370,14 +352,11 @@ export const es: LegalMessages = {
         account:
           'Para problemas de acceso o cuenta - añade el email con el que te registraste para que podamos localizarla.',
         urgent:
-          "¿Urgente? Añade 'urgent' al asunto y lo enviaremos al equipo de guardia.",
+          "¿Es urgente? Añade 'urgent' al asunto para que podamos darle prioridad.",
         language:
           'Escribe en el idioma que prefieras - respondemos en EN, RU, ES, FR, BY.',
         footer:
           'Cada mensaje lo lee una persona del equipo - sin chatbots, sin respuestas automáticas.',
-      },
-      ticker: {
-        label: 'Feed en directo',
       },
       faq: {
         title: 'Quizá ya lo hayamos contestado',
@@ -385,7 +364,7 @@ export const es: LegalMessages = {
         refund: {
           question: '¿Puedo obtener un reembolso?',
           answer:
-            'La elegibilidad para reembolsos depende del producto y del tiempo desde la compra. Escríbenos a {{email}} con tu ID de pedido y te responderemos en un día hábil.',
+            'Los reembolsos dependen del artículo y de la ley de consumo de tu país. Escribe a {{email}} con tu número de pedido y revisaremos tu solicitud.',
         },
         password: {
           question: '¿Cómo restablezco mi contraseña?',
@@ -395,17 +374,17 @@ export const es: LegalMessages = {
         deleteAccount: {
           question: '¿Cómo elimino mi cuenta?',
           answer:
-            'La eliminación de cuenta es permanente y borra tus estadísticas, lista de amigos e historial. Escribe desde el correo asociado a tu cuenta a {{email}} para iniciar el proceso.',
+            'Escribe a {{email}} desde la dirección vinculada a tu cuenta y pide que la eliminemos. La eliminación es permanente y borra tu perfil, estadísticas, lista de amigos e historial de partidas, salvo los registros que la ley nos obliga a conservar (por ejemplo, los registros de pago).',
         },
         multiplayerLag: {
           question: '¿Por qué tengo lag en multijugador?',
           answer:
-            'La mayoría del lag es por enrutamiento de región. Cambia tu región de matchmaking en Ajustes → Red, o consulta status.arcadeum.games para ver si algún servidor está degradado.',
+            'El retraso suele deberse a la conexión de red. Prueba una conexión por cable o una Wi-Fi más estable, cierra otras apps que usen internet y recarga el juego. Si continúa, escríbenos indicando tu navegador, dispositivo y ubicación aproximada.',
         },
         reportPlayer: {
           question: '¿Cómo reporto a otro jugador?',
           answer:
-            'En el juego usa el menú ⋯ junto al nombre del jugador → Reportar. Nuestro equipo de moderación revisa los reportes en menos de 24 horas.',
+            'Escribe a {{email}} con el nombre del jugador, qué pasó y cuándo. Las capturas de pantalla ayudan. También puedes bloquear a un jugador y gestionar los jugadores bloqueados en Ajustes.',
         },
       },
     },

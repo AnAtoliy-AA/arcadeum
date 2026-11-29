@@ -16,6 +16,7 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { useThemedStyles, type Palette } from '@/hooks/useThemedStyles';
 import { useTranslation } from '@/lib/i18n';
 import { useAppName } from '@/hooks/useAppName';
+import { arePurchasesAvailable } from '@/lib/purchasePolicy';
 import type { TranslationKey } from '@/lib/i18n/messages';
 
 type TeamMemberKey = 'producer' | 'designer' | 'engineer';
@@ -102,6 +103,9 @@ export default function SupportScreen() {
   const ibanValue = useMemo(() => resolveExtraString('SUPPORT_IBAN', ''), []);
 
   const actions = useMemo<SupportAction[]>(() => {
+    // Store rules: no external payment or donation flows in native builds
+    // unless the owner enables them (see lib/purchasePolicy).
+    if (!arePurchasesAvailable()) return [];
     const list: SupportAction[] = [
       {
         key: 'payment',
@@ -257,66 +261,68 @@ export default function SupportScreen() {
           </View>
         </View>
 
-        <View style={styles.section}>
-          <ThemedText type="subtitle" style={styles.sectionTitle}>
-            {t('support.contribute.title')}
-          </ThemedText>
-          <View style={styles.actionList}>
-            {actions.map((action) => {
-              const accessibilityLabel = t(action.ctaKey);
-              const accessibilityHint =
-                action.kind === 'copy'
-                  ? t(action.descriptionKey, { iban: action.value, appName })
-                  : t(action.descriptionKey, { appName });
+        {actions.length > 0 && (
+          <View style={styles.section} testID="support-contribute">
+            <ThemedText type="subtitle" style={styles.sectionTitle}>
+              {t('support.contribute.title')}
+            </ThemedText>
+            <View style={styles.actionList}>
+              {actions.map((action) => {
+                const accessibilityLabel = t(action.ctaKey);
+                const accessibilityHint =
+                  action.kind === 'copy'
+                    ? t(action.descriptionKey, { iban: action.value, appName })
+                    : t(action.descriptionKey, { appName });
 
-              return (
-                <TouchableOpacity
-                  key={action.key}
-                  style={styles.actionCard}
-                  onPress={() => handleActionPress(action)}
-                  accessibilityRole="button"
-                  accessibilityLabel={accessibilityLabel}
-                  accessibilityHint={accessibilityHint}
-                >
-                  <View style={styles.actionHeader}>
-                    <IconSymbol
-                      name={action.icon}
-                      size={22}
-                      color={styles.actionIcon.color as string}
-                    />
-                    <ThemedText style={styles.actionTitle}>
-                      {t(action.titleKey)}
+                return (
+                  <TouchableOpacity
+                    key={action.key}
+                    style={styles.actionCard}
+                    onPress={() => handleActionPress(action)}
+                    accessibilityRole="button"
+                    accessibilityLabel={accessibilityLabel}
+                    accessibilityHint={accessibilityHint}
+                  >
+                    <View style={styles.actionHeader}>
+                      <IconSymbol
+                        name={action.icon}
+                        size={22}
+                        color={styles.actionIcon.color as string}
+                      />
+                      <ThemedText style={styles.actionTitle}>
+                        {t(action.titleKey)}
+                      </ThemedText>
+                    </View>
+                    <ThemedText style={styles.actionDescription}>
+                      {action.kind === 'copy'
+                        ? t(action.descriptionKey, {
+                            iban: action.value,
+                            appName,
+                          })
+                        : t(action.descriptionKey, { appName })}
                     </ThemedText>
-                  </View>
-                  <ThemedText style={styles.actionDescription}>
-                    {action.kind === 'copy'
-                      ? t(action.descriptionKey, {
-                          iban: action.value,
-                          appName,
-                        })
-                      : t(action.descriptionKey, { appName })}
-                  </ThemedText>
-                  <View style={styles.actionCtaRow}>
-                    <ThemedText style={styles.actionCta}>
-                      {t(action.ctaKey)}
-                    </ThemedText>
-                    <IconSymbol
-                      name={
-                        action.kind === 'copy'
-                          ? 'doc.on.doc'
-                          : action.kind === 'route'
-                            ? 'chevron.right'
-                            : 'arrow.up.right'
-                      }
-                      size={16}
-                      color={styles.actionCta.color as string}
-                    />
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
+                    <View style={styles.actionCtaRow}>
+                      <ThemedText style={styles.actionCta}>
+                        {t(action.ctaKey)}
+                      </ThemedText>
+                      <IconSymbol
+                        name={
+                          action.kind === 'copy'
+                            ? 'doc.on.doc'
+                            : action.kind === 'route'
+                              ? 'chevron.right'
+                              : 'arrow.up.right'
+                        }
+                        size={16}
+                        color={styles.actionCta.color as string}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
-        </View>
+        )}
 
         <ThemedText style={styles.thanks}>
           {t('support.thanks', { appName })}

@@ -161,7 +161,7 @@ Refer to SECURITY.md for more context and roadmap details.
 
 ### Prerequisites
 
-- Node.js v24+ (see `../../.nvmrc`)
+- Node.js 26 LTS (see `../../.nvmrc`)
 - pnpm
 - MongoDB (local or cloud)
 - Redis (required for caching, BullMQ queues, and rate limiting)

@@ -166,7 +166,7 @@ export class SanctionsService {
       case 'ban':
         await this.userModel
           .updateOne(
-            { _id: userId },
+            { _id: { $eq: new Types.ObjectId(userId) } },
             {
               $set: {
                 isBlocked: true,
@@ -187,17 +187,21 @@ export class SanctionsService {
           usernameNormalized: username.toLowerCase(),
           displayName: username,
         };
-        await this.userModel.updateOne({ _id: userId }, { $set }).exec();
+        await this.userModel
+          .updateOne({ _id: { $eq: new Types.ObjectId(userId) } }, { $set })
+          .exec();
         await this.profileModel
-          .updateOne({ userId: new Types.ObjectId(userId) }, { $set })
+          .updateOne({ userId: { $eq: new Types.ObjectId(userId) } }, { $set })
           .exec();
         return;
       }
       case 'reset_avatar': {
         const $set = { equippedAvatarId: null };
-        await this.userModel.updateOne({ _id: userId }, { $set }).exec();
+        await this.userModel
+          .updateOne({ _id: { $eq: new Types.ObjectId(userId) } }, { $set })
+          .exec();
         await this.profileModel
-          .updateOne({ userId: new Types.ObjectId(userId) }, { $set })
+          .updateOne({ userId: { $eq: new Types.ObjectId(userId) } }, { $set })
           .exec();
         return;
       }
@@ -276,7 +280,10 @@ export class SanctionsService {
     if (other) return;
     await this.userModel
       .updateOne(
-        { _id: userId, blockedReason: { $regex: '^moderation: ' } },
+        {
+          _id: { $eq: new Types.ObjectId(userId) },
+          blockedReason: { $regex: '^moderation: ' },
+        },
         { $set: { isBlocked: false, blockedAt: null, blockedReason: null } },
       )
       .exec();
@@ -324,7 +331,7 @@ export class SanctionsService {
       throw new NotFoundException({ code: 'SANCTION_NOT_FOUND' });
     }
     const s = await this.sanctionModel
-      .findOne({ _id: sanctionId, userId })
+      .findOne({ _id: { $eq: sanctionId }, userId: { $eq: userId } })
       .exec();
     if (!s) throw new NotFoundException({ code: 'SANCTION_NOT_FOUND' });
     if (s.appealStatus !== 'none') {

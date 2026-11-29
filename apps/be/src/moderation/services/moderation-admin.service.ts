@@ -43,10 +43,12 @@ export class ModerationAdminService {
     const page = dto.page ?? 1;
     const limit = dto.limit ?? 25;
     const query: FilterQuery<Report> = {};
-    if (dto.status) query.status = dto.status;
-    if (dto.targetType) query.targetType = dto.targetType;
-    if (dto.reason) query.reason = dto.reason;
-    if (dto.targetUserId) query.targetUserId = dto.targetUserId;
+    if (dto.status) query.status = { $eq: String(dto.status) };
+    if (dto.targetType) query.targetType = { $eq: String(dto.targetType) };
+    if (dto.reason) query.reason = { $eq: String(dto.reason) };
+    if (dto.targetUserId) {
+      query.targetUserId = { $eq: String(dto.targetUserId) };
+    }
 
     const [docs, total, grouped] = await Promise.all([
       this.reportModel
@@ -198,8 +200,10 @@ export class ModerationAdminService {
     userId?: string;
   }): Promise<AdminDecisionView[]> {
     const query: FilterQuery<Sanction> = {};
-    if (filter.appealStatus) query.appealStatus = filter.appealStatus;
-    if (filter.userId) query.userId = filter.userId;
+    if (filter.appealStatus) {
+      query.appealStatus = { $eq: String(filter.appealStatus) };
+    }
+    if (filter.userId) query.userId = { $eq: String(filter.userId) };
     const docs = await this.sanctionModel
       .find(query)
       .sort({ updatedAt: -1 })

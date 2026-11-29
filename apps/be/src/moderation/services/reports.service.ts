@@ -86,9 +86,9 @@ export class ReportsService {
   ): Promise<CreateReportResult> {
     const existing = await this.reportModel
       .findOne({
-        reporterId,
-        targetType: dto.targetType,
-        targetId: dto.targetId,
+        reporterId: { $eq: reporterId },
+        targetType: { $eq: String(dto.targetType) },
+        targetId: { $eq: String(dto.targetId) },
         status: 'open',
       })
       .select('reference')

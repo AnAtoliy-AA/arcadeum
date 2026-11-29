@@ -96,7 +96,7 @@ describe('SanctionsService', () => {
   it('bans by blocking the account', async () => {
     await service.apply({ ...base, action: 'ban' });
     expect(userModel.updateOne).toHaveBeenCalledWith(
-      { _id: userId },
+      { _id: { $eq: new Types.ObjectId(userId) } },
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- Jest asymmetric matcher
       { $set: expect.objectContaining({ isBlocked: true }) },
     );
@@ -182,7 +182,7 @@ describe('SanctionsService', () => {
     expect(view.appealStatus).toBe('reversed');
     expect(d.active).toBe(false);
     expect(userModel.updateOne).toHaveBeenCalledWith(
-      expect.objectContaining({ _id: userId }),
+      expect.objectContaining({ _id: { $eq: new Types.ObjectId(userId) } }),
       { $set: { isBlocked: false, blockedAt: null, blockedReason: null } },
     );
     expect(notifier.notifyAppealOutcome).toHaveBeenCalledWith(

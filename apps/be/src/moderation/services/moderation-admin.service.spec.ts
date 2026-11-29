@@ -78,7 +78,7 @@ describe('ModerationAdminService', () => {
     const page = await service.list({ status: 'open' });
     expect(page.counts).toEqual({ open: 4, actioned: 0, dismissed: 0 });
     expect(page.items[0].targetUserName).toBe('bad');
-    expect(reportModel.find).toHaveBeenCalledWith({ status: 'open' });
+    expect(reportModel.find).toHaveBeenCalledWith({ status: { $eq: 'open' } });
   });
 
   it('dismisses without sanction and tells the reporter', async () => {

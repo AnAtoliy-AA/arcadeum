@@ -87,7 +87,7 @@ export class ChatPolicyService {
     }
     const sanction = await this.sanctionModel
       .findOne({
-        userId,
+        userId: { $eq: String(userId) },
         action: 'mute',
         active: true,
         $or: [{ until: null }, { until: { $gt: new Date(now) } }],
@@ -114,8 +114,8 @@ export class ChatPolicyService {
     const hit = await this.userModel
       .exists({
         $or: [
-          { _id: a, blockedUsers: b },
-          { _id: b, blockedUsers: a },
+          { _id: { $eq: String(a) }, blockedUsers: { $eq: String(b) } },
+          { _id: { $eq: String(b) }, blockedUsers: { $eq: String(a) } },
         ],
       })
       .exec();
@@ -132,7 +132,7 @@ export class ChatPolicyService {
         .lean<{ blockedUsers?: string[] } | null>()
         .exec(),
       this.userModel
-        .find({ blockedUsers: userId })
+        .find({ blockedUsers: { $eq: String(userId) } })
         .select('_id')
         .limit(1000)
         .lean<{ _id: Types.ObjectId }[]>()

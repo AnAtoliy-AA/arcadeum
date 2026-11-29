@@ -268,27 +268,19 @@ export const fr: LegalMessages = {
         email: 'Email',
         workingHours: "Heures d'Ouverture",
         responseTime: 'Délai de Réponse',
-        responseValue: 'Sous 24-48 heures',
+        responseValue: "Jusqu'à 2 jours ouvrés",
       },
       hero: {
         eyebrow: 'Support joueurs',
         title: 'Nous sommes dans la même équipe.',
         tagline:
           "Posez une question, signalez un bug, partagez une idée - nous lisons chaque message et toute l'équipe joue aux jeux que nous publions.",
-        statusOk: 'Tous les systèmes opérationnels',
-        medianReply: '~ {{hours}} h de réponse médiane',
-        humansOnline: '{{count}} personnes en ligne',
         languages: '{{count}} langues',
       },
       stats: {
-        ticketsResolved: 'Tickets résolus ce mois-ci',
-        avgRating: 'Note moyenne du support',
+        matchesPlayed: 'Parties jouées',
         languagesSupported: 'Langues prises en charge',
-        slaHit: 'Taux de SLA respecté',
-        ticketsResolvedValue: '2 840',
-        avgRatingValue: '4,9 ★',
         languagesSupportedValue: '5',
-        slaHitValue: '98 %',
       },
       channels: {
         discord: {
@@ -326,7 +318,7 @@ export const fr: LegalMessages = {
         submitting: 'Envoi…',
         successTitle: 'Message parti.',
         successBody:
-          'Réponse attendue sous 4 heures. Une copie a été envoyée sur votre email.',
+          "Merci pour votre message. Nous essayons de répondre sous 2 jours ouvrés à l'adresse e-mail indiquée.",
         sendAnother: 'Envoyer un autre',
         openMail: 'Ouvrir dans votre messagerie',
         errorTitle: "Impossible d'envoyer votre message",
@@ -337,26 +329,16 @@ export const fr: LegalMessages = {
           '✓ Merci ! Votre message a été envoyé. Nous vous répondrons bientôt.',
       },
       side: {
-        onCall: 'En service maintenant',
-        onCallTeam: 'Maria, Anatoliy +{{extra}}',
-        onCallRegion: 'Support · EU + LATAM',
-        medianFirstReply: 'Médiane première réponse',
-        medianFirstReplyValue: '4 h',
+        responseTime: 'Délai de réponse habituel',
+        responseTimeValue: "Jusqu'à 2 jours ouvrés",
         workingHours: 'Heures de travail',
-        coverage: 'Couverture',
-        coverageValue: 'GMT-5 → GMT+8',
         devsLabel: 'Pour les développeurs',
         devsTitle: 'Bugs et intégration',
         devsBody:
-          'Les bugs reproductibles, problèmes API et questions SDK sont suivis sur GitHub. Triage sous 24 heures.',
+          "Les bugs reproductibles, les problèmes d'API et les questions sur le SDK sont suivis sur GitHub.",
         openIssue: 'Ouvrir un ticket',
         press: 'Presse et partenariats',
-        pressEmail: 'hello@arcadeum.games',
         pressBody: 'Pour les médias, créateurs et studios partenaires.',
-        statusLabel: 'État des systèmes',
-        statusTitle: 'Tous les systèmes opérationnels',
-        statusBody: '99,98 % de disponibilité sur les 30 derniers jours.',
-        statusLinkLabel: 'Voir la page de statut',
       },
       common: {
         questionsLabel: 'Questions fréquentes',
@@ -372,14 +354,11 @@ export const fr: LegalMessages = {
         account:
           "Pour les soucis de connexion ou de compte - indiquez l'email d'inscription pour qu'on retrouve votre compte.",
         urgent:
-          "Urgent ? Ajoutez « urgent » à l'objet et on l'envoie à l'équipe de garde.",
+          "Urgent ? Ajoutez « urgent » à l'objet pour que nous puissions le traiter en priorité.",
         language:
           'Écrivez dans la langue de votre choix - on répond en EN, RU, ES, FR, BY.',
         footer:
           'Chaque message est lu par un humain de notre équipe - pas de chatbot, pas de réponse auto.',
-      },
-      ticker: {
-        label: 'Flux QG en direct',
       },
       faq: {
         title: 'Nous y avons peut-être déjà répondu',
@@ -387,7 +366,7 @@ export const fr: LegalMessages = {
         refund: {
           question: 'Puis-je obtenir un remboursement ?',
           answer:
-            "L'éligibilité au remboursement dépend de l'article et du temps écoulé. Contactez {{email}} avec votre numéro de commande et nous reviendrons vers vous sous un jour ouvré.",
+            "Le remboursement dépend de l'article et du droit de la consommation de votre pays. Écrivez à {{email}} avec votre numéro de commande et nous examinerons votre demande.",
         },
         password: {
           question: 'Comment réinitialiser mon mot de passe ?',
@@ -397,17 +376,17 @@ export const fr: LegalMessages = {
         deleteAccount: {
           question: 'Comment supprimer mon compte ?',
           answer:
-            "La suppression de compte est définitive et efface vos statistiques, votre liste d'amis et votre historique. Écrivez à {{email}} depuis l'adresse liée au compte pour démarrer le processus.",
+            "Écrivez à {{email}} depuis l'adresse liée à votre compte et demandez sa suppression. La suppression est définitive et efface votre profil, vos statistiques, votre liste d'amis et votre historique de parties, sauf les données que la loi nous oblige à conserver (par exemple les enregistrements de paiement).",
         },
         multiplayerLag: {
           question: 'Pourquoi mon jeu lague en multijoueur ?',
           answer:
-            'La plupart des lags viennent du routage régional. Changez votre région de matchmaking dans Paramètres → Réseau, ou consultez status.arcadeum.games.',
+            'Le lag vient généralement de la connexion réseau. Essayez une connexion filaire ou un Wi-Fi plus stable, fermez les autres applications qui utilisent Internet et rechargez le jeu. Si le problème persiste, écrivez-nous en indiquant votre navigateur, votre appareil et votre localisation approximative.',
         },
         reportPlayer: {
           question: 'Comment signaler un autre joueur ?',
           answer:
-            "En jeu, utilisez le menu ⋯ à côté du pseudo → Signaler. L'équipe de modération examine les signalements sous 24 heures.",
+            "Écrivez à {{email}} en indiquant le pseudo du joueur, ce qui s'est passé et quand. Les captures d'écran aident. Vous pouvez aussi bloquer un joueur et gérer les joueurs bloqués dans les Paramètres.",
         },
       },
     },

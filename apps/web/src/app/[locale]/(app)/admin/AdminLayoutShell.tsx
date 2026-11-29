@@ -64,6 +64,7 @@ export default async function AdminLayoutShell({
       xpBackfill: navT?.xpBackfill,
       blockedIps: navT?.blockedIps,
       geoBlock: navT?.geoBlock,
+      accountDeletions: messages.privacy?.admin.navLabel,
     },
     comingSoon: navT?.comingSoon ?? 'Coming soon',
   };

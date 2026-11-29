@@ -16,7 +16,8 @@ export interface AdminSidebarItem {
     | 'bulkRewards'
     | 'xpBackfill'
     | 'blockedIps'
-    | 'geoBlock';
+    | 'geoBlock'
+    | 'accountDeletions';
   href: string | null;
   enabled: boolean;
 }
@@ -39,4 +40,9 @@ export const ADMIN_SIDEBAR_ITEMS: readonly AdminSidebarItem[] = [
   { id: 'announcements', href: '/admin/announcements', enabled: true },
   { id: 'blockedIps', href: '/admin/blocked-ips', enabled: true },
   { id: 'geoBlock', href: '/admin/geo-block', enabled: true },
+  {
+    id: 'accountDeletions',
+    href: '/admin/account-deletions',
+    enabled: true,
+  },
 ];

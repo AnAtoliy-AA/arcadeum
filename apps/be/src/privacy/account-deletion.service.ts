@@ -166,8 +166,10 @@ export class AccountDeletionService {
   ): Promise<AdminAccountDeletionList> {
     const page = query.page ?? 1;
     const limit = query.limit ?? 25;
+    // `$eq` keeps the (already enum-validated) value from ever being read
+    // as a query operator.
     const filter: FilterQuery<AccountDeletionRequestDocument> = query.status
-      ? { status: query.status }
+      ? { status: { $eq: query.status } }
       : {};
     const [rows, total] = await Promise.all([
       this.requestModel

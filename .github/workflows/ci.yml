@@ -25,6 +25,10 @@ env:
   NEXT_PUBLIC_SOCIAL_X: https://x.com/arcadeum
   NEXT_PUBLIC_SOCIAL_INSTAGRAM: https://instagram.com/arcadeum
   NEXT_PUBLIC_SOCIAL_DISCORD: https://discord.gg/arcadeum
+  # Dummy PostHog project so e2e/cookie-consent.spec.ts can prove PostHog
+  # sets no cookies until analytics consent (requests are stubbed in-spec).
+  NEXT_PUBLIC_ANALYTICS_PROVIDER: posthog
+  NEXT_PUBLIC_POSTHOG_KEY: phc_e2e_dummy_key
 
 # Skip heavy work on version-bump pushes (skipped jobs still satisfy required
 # checks, unlike commits using [skip ci] which leave them pending forever).

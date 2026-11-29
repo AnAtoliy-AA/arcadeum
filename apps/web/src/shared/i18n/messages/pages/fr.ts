@@ -1,3 +1,4 @@
+import { cookieConsentFr, cookiePolicyFr } from './cookie-consent/fr';
 import { tournamentsFr } from './tournaments/fr';
 import { helpFr } from './help/fr';
 import { adminAnnouncementsFr } from './admin-announcements/fr';
@@ -233,41 +234,8 @@ export const fr = {
   tournaments: tournamentsFr,
   blog: blogFr,
   community: communityFr,
-  cookies: {
-    title: 'Politique de Cookies',
-    lastUpdated: 'Dernière mise à jour : 16 août 2026',
-    sections: {
-      whatAreCookies: {
-        title: 'Que sont les cookies ?',
-        content:
-          'Les cookies sont de petits fichiers texte stockés sur votre appareil lorsque vous visitez notre plateforme. Ils nous aident à mémoriser vos préférences et à vous garder connecté.',
-      },
-      howWeUse: {
-        title: 'Comment nous utilisons les cookies',
-        intro: 'Nous utilisons des cookies aux fins suivantes :',
-        items: [
-          'Cookies essentiels - nécessaires au bon fonctionnement de la plateforme.',
-          'Cookies de préférences - mémorisent votre langue, thème et paramètres.',
-          'Cookies analytiques - nous aident à améliorer la plateforme.',
-        ],
-      },
-      thirdParty: {
-        title: 'Cookies tiers',
-        content:
-          "Nous n'utilisons pas de cookies pour le suivi sur des sites tiers.",
-      },
-      managing: {
-        title: 'Gestion des cookies',
-        content:
-          'Vous pouvez désactiver ou supprimer les cookies via les paramètres de votre navigateur à tout moment.',
-      },
-      contact: {
-        title: 'Des questions ?',
-        content:
-          "Si vous avez des questions sur notre utilisation des cookies, contactez-nous via notre page d'assistance.",
-      },
-    },
-  },
+  cookies: cookiePolicyFr,
+  cookieConsent: cookieConsentFr,
   developers: developersFr,
   help: helpFr,
   leaderboards: {

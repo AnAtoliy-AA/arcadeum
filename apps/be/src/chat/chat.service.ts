@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { WsException } from '@nestjs/websockets';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, isValidObjectId } from 'mongoose';
 import { randomUUID } from 'crypto';
@@ -7,6 +8,7 @@ import { Message } from './schemas/message.schema';
 import { MessageDTO } from './dtos';
 import { User, UserDocument } from '../auth/schemas/user.schema';
 import { ChatHelperService } from './chat-helper.service';
+import { ChatPolicyService } from '../moderation/services/chat-policy.service';
 
 export interface MessageView {
   id: string;
@@ -55,6 +57,7 @@ export class ChatService {
     @InjectModel(Message.name) private messageModel: Model<Message>,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     private chatHelper: ChatHelperService,
+    private chatPolicy: ChatPolicyService,
   ) {}
 
   private async hydrateParticipants(
@@ -268,6 +271,14 @@ export class ChatService {
     const participants = this.chatHelper.normalizeUserIds(chat.users ?? []);
     const receiverIds = participants.filter((id) => id !== sanitizedSenderId);
 
+    // Moderation gate: mutes, user blocks and the word filter.
+    const content = await this.chatPolicy.enforce(
+      sanitizedSenderId,
+      sanitizedContent,
+      receiverIds,
+      (p) => new WsException(p),
+    );
+
     const sender = isValidObjectId(sanitizedSenderId)
       ? ((await this.userModel
           .findById(sanitizedSenderId)
@@ -290,7 +301,7 @@ export class ChatService {
       senderId: sanitizedSenderId,
       senderUsername,
       receiverIds,
-      content: sanitizedContent,
+      content,
       timestamp: new Date(),
     });
 

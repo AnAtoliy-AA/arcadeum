@@ -11,6 +11,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { PaymentsModule } from './payments/payments.module';
+import { ReceiptsModule } from './payments/receipts';
 import { ReferralModule } from './referrals/referral.module';
 import { LeaderboardsModule } from './leaderboards/leaderboards.module';
 import { RankingModule } from './ranking/ranking.module';
@@ -68,6 +69,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     ChatModule,
     GamesModule,
     PaymentsModule,
+    ReceiptsModule,
     ReferralModule,
     LeaderboardsModule,
     RankingModule,

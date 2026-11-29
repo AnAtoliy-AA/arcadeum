@@ -24,6 +24,7 @@ export function legalPlaceholders(config: LegalConfig): LegalPlaceholderValues {
     supervisoryAuthority: config.supervisoryAuthority,
     governingLaw: config.governingLaw,
     minAge: String(config.minAge),
+    refundDays: String(config.refundUnusedDays),
     workingHours: config.workingHours,
   };
 }

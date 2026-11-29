@@ -152,7 +152,7 @@ export const termsFr: LegalDocContent = {
         {
           p: 'Notre Politique de remboursement explique quand nous remboursons. Rien dans ces Conditions ne limite les droits que vous donne le droit de la consommation de votre pays, y compris pour un contenu numérique défectueux.',
         },
-        { link: 'contact', label: 'Demander un remboursement' },
+        { link: 'refunds', label: 'Lire la Politique de remboursement' },
       ],
     },
     {

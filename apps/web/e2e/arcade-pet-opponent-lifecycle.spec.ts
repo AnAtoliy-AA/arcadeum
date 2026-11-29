@@ -7,7 +7,6 @@ import {
   mockRoomInfo,
   MOCK_OBJECT_ID,
   mockGameSocket,
-  waitForRoomReady,
 } from './fixtures/test-utils';
 import { seedPetCollection } from './fixtures/arcade-pet-seed';
 import { routes } from '../src/shared/config/routes';
@@ -89,7 +88,9 @@ test.describe('Arcade pet: opponent pet lifecycle', () => {
     page,
   }) => {
     await navigateTo(page, routes.gameRoom(ROOM_ID));
-    await waitForRoomReady(page);
+    // An in-progress mocked room has no game session, so the board stays on
+    // "Game is loading..."; wait on the room data + pet stage instead.
+    await expect(page.getByTestId('arcade-pet-social-stage')).toBeVisible();
     await setRoomStatus(page, 'in_progress');
 
     await expect(remotePet(page)).toBeVisible();

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.31] - 2026-11-29
+
+### Added
+- accessible Checkbox component
+
+
 ## [1.32.30] - 2026-11-29
 
 ### Fixed

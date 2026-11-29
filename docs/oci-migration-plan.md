@@ -37,12 +37,12 @@
 
 ```dockerfile
 # apps/web/Dockerfile
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY . .
-RUN corepack enable && pnpm install --frozen-lockfile && pnpm build
+RUN npm install -g corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile && pnpm build
 
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY --from=builder /app/apps/web/.next/standalone ./
 COPY --from=builder /app/apps/web/.next/static ./.next/static

@@ -26,7 +26,6 @@ export const adminStreamEs = {
     lastError: 'Último error',
     noError: 'Sin errores recientes',
     lastReport: 'Último informe {{time}}',
-    neverReported: 'El servidor de emisión aún no ha informado.',
     dryRun: 'Prueba (sin emisión real)',
     appliedVersion: 'Versión de configuración aplicada',
     savedVersion: 'Versión guardada',
@@ -43,7 +42,6 @@ export const adminStreamEs = {
     stop: 'Detener emisión',
     skip: 'Saltar la partida actual',
     restartBrowser: 'Reiniciar navegador',
-    sent: 'Comando enviado. El servidor lo ejecuta en unos segundos.',
     failed: 'No se pudo enviar el comando.',
     forbidden: 'No tienes permiso para controlar la emisión.',
     confirmTitle: '¿Detener el directo?',
@@ -54,6 +52,74 @@ export const adminStreamEs = {
       'Si está desactivado, la emisión se detiene en segundos, como con el archivo de parada.',
     confirmStop: 'Detener emisión',
     cancel: 'Cancelar',
+    queueStart: 'Poner inicio en cola',
+    offlineHint:
+      'El servidor de emisión está desconectado. El inicio queda guardado y solo se ejecuta cuando el servidor se conecte.',
+    sentCommand:
+      'Comando enviado ({{command}}). El servidor lo ejecuta en unos segundos.',
+    queuedCommand:
+      '{{command}} está en cola, pero el servidor de emisión está desconectado, así que nadie lo ejecuta todavía.',
+    startSaved:
+      'El inicio queda guardado: la emisión empieza sola en cuanto el servidor se conecte.',
+    stopSaved:
+      'La parada queda guardada: la emisión seguirá apagada cuando el servidor se conecte.',
+    dismiss: 'Cerrar',
+  },
+  offline: {
+    title:
+      'El servidor de emisión está desconectado: los comandos esperan en cola hasta que se conecte',
+    neverReported:
+      'El servidor de emisión (stream director) nunca se ha conectado a este backend, así que no hay emisión y nadie ejecuta los botones de abajo.',
+    stale:
+      'El servidor de emisión informó por última vez a las {{time}} y desde entonces no responde, así que ahora nadie ejecuta los comandos.',
+    meaning:
+      'Qué significa: Iniciar, Detener, Saltar y Reiniciar navegador solo se guardan aquí en una cola. El servidor de emisión es un programa aparte en la VM que lee esta cola cada pocos segundos.',
+    expiry:
+      'Los comandos en cola caducan a los 2 minutos si nadie los recoge. Iniciar y Detener también se guardan como estado deseado, y la emisión lo seguirá cuando el servidor se conecte.',
+    setupTitle: 'Cómo poner en línea el servidor de emisión',
+    setupIntro: 'Un operador con acceso a la VM lo configura una sola vez:',
+    show: 'Mostrar pasos',
+    hide: 'Ocultar pasos',
+    docLink: 'Abrir la guía completa (apps/stream-director/README.md)',
+    steps: {
+      packages:
+        'Instala los paquetes: sudo apt install ffmpeg xvfb pulseaudio pulseaudio-utils; pnpm --filter web exec playwright install --with-deps chromium',
+      build:
+        'Compila el servidor de emisión: pnpm --filter stream-director build',
+      user: 'Crea el usuario de emisión: STREAM_BOT_PASSWORD=... node apps/stream-director/dist/setup-stream-user.js',
+      env: 'Crea /etc/arcadeum-stream/stream.env (chmod 600) con STREAM_BE_URL, STREAM_WEB_URL, STREAM_BOT_PASSWORD y STREAM_SERVICE_TOKEN (el mismo valor que en el env del backend). Deja STREAM_RTMP_URL sin definir para una prueba primero.',
+      music:
+        'Pon música con licencia en la carpeta de STREAM_MUSIC_DIR (opcional).',
+      service:
+        'Instala systemd/arcadeum-stream.service en /etc/systemd/system/ y arráncalo: sudo systemctl enable --now arcadeum-stream',
+      check:
+        'Comprueba en la VM: curl -s localhost:9477. Esta página mostrará el servidor en línea en unos 10 segundos.',
+    },
+  },
+  commands: {
+    title: 'Comandos en cola',
+    loading: 'Cargando comandos...',
+    loadError: 'No se pudieron cargar los comandos.',
+    empty: 'Aún no hay comandos.',
+    graceful: '(tras la partida actual)',
+    queuedAt: 'En cola desde {{time}}',
+    expiresAt: 'caduca a las {{time}}',
+    expiredAt: 'caducó a las {{time}}',
+    pickedUpAt: 'recogido a las {{time}}',
+    finishedAt: 'terminado a las {{time}}',
+    state: {
+      pending: 'Esperando al servidor',
+      picked_up: 'Recogido',
+      done: 'Hecho',
+      failed: 'Fallido',
+      expired: 'Caducado',
+    },
+    type: {
+      start: 'Iniciar',
+      stop: 'Detener',
+      skip: 'Saltar partida',
+      restart_browser: 'Reiniciar navegador',
+    },
   },
   form: {
     save: 'Guardar configuración',

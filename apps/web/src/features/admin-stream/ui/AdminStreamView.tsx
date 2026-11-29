@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ErrorState, Notice, Spinner } from '@arcadeum/ui';
 import {
   loadStreamAuditAction,
+  loadStreamCommandsAction,
   loadStreamSettingsAction,
   loadStreamStatusAction,
   saveStreamSettingsAction,
@@ -12,6 +13,7 @@ import {
 import type {
   StreamAuditView,
   StreamCommandType,
+  StreamCommandView,
   StreamSettings,
   StreamSettingsView,
   StreamStatusView,
@@ -22,6 +24,8 @@ import {
   validateSettings,
 } from '../lib/streamSettings';
 import { StreamAuditList } from './StreamAuditList';
+import { StreamCommandList } from './StreamCommandList';
+import { StreamOfflinePanel } from './StreamOfflinePanel';
 import { StreamControls, type CommandOutcome } from './StreamControls';
 import { StreamGamesTable } from './StreamGamesTable';
 import { StreamSettingsFields } from './StreamSettingsFields';
@@ -35,6 +39,8 @@ interface Props {
   initialSettings: StreamSettingsView | null;
   initialStatus: StreamStatusView | null;
   initialAudit: StreamAuditView[] | null;
+  /** Omitted = not loaded server side; the list loads on mount. */
+  initialCommands?: StreamCommandView[] | null;
 }
 
 type SaveFeedback =
@@ -45,6 +51,7 @@ export function AdminStreamView({
   initialSettings,
   initialStatus,
   initialAudit,
+  initialCommands = null,
 }: Props) {
   const t = useStreamT();
   const [saved, setSaved] = useState(initialSettings);
@@ -61,6 +68,9 @@ export function AdminStreamView({
   const [outcome, setOutcome] = useState<CommandOutcome | null>(null);
   const [commandBusy, setCommandBusy] = useState(false);
   const [loadFailed, setLoadFailed] = useState(initialSettings === null);
+  const [commands, setCommands] = useState(initialCommands);
+  const [commandsFailed, setCommandsFailed] = useState(false);
+  const [commandsLoading, setCommandsLoading] = useState(false);
 
   const errors = useMemo(() => (form ? validateSettings(form) : {}), [form]);
   const hasErrors = Object.keys(errors).length > 0;
@@ -72,6 +82,18 @@ export function AdminStreamView({
     const res = await loadStreamStatusAction();
     if (res.ok) setStatus(res.data);
     setRefreshing(false);
+  }, []);
+
+  const refreshCommands = useCallback(async () => {
+    setCommandsLoading(true);
+    const res = await loadStreamCommandsAction();
+    if (res.ok) {
+      setCommands(res.data);
+      setCommandsFailed(false);
+    } else {
+      setCommandsFailed(true);
+    }
+    setCommandsLoading(false);
   }, []);
 
   const refreshAudit = useCallback(async () => {
@@ -97,16 +119,25 @@ export function AdminStreamView({
     setLoadFailed(false);
     void refreshStatus();
     void refreshAudit();
+    void refreshCommands();
     return true;
-  }, [refreshAudit, refreshStatus]);
+  }, [refreshAudit, refreshCommands, refreshStatus]);
 
+  const hasSettings = saved !== null;
+  const needsCommands = useRef(initialCommands === null);
   useEffect(() => {
-    if (!saved) return;
+    if (!hasSettings) return;
+    if (needsCommands.current) {
+      needsCommands.current = false;
+      void refreshCommands();
+    }
     const id = setInterval(() => {
-      if (!document.hidden) void refreshStatus();
+      if (document.hidden) return;
+      void refreshStatus();
+      void refreshCommands();
     }, STATUS_POLL_MS);
     return () => clearInterval(id);
-  }, [saved, refreshStatus]);
+  }, [hasSettings, refreshStatus, refreshCommands]);
 
   const save = async () => {
     if (!form || !saved || hasErrors) return;
@@ -152,12 +183,19 @@ export function AdminStreamView({
     const res = await sendStreamCommandAction({ type, graceful });
     setCommandBusy(false);
     if (!res.ok) {
-      setOutcome(res.error === 'forbidden' ? 'forbidden' : 'failed');
+      setOutcome({
+        kind: res.error === 'forbidden' ? 'forbidden' : 'failed',
+        type,
+      });
       return;
     }
-    setOutcome('sent');
+    setOutcome({
+      kind: statusPhase(status) === 'offline' ? 'queued' : 'sent',
+      type,
+    });
     void refreshStatus();
     void refreshAudit();
+    void refreshCommands();
     if (type === 'start' || type === 'stop') {
       // start/stop flip "enabled" server side: pick it up without losing edits.
       const fresh = await loadStreamSettingsAction();
@@ -187,8 +225,14 @@ export function AdminStreamView({
       })
     : t('form.neverSaved');
 
+  const phase = statusPhase(status);
+
   return (
     <div className="flex flex-col gap-4" data-testid="admin-stream">
+      {phase === 'offline' ? (
+        <StreamOfflinePanel status={status} t={t} />
+      ) : null}
+
       <Notice tone="info" icon="i" data-testid="stream-key-notice">
         {t('keyNotice')}
       </Notice>
@@ -202,19 +246,28 @@ export function AdminStreamView({
             t={t}
           />
           <StreamControls
-            phase={statusPhase(status)}
+            phase={phase}
             busy={commandBusy}
             outcome={outcome}
             onCommand={(ty, g) => void sendCommand(ty, g)}
+            onDismissOutcome={() => setOutcome(null)}
             t={t}
           />
         </div>
-        <StreamAuditList
-          items={audit}
-          loading={auditLoading}
-          failed={auditFailed}
-          t={t}
-        />
+        <div className="flex min-w-0 flex-col gap-4">
+          <StreamCommandList
+            items={commands}
+            loading={commandsLoading}
+            failed={commandsFailed}
+            t={t}
+          />
+          <StreamAuditList
+            items={audit}
+            loading={auditLoading}
+            failed={auditFailed}
+            t={t}
+          />
+        </div>
       </div>
 
       <form

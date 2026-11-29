@@ -7,15 +7,183 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.26] - 2026-11-29
+
+### Fixed
+- point hermesCommand at hermes-compiler and pin EAS node/pnpm
+
+
+## [1.32.25] - 2026-11-29
+
+### Changed
+- Internal improvements and maintenance
+
+
+## [1.32.24] - 2026-11-28
+
+### Changed
+- Internal improvements and maintenance
+
+
+## [1.32.23] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.22] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.21] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.20] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.19] - 2026-11-28
+
+### Added
+
+- explain offline stream server and show queued commands
+
+## [1.32.18] - 2026-11-28
+
+### Fixed
+
+- patch known vulnerabilities (next 16.4.6, transitive overrides)
+
+## [1.32.17] - 2026-11-28
+
+### Added
+
+- navigate move history on the board with keyboard support (ARC-000) (ARC-000)
+
+## [1.32.16] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.15] - 2026-11-28
+
+### Added
+
+- show real players, results and links in home activity feed
+
+### Fixed
+
+- use a div for the feed heading block
+
+## [1.32.14] - 2026-11-28
+
+### Added
+
+- localized square labels, settings switches and coordinates toggle (ARC-000) (ARC-000)
+
+## [1.32.13] - 2026-11-28
+
+### Added
+
+- use authoritative clock milliseconds and show tenths when low (ARC-000) (ARC-000)
+
+## [1.32.12] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.11] - 2026-11-28
+
+### Fixed
+
+- validate puzzle solutions server side and lock down import endpoints
+
+## [1.32.10] - 2026-11-28
+
+### Improved
+
+- run bot search in worker threads with natural pacing
+
+## [1.32.9] - 2026-11-28
+
+### Fixed
+
+- low-time clock alert and correct analysis board FEN (ARC-000) (ARC-000)
+
+## [1.32.8] - 2026-11-28
+
+### Fixed
+
+- server-authoritative clocks with flag timers and ms precision
+
+## [1.32.7] - 2026-11-28
+
+### Fixed
+
+- build web into immutable releases instead of the live tree
+
+## [1.32.6] - 2026-11-28
+
+### Added
+
+- confirm resign, decline draws, abort early games (ARC-000) (ARC-000)
+
+## [1.32.5] - 2026-11-28
+
+### Fixed
+
+- touch-friendly drag, capture-promotion picker and single move sound (ARC-000) (ARC-000)
+
+## [1.32.4] - 2026-11-28
+
+### Fixed
+
+- show the real game-over reason instead of always checkmate (ARC-000) (ARC-000)
+
+## [1.32.3] - 2026-11-28
+
+### Fixed
+
+- enforce validateAction rules on the executeAction path
+- enforce FIDE rules for draws, castling, SAN, takebacks and timeouts
+
+## [1.32.2] - 2026-11-28
+
+### Fixed
+
+- hide engine aids from seated players during live games (ARC-000) (ARC-000)
+
+## [1.32.1] - 2026-11-28
+
+### Fixed
+
+- share staging auth cookies with the staging web host
+
+## [1.32.0] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
 ## [1.31.41] - 2026-11-28
 
 ### Added
+
 - admin Live stream page, director polling and overlay options (ARC-000) (ARC-000)
 - admin stream settings, status and command queue API (ARC-000) (ARC-000)
 
 ### Fixed
-- build the command lookup from an allow-listed literal (ARC-000) (ARC-000)
 
+- build the command lookup from an allow-listed literal (ARC-000) (ARC-000)
 
 ## [1.31.40] - 2026-11-28
 

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.34] - 2026-11-29
+
+### Added
+- self-service account deletion backend
+
+### Fixed
+- use $eq for admin deletion status filter
+
+
 ## [1.32.33] - 2026-11-29
 
 ### Added

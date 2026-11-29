@@ -101,7 +101,9 @@ export class ChessBotSearchPool {
     worker.unref();
     const slot: Slot = { worker, job: null, timer: null };
     worker.on('message', (reply: WorkerReply) => this.onReply(slot, reply));
-    worker.on('error', (err) => this.fail(slot, err));
+    worker.on('error', (err: unknown) =>
+      this.fail(slot, err instanceof Error ? err : new Error(String(err))),
+    );
     worker.on('exit', (code) => {
       if (slot.job) this.fail(slot, new Error(`Worker exited (${code})`));
       this.remove(slot);

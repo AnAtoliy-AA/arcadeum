@@ -35,6 +35,10 @@ export default defineConfig({
     globals: true,
     reporters: process.env.CI ? 'verbose' : 'default',
     pool: 'forks',
+    // Node 25+ ships a global Web Storage `localStorage` that is undefined
+    // without --localstorage-file and shadows jsdom's storage. Disable it so
+    // tests get jsdom's localStorage/sessionStorage (flag is valid on 22+).
+    execArgv: ['--no-experimental-webstorage'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/.next/**'],
     coverage: {
       provider: 'v8',

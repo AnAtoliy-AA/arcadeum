@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.27] - 2026-11-29
+
+### Fixed
+- stop opponent pets lingering after game over or leaving the room
+
+
 ## [1.32.26] - 2026-11-29
 
 ### Fixed

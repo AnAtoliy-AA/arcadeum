@@ -1,0 +1,98 @@
+# Legal documents: review notes for the owner
+
+> **This is engineering work, not legal advice.** The texts below were written
+> in plain language by engineers to close obvious gaps. A qualified lawyer must
+> review every document before you rely on it, in every market you target.
+
+This file lists:
+
+1. **Owner decisions**: business or legal choices the code makes configurable,
+   with the conservative default used today.
+2. **Company facts**: values that must come from you. They are never invented;
+   until set, the pages show "[not yet provided]".
+3. **Sentences for lawyer review**: per document, by section id (the anchor in
+   the page URL, for example `/en/terms#crypto`). English is the reference text;
+   translations in `ru`, `es`, `fr` and `by` mirror it sentence by sentence and
+   need a native-speaker legal check too.
+
+Sources of the texts:
+
+| Document         | Content files                                      | Version and date                         |
+| ---------------- | -------------------------------------------------- | ---------------------------------------- |
+| Terms of Service | `apps/web/src/shared/legal/docs/terms/<locale>.ts` | `apps/web/src/shared/legal/documents.ts` |
+
+## 1. Company facts (set as environment variables on the web app)
+
+All values are read in `apps/web/src/shared/config/legal-config.ts`. See
+`apps/web/.env.example` for the full list.
+
+| Variable                            | Meaning                                                   | Today                                                          |
+| ----------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_LEGAL_NAME`            | Legal name of the operator                                | Default in `app-config.ts`: a Georgian individual entrepreneur |
+| `NEXT_PUBLIC_LEGAL_FORM`            | Legal form (e.g. "Individual entrepreneur")               | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_REG_NUMBER`      | Registration number (falls back to `NEXT_PUBLIC_ID_CODE`) | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_REGISTER`        | Register that issued the number                           | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_VAT_ID`          | VAT or tax ID                                             | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_ADDRESS`         | Registered postal address                                 | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_REPRESENTATIVE`  | Person responsible (owner, director)                      | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_PHONE`           | Phone for the legal notice (optional)                     | not provided                                                   |
+| `NEXT_PUBLIC_LEGAL_EMAIL`           | Address for legal notices                                 | falls back to the support email (a Gmail address)              |
+| `NEXT_PUBLIC_DPO_CONTACT`           | Data Protection Officer, if appointed                     | not provided                                                   |
+| `NEXT_PUBLIC_EU_REPRESENTATIVE`     | GDPR Art. 27 EU representative                            | not provided                                                   |
+| `NEXT_PUBLIC_UK_REPRESENTATIVE`     | UK GDPR Art. 27 representative                            | not provided                                                   |
+| `NEXT_PUBLIC_SUPERVISORY_AUTHORITY` | Lead privacy authority for complaints                     | not provided                                                   |
+| `NEXT_PUBLIC_GOVERNING_LAW`         | Governing law of the Terms                                | `Georgia` (kept from the previous Terms)                       |
+| `NEXT_PUBLIC_MIN_AGE`               | Fallback minimum age if `GET /age/policy` fails           | `18`                                                           |
+
+The minimum age shown in the documents comes from the backend age policy
+(`GET /age/policy`, owned by the minors workstream). The env value is only a
+fallback.
+
+## 2. Owner decisions
+
+| ID  | Decision                                                                                              | Where it shows                | Conservative default used now                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D5  | Legal entity, address, registration and VAT details                                                   | Terms `#operator`             | Placeholders (section 1)                                                                                                                                                                               |
+| D10 | Refund policy: keep the old "refund unused currency within 14 days" promise, or a waiver-based policy | Terms `#refunds`              | Terms now only state the statutory EU/UK withdrawal right and its waiver for immediate delivery, and point to the Refund Policy. The old 14-day promise is not repeated in the Terms until you decide. |
+| D11 | Governing law and disputes; arbitration or class-action waiver for US users                           | Terms `#law`                  | Law of Georgia plus the consumer's home-country mandatory law and courts. No arbitration clause.                                                                                                       |
+| D12 | Dedicated domain mailboxes for legal, privacy, abuse                                                  | Terms `#operator`, `#contact` | Support email for everything                                                                                                                                                                           |
+| D2  | Paid-entry tournaments and prize types; whether ARC is ever paid out                                  | Terms `#tournaments`          | Prizes are virtual items with no real-world value "unless the event rules clearly say otherwise". Paid events refunded if cancelled.                                                                   |
+| D4  | ARC token strategy (pay-in only vs promotion)                                                         | Terms `#crypto`               | Pay-in only wording, risk warnings, "we do not offer ARC as an investment"                                                                                                                             |
+| -   | Support reply-time target on the contact page ("up to 2 business days")                               | Contact page                  | 2 business days. Change the i18n strings if you commit to something else.                                                                                                                              |
+
+## 3. Terms of Service: sentences for lawyer review
+
+Reference: `apps/web/src/shared/legal/docs/terms/en.ts`.
+
+| Section id     | Sentence or topic                                                                                                                     | Why it needs review                                                                                                                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agreement`    | "By creating an account, buying anything, or otherwise using ... you agree to these Terms."                                           | Browse-wrap acceptance is weak in some countries (e.g. US). Registration should use an explicit checkbox; the re-acceptance flow covers logged-in users.                                                                                   |
+| `eligibility`  | Minimum age and "age of majority where you live if that is higher".                                                                   | Must match the age policy, store ratings, and local majority ages.                                                                                                                                                                         |
+| `eligibility`  | Sanctions and country restrictions, use of IP address for them.                                                                       | Confirm the blocked jurisdiction list (D3) and the legal basis for geo-checks.                                                                                                                                                             |
+| `userContent`  | The licence you give us (scope, survival for backups and already shared content).                                                     | Licence scope and duration; moral rights in civil-law countries.                                                                                                                                                                           |
+| `moderation`   | "we will tell you what we did and why ... You can ask us to review the decision".                                                     | EU DSA Art. 17 (statement of reasons) and Art. 20 (internal complaint handling) may apply. Must match the moderation feature when it ships.                                                                                                |
+| `virtualItems` | "a limited, personal, non-transferable licence ... You do not own them, and they are not money or property."                          | Enforceability of the "licence, not property" model varies; consumer authorities (e.g. EU CPC 2025 principles on in-game currencies) expect clear real-money price display.                                                                |
+| `virtualItems` | "If we stop the Service, we will give reasonable notice and handle unused paid currency as required by law."                          | Decide whether to promise refunds on shutdown.                                                                                                                                                                                             |
+| `virtualItems` | Removing currency or items for cheating, chargebacks, etc.                                                                            | Must be proportionate; check unfair-terms rules (EU Directive 93/13).                                                                                                                                                                      |
+| `purchases`    | "Where the law requires it, the price includes taxes such as VAT."                                                                    | Depends on VAT/OSS registration or a Merchant of Record (D6).                                                                                                                                                                              |
+| `purchases`    | Subscription auto-renewal, cancellation, and price change notice.                                                                     | US state auto-renewal laws, FTC rules, EU rules on price changes. Confirm a reminder email exists.                                                                                                                                         |
+| `refunds`      | Statutory withdrawal right and the express-consent waiver wording.                                                                    | EU CRD Art. 16(m), UK CCRs reg. 37. The checkout checkbox and confirmation email (durable medium) are owned by the payments workstream and must match this text.                                                                           |
+| `tournaments`  | Prize nature, "void where prohibited", disqualification, refunds of entry fees.                                                       | Paid entry plus prizes may be a prize competition, sweepstakes or gambling depending on the country (D1, D2). US sweepstakes law needs a free entry route.                                                                                 |
+| `crypto`       | "We do not offer ARC as an investment", risk warnings, "usually not protected by deposit guarantee or investor compensation schemes". | MiCA marketing rules, UK FCA financial promotion rules, US securities law. Whether the platform is the issuer or promoter of ARC changes the analysis (D4). Previous Terms called ARC "not a security"; that legal conclusion was removed. |
+| `crypto`       | "we may block them where the law requires".                                                                                           | Confirm the crypto jurisdiction list (D3), including RU and BY (EU Reg. 833/2014 Art. 5b).                                                                                                                                                 |
+| `taxes`        | Shortened tax section.                                                                                                                | The previous text said "we may be required to provide tax reports or withhold taxes". Removed as unverified; confirm.                                                                                                                      |
+| `termination`  | Suspension grounds, notice, refund of unused paid currency if closed "without a good reason".                                         | Unfair-terms and DSA Art. 23 review.                                                                                                                                                                                                       |
+| `termination`  | Survival list (sections 12, 17, 18, 19).                                                                                              | Confirm which clauses survive.                                                                                                                                                                                                             |
+| `disclaimers`  | "as is" and "as available".                                                                                                           | Limited effect against consumers in the EU and UK.                                                                                                                                                                                         |
+| `liability`    | Cap at "the amount you paid us in the 12 months before the claim", exclusions.                                                        | Caps against consumers are often unenforceable; US state law differences.                                                                                                                                                                  |
+| `law`          | Law of Georgia plus home-country mandatory law and courts.                                                                            | Rome I Art. 6 and Brussels I bis Art. 18 for EU consumers. Decide on arbitration for US users (D11).                                                                                                                                       |
+| `changes`      | Advance notice and re-acceptance at next sign-in; "If you do not accept, you can stop using the Service".                             | Unilateral change clauses must be fair; decide on the notice period (e.g. 30 days).                                                                                                                                                        |
+| `general`      | Language precedence: "the version in your language applies to you where the law requires; otherwise the English version applies".     | Some countries require the local language version to prevail for consumers.                                                                                                                                                                |
+
+## 4. How versioning works
+
+- `apps/web/src/shared/legal/documents.ts` holds `version` and `updated` for each
+  document.
+- Change `updated` for editorial fixes. Change `version` (and `updated`) only for
+  material changes. A new Terms `version` makes signed-in users accept the new
+  Terms on their next visit (re-acceptance flow, separate PR).

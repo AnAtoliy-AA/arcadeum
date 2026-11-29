@@ -7,6 +7,7 @@ export const NOTIFICATION_CATEGORIES = [
   'friend_accepted',
   'game_invitation',
   'gift_received',
+  'moderation_decision',
 ] as const;
 
 export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];

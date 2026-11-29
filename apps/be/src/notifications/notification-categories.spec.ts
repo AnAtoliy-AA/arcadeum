@@ -15,6 +15,7 @@ describe('NotificationCategory', () => {
       'friend_accepted',
       'game_invitation',
       'gift_received',
+      'moderation_decision',
     ]);
   });
 

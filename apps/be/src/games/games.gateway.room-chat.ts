@@ -8,6 +8,7 @@ import {
 } from '../common/utils/socket-encryption.util';
 import type { GamesService } from './games.service';
 import type { GamesRealtimeService } from './games.realtime.service';
+import { chatRestrictionFrom } from '../moderation/services/chat-policy.service';
 
 function validateUserId(
   logger: Logger,
@@ -79,13 +80,25 @@ export async function handleRoomChat(
     // ignore — senderName stays empty
   }
 
-  const entry = await gamesService.postRoomChat(
-    roomId,
-    userId,
-    senderName,
-    message,
-    scope,
-  );
+  let entry: Awaited<ReturnType<GamesService['postRoomChat']>>;
+  try {
+    entry = await gamesService.postRoomChat(
+      roomId,
+      userId,
+      senderName,
+      message,
+      scope,
+    );
+  } catch (err) {
+    // Moderation refusal (mute or word filter): tell only the sender.
+    const restriction = chatRestrictionFrom(err);
+    if (!restriction) throw err;
+    client.emit(
+      'games.room.chat.rejected',
+      maybeEncrypt({ roomId, ...restriction }),
+    );
+    return;
+  }
 
   if (entry) {
     server.to(channel).emit('games.room.chat', maybeEncrypt(entry));

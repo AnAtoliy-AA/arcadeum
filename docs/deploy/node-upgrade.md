@@ -16,6 +16,10 @@ This runbook is not automated on purpose.
   block us. Globally installed npm packages (pnpm, pm2) normally survive the
   apt upgrade, but reinstall them anyway so they run against the new Node,
   and check `pnpm -v` afterwards.
+- **EAS builds (apps/mobile)** do not use corepack either: `eas.json` pins
+  `"node": "26.13.1"` and `"pnpm": "10.34.9"` in the shared `base` profile,
+  so the EAS worker installs Node with nvm and pnpm with `npm -g install`.
+  Keep these in sync with `.nvmrc` and `packageManager` when bumping.
 - **Native addons must match the new ABI.** bcrypt 6 and sharp ship N-API
   prebuilds, but a fresh `pnpm install --frozen-lockfile` (plus
   `pnpm rebuild`) in every checkout is the safe path.

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.33] - 2026-11-29
+
+### Added
+- rewrite Terms of Service as a versioned, server-rendered document
+
+### Fixed
+- describe recurring payments as PayPal sponsorships in the Terms
+
+
 ## [1.32.32] - 2026-11-29
 
 ### Changed

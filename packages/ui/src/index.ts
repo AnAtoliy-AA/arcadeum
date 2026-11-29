@@ -5,6 +5,7 @@ export * from './components/PlayerAvatar';
 export * from './components/Badge/Badge';
 export * from './components/StatusBadge';
 export * from './components/Toggle';
+export * from './components/Checkbox';
 export * from './components/Card/Card';
 export * from './components/Container/Container';
 export * from './components/Divider/Divider';

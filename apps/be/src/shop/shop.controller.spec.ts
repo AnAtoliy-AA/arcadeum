@@ -36,6 +36,7 @@ import { ShopWalletService } from './services/shop-wallet.service';
 import { GiftService } from './services/gift.service';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
+import { GeoBlockGuard } from '../common/guards/geo-block.guard';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -79,6 +80,8 @@ describe('ShopController (integration)', () => {
         { provide: GiftService, useValue: giftService },
       ],
     })
+      .overrideGuard(GeoBlockGuard)
+      .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({
         canActivate: (ctx: ExecutionContext) => {

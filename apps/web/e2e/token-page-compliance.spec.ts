@@ -14,7 +14,9 @@ test.describe('Token page compliance', () => {
     const warning = page.getByTestId('token-risk-warning');
     await expect(warning).toBeVisible();
     await expect(warning).toContainText('crypto-asset risk');
-    await expect(warning).toContainText('not investment, financial');
+    await expect(warning).toContainText(
+      'investment, financial, legal or tax advice',
+    );
 
     await expect(page.getByText('How to Earn')).toHaveCount(0);
     await expect(page.getByText(/pump\.fun/)).toHaveCount(0);

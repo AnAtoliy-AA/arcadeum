@@ -20,6 +20,7 @@ import { EquipItemDto } from './dto/equip-item.dto';
 import { UnequipItemDto } from './dto/unequip-item.dto';
 import { GiftItemDto } from './dto/gift-item.dto';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
+import { GeoBlockGuard } from '../common/guards/geo-block.guard';
 import {
   isShopCategory,
   isShopRarity,
@@ -70,7 +71,7 @@ export class ShopController {
   }
 
   @Post('purchase-with-wallet')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, GeoBlockGuard)
   async purchaseWithWallet(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: PurchaseItemWithWalletDto,

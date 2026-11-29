@@ -34,6 +34,12 @@ const LevelUpModalHost = dynamic(
   { ssr: false },
 );
 
+const AgePromptHost = dynamic(
+  () =>
+    import('@/features/age-gate/ui/AgePromptHost').then((m) => m.AgePromptHost),
+  { ssr: false },
+);
+
 export function RootModals() {
   return (
     <>
@@ -41,6 +47,7 @@ export function RootModals() {
       <MatchmakingQueueModal />
       <AchievementPopupHost />
       <LevelUpModalHost />
+      <AgePromptHost />
     </>
   );
 }

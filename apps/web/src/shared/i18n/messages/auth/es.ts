@@ -1,4 +1,5 @@
 import { appConfig } from '../../../config/app-config';
+import { ageGateEs } from './age-gate';
 
 export const es = {
   badge: 'Acceso anticipado',
@@ -98,7 +99,7 @@ export const es = {
     legal:
       'Al continuar aceptas los {{termsLink}} y la {{privacyLink}} de {{appName}}.',
     legalAgeAgreement:
-      'Confirmo que tengo al menos 18 años y acepto los {{termsLink}} y la {{privacyLink}} de {{appName}}.',
+      'Acepto los {{termsLink}} y la {{privacyLink}} de {{appName}}.',
     termsLink: 'Términos',
     privacyLink: 'Política de privacidad',
   },
@@ -178,4 +179,5 @@ export const es = {
     passwordMismatch: 'Las contraseñas no coinciden.',
     error: 'No se pudo actualizar la contraseña. Inténtalo de nuevo.',
   },
+  ageGate: ageGateEs,
 };

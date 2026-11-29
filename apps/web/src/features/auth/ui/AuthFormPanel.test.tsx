@@ -83,6 +83,16 @@ function makeAuth(
     setRememberMe: vi.fn(),
     agreeAgeTerms: false,
     setAgreeAgeTerms: vi.fn(),
+    registerAge: {
+      value: { year: '', month: '' },
+      setValue: vi.fn(),
+      dob: null,
+      state: 'empty',
+      minimumAge: 18,
+      blocked: false,
+      markBlocked: vi.fn(),
+      reset: vi.fn(),
+    },
     magicLinkSent: false,
     magicLinkEmail: '',
     emailFieldId: 'email',
@@ -235,7 +245,27 @@ describe('AuthFormPanel', () => {
     expect(screen.queryByTestId('auth-magic-link-cta')).toBeNull();
   });
 
-  it('renders the 18+ and terms agreement checkbox in register mode and handles toggle', () => {
+  it('renders neutral birth month and year fields only in register mode', () => {
+    const { unmount } = renderPanel(makeAuth({ isRegisterMode: false }));
+    expect(screen.queryByTestId('auth-age-fields')).toBeNull();
+    unmount();
+    renderPanel(makeAuth({ isRegisterMode: true }));
+    expect(screen.getByTestId('auth-age-month')).toHaveValue('');
+    expect(screen.getByTestId('auth-age-year')).toHaveValue('');
+    expect(screen.queryByTestId('auth-age-error')).toBeNull();
+  });
+
+  it('shows the minimum-age message after an under-minimum attempt', () => {
+    const base = makeAuth({ isRegisterMode: true });
+    renderPanel({
+      ...base,
+      registerAge: { ...base.registerAge, blocked: true },
+    });
+    expect(screen.getByTestId('auth-age-error')).toBeInTheDocument();
+    expect(screen.getByTestId('auth-age-month')).toBeDisabled();
+  });
+
+  it('renders the terms agreement checkbox in register mode and handles toggle', () => {
     const setAgree = vi.fn();
     renderPanel(
       makeAuth({

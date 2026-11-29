@@ -35,6 +35,8 @@ test.describe('Auth Validation', () => {
     await usernameInput.blur();
     await expect(ageTermsCheckbox).toBeVisible();
     await ageTermsCheckbox.click();
+    await page.getByTestId('auth-age-month').selectOption('1');
+    await page.getByTestId('auth-age-year').selectOption('1990');
 
     await expect(submitBtn).toHaveAttribute('aria-disabled', 'true');
 
@@ -48,7 +50,7 @@ test.describe('Auth Validation', () => {
     await expect(submitBtn).not.toHaveAttribute('aria-disabled', 'true');
   });
 
-  test('should require 18+ and terms agreement checkbox in registration mode', async ({
+  test('should require the terms agreement checkbox in registration mode', async ({
     page,
   }) => {
     const uniqueId = Date.now().toString(36);
@@ -76,6 +78,8 @@ test.describe('Auth Validation', () => {
     await expect(ageTermsCheckbox).toHaveAttribute('aria-checked', 'false');
     await expect(submitBtn).toHaveAttribute('aria-disabled', 'true');
 
+    await page.getByTestId('auth-age-month').selectOption('1');
+    await page.getByTestId('auth-age-year').selectOption('1990');
     await ageTermsCheckbox.click();
     await expect(ageTermsCheckbox).toHaveAttribute('aria-checked', 'true');
     await expect(submitBtn).not.toHaveAttribute('aria-disabled', 'true');

@@ -83,6 +83,28 @@ export const ECONOMY_KEYS_CONFIG = {
     default: 48,
   },
   // Minimum hours between two export requests from the same user.
+  // Data retention (owner decisions; 0 disables a rule).
+  retention_guest_data_days: { env: 'RETENTION_GUEST_DATA_DAYS', default: 30 },
+  retention_refresh_token_grace_days: {
+    env: 'RETENTION_REFRESH_TOKEN_GRACE_DAYS',
+    default: 7,
+  },
+  retention_engagement_event_days: {
+    env: 'RETENTION_ENGAGEMENT_EVENT_DAYS',
+    default: 395,
+  },
+  retention_support_contact_days: {
+    env: 'RETENTION_SUPPORT_CONTACT_DAYS',
+    default: 730,
+  },
+  retention_payment_records_days: {
+    env: 'RETENTION_PAYMENT_RECORDS_DAYS',
+    default: 3650,
+  },
+  retention_inactive_account_days: {
+    env: 'RETENTION_INACTIVE_ACCOUNT_DAYS',
+    default: 0,
+  },
   data_export_cooldown_hours: {
     env: 'DATA_EXPORT_COOLDOWN_HOURS',
     default: 24,

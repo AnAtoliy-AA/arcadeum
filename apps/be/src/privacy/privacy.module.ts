@@ -27,6 +27,12 @@ import { DataExportController } from './data-export.controller';
 import { DataExportCron } from './data-export.cron';
 import { RetentionService } from './retention/retention.service';
 import { RetentionCron } from './retention/retention.cron';
+import {
+  MarketingPreference,
+  MarketingPreferenceSchema,
+} from './marketing/marketing-preference.schema';
+import { MarketingConsentService } from './marketing/marketing-consent.service';
+import { MarketingController } from './marketing/marketing.controller';
 
 /** Data subject rights: account deletion (and later export / retention). */
 @Module({
@@ -39,6 +45,7 @@ import { RetentionCron } from './retention/retention.cron';
       { name: User.name, schema: UserSchema },
       { name: RefreshToken.name, schema: RefreshTokenSchema },
       { name: DataExportRequest.name, schema: DataExportRequestSchema },
+      { name: MarketingPreference.name, schema: MarketingPreferenceSchema },
     ]),
     EconomyModule,
     MailerModule,
@@ -47,6 +54,7 @@ import { RetentionCron } from './retention/retention.cron';
     AccountDeletionController,
     AdminAccountDeletionController,
     DataExportController,
+    MarketingController,
   ],
   providers: [
     AccountErasureService,
@@ -58,7 +66,12 @@ import { RetentionCron } from './retention/retention.cron';
     DataExportCron,
     RetentionService,
     RetentionCron,
+    MarketingConsentService,
   ],
-  exports: [AccountDeletionService, AccountErasureService],
+  exports: [
+    AccountDeletionService,
+    AccountErasureService,
+    MarketingConsentService,
+  ],
 })
 export class PrivacyModule {}

@@ -40,6 +40,7 @@ import { AsyncMatchModule } from './games/async-match/async-match.module';
 import { XpModule } from './xp/xp.module';
 import { LeaguesModule } from './leagues/leagues.module';
 import { ArcadePetModule } from './arcade-pet/arcade-pet.module';
+import { PrivacyModule } from './privacy/privacy.module';
 import { CleanupModule } from './cleanup/cleanup.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -106,6 +107,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     XpModule,
     ArcadePetModule,
     CleanupModule,
+    PrivacyModule,
     MongooseModule.forRoot(resolveMongoUri(), {
       ...resolveMongoOptions(),
       connectionName: OCI_CONNECTION,

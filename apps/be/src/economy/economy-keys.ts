@@ -67,6 +67,16 @@ export const ECONOMY_KEYS_CONFIG = {
     env: 'CLEANUP_ANON_ROOM_DELETE_DAYS',
     default: 1,
   },
+  // Privacy / data rights (owner decision: grace period length).
+  account_deletion_grace_days: {
+    env: 'ACCOUNT_DELETION_GRACE_DAYS',
+    default: 14,
+  },
+  // How recent a fresh sign-in must be to confirm deletion without a password.
+  account_deletion_reauth_window_minutes: {
+    env: 'ACCOUNT_DELETION_REAUTH_WINDOW_MINUTES',
+    default: 15,
+  },
 } as const;
 
 export type EconomyKey = keyof typeof ECONOMY_KEYS_CONFIG;

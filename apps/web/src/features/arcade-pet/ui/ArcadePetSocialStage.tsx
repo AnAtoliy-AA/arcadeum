@@ -4,11 +4,13 @@ import React, { useEffect, useMemo } from 'react';
 import type { PetSpecies } from '@arcadeum/games-core';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useArcadePetStore } from '../store/useArcadePetStore';
+import { usePathname } from 'next/navigation';
 import { useGameStore } from '@/features/games/store/gameStore';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { ArcadePetWalkingSprite } from './ArcadePetWalkingSprite';
 import { ArcadePetHomeBooth } from './ArcadePetHomeBooth';
 import { usePetStageSimulation } from '../lib/usePetStageSimulation';
+import { selectVisitingOpponent } from '../lib/arcade-pet-opponent';
 import styles from './arcade-pet-companion.module.scss';
 
 const COL_CLASSES = [
@@ -55,12 +57,14 @@ export function ArcadePetSocialStage({
   const homeCapacity = useArcadePetStore((s) => s.homeCapacity);
   const upgradeHome = useArcadePetStore((s) => s.upgradeHome);
   const room = useGameStore((s) => s.room);
-  const members = useMemo(() => room?.members ?? [], [room?.members]);
+  const pathname = usePathname();
 
-  const otherPlayer = useMemo(() => {
-    if (!effectiveUserId) return null;
-    return members.find((m) => m.id && m.id !== effectiveUserId) ?? null;
-  }, [members, effectiveUserId]);
+  // The store keeps the last room after its socket disconnects, so gate the
+  // visiting pet on game state + current route (see arcade-pet-opponent.ts).
+  const otherPlayer = useMemo(
+    () => selectVisitingOpponent({ room, viewerId: effectiveUserId, pathname }),
+    [room, effectiveUserId, pathname],
+  );
 
   const hasFriend = Boolean(otherPlayer);
 

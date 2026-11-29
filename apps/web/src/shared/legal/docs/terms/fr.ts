@@ -138,7 +138,7 @@ export const termsFr: LegalDocContent = {
           p: 'Le contenu numérique est livré sur votre compte juste après le paiement. Si quelque chose n’arrive pas, écrivez à {{email}} avec votre numéro de commande.',
         },
         {
-          p: 'Les abonnements se renouvellent automatiquement jusqu’à ce que vous les résiliiez. Vous pouvez résilier à tout moment et garder l’accès jusqu’à la fin de la période payée. Nous vous informerons à l’avance de tout changement de prix.',
+          p: 'Les parrainages récurrents sont gérés via PayPal et se renouvellent automatiquement jusqu’à leur annulation. Vous pouvez les annuler à tout moment depuis votre compte PayPal ou en nous écrivant. Nous vous informerons à l’avance de tout changement de prix.',
         },
       ],
     },

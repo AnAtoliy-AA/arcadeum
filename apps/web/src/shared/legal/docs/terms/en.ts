@@ -136,7 +136,7 @@ export const termsEn: LegalDocContent = {
           p: 'Digital content is delivered to your account right after payment. If something does not arrive, contact us at {{email}} with your order ID.',
         },
         {
-          p: 'Subscriptions renew automatically until you cancel. You can cancel at any time and keep access until the end of the paid period. We will tell you about price changes in advance.',
+          p: 'Recurring sponsorships are managed through PayPal and renew automatically until you cancel. You can cancel at any time in your PayPal account or by contacting us. We will tell you about price changes in advance.',
         },
       ],
     },

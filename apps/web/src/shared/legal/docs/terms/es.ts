@@ -138,7 +138,7 @@ export const termsEs: LegalDocContent = {
           p: 'El contenido digital se entrega en tu cuenta justo después del pago. Si algo no llega, escribe a {{email}} con tu número de pedido.',
         },
         {
-          p: 'Las suscripciones se renuevan automáticamente hasta que las canceles. Puedes cancelar en cualquier momento y mantener el acceso hasta el final del periodo pagado. Te avisaremos con antelación de los cambios de precio.',
+          p: 'Los patrocinios recurrentes se gestionan a través de PayPal y se renuevan automáticamente hasta que los canceles. Puedes cancelarlos en cualquier momento desde tu cuenta de PayPal o escribiéndonos. Te avisaremos con antelación de los cambios de precio.',
         },
       ],
     },

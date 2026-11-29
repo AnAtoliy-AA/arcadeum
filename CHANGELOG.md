@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.26] - 2026-11-29
+
+### Fixed
+- point hermesCommand at hermes-compiler and pin EAS node/pnpm
+
+
 ## [1.32.25] - 2026-11-29
 
 ### Changed

@@ -11,6 +11,7 @@ import { GamesHistoryController } from './games.history.controller';
 import { GamesRematchController } from './games.rematch.controller';
 import { GamesService } from './games.service';
 import { GamesHistoryFacade } from './games-history.facade';
+import { ModerationModule } from '../moderation/moderation.module';
 import { GameRoom, GameRoomSchema } from './schemas/game-room.schema';
 import { GameSession, GameSessionSchema } from './schemas/game-session.schema';
 import {
@@ -155,6 +156,7 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
 
 @Module({
   imports: [
+    ModerationModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

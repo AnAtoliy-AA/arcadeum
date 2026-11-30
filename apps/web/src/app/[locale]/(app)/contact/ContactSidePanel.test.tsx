@@ -36,31 +36,26 @@ describe('ContactSidePanel', () => {
     expect(link.getAttribute('href')).toMatch(/^mailto:/);
   });
 
-  it('substitutes the on-call team count via i18n template', () => {
+  it('renders i18n-driven reply time', () => {
     render(
       <Wrapper>
         <ContactSidePanel
-          side={{ onCallTeam: 'Team +{{extra}}' }}
+          side={{ responseTime: 'Reply time', responseTimeValue: '3 days' }}
           workingHours="–"
         />
       </Wrapper>,
     );
-    expect(screen.getByText('Team +2')).toBeInTheDocument();
+    expect(screen.getByText('Reply time')).toBeInTheDocument();
+    expect(screen.getByText('3 days')).toBeInTheDocument();
   });
 
-  it('renders i18n-driven values when provided', () => {
-    render(
+  it('does not render invented staff, uptime or SLA claims', () => {
+    const { container } = render(
       <Wrapper>
-        <ContactSidePanel
-          side={{
-            medianFirstReplyValue: '12 min',
-            coverageValue: 'GMT-8 → GMT+0',
-          }}
-          workingHours="–"
-        />
+        <ContactSidePanel side={undefined} workingHours="–" />
       </Wrapper>,
     );
-    expect(screen.getByText('12 min')).toBeInTheDocument();
-    expect(screen.getByText('GMT-8 → GMT+0')).toBeInTheDocument();
+    const text = container.textContent ?? '';
+    expect(text).not.toMatch(/On call|uptime|Maria|operational/i);
   });
 });

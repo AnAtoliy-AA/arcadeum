@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { getConnectionToken } from '@nestjs/mongoose';
 import { GemConversionService } from './gem-conversion.service';
@@ -42,14 +42,18 @@ const buildConnection = () => {
   };
 };
 
-const buildEconomy = (rate = 100) => ({
-  getNumber: jest.fn().mockResolvedValue(rate),
+const buildEconomy = (rate = 100, conversionEnabled = 1) => ({
+  getNumber: jest.fn((key: string) =>
+    Promise.resolve(
+      key === 'gem_to_coin_conversion_enabled' ? conversionEnabled : rate,
+    ),
+  ),
 });
 
-const buildModule = async (rate = 100) => {
+const buildModule = async (rate = 100, conversionEnabled = 1) => {
   const wallet = buildWallet();
   const conn = buildConnection();
-  const economy = buildEconomy(rate);
+  const economy = buildEconomy(rate, conversionEnabled);
 
   const moduleRef = await Test.createTestingModule({
     providers: [
@@ -80,6 +84,16 @@ describe('GemConversionService', () => {
       const { service, economy } = await buildModule(150);
       await service.getRate();
       expect(economy.getNumber).toHaveBeenCalledWith('gem_to_coin_rate');
+    });
+  });
+
+  describe('convertGemsToCoins — compliance switch', () => {
+    it('throws 403 and moves no funds when conversion is disabled', async () => {
+      const { service, wallet } = await buildModule(100, 0);
+      await expect(
+        service.convertGemsToCoins('user-1', 10, VALID_UUID),
+      ).rejects.toThrow(ForbiddenException);
+      expect(wallet.debit).not.toHaveBeenCalled();
     });
   });
 

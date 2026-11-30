@@ -152,7 +152,7 @@ export const termsEs: LegalDocContent = {
         {
           p: 'Nuestra Política de Reembolsos explica cuándo hacemos reembolsos. Nada en estas Condiciones limita los derechos que te da la ley de consumo de tu país, incluido el contenido digital defectuoso.',
         },
-        { link: 'contact', label: 'Solicitar un reembolso' },
+        { link: 'refunds', label: 'Leer la Política de Reembolsos' },
       ],
     },
     {

@@ -40,9 +40,21 @@ describe('readLegalConfig', () => {
     expect(readLegalConfig({ NEXT_PUBLIC_MIN_AGE: 'abc' }).minAge).toBe(18);
   });
 
+  it('parses the refund promise days with a 14-day default', () => {
+    expect(readLegalConfig({}).refundUnusedDays).toBe(14);
+    expect(
+      readLegalConfig({ NEXT_PUBLIC_REFUND_UNUSED_DAYS: '0' }).refundUnusedDays,
+    ).toBe(0);
+    expect(
+      readLegalConfig({ NEXT_PUBLIC_REFUND_UNUSED_DAYS: '-3' })
+        .refundUnusedDays,
+    ).toBe(14);
+  });
+
   it('maps config into placeholders', () => {
     const v = legalPlaceholders(readLegalConfig({}));
     expect(v.minAge).toBe('18');
+    expect(v.refundDays).toBe('14');
     expect(v.address).toBeUndefined();
   });
 });

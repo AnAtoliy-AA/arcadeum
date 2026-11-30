@@ -5,7 +5,22 @@ import { termsRu } from './terms/ru';
 import { termsBy } from './terms/by';
 import { termsEs } from './terms/es';
 import { termsFr } from './terms/fr';
-import { loadTermsDoc } from './terms';
+import { refundsEn } from './refunds/en';
+import { refundsRu } from './refunds/ru';
+import { refundsBy } from './refunds/by';
+import { refundsEs } from './refunds/es';
+import { refundsFr } from './refunds/fr';
+import { legalNoticeEn } from './legalNotice/en';
+import { legalNoticeRu } from './legalNotice/ru';
+import { legalNoticeBy } from './legalNotice/by';
+import { legalNoticeEs } from './legalNotice/es';
+import { legalNoticeFr } from './legalNotice/fr';
+import { accessibilityEn } from './accessibility/en';
+import { accessibilityRu } from './accessibility/ru';
+import { accessibilityBy } from './accessibility/by';
+import { accessibilityEs } from './accessibility/es';
+import { accessibilityFr } from './accessibility/fr';
+import { loadLegalDoc } from '.';
 
 const KNOWN_PLACEHOLDERS = new Set([
   'appName',
@@ -27,11 +42,33 @@ const KNOWN_PLACEHOLDERS = new Set([
   'supervisoryAuthority',
   'governingLaw',
   'minAge',
+  'refundDays',
   'workingHours',
 ]);
 
 const docs: Record<string, Record<string, LegalDocContent>> = {
   terms: { en: termsEn, ru: termsRu, by: termsBy, es: termsEs, fr: termsFr },
+  refunds: {
+    en: refundsEn,
+    ru: refundsRu,
+    by: refundsBy,
+    es: refundsEs,
+    fr: refundsFr,
+  },
+  legalNotice: {
+    en: legalNoticeEn,
+    ru: legalNoticeRu,
+    by: legalNoticeBy,
+    es: legalNoticeEs,
+    fr: legalNoticeFr,
+  },
+  accessibility: {
+    en: accessibilityEn,
+    ru: accessibilityRu,
+    by: accessibilityBy,
+    es: accessibilityEs,
+    fr: accessibilityFr,
+  },
 };
 
 function blockTexts(b: LegalBlock): string[] {
@@ -109,9 +146,12 @@ describe.each(Object.entries(docs))('%s document', (_name, locales) => {
   });
 });
 
-describe('loadTermsDoc', () => {
+describe('loadLegalDoc', () => {
   it('loads the requested locale and falls back to English', async () => {
-    expect((await loadTermsDoc('fr')).title).toBe(termsFr.title);
-    expect((await loadTermsDoc('xx')).title).toBe(termsEn.title);
+    expect((await loadLegalDoc('terms', 'fr')).title).toBe(termsFr.title);
+    expect((await loadLegalDoc('refunds', 'ru')).title).toBe(refundsRu.title);
+    expect((await loadLegalDoc('accessibility', 'xx')).title).toBe(
+      accessibilityEn.title,
+    );
   });
 });

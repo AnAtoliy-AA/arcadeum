@@ -73,15 +73,15 @@ test.describe('Auth Validation', () => {
     await usernameInput.blur();
 
     await expect(ageTermsCheckbox).toBeVisible();
-    await expect(ageTermsCheckbox).toHaveAttribute('aria-checked', 'false');
+    await expect(ageTermsCheckbox).not.toBeChecked();
     await expect(submitBtn).toHaveAttribute('aria-disabled', 'true');
 
     await ageTermsCheckbox.click();
-    await expect(ageTermsCheckbox).toHaveAttribute('aria-checked', 'true');
+    await expect(ageTermsCheckbox).toBeChecked();
     await expect(submitBtn).not.toHaveAttribute('aria-disabled', 'true');
 
     await ageTermsCheckbox.click();
-    await expect(ageTermsCheckbox).toHaveAttribute('aria-checked', 'false');
+    await expect(ageTermsCheckbox).not.toBeChecked();
     await expect(submitBtn).toHaveAttribute('aria-disabled', 'true');
   });
 });

@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.42] - 2026-11-30
+
+### Added
+- record accepted Terms version and prompt for updated Terms
+
+
+## [1.32.41] - 2026-11-30
+
+### Added
+- include receipts and age data in erasure and export
+- personal data export backend
+
+
+## [1.32.40] - 2026-11-30
+
+### Added
+- report and block UI, reports and decisions page
+
+### Fixed
+- keep the noindex moderation page out of Lighthouse
+
+
 ## [1.32.39] - 2026-11-30
 
 ### Added

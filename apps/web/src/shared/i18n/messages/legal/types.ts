@@ -1,3 +1,17 @@
+export type TermsPromptMessages = {
+  firstTitle?: string;
+  updatedTitle?: string;
+  body?: string;
+  termsLink?: string;
+  privacyLink?: string;
+  checkbox?: string;
+  error?: string;
+  declineHint?: string;
+  signOut?: string;
+  saving?: string;
+  accept?: string;
+};
+
 export type LegalDocsUiMessages = {
   badge?: string;
   lastUpdated?: string;
@@ -186,6 +200,7 @@ export type LegalMessages = {
     contact?: string;
   };
   docsUi?: LegalDocsUiMessages;
+  termsPrompt?: TermsPromptMessages;
   privacy?: PrivacyMessages;
   contact?: ContactMessages;
 };

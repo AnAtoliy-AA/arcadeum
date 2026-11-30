@@ -96,3 +96,11 @@ Reference: `apps/web/src/shared/legal/docs/terms/en.ts`.
 - Change `updated` for editorial fixes. Change `version` (and `updated`) only for
   material changes. A new Terms `version` makes signed-in users accept the new
   Terms on their next visit (re-acceptance flow, separate PR).
+- Acceptance is stored per user in the `terms_acceptances` collection
+  (backend `legal` module): version, time, and source (`signup` or `prompt`).
+  Signed-in users who have not accepted the current `version` see a prompt
+  with links to the Terms and Privacy Policy, a required checkbox, and the
+  option to sign out. If the check fails, the prompt is not shown (fail open).
+- Review point: whether existing users may keep using the service without
+  accepting (today they can only sign out from the prompt; guests are not
+  prompted), and whether the record needs the IP address or the text shown.

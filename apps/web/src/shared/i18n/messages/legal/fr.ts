@@ -6,6 +6,20 @@ export const fr: LegalMessages = {
     privacy: 'Confidentialité',
     contact: 'Contact',
   },
+  termsPrompt: {
+    firstTitle: 'Veuillez lire nos Conditions',
+    updatedTitle: 'Nous avons mis à jour nos Conditions',
+    body: 'Pour continuer à utiliser votre compte, lisez et acceptez les Conditions d’utilisation (mises à jour le {{date}}).',
+    termsLink: 'Conditions d’utilisation',
+    privacyLink: 'Politique de confidentialité',
+    checkbox: 'J’ai lu et j’accepte les Conditions d’utilisation.',
+    error: 'Impossible d’enregistrer votre choix. Veuillez réessayer.',
+    declineHint:
+      'Si vous ne les acceptez pas, vous pouvez vous déconnecter et nous demander de supprimer votre compte.',
+    signOut: 'Se déconnecter',
+    saving: 'Enregistrement...',
+    accept: 'Accepter et continuer',
+  },
   docsUi: {
     badge: 'Mentions juridiques',
     lastUpdated: 'Dernière mise à jour : {{date}}',

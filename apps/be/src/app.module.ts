@@ -28,6 +28,7 @@ import { AchievementsModule } from './achievements/achievements.module';
 import { ShopModule } from './shop/shop.module';
 import { BattlePassModule } from './battle-pass/battle-pass.module';
 import { SupportModule } from './support/support.module';
+import { LegalModule } from './legal/legal.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { BulkRewardsModule } from './bulk-rewards/bulk-rewards.module';
 import { ActivityFeedModule } from './games/activity-feed/activity-feed.module';
@@ -98,6 +99,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
       { name: 'strict', ttl: 3_600_000, limit: 5, blockDuration: 60_000 },
     ]),
     SupportModule,
+    LegalModule,
     BulkRewardsModule,
     FriendsModule,
     ModerationModule,

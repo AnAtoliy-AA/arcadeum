@@ -6,6 +6,20 @@ export const en: LegalMessages = {
     privacy: 'Privacy',
     contact: 'Contact',
   },
+  termsPrompt: {
+    firstTitle: 'Please review our Terms',
+    updatedTitle: 'We updated our Terms',
+    body: 'To keep using your account, please read and accept the Terms of Service (updated {{date}}).',
+    termsLink: 'Terms of Service',
+    privacyLink: 'Privacy Policy',
+    checkbox: 'I have read and accept the Terms of Service.',
+    error: 'Could not save your choice. Please try again.',
+    declineHint:
+      'If you do not accept, you can sign out and ask us to delete your account.',
+    signOut: 'Sign out',
+    saving: 'Saving...',
+    accept: 'Accept and continue',
+  },
   docsUi: {
     badge: 'Legal',
     lastUpdated: 'Last updated: {{date}}',

@@ -102,10 +102,10 @@ export const termsEs: LegalDocContent = {
       title: '7. Denuncias, moderación y recursos',
       blocks: [
         {
-          p: 'Puedes denunciar contenido o jugadores que incumplan estas Condiciones o la ley escribiendo a {{email}}. Indica qué pasó, dónde y cuándo.',
+          p: 'Puedes denunciar contenido o jugadores que incumplan estas Condiciones o la ley con la opción Denunciar en chats y mensajes, o escribiendo a {{email}}. Indica qué pasó, dónde y cuándo.',
         },
         {
-          p: 'Podemos eliminar contenido, limitar funciones o suspender cuentas que incumplan estas Condiciones o la ley. Cuando lo hagamos, te diremos qué hicimos y por qué, salvo que la ley o razones de seguridad lo impidan. Puedes pedir que revisemos la decisión respondiendo a ese mensaje o escribiendo a {{email}}.',
+          p: 'Podemos eliminar contenido, limitar funciones o suspender cuentas que incumplan estas Condiciones o la ley. Cuando lo hagamos, te diremos qué hicimos y por qué, salvo que la ley o razones de seguridad lo impidan. Puedes ver nuestras decisiones y pedir una revisión en la página Denuncias y decisiones de Ajustes, o escribiendo a {{email}}.',
         },
       ],
     },

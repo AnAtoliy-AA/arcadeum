@@ -5,6 +5,11 @@ import { termsRu } from './terms/ru';
 import { termsBy } from './terms/by';
 import { termsEs } from './terms/es';
 import { termsFr } from './terms/fr';
+import { privacyEn } from './privacy/en';
+import { privacyRu } from './privacy/ru';
+import { privacyBy } from './privacy/by';
+import { privacyEs } from './privacy/es';
+import { privacyFr } from './privacy/fr';
 import { refundsEn } from './refunds/en';
 import { refundsRu } from './refunds/ru';
 import { refundsBy } from './refunds/by';
@@ -48,6 +53,13 @@ const KNOWN_PLACEHOLDERS = new Set([
 
 const docs: Record<string, Record<string, LegalDocContent>> = {
   terms: { en: termsEn, ru: termsRu, by: termsBy, es: termsEs, fr: termsFr },
+  privacy: {
+    en: privacyEn,
+    ru: privacyRu,
+    by: privacyBy,
+    es: privacyEs,
+    fr: privacyFr,
+  },
   refunds: {
     en: refundsEn,
     ru: refundsRu,

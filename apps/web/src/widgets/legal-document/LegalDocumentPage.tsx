@@ -10,7 +10,7 @@ import { LEGAL_DOCUMENTS, formatLegalDate } from '@/shared/legal/documents';
 import { loadLegalDoc } from '@/shared/legal/docs';
 import { resolveLegalMinAge } from '@/shared/legal/min-age';
 import type { LegalDocContent, RenderedLegalDocId } from '@/shared/legal/types';
-import { LegalDocumentView } from './LegalDocumentView';
+import { LegalDocumentView, type LegalDocumentSlot } from './LegalDocumentView';
 
 /** Removes sections switched off by configuration (owner decisions). */
 export function applyLegalConfig(
@@ -39,9 +39,14 @@ export async function legalDocumentMetadata(
 export async function LegalDocumentPage({
   params,
   id,
+  slots,
 }: {
   params: Promise<{ locale: string }>;
   id: RenderedLegalDocId;
+  /** Built per locale, e.g. sections owned by another feature. */
+  slots?: (
+    messages: Awaited<ReturnType<typeof getTranslations>>,
+  ) => LegalDocumentSlot[];
 }) {
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
@@ -67,6 +72,7 @@ export async function LegalDocumentPage({
           updated={formatLegalDate(meta.updated, locale)}
           version={meta.version}
           testId={`${id}-page-wrapper`}
+          slots={slots?.(messages)}
         />
       </PageLayout>
     </>

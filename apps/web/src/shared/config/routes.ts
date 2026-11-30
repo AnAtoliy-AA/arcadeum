@@ -103,6 +103,8 @@ export const buildRoutes = (locale: Locale) => {
     refunds: `/${locale}/${s('refunds')}`,
     legalNotice: `/${locale}/${s('legalNotice')}`,
     accessibility: `/${locale}/${s('accessibility')}`,
+    licenses: `/${locale}/${s('licenses')}`,
+    legal: `/${locale}/${s('legal')}`,
     help: `/${locale}/${s('help')}`,
     features: `/${locale}/${s('features')}`,
     roadmap: `/${locale}/${s('roadmap')}`,

@@ -6,6 +6,33 @@ export const en: LegalMessages = {
     privacy: 'Privacy',
     contact: 'Contact',
   },
+  licensesPage: {
+    badge: 'Open source',
+    title: 'Open-source licences',
+    intro:
+      'The web app uses {{count}} open-source packages. We thank their authors. This list is generated from our dependencies at every build.',
+    fullText: 'Full licence texts and notices',
+    summaryTitle: 'Licences used',
+    listTitle: 'Packages',
+    empty: 'The package list is not available in this build.',
+    colPackage: 'Package',
+    colVersion: 'Version',
+    colLicense: 'Licence',
+  },
+  hub: {
+    title: 'Legal documents',
+    intro:
+      'All documents that apply when you use {{appName}}, with their current version and the date of the last update.',
+    updated: 'Last updated: {{date}}',
+    version: 'Version {{version}}',
+    terms: 'Terms of Service',
+    privacy: 'Privacy Policy',
+    cookies: 'Cookie Policy',
+    refunds: 'Refund and Withdrawal Policy',
+    legalNotice: 'Legal Notice',
+    accessibility: 'Accessibility Statement',
+    licenses: 'Open-source Licences',
+  },
   docsUi: {
     badge: 'Legal',
     lastUpdated: 'Last updated: {{date}}',

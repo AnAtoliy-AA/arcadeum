@@ -40,6 +40,11 @@ export default async function AdminLayoutShell({
   const messages = await getTranslations();
   const t = messages.pages?.admin as AdminTranslations | undefined;
   const navT = t?.nav;
+  // Moderation strings live in pages.moderation.admin (kept out of the
+  // near-full pages index files).
+  const moderationTitle = (
+    messages.pages?.moderation as { admin?: { title?: string } } | undefined
+  )?.admin?.title;
 
   const signedInAs = (t?.signedInAs ?? 'Signed in as {username}').replace(
     '{username}',
@@ -64,6 +69,7 @@ export default async function AdminLayoutShell({
       xpBackfill: navT?.xpBackfill,
       blockedIps: navT?.blockedIps,
       geoBlock: navT?.geoBlock,
+      moderation: moderationTitle,
     },
     comingSoon: navT?.comingSoon ?? 'Coming soon',
   };

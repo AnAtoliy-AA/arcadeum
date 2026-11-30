@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.39] - 2026-11-30
+
+### Added
+- checkout consent, ARC risk acknowledgement and purchase receipts
+
+### Fixed
+- read compliance codes from the filtered error body
+
+
 ## [1.32.38] - 2026-11-30
 
 ### Added

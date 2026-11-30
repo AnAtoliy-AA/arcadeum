@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.40] - 2026-11-30
+
+### Added
+- report and block UI, reports and decisions page
+
+### Fixed
+- keep the noindex moderation page out of Lighthouse
+
+
 ## [1.32.39] - 2026-11-30
 
 ### Added

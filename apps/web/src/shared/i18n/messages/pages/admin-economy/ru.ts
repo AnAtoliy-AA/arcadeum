@@ -94,6 +94,25 @@ export const adminEconomyRu = {
       name: 'Обнаружение VPN',
       description: 'Включить обнаружение и блокировку VPN-соединений.',
     },
+    sanctions_block_enabled: {
+      name: 'Санкционная блокировка',
+      description:
+        'Блокировать платежи и ARC-платежи из юрисдикций под всеобъемлющими санкциями (список задаётся через SANCTIONED_COUNTRIES / SANCTIONED_REGIONS).',
+    },
+    geo_block_fail_closed: {
+      name: 'Строгий режим геоблокировки',
+      description:
+        'Отклонять платежи, если местоположение не удалось определить. Если выключено, платежи разрешены при сбое проверки.',
+    },
+    gem_to_coin_conversion_enabled: {
+      name: 'Обмен гемов на монеты',
+      description: 'Разрешить игрокам обменивать купленные гемы на монеты.',
+    },
+    paid_tournament_entry_enabled: {
+      name: 'Платный вход в турниры',
+      description:
+        'Разрешить турниры со вступительным взносом. Блокировка по регионам задаётся через PAID_TOURNAMENT_BLOCKED_COUNTRIES.',
+    },
     signup_reward_coins: {
       name: 'Награда за регистрацию: монеты',
       description:

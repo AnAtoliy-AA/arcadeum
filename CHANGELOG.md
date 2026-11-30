@@ -7,6 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.37] - 2026-11-30
+
+### Added
+- add refund policy, legal notice and accessibility statement
+
+
+## [1.32.36] - 2026-11-30
+
+### Added
+- add configurable AgePolicy service and age gate API
+
+
+## [1.32.35] - 2026-11-29
+
+### Added
+- hide real-money purchases in native builds
+
+
+## [1.32.34] - 2026-11-29
+
+### Added
+- self-service account deletion backend
+
+### Fixed
+- use $eq for admin deletion status filter
+
+
+## [1.32.33] - 2026-11-29
+
+### Added
+- rewrite Terms of Service as a versioned, server-rendered document
+
+### Fixed
+- describe recurring payments as PayPal sponsorships in the Terms
+
+
+## [1.32.32] - 2026-11-29
+
+### Changed
+- Internal improvements and maintenance
+
+
+## [1.32.31] - 2026-11-29
+
+### Added
+- accessible Checkbox component
+
+
+## [1.32.30] - 2026-11-29
+
+### Fixed
+- explicit String type on literal-union schema props for swc
+
+
+## [1.32.29] - 2026-11-29
+
+### Added
+- sanctions geo-block for all payments and compliance switches
+
+
 ## [1.32.28] - 2026-11-29
 
 ### Fixed

@@ -18,6 +18,7 @@ import {
 } from '@/features/wallet/api/useWallet';
 import { PendingGemPurchasesBanner } from '@/features/gems/ui/PendingGemPurchasesBanner';
 import { GemStoreList } from '@/features/gems/ui/GemStoreList';
+import { arePurchasesAvailable } from '@/lib/purchasePolicy';
 import { ConvertGemsForm } from '@/features/gems/ui/ConvertGemsForm';
 import type {
   WalletCurrency,
@@ -229,7 +230,7 @@ export function WalletScreenView() {
           ListHeaderComponent={
             <View testID="wallet-gem-widgets">
               <PendingGemPurchasesBanner />
-              <GemStoreList />
+              {arePurchasesAvailable() && <GemStoreList />}
               <ConvertGemsForm />
             </View>
           }

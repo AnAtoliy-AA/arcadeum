@@ -384,6 +384,9 @@ const nextConfig: NextConfig = {
           'terms',
           'contact',
           'cookies',
+          'refunds',
+          'legalNotice',
+          'accessibility',
           'players',
         ] as const;
         const sources: string[] = [];

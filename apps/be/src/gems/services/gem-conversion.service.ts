@@ -1,5 +1,10 @@
 import { runInTransaction } from '../../common/utils/transaction.util';
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
 import { WalletService } from '../../wallet/wallet.service';
@@ -33,6 +38,13 @@ export class GemConversionService {
     newBalance: WalletBalance;
     rate: number;
   }> {
+    // Owner decision (social-casino exposure): purchased gems can be
+    // converted into coins that are usable in poker and paid tournaments.
+    if (
+      (await this.economy.getNumber('gem_to_coin_conversion_enabled')) !== 1
+    ) {
+      throw new ForbiddenException('gems.conversionDisabled');
+    }
     if (!Number.isInteger(gems) || gems <= 0 || gems > 1_000_000) {
       throw new BadRequestException('gems.invalidAmount');
     }

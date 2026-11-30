@@ -75,7 +75,7 @@ export const fr = {
   tokenTitle: 'Notre Token',
   tokenSubtitle: "Alimentant l'écosystème Arcadeum sur Solana",
   tokenDescription:
-    'Gagnez des tokens en jouant ou en prix de tournois. Dépensez-les en boutique.',
+    'Utilisez ARC pour payer des cosmétiques dans la boutique. ARC est un jeton crypto : sa valeur peut tomber à zéro.',
   stepCreateTitle: 'Créez ou Rejoignez un Salon',
   stepCreateDescription:
     "Démarrez un nouveau salon de jeu ou entrez un code d'invitation pour rejoindre une session existante.",

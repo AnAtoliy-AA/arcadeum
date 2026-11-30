@@ -96,6 +96,26 @@ export const adminEconomyFr = {
       name: 'Détection VPN',
       description: 'Activer la détection et le blocage des connexions VPN.',
     },
+    sanctions_block_enabled: {
+      name: 'Blocage lié aux sanctions',
+      description:
+        'Bloquer les paiements en argent réel et en ARC depuis les juridictions sous sanctions globales (liste définie par SANCTIONED_COUNTRIES / SANCTIONED_REGIONS).',
+    },
+    geo_block_fail_closed: {
+      name: 'Géoblocage strict',
+      description:
+        'Refuser les paiements si la localisation ne peut pas être déterminée. Désactivé : les paiements sont autorisés si la vérification échoue.',
+    },
+    gem_to_coin_conversion_enabled: {
+      name: 'Conversion des gemmes en pièces',
+      description:
+        'Autoriser les joueurs à convertir des gemmes achetées en pièces.',
+    },
+    paid_tournament_entry_enabled: {
+      name: 'Inscription payante aux tournois',
+      description:
+        "Autoriser les tournois avec frais d'inscription. Les blocages par région utilisent PAID_TOURNAMENT_BLOCKED_COUNTRIES.",
+    },
     signup_reward_coins: {
       name: "Récompense d'inscription : pièces",
       description:

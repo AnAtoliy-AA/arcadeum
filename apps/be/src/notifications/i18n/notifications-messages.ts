@@ -30,6 +30,11 @@ export type NotificationBundle = {
     rematch_accepted: { title: string; body: string };
     rematch_declined: { title: string; body: string };
     gift_received: { title: string; body: string };
+    moderation_report_actioned: { title: string; body: string };
+    moderation_report_dismissed: { title: string; body: string };
+    moderation_decision: { title: string; body: string };
+    moderation_appeal_upheld: { title: string; body: string };
+    moderation_appeal_reversed: { title: string; body: string };
   };
 };
 
@@ -74,6 +79,26 @@ const en: NotificationBundle = {
     gift_received: {
       title: 'Gift from {{senderName}}',
       body: '{{itemName}}: {{message}}',
+    },
+    moderation_report_actioned: {
+      title: 'Report {{reference}} reviewed',
+      body: 'Thanks. We reviewed your report and took action under our rules.',
+    },
+    moderation_report_dismissed: {
+      title: 'Report {{reference}} reviewed',
+      body: 'We reviewed your report and found no violation of our rules.',
+    },
+    moderation_decision: {
+      title: 'Moderation decision on your account',
+      body: 'A moderator restricted your account or content. Open to read the reasons and how to appeal.',
+    },
+    moderation_appeal_upheld: {
+      title: 'Appeal reviewed',
+      body: 'We reviewed your appeal and kept the original decision.',
+    },
+    moderation_appeal_reversed: {
+      title: 'Appeal accepted',
+      body: 'We reviewed your appeal and reversed the decision.',
     },
   },
 };
@@ -120,6 +145,26 @@ const ru: NotificationBundle = {
       title: 'Подарок от {{senderName}}',
       body: '{{itemName}}: {{message}}',
     },
+    moderation_report_actioned: {
+      title: 'Жалоба {{reference}} рассмотрена',
+      body: 'Спасибо. Мы рассмотрели вашу жалобу и приняли меры по нашим правилам.',
+    },
+    moderation_report_dismissed: {
+      title: 'Жалоба {{reference}} рассмотрена',
+      body: 'Мы рассмотрели вашу жалобу и не нашли нарушений правил.',
+    },
+    moderation_decision: {
+      title: 'Решение модерации по вашему аккаунту',
+      body: 'Модератор ограничил ваш аккаунт или контент. Откройте, чтобы узнать причины и как подать апелляцию.',
+    },
+    moderation_appeal_upheld: {
+      title: 'Апелляция рассмотрена',
+      body: 'Мы рассмотрели вашу апелляцию и оставили решение в силе.',
+    },
+    moderation_appeal_reversed: {
+      title: 'Апелляция принята',
+      body: 'Мы рассмотрели вашу апелляцию и отменили решение.',
+    },
   },
 };
 
@@ -164,6 +209,26 @@ const es: NotificationBundle = {
     gift_received: {
       title: 'Regalo de {{senderName}}',
       body: '{{itemName}}: {{message}}',
+    },
+    moderation_report_actioned: {
+      title: 'Denuncia {{reference}} revisada',
+      body: 'Gracias. Revisamos tu denuncia y tomamos medidas según nuestras normas.',
+    },
+    moderation_report_dismissed: {
+      title: 'Denuncia {{reference}} revisada',
+      body: 'Revisamos tu denuncia y no encontramos ninguna infracción de nuestras normas.',
+    },
+    moderation_decision: {
+      title: 'Decisión de moderación sobre tu cuenta',
+      body: 'Un moderador restringió tu cuenta o contenido. Ábrelo para ver los motivos y cómo apelar.',
+    },
+    moderation_appeal_upheld: {
+      title: 'Apelación revisada',
+      body: 'Revisamos tu apelación y mantuvimos la decisión original.',
+    },
+    moderation_appeal_reversed: {
+      title: 'Apelación aceptada',
+      body: 'Revisamos tu apelación y revertimos la decisión.',
     },
   },
 };
@@ -210,6 +275,26 @@ const fr: NotificationBundle = {
       title: 'Cadeau de {{senderName}}',
       body: '{{itemName}}: {{message}}',
     },
+    moderation_report_actioned: {
+      title: 'Signalement {{reference}} examiné',
+      body: 'Merci. Nous avons examiné votre signalement et pris des mesures conformément à nos règles.',
+    },
+    moderation_report_dismissed: {
+      title: 'Signalement {{reference}} examiné',
+      body: "Nous avons examiné votre signalement et n'avons constaté aucune infraction à nos règles.",
+    },
+    moderation_decision: {
+      title: 'Décision de modération concernant votre compte',
+      body: 'Un modérateur a restreint votre compte ou votre contenu. Ouvrez pour lire les motifs et comment faire appel.',
+    },
+    moderation_appeal_upheld: {
+      title: 'Recours examiné',
+      body: 'Nous avons examiné votre recours et maintenu la décision initiale.',
+    },
+    moderation_appeal_reversed: {
+      title: 'Recours accepté',
+      body: 'Nous avons examiné votre recours et annulé la décision.',
+    },
   },
 };
 
@@ -254,6 +339,26 @@ const by: NotificationBundle = {
     gift_received: {
       title: 'Падарунак ад {{senderName}}',
       body: '{{itemName}}: {{message}}',
+    },
+    moderation_report_actioned: {
+      title: 'Скарга {{reference}} разгледжана',
+      body: 'Дзякуй. Мы разгледзелі вашу скаргу і прынялі меры паводле нашых правілаў.',
+    },
+    moderation_report_dismissed: {
+      title: 'Скарга {{reference}} разгледжана',
+      body: 'Мы разгледзелі вашу скаргу і не знайшлі парушэнняў правілаў.',
+    },
+    moderation_decision: {
+      title: 'Рашэнне мадэрацыі па вашым акаўнце',
+      body: 'Мадэратар абмежаваў ваш акаўнт або кантэнт. Адкрыйце, каб даведацца прычыны і як падаць апеляцыю.',
+    },
+    moderation_appeal_upheld: {
+      title: 'Апеляцыя разгледжана',
+      body: 'Мы разгледзелі вашу апеляцыю і пакінулі рашэнне ў сіле.',
+    },
+    moderation_appeal_reversed: {
+      title: 'Апеляцыя прынята',
+      body: 'Мы разгледзелі вашу апеляцыю і адмянілі рашэнне.',
     },
   },
 };

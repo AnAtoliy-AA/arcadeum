@@ -42,6 +42,17 @@ export const ECONOMY_KEYS_CONFIG = {
   arcadeum_discount_percent: { env: 'ARCADEUM_DISCOUNT_PERCENT', default: 0 },
   geo_block_enabled: { env: 'GEO_BLOCK_ENABLED', default: 0 },
   vpn_detection_enabled: { env: 'VPN_DETECTION_ENABLED', default: 0 },
+  // Compliance switches (owner decisions; see docs/legal/payments-compliance.md).
+  sanctions_block_enabled: { env: 'SANCTIONS_BLOCK_ENABLED', default: 1 },
+  geo_block_fail_closed: { env: 'GEO_BLOCK_FAIL_CLOSED', default: 0 },
+  gem_to_coin_conversion_enabled: {
+    env: 'GEM_TO_COIN_CONVERSION_ENABLED',
+    default: 1,
+  },
+  paid_tournament_entry_enabled: {
+    env: 'PAID_TOURNAMENT_ENTRY_ENABLED',
+    default: 1,
+  },
   signup_reward_coins: { env: 'SIGNUP_REWARD_COINS', default: 0 },
   signup_reward_gems: { env: 'SIGNUP_REWARD_GEMS', default: 0 },
   social_reward_gems: { env: 'SOCIAL_REWARD_GEMS', default: 1 },

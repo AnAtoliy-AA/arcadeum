@@ -26,6 +26,7 @@ jest.mock('../solana/lib/arc-health.service', () => ({
 jest.mock('../common/guards/geo-block.guard', () => ({
   GeoBlockService: class {},
   GeoBlockGuard: class {},
+  PaymentsGeoGuard: class {},
 }));
 jest.mock('../common/lib/geo-block-bootstrap', () => ({
   GeoBlockBootstrap: class {},

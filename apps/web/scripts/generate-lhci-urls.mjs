@@ -93,6 +93,7 @@ const NOINDEX_DIRS = new Set([
   'events',
   'tournaments',
   'battle-pass',
+  'moderation',
 ]);
 
 function shouldExclude(urlPath) {

@@ -7,6 +7,7 @@ import {
 } from '../auth/schemas/refresh-token.schema';
 import { EconomyModule } from '../economy/economy.module';
 import { MailerModule } from '../support/mailer.module';
+import { ReceiptsModule } from '../payments/receipts';
 import {
   AccountDeletionRequest,
   AccountDeletionRequestSchema,
@@ -42,6 +43,7 @@ import { RetentionCron } from './retention/retention.cron';
     ]),
     EconomyModule,
     MailerModule,
+    ReceiptsModule,
   ],
   controllers: [
     AccountDeletionController,

@@ -1,6 +1,7 @@
 export { AgePolicyModule } from './age-policy.module';
 export { AgePolicyService, AGE_BLOCK_REASON } from './age-policy.service';
 export { GuestAgeService, isGuestId } from './guest-age.service';
+export { ChatAgePolicyService } from './chat-age-policy.service';
 export {
   AgeCapabilityGuard,
   RequireAgeCapability,

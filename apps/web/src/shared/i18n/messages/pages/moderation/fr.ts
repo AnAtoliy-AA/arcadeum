@@ -1,4 +1,5 @@
 import type { moderationEn } from './en';
+import { adminModerationFr } from '../admin-moderation/fr';
 
 export const moderationFr: typeof moderationEn = {
   report: {
@@ -138,4 +139,5 @@ export const moderationFr: typeof moderationEn = {
     },
     resolutionNote: "Note de l'examinateur",
   },
+  admin: adminModerationFr,
 };

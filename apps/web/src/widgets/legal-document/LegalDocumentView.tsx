@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Container } from '@arcadeum/ui/components/Container/Container';
 import { GlassCard } from '@arcadeum/ui/components/GlassCard/GlassCard';
@@ -15,7 +16,18 @@ import type {
   LegalLinkTarget,
 } from '@/shared/legal/types';
 
+/** Extra section rendered by another component (e.g. owned by another team). */
+export type LegalDocumentSlot = {
+  /** Section id after which the slot is rendered. */
+  afterId: string;
+  /** Anchor id for the table of contents. */
+  id: string;
+  title: string;
+  node: ReactNode;
+};
+
 export type LegalDocumentViewProps = {
+  slots?: LegalDocumentSlot[];
   locale: Locale;
   doc: LegalDocContent;
   ui?: LegalDocsUiMessages;
@@ -96,7 +108,13 @@ export function LegalDocumentView({
   updated,
   version,
   testId,
+  slots = [],
 }: LegalDocumentViewProps) {
+  const slotsAfter = (id: string) => slots.filter((x) => x.afterId === id);
+  const tocItems = doc.sections.flatMap((s) => [
+    { id: s.id, title: s.title },
+    ...slotsAfter(s.id).map((x) => ({ id: x.id, title: x.title })),
+  ]);
   return (
     <Container size="lg">
       <article
@@ -141,7 +159,7 @@ export function LegalDocumentView({
                 {ui?.onThisPage ?? 'On this page'}
               </summary>
               <ol className="mt-3 flex list-none flex-col gap-1 p-0 text-sm">
-                {doc.sections.map((s) => (
+                {tocItems.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
@@ -157,30 +175,36 @@ export function LegalDocumentView({
 
           <div className="flex flex-col gap-6 lg:col-span-8 xl:col-span-9">
             {doc.sections.map((s) => (
-              <section
-                key={s.id}
-                id={s.id}
-                aria-labelledby={`${s.id}-title`}
-                className="scroll-mt-24 rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-5 sm:p-6"
-              >
-                <h2
-                  id={`${s.id}-title`}
-                  className="m-0 mb-4 text-xl font-bold tracking-tight"
+              <Fragment key={s.id}>
+                <section
+                  id={s.id}
+                  aria-labelledby={`${s.id}-title`}
+                  className="scroll-mt-24 rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-5 sm:p-6"
                 >
-                  {s.title}
-                </h2>
-                <div className="flex flex-col gap-3 text-[15px] text-[var(--textSecondary)]">
-                  {s.blocks.map((b, i) => (
-                    <Block
-                      key={i}
-                      block={b}
-                      locale={locale}
-                      ui={ui}
-                      values={values}
-                    />
-                  ))}
-                </div>
-              </section>
+                  <h2
+                    id={`${s.id}-title`}
+                    className="m-0 mb-4 text-xl font-bold tracking-tight"
+                  >
+                    {s.title}
+                  </h2>
+                  <div className="flex flex-col gap-3 text-[15px] text-[var(--textSecondary)]">
+                    {s.blocks.map((b, i) => (
+                      <Block
+                        key={i}
+                        block={b}
+                        locale={locale}
+                        ui={ui}
+                        values={values}
+                      />
+                    ))}
+                  </div>
+                </section>
+                {slotsAfter(s.id).map((x) => (
+                  <div key={x.id} id={x.id} className="scroll-mt-24">
+                    {x.node}
+                  </div>
+                ))}
+              </Fragment>
             ))}
           </div>
         </div>

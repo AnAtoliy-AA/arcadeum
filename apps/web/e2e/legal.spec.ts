@@ -117,3 +117,41 @@ test.describe('Refund, legal notice and accessibility pages', () => {
     await expect(page.getByTestId('refunds-page-wrapper')).toBeVisible();
   });
 });
+
+test.describe('Privacy Policy document', () => {
+  test('has the required sections, the cookie section and privacy choices', async ({
+    page,
+  }) => {
+    await navigateTo(page, '/privacy');
+    await expect(page.getByTestId('privacy-page-wrapper')).toBeVisible();
+    for (const id of [
+      'controller',
+      'purposes',
+      'recipients',
+      'transfers',
+      'retention',
+      'rights',
+      'cookies',
+      'children',
+      'california',
+      'privacy-choices',
+      'brazil',
+      'contact',
+    ]) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.getByTestId('privacy-cookie-policy-link')).toBeVisible();
+    await expect(page.locator('body')).not.toContainText('{{');
+  });
+
+  test('records a do-not-sell-or-share choice', async ({ page }) => {
+    await navigateTo(page, '/privacy');
+    const optOut = page.getByTestId('privacy-choices-optout');
+    await optOut.scrollIntoViewIfNeeded();
+    await optOut.click();
+    await expect(optOut).toHaveCount(0);
+    await expect(page.getByTestId('privacy-choices')).toContainText(
+      /opted out/i,
+    );
+  });
+});

@@ -14,81 +14,7 @@ export const es: LegalMessages = {
     notProvided: '[pendiente de indicar]',
   },
   privacy: {
-    title: 'Política de Privacidad',
-    lastUpdated: 'Última actualización: 16 de agosto de 2026',
     sections: {
-      introduction: {
-        title: '1. Introducción',
-        content:
-          '{{appName}} ("nosotros", "nos" o "nuestro") está comprometido a proteger su privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos su información cuando utiliza nuestro sitio web y aplicaciones móviles.',
-      },
-      dataCollection: {
-        title: '2. Información que Recopilamos',
-        intro: 'Podemos recopilar los siguientes tipos de información:',
-        items: {
-          account:
-            'Información de la Cuenta: Nombre, dirección de correo electrónico, nombre de usuario y foto de perfil al registrarse',
-          payment:
-            'Información de Pago: Detalles del método de pago procesados de forma segura por nuestros proveedores de pago',
-          usage:
-            'Datos de Uso: Historial de juegos, preferencias y patrones de interacción',
-          device:
-            'Información del Dispositivo: Tipo de dispositivo, sistema operativo e identificadores únicos',
-          communications:
-            'Comunicaciones: Mensajes enviados a través de nuestras funciones de chat en el juego',
-        },
-      },
-      dataUsage: {
-        title: '3. Cómo Usamos Su Información',
-        intro:
-          'Usamos la información recopilada para los siguientes propósitos:',
-        items: [
-          'Proporcionar, mantener y mejorar nuestros servicios de juegos',
-          'Procesar transacciones y enviar notificaciones relacionadas',
-          'Personalizar su experiencia de juego',
-          'Comunicarnos con usted sobre actualizaciones, promociones y soporte',
-          'Detectar y prevenir fraudes, abusos y problemas de seguridad',
-          'Cumplir con obligaciones legales',
-        ],
-      },
-      dataSharing: {
-        title: '4. Compartir y Divulgación de Datos',
-        intro:
-          'No vendemos su información personal. Podemos compartir sus datos con:',
-        items: {
-          serviceProviders:
-            'Proveedores de Servicios: Terceros que ayudan a operar nuestra plataforma (procesadores de pago, proveedores de alojamiento)',
-          legal:
-            'Requisitos Legales: Cuando lo exija la ley o para proteger nuestros derechos',
-          businessTransfers:
-            'Transferencias Comerciales: En conexión con una fusión, adquisición o venta de activos',
-        },
-      },
-      dataSecurity: {
-        title: '5. Seguridad de los Datos',
-        content:
-          'Implementamos medidas técnicas y organizativas apropiadas para proteger su información personal, incluyendo cifrado, servidores seguros y controles de acceso. Sin embargo, ningún método de transmisión por Internet es 100% seguro.',
-      },
-      dataRetention: {
-        title: '6. Retención de Datos',
-        content:
-          'Retenemos su información personal durante el tiempo necesario para proporcionar nuestros servicios y cumplir los propósitos descritos en esta política. Puede solicitar la eliminación de su cuenta y datos asociados en cualquier momento.',
-      },
-      userRights: {
-        title: '7. Sus Derechos',
-        intro: 'Tiene los siguientes derechos respecto a sus datos personales:',
-        items: {
-          access: 'Acceso: Solicitar una copia de sus datos personales',
-          correction: 'Corrección: Solicitar la corrección de datos inexactos',
-          deletion: 'Eliminación: Solicitar la eliminación de sus datos',
-          portability:
-            'Portability: Solicitar la transferencia de sus datos a otro servicio',
-          objection:
-            'Objeción: Oponerse a ciertas actividades de procesamiento',
-        },
-        contact:
-          'Para ejercer estos derechos, contáctenos a través de nuestra página de soporte.',
-      },
       cookies: {
         title: '8. Cookies y Rastreo',
         content:
@@ -96,27 +22,18 @@ export const es: LegalMessages = {
         policyLink: 'Leer la Política de cookies',
         settingsButton: 'Configuración de cookies',
       },
-      children: {
-        title: '9. Privacidad de los Niños',
-        content:
-          'Nuestros servicios están destinados a usuarios de 18 años o más. No recopilamos intencionalmente información personal de niños menores de 18 años. Si descubrimos que hemos recopilado dichos datos, los eliminaremos de inmediato.',
-      },
-      internationalTransfers: {
-        title: '10. Transferencias Internacionales de Datos',
-        content:
-          'Su información puede ser transferida y procesada en países fuera de su residencia. Nos aseguramos de que existan salvaguardas apropiadas para dichas transferencias.',
-      },
-      policyChanges: {
-        title: '11. Cambios a Esta Política',
-        content:
-          'Podemos actualizar esta Política de Privacidad de vez en cuando. Le notificaremos de cambios significativos publicando la nueva política en esta página y actualizando la fecha de "Última actualización".',
-      },
-      contact: {
-        title: '12. Contáctenos',
-        content:
-          'Si tiene preguntas o inquietudes sobre esta Política de Privacidad, contáctenos a través de nuestra página de soporte o envíenos un correo a {{email}}.',
-      },
     },
+  },
+  privacyChoices: {
+    title: 'Tus opciones de privacidad',
+    body: 'No vendemos tu información personal ni la compartimos para publicidad conductual entre contextos. Aun así, puedes registrar tu exclusión, que también cubre cualquier uso de marketing futuro.',
+    gpcOn:
+      'Tu navegador envía una señal Global Privacy Control. La tratamos como una exclusión.',
+    optedOut:
+      'Te has excluido de la venta y el intercambio de tu información personal.',
+    notOptedOut:
+      'No te has excluido. En cualquier caso, no se vende ni se comparte nada.',
+    button: 'No vender ni compartir mi información personal',
   },
   contact: {
     title: 'Contáctenos',
@@ -246,7 +163,7 @@ export const es: LegalMessages = {
         reportPlayer: {
           question: '¿Cómo reporto a otro jugador?',
           answer:
-            'Escribe a {{email}} con el nombre del jugador, qué pasó y cuándo. Las capturas de pantalla ayudan. También puedes bloquear a un jugador y gestionar los jugadores bloqueados en Ajustes.',
+            'Usa Denunciar en el menú del chat o de mensajes junto al nombre del jugador: elige un motivo, añade detalles si quieres y decide si también lo bloqueas. Una persona de nuestro equipo revisa cada denuncia. Puedes seguir tus denuncias y nuestras decisiones en Ajustes, en Denuncias y decisiones. También puedes escribir a {{email}}.',
         },
       },
     },

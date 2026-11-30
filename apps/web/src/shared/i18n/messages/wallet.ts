@@ -1,6 +1,7 @@
 import type { DeepPartial } from '../base-types';
 import * as tokenPage from './tokenPage';
 import * as arcCheckout from './arcCheckout';
+import * as checkoutConsent from './checkoutConsent';
 
 export interface WalletMessages {
   balance: {
@@ -21,6 +22,7 @@ export interface WalletMessages {
   };
   tokenPage: tokenPage.TokenPageMessages;
   arcCheckout: arcCheckout.ArcCheckoutMessages;
+  checkoutConsent: checkoutConsent.CheckoutConsentMessages;
   history: {
     filterAll: string;
     filterCoins: string;
@@ -81,6 +83,7 @@ export const en: WalletMessages = {
   },
   tokenPage: tokenPage.en,
   arcCheckout: arcCheckout.en,
+  checkoutConsent: checkoutConsent.en,
   history: {
     filterAll: 'All',
     filterCoins: 'Coins',
@@ -141,6 +144,7 @@ export const ru: DeepPartial<WalletMessages> = {
   },
   tokenPage: tokenPage.ru,
   arcCheckout: arcCheckout.ru,
+  checkoutConsent: checkoutConsent.ru,
   history: {
     filterAll: 'Все',
     filterCoins: 'Монеты',
@@ -201,6 +205,7 @@ export const es: DeepPartial<WalletMessages> = {
   },
   tokenPage: tokenPage.es,
   arcCheckout: arcCheckout.es,
+  checkoutConsent: checkoutConsent.es,
   history: {
     filterAll: 'Todos',
     filterCoins: 'Monedas',
@@ -262,6 +267,7 @@ export const fr: DeepPartial<WalletMessages> = {
   },
   tokenPage: tokenPage.fr,
   arcCheckout: arcCheckout.fr,
+  checkoutConsent: checkoutConsent.fr,
   history: {
     filterAll: 'Tout',
     filterCoins: 'Pièces',
@@ -322,6 +328,7 @@ export const by: DeepPartial<WalletMessages> = {
   },
   tokenPage: tokenPage.by,
   arcCheckout: arcCheckout.by,
+  checkoutConsent: checkoutConsent.by,
   history: {
     filterAll: 'Усе',
     filterCoins: 'Манеты',

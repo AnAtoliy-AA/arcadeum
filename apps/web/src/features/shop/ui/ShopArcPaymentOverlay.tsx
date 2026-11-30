@@ -5,6 +5,7 @@ import { BuyItemWithArc } from './BuyItemWithArc';
 
 interface ShopArcPaymentOverlayProps {
   itemId: string;
+  itemLabel: string;
   arcPrice: number;
   purchaseId: string;
   token?: string;
@@ -14,6 +15,7 @@ interface ShopArcPaymentOverlayProps {
 
 export function ShopArcPaymentOverlay({
   itemId,
+  itemLabel,
   arcPrice,
   purchaseId,
   token,
@@ -28,6 +30,7 @@ export function ShopArcPaymentOverlay({
       <div className="flex flex-col items-stretch bg-[rgba(20,20,30,0.98)] rounded-2xl border border-[rgba(124,58,237,0.3)] p-4 w-full max-w-[360px]">
         <BuyItemWithArc
           itemId={itemId}
+          itemLabel={itemLabel}
           priceAmount={arcPrice}
           purchaseId={purchaseId}
           token={token}

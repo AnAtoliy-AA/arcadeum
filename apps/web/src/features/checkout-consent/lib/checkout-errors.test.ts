@@ -25,6 +25,30 @@ describe('checkoutBlockKey', () => {
     );
   });
 
+  it('reads the filtered backend shape (extra fields under details)', () => {
+    expect(
+      checkoutBlockKey({
+        statusCode: 403,
+        message: 'Access blocked',
+        details: { code: 'GEO_SANCTIONED' },
+      }),
+    ).toBe('regionBlocked');
+    expect(
+      checkoutBlockKey({
+        statusCode: 403,
+        message: 'age_restricted',
+        details: { capability: 'crypto', band: 'undeclared' },
+      }),
+    ).toBe('ageUndeclared');
+    expect(
+      checkoutBlockKey({
+        statusCode: 403,
+        message: 'arc.riskAckRequired',
+        details: { code: 'ARC_RISK_ACK_REQUIRED' },
+      }),
+    ).toBe('riskAckRequired');
+  });
+
   it('reads the body of an ApiError', () => {
     const err = new ApiError('blocked', 403, { code: 'GEO_SANCTIONED' });
     expect(checkoutBlockKey(err)).toBe('regionBlocked');

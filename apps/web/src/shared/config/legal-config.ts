@@ -45,12 +45,24 @@ export type LegalConfig = {
   governingLaw?: string;
   /** Minimum age to create an account. */
   minAge: number;
+  /**
+   * Days after purchase during which unused virtual currency is refunded on
+   * request (voluntary promise on top of the law). 0 hides the promise.
+   */
+  refundUnusedDays: number;
   workingHours: string;
 };
 
 const trim = (value: string | undefined): string | undefined => {
   const v = value?.trim();
   return v ? v : undefined;
+};
+
+const parseRefundDays = (value: string | undefined): number => {
+  const n = Number.parseInt(value ?? '', 10);
+  // Default keeps the 14-day promise published before this rewrite
+  // (owner decision D10).
+  return Number.isFinite(n) && n >= 0 && n <= 365 ? n : 14;
 };
 
 const parseAge = (value: string | undefined): number => {
@@ -84,6 +96,7 @@ export function readLegalConfig(
     // Owner decision D11 in docs/legal/REVIEW_NOTES.md.
     governingLaw: trim(env.NEXT_PUBLIC_GOVERNING_LAW) ?? 'Georgia',
     minAge: parseAge(env.NEXT_PUBLIC_MIN_AGE),
+    refundUnusedDays: parseRefundDays(env.NEXT_PUBLIC_REFUND_UNUSED_DAYS),
     workingHours: appConfig.workingHours,
   };
 }
@@ -106,4 +119,5 @@ export const legalConfig = readLegalConfig({
     process.env.NEXT_PUBLIC_SUPERVISORY_AUTHORITY,
   NEXT_PUBLIC_GOVERNING_LAW: process.env.NEXT_PUBLIC_GOVERNING_LAW,
   NEXT_PUBLIC_MIN_AGE: process.env.NEXT_PUBLIC_MIN_AGE,
+  NEXT_PUBLIC_REFUND_UNUSED_DAYS: process.env.NEXT_PUBLIC_REFUND_UNUSED_DAYS,
 });

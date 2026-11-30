@@ -62,6 +62,8 @@ export type PrivacyMessages = {
     cookies?: {
       title?: string;
       content?: string;
+      policyLink?: string;
+      settingsButton?: string;
     };
     children?: {
       title?: string;

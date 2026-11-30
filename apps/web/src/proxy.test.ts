@@ -13,9 +13,9 @@ vi.mock('@/shared/lib/proxy-session', async (importOriginal) => {
 
 import { ADMIN_NOT_FOUND_SEGMENT, proxy } from './proxy';
 
-function req(path: string, cookie = '') {
+function req(path: string, cookie = '', extra: Record<string, string> = {}) {
   return new NextRequest(`http://localhost${path}`, {
-    headers: cookie ? { cookie } : {},
+    headers: { ...(cookie ? { cookie } : {}), ...extra },
   });
 }
 
@@ -66,5 +66,56 @@ describe('proxy admin gate', () => {
   it('does not gate non-admin pages', async () => {
     const res = await proxy(req('/en/games'));
     expect(rewriteTarget(res)).toBeNull();
+  });
+});
+
+describe('proxy privacy signals', () => {
+  const signalsCookie = (res: Response) =>
+    res.headers
+      .getSetCookie()
+      .find((c) => c.startsWith('arcadeum_privacy_signals='));
+
+  it('records geo country, region and Sec-GPC for pages', async () => {
+    const res = await proxy(
+      req('/en/games', '', {
+        'x-vercel-ip-country': 'us',
+        'x-vercel-ip-country-region': 'CA',
+        'sec-gpc': '1',
+      }),
+    );
+    const cookie = signalsCookie(res);
+    expect(cookie).toBeDefined();
+    expect(decodeURIComponent(cookie ?? '')).toContain('c=US&r=CA&gpc=1');
+    expect(cookie).not.toMatch(/max-age/i);
+  });
+
+  it('also covers the default-locale root rewrite', async () => {
+    const res = await proxy(req('/', '', { 'x-vercel-ip-country': 'DE' }));
+    expect(decodeURIComponent(signalsCookie(res) ?? '')).toContain('c=DE');
+  });
+
+  it('skips the write when the stored value is unchanged', async () => {
+    const res = await proxy(
+      req('/en/games', 'arcadeum_privacy_signals=c%3DDE', {
+        'x-vercel-ip-country': 'DE',
+      }),
+    );
+    expect(signalsCookie(res)).toBeUndefined();
+  });
+
+  it('keeps the stored country when the geo header is missing', async () => {
+    const res = await proxy(
+      req('/en/games', 'arcadeum_privacy_signals=c%3DUS', { 'sec-gpc': '1' }),
+    );
+    expect(decodeURIComponent(signalsCookie(res) ?? '')).toContain(
+      'c=US&gpc=1',
+    );
+  });
+
+  it('does not touch broadcast (stream) routes', async () => {
+    const res = await proxy(
+      req('/en/stream/abc', '', { 'x-vercel-ip-country': 'DE' }),
+    );
+    expect(signalsCookie(res)).toBeUndefined();
   });
 });

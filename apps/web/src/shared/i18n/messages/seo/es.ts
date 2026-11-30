@@ -219,6 +219,18 @@ export const es: DeepPartial<SeoMessages> = {
     title: `Política de cookies · ${APP}`,
     description: `Cómo usa ${APP} las cookies y tecnologías similares, y cómo puedes controlarlas.`,
   },
+  refunds: {
+    title: `Política de Reembolsos · ${APP}`,
+    description: `Cómo funcionan los reembolsos y el derecho de desistimiento de 14 días para compras en ${APP}.`,
+  },
+  legalNotice: {
+    title: `Aviso Legal · ${APP}`,
+    description: `Quién opera ${APP}: datos de la empresa, contacto e información legal.`,
+  },
+  accessibility: {
+    title: `Declaración de Accesibilidad · ${APP}`,
+    description: `Lo accesible que es ${APP}, sus limitaciones conocidas y cómo informar de problemas de accesibilidad.`,
+  },
   blog: {
     title: `Blog · ${APP}`,
     description: `Novedades, notas internas y análisis de funciones del equipo de ${APP}.`,

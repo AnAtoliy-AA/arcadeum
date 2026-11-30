@@ -28,14 +28,27 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'ckout');
-    // Unrelated prompts (e.g. the level-up rewards modal) can open
-    // asynchronously over any page. The checkout panel is inline, not a
-    // modal, so close any modal dialog that appears before acting.
+    // The level-up rewards prompt opens asynchronously after
+    // GET /xp/level-rewards and could cover the inline checkout. Report
+    // nothing pending so it never opens for this buyer.
+    await page.route('**/xp/level-rewards', async (route) => {
+      if (route.request().method() !== 'GET') return route.continue();
+      await route.fulfill({
+        json: {
+          currentLevel: 1,
+          claimedLevel: 1,
+          unclaimedLevels: [],
+          pendingCoins: 0,
+          pendingBadges: [],
+        },
+      });
+    });
+    // Narrow fallback for that one prompt only: any OTHER dialog covering
+    // the checkout must still fail this test.
     await page.addLocatorHandler(
-      page.locator('[role="dialog"][aria-modal="true"]'),
-      async (dialog) => {
-        await page.keyboard.press('Escape');
-        await dialog.waitFor({ state: 'hidden' });
+      page.getByTestId('level-up-modal'),
+      async () => {
+        await page.getByTestId('level-up-close-btn').click();
       },
     );
     await useRealSession(page, user);

@@ -27,6 +27,7 @@ import {
   type ShopCategory,
   type ShopRarity,
 } from './lib/shop-types';
+import { RequireAgeCapability } from '../age-policy';
 
 interface ListCatalogQuery {
   category?: string;
@@ -71,6 +72,8 @@ export class ShopController {
   }
 
   @Post('purchase-with-wallet')
+  // Above UseGuards: decorators apply bottom-up, so JWT runs first.
+  @RequireAgeCapability('crypto')
   @UseGuards(JwtAuthGuard, GeoBlockGuard)
   async purchaseWithWallet(
     @Req() req: { user: AuthenticatedUser },

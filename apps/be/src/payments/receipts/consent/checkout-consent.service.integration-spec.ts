@@ -18,6 +18,7 @@ import {
   closeTestDatabase,
   getSharedMongoUri,
 } from '../../../../test/integration-helpers';
+import { AgeCapabilityGuard } from '../../../age-policy';
 
 describe('CheckoutConsentService (integration)', () => {
   let moduleRef: TestingModule;
@@ -36,6 +37,9 @@ describe('CheckoutConsentService (integration)', () => {
         ReceiptsModule,
       ],
     })
+      // AgePolicyModule is global in the app; this module-level test stubs it.
+      .overrideGuard(AgeCapabilityGuard)
+      .useValue({ canActivate: () => true })
       .overrideProvider(MailerService)
       .useValue({ sendTo: jest.fn() })
       .compile();

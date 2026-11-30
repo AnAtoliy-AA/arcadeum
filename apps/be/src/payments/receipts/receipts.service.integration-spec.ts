@@ -16,6 +16,7 @@ import {
   getSharedMongoUri,
   resetTestUsers,
 } from '../../../test/integration-helpers';
+import { AgeCapabilityGuard } from '../../age-policy';
 
 describe('ReceiptsService (integration)', () => {
   let moduleRef: TestingModule;
@@ -46,6 +47,9 @@ describe('ReceiptsService (integration)', () => {
         ReceiptsModule,
       ],
     })
+      // AgePolicyModule is global in the app; this module-level test stubs it.
+      .overrideGuard(AgeCapabilityGuard)
+      .useValue({ canActivate: () => true })
       .overrideProvider(MailerService)
       .useValue({ sendTo })
       .compile();

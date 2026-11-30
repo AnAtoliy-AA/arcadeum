@@ -31,6 +31,8 @@ One JSON document (`format: arcadeum-personal-data-export`, `version: 1`):
   export and erasure cannot drift apart. For shared records (game replays,
   rooms, chats, leagues, events, tournaments) only the user's own entries are
   included, never other players' data.
+- Purchase receipts (`ReceiptsService.listForUser`) and the age
+  declaration (`AgePolicyService.exportForUser`).
 - Retained records: wallet transactions, gem purchases, payment notes,
   redeemed on-chain signatures, deletion requests.
 

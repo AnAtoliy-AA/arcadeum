@@ -23,6 +23,8 @@ import {
 } from './schemas/account-deletion-request.schema';
 import { AccountErasureService } from './erasure/account-erasure.service';
 import { AccountDeletionService } from './account-deletion.service';
+import { ReceiptsService } from '../payments/receipts';
+import { AgePolicyService } from '../age-policy';
 import {
   Friendship,
   FriendshipSchema,
@@ -63,6 +65,10 @@ describe('AccountDeletionService (integration)', () => {
   let requestModel: Model<AccountDeletionRequest>;
   let refreshModel: Model<RefreshToken>;
   const mailer = { sendTo: jest.fn().mockResolvedValue({ status: 'sent' }) };
+  const receipts = {
+    pseudonymiseUser: jest.fn().mockResolvedValue({ pseudonymised: 2 }),
+  };
+  const agePolicy = { deleteForUser: jest.fn().mockResolvedValue(undefined) };
 
   const model = <T>(name: string, schema: never): Model<T> =>
     (connection.models[name] as Model<T> | undefined) ??
@@ -105,6 +111,8 @@ describe('AccountDeletionService (integration)', () => {
           },
         },
         { provide: MailerService, useValue: mailer },
+        { provide: ReceiptsService, useValue: receipts },
+        { provide: AgePolicyService, useValue: agePolicy },
       ],
     }).compile();
 
@@ -302,6 +310,10 @@ describe('AccountDeletionService (integration)', () => {
     const req = await requestModel.findOne({ userId: oid }).lean();
     expect(req?.status).toBe('completed');
     expect(req?.summary?.['Friendship:delete']).toBe(1);
+    // Other lanes: receipts pseudonymised (kept), age data deleted.
+    expect(receipts.pseudonymiseUser).toHaveBeenCalledWith(id);
+    expect(agePolicy.deleteForUser).toHaveBeenCalledWith(id);
+    expect(req?.summary?.['PurchaseReceipt:pseudonymise']).toBe(2);
 
     // Friend is untouched.
     const erin = await userModel.findById(friend._id).lean();

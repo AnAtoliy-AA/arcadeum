@@ -44,6 +44,13 @@ The declarative plan lives in `apps/be/src/privacy/erasure/erasure-plan.ts`.
   unusable password, `deletedAt` set) so that retained records never resolve to
   a real identity.
 
+## Other lanes
+
+Erasure also calls `AgePolicyService.deleteForUser` (age declarations are
+deleted) and `ReceiptsService.pseudonymiseUser` (purchase receipts keep
+amounts, dates and references for `RECEIPT_RETENTION_YEARS`, without the
+user id or email).
+
 ## What is kept
 
 Wallet transactions, gem purchases, payment notes and redeemed on-chain

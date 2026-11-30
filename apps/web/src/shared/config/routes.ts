@@ -100,6 +100,10 @@ export const buildRoutes = (locale: Locale) => {
     privacy: `/${locale}/${s('privacy')}`,
     contact: `/${locale}/${s('contact')}`,
     cookies: `/${locale}/${s('cookies')}`,
+    // Literal segments (no localized slug): moderation and DSA pages.
+    moderationCenter: `/${locale}/moderation`,
+    dsaContact: `/${locale}/dsa`,
+    reportContent: `/${locale}/report-content`,
     help: `/${locale}/${s('help')}`,
     features: `/${locale}/${s('features')}`,
     roadmap: `/${locale}/${s('roadmap')}`,

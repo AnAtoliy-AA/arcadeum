@@ -8,6 +8,7 @@ import { gemsBy } from './gems/by';
 import { adminGemPackagesBy } from './admin-gem-packages/by';
 import { adminEconomyBy } from './admin-economy/by';
 import { adminStreamBy } from './admin-stream/by';
+import { moderationBy } from './moderation/by';
 import { adminStatisticsBy } from './admin-statistics/by';
 import { dailyRewardsBy } from './daily-rewards/by';
 import { dailyChallengesBy } from './daily-challenges/by';
@@ -471,6 +472,7 @@ export const by = {
   adminGemPackages: adminGemPackagesBy,
   adminEconomy: adminEconomyBy,
   adminStream: adminStreamBy,
+  moderation: moderationBy,
   dailyRewards: dailyRewardsBy,
   dailyChallenges: dailyChallengesBy,
   achievements: achievementsBy,

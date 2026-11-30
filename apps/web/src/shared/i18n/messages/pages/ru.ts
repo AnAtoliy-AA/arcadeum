@@ -8,6 +8,7 @@ import { gemsRu } from './gems/ru';
 import { adminGemPackagesRu } from './admin-gem-packages/ru';
 import { adminEconomyRu } from './admin-economy/ru';
 import { adminStreamRu } from './admin-stream/ru';
+import { moderationRu } from './moderation/ru';
 import { adminStatisticsRu } from './admin-statistics/ru';
 import { dailyRewardsRu } from './daily-rewards/ru';
 import { dailyChallengesRu } from './daily-challenges/ru';
@@ -480,6 +481,7 @@ export const ru = {
   adminGemPackages: adminGemPackagesRu,
   adminEconomy: adminEconomyRu,
   adminStream: adminStreamRu,
+  moderation: moderationRu,
   dailyRewards: dailyRewardsRu,
   dailyChallenges: dailyChallengesRu,
   achievements: achievementsRu,

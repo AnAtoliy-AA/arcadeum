@@ -20,6 +20,8 @@ import { useChatCollapsed } from '../hooks/useChatCollapsed';
 import type { EquippedResolver } from './types';
 import type { EmoteId } from './EmotePicker';
 import { ChatQuickBar } from './ChatQuickBar';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
+import { ChatRestrictionNotice } from '@/features/moderation/ui/ChatRestrictionNotice';
 import { ChatLogItem } from './ChatLogItem';
 import { logBelongsToScope, lastMessagePreview } from './chatHelpers';
 import {
@@ -124,6 +126,7 @@ export function GameChat({
   const tc = (k: string, o?: Record<string, string | number>) =>
     t(`games.chatPanel.${k}` as TranslationKey, o);
   const logs = useGameChatStore((s) => s.logs);
+  const chatRestriction = useModerationStore((s) => s.chatRestriction);
   const sendMessage = useGameChatStore((s) => s.sendMessage);
   const resolveActorColor = useGameChatStore((s) => s.resolveActorColor);
   const inputColor = 'var(--color)';
@@ -195,6 +198,7 @@ export function GameChat({
   const send = () => {
     const trimmed = draft.trim();
     if (!trimmed || !sendMessage || !canSend) return;
+    useModerationStore.getState().setChatRestriction(null);
     sendMessage(trimmed, scope);
     setDraft('');
   };
@@ -368,6 +372,12 @@ export function GameChat({
       </Body>
 
       <Foot>
+        <ChatRestrictionNotice
+          restriction={chatRestriction}
+          onDismiss={() =>
+            useModerationStore.getState().setChatRestriction(null)
+          }
+        />
         <ChatQuickBar
           onEmote={onEmote}
           onQuickPhrase={(p) => setDraft((d) => (d ? `${d} ${p}` : p))}

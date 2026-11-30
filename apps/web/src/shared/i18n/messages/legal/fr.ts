@@ -33,6 +33,20 @@ export const fr: LegalMessages = {
     accessibility: 'Déclaration d’accessibilité',
     licenses: 'Licences open source',
   },
+  termsPrompt: {
+    firstTitle: 'Veuillez lire nos Conditions',
+    updatedTitle: 'Nous avons mis à jour nos Conditions',
+    body: 'Pour continuer à utiliser votre compte, lisez et acceptez les Conditions d’utilisation (mises à jour le {{date}}).',
+    termsLink: 'Conditions d’utilisation',
+    privacyLink: 'Politique de confidentialité',
+    checkbox: 'J’ai lu et j’accepte les Conditions d’utilisation.',
+    error: 'Impossible d’enregistrer votre choix. Veuillez réessayer.',
+    declineHint:
+      'Si vous ne les acceptez pas, vous pouvez vous déconnecter et nous demander de supprimer votre compte.',
+    signOut: 'Se déconnecter',
+    saving: 'Enregistrement...',
+    accept: 'Accepter et continuer',
+  },
   docsUi: {
     badge: 'Mentions juridiques',
     lastUpdated: 'Dernière mise à jour : {{date}}',
@@ -121,7 +135,9 @@ export const fr: LegalMessages = {
       cookies: {
         title: '8. Cookies et Suivi',
         content:
-          "Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience, analyser les modèles d'utilisation et mémoriser vos préférences. Vous pouvez contrôler les paramètres des cookies via votre navigateur.",
+          'Nous utilisons des cookies strictement nécessaires et un stockage similaire pour faire fonctionner le service : connexion, sécurité, jeu en invité, parties sauvegardées, langue et thème. Le stockage optionnel de préférences et de mesure d’audience, ainsi que notre fournisseur de mesure d’audience (PostHog, Plausible ou Vercel Web Analytics), ne sont utilisés qu’avec votre consentement lorsque la loi l’exige, et jamais à des fins publicitaires. Nous respectons les signaux Global Privacy Control comme un refus de la mesure d’audience et de toute vente ou partage de données personnelles. La Politique de cookies liste chaque cookie et élément de stockage avec sa finalité, sa catégorie, sa durée et son fournisseur, et vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.',
+        policyLink: 'Lire la Politique de cookies',
+        settingsButton: 'Paramètres des cookies',
       },
       children: {
         title: '9. Confidentialité des Enfants',

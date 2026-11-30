@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection, Types, mongo } from 'mongoose';
 import * as bcrypt from 'bcrypt';
@@ -19,6 +19,8 @@ import {
   SupportContactSchema,
 } from '../../support/schemas/support-contact.schema';
 import { BCRYPT_SALT_ROUNDS } from '../../common/constants/bcrypt';
+import { ReceiptsService } from '../../payments/receipts';
+import { AgePolicyService } from '../../age-policy';
 import {
   DELETED_USER_LABEL,
   ERASURE_PLAN,
@@ -51,7 +53,13 @@ function pull(
 export class AccountErasureService {
   private readonly logger = new Logger(AccountErasureService.name);
 
-  constructor(@InjectConnection() private readonly connection: Connection) {}
+  constructor(
+    @InjectConnection() private readonly connection: Connection,
+    // Optional so the erasure core stays testable in isolation; in the app
+    // both are always provided (ReceiptsModule import, global AgePolicyModule).
+    @Optional() private readonly receipts?: ReceiptsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
+  ) {}
 
   async eraseUser(userId: string): Promise<ErasureSummary> {
     const oid = new Types.ObjectId(userId);
@@ -69,6 +77,19 @@ export class AccountErasureService {
 
     // Clans first: leadership has to move before the member rows vanish.
     summary['Clan:leave'] = await this.leaveClans(oid);
+
+    // Purchase receipts are kept for the legal retention period but lose
+    // every identifying field (PAYMENTS-CRYPTO lane).
+    if (this.receipts) {
+      summary['PurchaseReceipt:pseudonymise'] = (
+        await this.receipts.pseudonymiseUser(userId)
+      ).pseudonymised;
+    }
+    // Age declarations (MINORS lane).
+    if (this.agePolicy) {
+      await this.agePolicy.deleteForUser(userId);
+      summary['UserAgeDeclaration:delete'] = 1;
+    }
 
     for (const step of ERASURE_PLAN) {
       summary[stepKey(step)] = await this.runStep(step, ids);

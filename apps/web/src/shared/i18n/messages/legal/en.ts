@@ -33,6 +33,20 @@ export const en: LegalMessages = {
     accessibility: 'Accessibility Statement',
     licenses: 'Open-source Licences',
   },
+  termsPrompt: {
+    firstTitle: 'Please review our Terms',
+    updatedTitle: 'We updated our Terms',
+    body: 'To keep using your account, please read and accept the Terms of Service (updated {{date}}).',
+    termsLink: 'Terms of Service',
+    privacyLink: 'Privacy Policy',
+    checkbox: 'I have read and accept the Terms of Service.',
+    error: 'Could not save your choice. Please try again.',
+    declineHint:
+      'If you do not accept, you can sign out and ask us to delete your account.',
+    signOut: 'Sign out',
+    saving: 'Saving...',
+    accept: 'Accept and continue',
+  },
   docsUi: {
     badge: 'Legal',
     lastUpdated: 'Last updated: {{date}}',
@@ -117,7 +131,9 @@ export const en: LegalMessages = {
       cookies: {
         title: '8. Cookies and Tracking',
         content:
-          'We use cookies and similar technologies to enhance your experience, analyze usage patterns, and remember your preferences. You can control cookie settings through your browser.',
+          'We use strictly necessary cookies and similar storage to run the service: sign-in, security, guest play, saved games, language and theme. Optional preference and analytics storage, and our analytics provider (PostHog, Plausible or Vercel Web Analytics), are used only with your consent where the law requires it, and never for advertising. We honor Global Privacy Control signals as an opt-out of analytics and of any sale or sharing of personal data. The Cookie Policy lists every cookie and storage item with its purpose, category, duration and provider, and you can change your choice at any time from "Cookie settings" in the footer.',
+        policyLink: 'Read the Cookie Policy',
+        settingsButton: 'Cookie settings',
       },
       children: {
         title: "9. Children's Privacy",

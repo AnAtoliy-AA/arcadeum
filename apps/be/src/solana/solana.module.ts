@@ -15,6 +15,7 @@ import {
 import { WalletModule } from '../wallet/wallet.module';
 import { EconomyModule } from '../economy/economy.module';
 import { GeoBlockModule } from '../common/geo/geo-block.module';
+import { ReceiptsModule } from '../payments/receipts';
 import { AdminGeoBlockController } from '../common/admin-geo-block.controller';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { User, UserSchema } from '../auth/schemas/user.schema';
@@ -25,6 +26,7 @@ import { User, UserSchema } from '../auth/schemas/user.schema';
     WalletModule,
     EconomyModule,
     GeoBlockModule,
+    ReceiptsModule,
     MongooseModule.forFeature([
       { name: User.name, schema: UserSchema },
       {

@@ -25,6 +25,20 @@ export type LegalHubMessages = {
   licenses?: string;
 };
 
+export type TermsPromptMessages = {
+  firstTitle?: string;
+  updatedTitle?: string;
+  body?: string;
+  termsLink?: string;
+  privacyLink?: string;
+  checkbox?: string;
+  error?: string;
+  declineHint?: string;
+  signOut?: string;
+  saving?: string;
+  accept?: string;
+};
+
 export type LegalDocsUiMessages = {
   badge?: string;
   lastUpdated?: string;
@@ -89,6 +103,8 @@ export type PrivacyMessages = {
     cookies?: {
       title?: string;
       content?: string;
+      policyLink?: string;
+      settingsButton?: string;
     };
     children?: {
       title?: string;
@@ -215,6 +231,7 @@ export type LegalMessages = {
   docsUi?: LegalDocsUiMessages;
   licensesPage?: LicensesPageMessages;
   hub?: LegalHubMessages;
+  termsPrompt?: TermsPromptMessages;
   privacy?: PrivacyMessages;
   contact?: ContactMessages;
 };

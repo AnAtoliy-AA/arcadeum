@@ -4,6 +4,7 @@ import { chatSocket, getChatsSocket } from '@/shared/lib/socket';
 import { maybeEncrypt, maybeDecrypt } from '@/shared/lib/socket-encryption';
 import { useChatStore } from '../store/chatStore';
 import { ChatMessage } from '../api';
+import { parseChatRestriction } from '@/features/moderation/lib/reportErrors';
 
 interface UseChatSocketProps {
   chatId: string | null;
@@ -14,6 +15,8 @@ export const useChatSocket = ({ chatId, receiverIds }: UseChatSocketProps) => {
   const { snapshot } = useSessionTokens();
   const addMessage = useChatStore((s) => s.addMessage);
   const setMessages = useChatStore((s) => s.setMessages);
+  const rejectPending = useChatStore((s) => s.rejectPending);
+  const clearRestriction = useChatStore((s) => s.clearRestriction);
   const [isConnected, setIsConnected] = useState(chatSocket.connected);
 
   useEffect(() => {
@@ -62,14 +65,22 @@ export const useChatSocket = ({ chatId, receiverIds }: UseChatSocketProps) => {
       }
     };
 
+    // Moderation refusals (mute, block, word filter) arrive as WsException.
+    const onException = (payload: unknown) => {
+      const restriction = parseChatRestriction(payload);
+      if (restriction) rejectPending(restriction);
+    };
+
     chatSocket.on('message', onMessage);
     chatSocket.on('chatMessages', onChatMessages);
+    chatSocket.on('exception', onException);
 
     return () => {
       chatSocket.off('message', onMessage);
       chatSocket.off('chatMessages', onChatMessages);
+      chatSocket.off('exception', onException);
     };
-  }, [chatId, addMessage, setMessages]);
+  }, [chatId, addMessage, setMessages, rejectPending]);
 
   const sendMessage = useCallback(
     async (content: string) => {
@@ -93,12 +104,13 @@ export const useChatSocket = ({ chatId, receiverIds }: UseChatSocketProps) => {
         ...messagePayload,
       };
 
+      clearRestriction();
       addMessage(optimisticMessage);
 
       const encryptedPayload = await maybeEncrypt(messagePayload);
       chatSocket.emit('sendMessage', encryptedPayload);
     },
-    [chatId, snapshot, receiverIds, addMessage],
+    [chatId, snapshot, receiverIds, addMessage, clearRestriction],
   );
 
   return {

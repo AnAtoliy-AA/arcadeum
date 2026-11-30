@@ -13,24 +13,39 @@ import { GeoBlockGuard } from '../common/guards/geo-block.guard';
 import { SolanaPayService } from './lib/solana-pay.service';
 import { CreateSolanaPayDto } from './dto/create-solana-pay.dto';
 import type { PaymentRequest, PaymentStatus } from './lib/solana-pay.service';
+import { CheckoutConsentService } from '../payments/receipts/consent/checkout-consent.service';
 
 type AuthedReq = { user: AuthenticatedUser };
 
 @Controller('solana/pay')
 @UseGuards(JwtAuthGuard, GeoBlockGuard)
 export class SolanaPayController {
-  constructor(private readonly solanaPay: SolanaPayService) {}
+  constructor(
+    private readonly solanaPay: SolanaPayService,
+    private readonly consent: CheckoutConsentService,
+  ) {}
 
   @Post('create')
-  create(
+  async create(
     @Req() req: AuthedReq,
     @Body() dto: CreateSolanaPayDto,
-  ): PaymentRequest {
-    return this.solanaPay.createPaymentRequest(
+  ): Promise<PaymentRequest> {
+    // ARC payments are irreversible: every gate runs before a payment
+    // request (and its QR code) exists.
+    await this.consent.assertArcRiskAcknowledged(req.user.userId);
+    const request = this.solanaPay.createPaymentRequest(
       req.user.userId,
       dto.amount,
       dto.tokenAddress,
     );
+    await this.consent.record({
+      userId: req.user.userId,
+      channel: 'arc',
+      reference: request.sessionId,
+      subjectKind: dto.purpose,
+      subjectId: dto.subjectId,
+    });
+    return request;
   }
 
   @Get('status/:sessionId')

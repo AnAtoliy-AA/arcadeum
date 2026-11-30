@@ -16,6 +16,7 @@ import { Footer, type SocialLink } from '@arcadeum/ui/components/Footer/Footer';
 import { appConfig } from '@/shared/config/app-config';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes } from '@/shared/config/useRoutes';
+import { useConsentStore } from '@/features/consent/model/consentStore';
 
 const SOCIAL_MAPPING = [
   { id: 'instagram', label: 'Instagram', Icon: InstagramIcon },
@@ -34,6 +35,7 @@ export default function AppFooter() {
   const { social, appName, appVersion } = appConfig;
   const { t } = useTranslation();
   const routes = useRoutes();
+  const openCookieSettings = useConsentStore((s) => s.openSettings);
 
   const sections = [
     {
@@ -65,6 +67,11 @@ export default function AppFooter() {
         { href: routes.privacy, label: t('home.footerPrivacyPolicy') },
         { href: routes.terms, label: t('home.footerTermsOfService') },
         { href: routes.cookies, label: t('home.footerCookiePolicy') },
+        {
+          label: t('pages.cookieConsent.footerLink'),
+          onClick: openCookieSettings,
+          testId: 'footer-cookie-settings',
+        },
         { href: routes.refunds, label: t('home.footerRefundPolicy') },
         { href: routes.legalNotice, label: t('home.footerLegalNotice') },
         { href: routes.accessibility, label: t('home.footerAccessibility') },

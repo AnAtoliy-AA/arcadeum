@@ -1,3 +1,4 @@
+import { cookieConsentEs, cookiePolicyEs } from './cookie-consent/es';
 import { tournamentsEs } from './tournaments/es';
 import { helpEs } from './help/es';
 import { adminAnnouncementsEs } from './admin-announcements/es';
@@ -8,6 +9,7 @@ import { gemsEs } from './gems/es';
 import { adminGemPackagesEs } from './admin-gem-packages/es';
 import { adminEconomyEs } from './admin-economy/es';
 import { adminStreamEs } from './admin-stream/es';
+import { moderationEs } from './moderation/es';
 import { adminStatisticsEs } from './admin-statistics/es';
 import { dailyRewardsEs } from './daily-rewards/es';
 import { dailyChallengesEs } from './daily-challenges/es';
@@ -232,41 +234,8 @@ export const es = {
   tournaments: tournamentsEs,
   blog: blogEs,
   community: communityEs,
-  cookies: {
-    title: 'Política de Cookies',
-    lastUpdated: 'Última actualización: 16 de agosto de 2026',
-    sections: {
-      whatAreCookies: {
-        title: '¿Qué Son las Cookies?',
-        content:
-          'Las cookies son pequeños archivos de texto almacenados en tu dispositivo cuando visitas nuestra plataforma. Nos ayudan a recordar tus preferencias y mantenerte conectado.',
-      },
-      howWeUse: {
-        title: 'Cómo Usamos las Cookies',
-        intro: 'Utilizamos cookies para los siguientes fines:',
-        items: [
-          'Cookies esenciales - necesarias para el correcto funcionamiento de la plataforma.',
-          'Cookies de preferencias - recuerdan tu idioma, tema y configuración.',
-          'Cookies analíticas - nos ayudan a mejorar la plataforma.',
-        ],
-      },
-      thirdParty: {
-        title: 'Cookies de Terceros',
-        content:
-          'No utilizamos cookies para rastrear actividad en sitios de terceros.',
-      },
-      managing: {
-        title: 'Gestión de Cookies',
-        content:
-          'Puedes deshabilitar o eliminar las cookies desde la configuración de tu navegador en cualquier momento.',
-      },
-      contact: {
-        title: '¿Preguntas?',
-        content:
-          'Si tienes preguntas sobre el uso de cookies, contáctanos a través de nuestra página de soporte.',
-      },
-    },
-  },
+  cookies: cookiePolicyEs,
+  cookieConsent: cookieConsentEs,
   developers: developersEs,
   help: helpEs,
   leaderboards: {
@@ -477,6 +446,7 @@ export const es = {
   adminGemPackages: adminGemPackagesEs,
   adminEconomy: adminEconomyEs,
   adminStream: adminStreamEs,
+  moderation: moderationEs,
   dailyRewards: dailyRewardsEs,
   dailyChallenges: dailyChallengesEs,
   achievements: achievementsEs,

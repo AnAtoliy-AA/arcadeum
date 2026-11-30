@@ -61,6 +61,50 @@ virtual currency with no cash-out, but coins can be obtained by converting
 purchased gems, so paid entry is indirectly purchasable. No ARC or other
 real-money prize payout code exists in the backend.
 
+## Checkout consent, receipts and retention
+
+**Before any real-money purchase of digital content** the buyer sees a review
+step (`CheckoutConsentPanel`). It shows:
+
+- the item and the final total with its currency
+- a tax statement: "All applicable taxes are included" unless
+  `NEXT_PUBLIC_PRICES_INCLUDE_TAX=false`
+- the virtual-currency notice: no real-world value, no cash-out
+- an **unticked, required** checkbox with the exact text agreed with the
+  Refund and Withdrawal Policy: "I want my purchase delivered immediately. I
+  understand that I lose my right of withdrawal once delivery starts."
+
+Ticking the box is required to buy. There is no deferred delivery.
+
+The backend enforces this: `POST /payments/gems/orders` and
+`POST /solana/pay/create` reject requests unless `acceptImmediateDelivery` and
+`acknowledgeVirtualCurrency` are both `true`. The consent is stored in
+`checkout_consents` with the PayPal order id or Solana Pay session id, and it
+is copied into the purchase receipt.
+
+**ARC (crypto) payments** also need a one-time acknowledgement, stored in
+`arc_risk_acknowledgements` with a version. The buyer confirms three things:
+the value can drop to zero and payments are irreversible; ARC is not an
+investment and nothing in the app is investment advice; and they are 18 or
+older (self-declared). `POST /solana/pay/create` returns
+403 `ARC_RISK_ACK_REQUIRED` until this is given, so no QR or payment request
+exists before it. Bumping `ARC_RISK_VERSION` asks everyone again. The verified
+18+ check comes from the MINORS lane AgePolicy (`crypto` / `purchases`
+capabilities) when it lands.
+
+**Receipts** (`purchase_receipts`) are issued for PayPal gem orders, ARC gem
+packs and ARC shop items. Each one holds the seller identity
+(`LEGAL_ENTITY_*` env, placeholders until set), the lines, the total and
+currency, the tax flag and the consent record. A plain-text receipt is
+emailed when SMTP is configured, and the buyer can list receipts at
+`GET /payments/receipts`.
+
+**Retention**: receipts, consents and acknowledgements are kept for
+`RECEIPT_RETENTION_YEARS` (default 10), including after account deletion. The
+deletion flow calls `ReceiptsService.pseudonymiseUser(userId)`, which removes
+`userId` and the email and keeps a keyed pseudonym. A daily cron deletes rows
+once their retention period ends.
+
 ## Owner decisions
 
 1. **Sanctions list** (`SANCTIONED_COUNTRIES`, `SANCTIONED_REGIONS`): confirm
@@ -80,3 +124,13 @@ real-money prize payout code exists in the backend.
    exposure).
 6. **Geolocation provider**: replace ip-api.com with a commercial, HTTPS
    provider for production use.
+7. **Prices and tax** (`NEXT_PUBLIC_PRICES_INCLUDE_TAX`, D6): sell
+   tax-inclusive final prices (register for VAT/GST, for example EU OSS) or use
+   a merchant of record.
+8. **Retention period** (`RECEIPT_RETENTION_YEARS`, D7), and the **seller
+   identity** printed on receipts (`LEGAL_ENTITY_*`, D5).
+9. **ARC remedy** (D10): ARC payments cannot be returned automatically (there
+   is no outbound transfer code). Choose between a gem-credit remedy and a
+   manual case-by-case return.
+10. **Age verification for ARC and purchases**: self-declaration now; switch to
+    the AgePolicy capabilities when the MINORS lane ships.

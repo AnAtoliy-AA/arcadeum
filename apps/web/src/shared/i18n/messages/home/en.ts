@@ -71,7 +71,7 @@ export const en = {
   tokenTitle: 'Our Token',
   tokenSubtitle: 'Powering the Arcadeum ecosystem on Solana',
   tokenDescription:
-    'Earn tokens through gameplay or tournament prizes. Spend them in the shop.',
+    'Use ARC to pay for cosmetics in the shop. ARC is a crypto token: its value can go down to zero.',
   stepCreateTitle: 'Create or Join a Room',
   stepCreateDescription:
     'Start a new game room or enter an invite code to join an existing session.',

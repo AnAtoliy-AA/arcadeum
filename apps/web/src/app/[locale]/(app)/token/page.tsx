@@ -10,6 +10,7 @@ import { isLocale } from '@/shared/i18n';
 import TokenClient from './TokenClient';
 import { fetchTokenMetadata } from '@/shared/api/tokenMetadata';
 import { getArcConfig } from '@/shared/api/arc-config';
+import { isTokenMarketDataEnabled } from '@/shared/config/token-page-config';
 
 export async function generateMetadata({
   params,
@@ -40,6 +41,7 @@ export default async function TokenPage({
         }
         poolAddress={arcConfig?.poolAddress}
         initialMetadata={metadata}
+        showMarketData={isTokenMarketDataEnabled()}
       />
     </>
   );

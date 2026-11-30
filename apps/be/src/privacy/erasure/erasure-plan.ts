@@ -149,6 +149,10 @@ import {
 } from '../../games/schemas/game-replay.schema';
 import { GameRoom, GameRoomSchema } from '../../games/schemas/game-room.schema';
 import { Season, SeasonSchema } from '../../seasons/schemas/season.schema';
+import {
+  DataExportRequest,
+  DataExportRequestSchema,
+} from '../schemas/data-export-request.schema';
 
 /** Placeholder shown wherever a deleted user's name used to appear. */
 export const DELETED_USER_LABEL = 'Deleted user';
@@ -209,6 +213,7 @@ export const ERASURE_PLAN: readonly ErasureStep[] = [
   byUserId(RefreshToken.name, RefreshTokenSchema),
   byUserId(MagicLink.name, MagicLinkSchema),
   byUserId(PasswordResetToken.name, PasswordResetTokenSchema),
+  byUserId(DataExportRequest.name, DataExportRequestSchema),
   // Notifications and push subscriptions
   byUserId(PushSubscription.name, PushSubscriptionSchema),
   byUserId(NotificationPreference.name, NotificationPreferenceSchema),

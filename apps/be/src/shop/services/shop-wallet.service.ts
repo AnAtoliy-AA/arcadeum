@@ -1,5 +1,10 @@
 import { runInTransaction } from '../../common/utils/transaction.util';
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  Optional,
+} from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { Connection, Model, Types } from 'mongoose';
 import { User, type UserDocument } from '../../auth/schemas/user.schema';
@@ -7,6 +12,8 @@ import { WalletService } from '../../wallet/wallet.service';
 import { SolanaService } from '../../solana/solana.service';
 import { ArcPaymentService } from '../../solana/lib/arc-payment.service';
 import { EconomySettingsService } from '../../economy/economy-settings.service';
+import { ReceiptsService } from '../../payments/receipts/receipts.service';
+import { CheckoutConsentService } from '../../payments/receipts/consent/checkout-consent.service';
 import {
   UserInventoryItem,
   type UserInventoryItemDocument,
@@ -56,6 +63,8 @@ export class ShopWalletService {
     private readonly solana: SolanaService,
     private readonly arcPayment: ArcPaymentService,
     private readonly economy: EconomySettingsService,
+    @Optional() private readonly receipts?: ReceiptsService,
+    @Optional() private readonly consent?: CheckoutConsentService,
   ) {}
 
   async purchaseWithWallet(
@@ -163,6 +172,20 @@ export class ShopWalletService {
 
     const balance = await this.wallet.getBalance(userId);
     this.wallet.emitAfterCommit(userId, balance);
+
+    await this.receipts?.issue({
+      userId,
+      kind: 'shop_arc',
+      reference: signature,
+      lines: [{ description: `Shop item: ${effective.id}`, quantity: 1 }],
+      amount: expectedAmount,
+      currency: 'ARC',
+      consent: await this.consent?.latestArcConsent(
+        userId,
+        'shop',
+        effective.id,
+      ),
+    });
 
     return {
       inventoryItem: this.toInventoryItemView(inventoryRow),

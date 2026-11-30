@@ -95,6 +95,7 @@ const NOINDEX_DIRS = new Set([
   'battle-pass',
   'account',
   'unsubscribe',
+  'moderation',
 ]);
 
 function shouldExclude(urlPath) {

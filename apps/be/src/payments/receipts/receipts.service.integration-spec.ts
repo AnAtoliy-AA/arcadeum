@@ -103,7 +103,7 @@ describe('ReceiptsService (integration)', () => {
     expect(row!.emailedAt).toBeInstanceOf(Date);
     expect(sendTo).toHaveBeenCalledTimes(1);
     expect(sendTo.mock.calls[0][0].text).toContain(
-      '14-day right of withdrawal',
+      'I understand that I lose my right of withdrawal once delivery starts.',
     );
   });
 

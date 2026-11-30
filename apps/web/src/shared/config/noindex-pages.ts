@@ -47,6 +47,7 @@ export const NOINDEX_DIRS: ReadonlySet<string> = new Set([
   // Data-rights pages: reachable by link (app stores, emails), never indexed.
   'account',
   'unsubscribe',
+  'moderation',
 ]);
 
 /**

@@ -29,6 +29,9 @@ test.describe('Checkout consent', () => {
   }) => {
     const user = await createRealUser(request, 'ckout');
     await useRealSession(page, user);
+    // The init script sets the session cookies during the first load, after
+    // that request was sent; load once so the wallet SSR sees the session.
+    await navigateTo(page, '/en');
     await navigateTo(page, '/en/wallet');
 
     const buy = page.locator('[data-testid^="buy-gems-btn-"]').first();
@@ -99,7 +102,8 @@ test.describe('Checkout consent', () => {
       },
     });
     expect(create.status()).toBe(403);
-    expect((await create.json()).code).toBe('ARC_RISK_ACK_REQUIRED');
+    const body = (await create.json()) as { details?: { code?: string } };
+    expect(body.details?.code).toBe('ARC_RISK_ACK_REQUIRED');
 
     const partial = await request.post(`${beUrl()}/payments/arc-risk-ack`, {
       headers: auth,

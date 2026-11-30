@@ -34,7 +34,16 @@ export function checkoutBlockKey(errOrBody: unknown): CheckoutBlockKey | null {
   const body: unknown =
     errOrBody instanceof ApiError ? errOrBody.data : errOrBody;
   if (!body || typeof body !== 'object') return null;
-  const { code, message, band } = body as BlockBody;
+  // The backend's global HttpExceptionFilter keeps `message` at the top and
+  // moves any other fields (code, band, capability) into `details`.
+  const top = body as BlockBody & { details?: unknown };
+  const details =
+    top.details && typeof top.details === 'object'
+      ? (top.details as BlockBody)
+      : {};
+  const code = details.code ?? top.code;
+  const band = details.band ?? top.band;
+  const message = top.message;
   if (typeof code === 'string' && code in CODE_TO_KEY) {
     return CODE_TO_KEY[code] ?? null;
   }

@@ -1,3 +1,4 @@
+import { moderationDsaBy } from '../moderation-dsa/by';
 import type { moderationEn } from './en';
 import { adminModerationBy } from '../admin-moderation/by';
 
@@ -138,4 +139,5 @@ export const moderationBy: typeof moderationEn = {
     resolutionNote: 'Каментарый праверачнага',
   },
   admin: adminModerationBy,
+  ...moderationDsaBy,
 };

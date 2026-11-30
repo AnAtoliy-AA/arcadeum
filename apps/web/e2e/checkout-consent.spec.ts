@@ -1,0 +1,121 @@
+/**
+ * Checkout compliance against the real e2e backend:
+ * - the PayPal gem checkout shows a review step (total, tax line,
+ *   virtual-currency notice) with an unticked withdrawal-waiver box
+ * - the backend refuses gem orders without the consents
+ * - the backend refuses ARC payment requests before the ARC risk
+ *   acknowledgement, which needs all three confirmations
+ */
+import { expect } from '@playwright/test';
+import { test, navigateTo } from './fixtures/test-utils';
+import {
+  beUrl,
+  createRealUser,
+  useRealSession,
+} from './fixtures/arcade-pet-real';
+
+const JSON_HEADERS = {
+  'content-type': 'application/json',
+  'x-requested-with': 'XMLHttpRequest',
+};
+
+const WAIVER =
+  'I want my purchase delivered immediately. I understand that I lose my right of withdrawal once delivery starts.';
+
+test.describe('Checkout consent', () => {
+  test('gem checkout requires the review step and the waiver box', async ({
+    page,
+    request,
+  }) => {
+    const user = await createRealUser(request, 'ckout');
+    await useRealSession(page, user);
+    // The init script sets the session cookies during the first load, after
+    // that request was sent; load once so the wallet SSR sees the session.
+    await navigateTo(page, '/en');
+    await navigateTo(page, '/en/wallet');
+
+    const buy = page.locator('[data-testid^="buy-gems-btn-"]').first();
+    await expect(buy).toBeVisible();
+    await buy.click();
+
+    const panel = page.getByTestId('checkout-consent-panel');
+    await expect(panel).toBeVisible();
+    await expect(page.getByTestId('checkout-total')).toContainText('USD');
+    await expect(page.getByTestId('checkout-tax-line')).toContainText(
+      'taxes are included',
+    );
+    await expect(
+      page.getByTestId('checkout-virtual-currency-notice'),
+    ).toContainText('no real-world monetary value');
+
+    const waiver = page.getByRole('checkbox', { name: WAIVER });
+    await expect(waiver).not.toBeChecked();
+
+    // Confirming without the waiver is refused with an inline message.
+    await page.getByTestId('checkout-confirm').click();
+    await expect(panel.getByRole('alert')).toContainText('tick this box');
+    await expect(page).toHaveURL(/\/wallet/);
+
+    // Keyboard accessible: Space ticks the native checkbox.
+    await waiver.focus();
+    await page.keyboard.press('Space');
+    await expect(waiver).toBeChecked();
+  });
+
+  test('backend rejects a gem order without the consents', async ({
+    request,
+  }) => {
+    const user = await createRealUser(request, 'ckapi');
+    const res = await request.post(`${beUrl()}/payments/gems/orders`, {
+      headers: {
+        ...JSON_HEADERS,
+        authorization: `Bearer ${user.accessToken}`,
+      },
+      data: { packageId: '665f1a000000000000000001' },
+    });
+    expect(res.status()).toBe(400);
+  });
+
+  test('ARC payment requests require the risk acknowledgement first', async ({
+    request,
+  }) => {
+    const user = await createRealUser(request, 'arcack');
+    const auth = {
+      ...JSON_HEADERS,
+      authorization: `Bearer ${user.accessToken}`,
+    };
+
+    const before = await request.get(`${beUrl()}/payments/arc-risk-ack`, {
+      headers: auth,
+    });
+    expect((await before.json()).acknowledged).toBe(false);
+
+    const create = await request.post(`${beUrl()}/solana/pay/create`, {
+      headers: auth,
+      data: {
+        amount: 10,
+        tokenAddress: 'MINT',
+        purpose: 'gems',
+        subjectId: 'pkg-1',
+        acceptImmediateDelivery: true,
+        acknowledgeVirtualCurrency: true,
+      },
+    });
+    expect(create.status()).toBe(403);
+    const body = (await create.json()) as { details?: { code?: string } };
+    expect(body.details?.code).toBe('ARC_RISK_ACK_REQUIRED');
+
+    const partial = await request.post(`${beUrl()}/payments/arc-risk-ack`, {
+      headers: auth,
+      data: { acceptRisk: true, notInvestmentAdvice: true },
+    });
+    expect(partial.status()).toBe(400);
+
+    const ack = await request.post(`${beUrl()}/payments/arc-risk-ack`, {
+      headers: auth,
+      data: { acceptRisk: true, notInvestmentAdvice: true, confirmAdult: true },
+    });
+    expect(ack.ok()).toBe(true);
+    expect((await ack.json()).acknowledged).toBe(true);
+  });
+});

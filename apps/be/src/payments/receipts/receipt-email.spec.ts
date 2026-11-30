@@ -31,7 +31,9 @@ describe('formatReceiptEmail', () => {
     expect(subject).toContain('R-20261129-ABCDEF12');
     expect(text).toContain('Total paid: 4.99 USD');
     expect(text).toContain('includes any applicable taxes');
-    expect(text).toContain('lose your 14-day right of withdrawal');
+    expect(text).toContain(
+      'I understand that I lose my right of withdrawal once delivery starts.',
+    );
     expect(text).toContain('no real-world monetary value');
     expect(text).toContain('Seller:');
     expect(text).toContain('Tax ID: TAX');
@@ -56,7 +58,7 @@ describe('formatReceiptEmail', () => {
     });
     expect(text).not.toContain('right of withdrawal');
     expect(text).toContain('shown separately');
-    expect(text).not.toContain('—');
+    expect(text).not.toContain(String.fromCharCode(0x2014));
   });
 });
 

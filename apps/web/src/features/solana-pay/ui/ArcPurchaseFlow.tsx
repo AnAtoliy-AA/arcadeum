@@ -1,19 +1,40 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Typography, Button } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { SolanaPayQR } from './SolanaPayQR';
 import { useArcConfig } from '../hooks/useArcConfig';
 import { arcErrorKey, isRetryableArcError } from '../lib/arc-errors';
+import { getArcRiskAck } from '@/shared/api/arc-risk-ack';
+import {
+  ArcRiskAcknowledgementPanel,
+  CheckoutConsentPanel,
+} from '@/features/checkout-consent';
+import { formatNumber } from '@/shared/i18n/formatters';
+import { useLanguage } from '@/shared/i18n/useLanguage';
 
-type Step = 'qr' | 'confirming' | 'done' | 'error';
+type Step =
+  | 'check'
+  | 'checkFailed'
+  | 'risk'
+  | 'consent'
+  | 'qr'
+  | 'confirming'
+  | 'done'
+  | 'error';
 
 interface ArcPurchaseFlowProps {
   amount: number;
   /** Delivers the goods for a confirmed payment signature. Must be idempotent. */
   deliver: (signature: string) => Promise<void>;
   successKey: 'successGems' | 'successItem';
+  /** What is being bought, shown on the review step. */
+  itemLabel: string;
+  /** Gem package or shop item: stored with the checkout consent. */
+  purpose: 'gems' | 'shop';
+  subjectId: string;
+  token?: string;
   onPurchased?: () => void;
   onCancel?: () => void;
 }
@@ -28,12 +49,34 @@ export function ArcPurchaseFlow({
   amount,
   deliver,
   successKey,
+  itemLabel,
+  purpose,
+  subjectId,
+  token,
   onPurchased,
   onCancel,
 }: ArcPurchaseFlowProps) {
   const { t } = useTranslation();
+  const { locale } = useLanguage();
   const { config, loading, error: configError } = useArcConfig();
-  const [step, setStep] = useState<Step>('qr');
+  const [step, setStep] = useState<Step>('check');
+  const [checkAttempt, setCheckAttempt] = useState(0);
+
+  // Compliance steps run before any payment request exists: the ARC risk
+  // acknowledgement (once per user) and the per-purchase consent review.
+  useEffect(() => {
+    let cancelled = false;
+    getArcRiskAck(token)
+      .then((status) => {
+        if (!cancelled) setStep(status.acknowledged ? 'consent' : 'risk');
+      })
+      .catch(() => {
+        if (!cancelled) setStep('checkFailed');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, checkAttempt]);
   const [errorKey, setErrorKey] =
     useState<ReturnType<typeof arcErrorKey>>(null);
   const [signature, setSignature] = useState<string | null>(null);
@@ -141,10 +184,71 @@ export function ArcPurchaseFlow({
     );
   }
 
+  if (step === 'check') {
+    return (
+      <div className="flex flex-col items-center p-4" role="status">
+        <Typography variant="body" alpha="high">
+          {t('wallet.checkoutConsent.arcRisk.loading')}
+        </Typography>
+      </div>
+    );
+  }
+
+  if (step === 'checkFailed') {
+    return (
+      <div
+        className="flex flex-col items-center p-4 gap-3"
+        data-testid="arc-check-failed"
+        role="alert"
+      >
+        <Typography className={'text-[#dc2626] text-center'} variant="body">
+          {t('wallet.checkoutConsent.arcRisk.loadError')}
+        </Typography>
+        <Button
+          onClick={() => {
+            setStep('check');
+            setCheckAttempt((n) => n + 1);
+          }}
+        >
+          {t('wallet.checkoutConsent.arcRisk.retry')}
+        </Button>
+        <Button onClick={onCancel} variant="secondary">
+          {t('wallet.arcCheckout.close')}
+        </Button>
+      </div>
+    );
+  }
+
+  if (step === 'risk') {
+    return (
+      <ArcRiskAcknowledgementPanel
+        token={token}
+        onAcknowledged={() => setStep('consent')}
+        onCancel={onCancel}
+      />
+    );
+  }
+
+  if (step === 'consent') {
+    return (
+      <CheckoutConsentPanel
+        itemLabel={itemLabel}
+        totalLabel={formatNumber(amount, locale)}
+        currency="ARC"
+        showTaxLine={false}
+        onConfirm={() => setStep('qr')}
+        onCancel={onCancel}
+      />
+    );
+  }
+
   return (
     <SolanaPayQR
       amount={amount}
       tokenAddress={config.mintAddress}
+      purpose={purpose}
+      subjectId={subjectId}
+      token={token}
       onConfirmed={(sig) => void run(sig)}
       onCancel={onCancel}
     />

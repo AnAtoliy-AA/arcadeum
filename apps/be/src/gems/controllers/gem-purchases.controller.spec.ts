@@ -18,6 +18,7 @@ import {
   GeoBlockGuard,
   PaymentsGeoGuard,
 } from '../../common/guards/geo-block.guard';
+import { CheckoutConsentService } from '../../payments/receipts/consent/checkout-consent.service';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -26,11 +27,16 @@ interface RequestWithUser {
 type ServerHandle = Parameters<typeof request>[0];
 
 const validPackageId = new Types.ObjectId().toString();
+const CONSENT = {
+  acceptImmediateDelivery: true,
+  acknowledgeVirtualCurrency: true,
+};
 
 describe('GemPurchasesController (integration)', () => {
   let app: INestApplication<App>;
   const server = (): ServerHandle => app.getHttpServer();
 
+  const consentService = { record: jest.fn() };
   const purchasesService = {
     createOrder: jest.fn(),
     finalizeOrder: jest.fn(),
@@ -42,7 +48,10 @@ describe('GemPurchasesController (integration)', () => {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       controllers: [GemPurchasesController],
-      providers: [{ provide: GemPurchasesService, useValue: purchasesService }],
+      providers: [
+        { provide: GemPurchasesService, useValue: purchasesService },
+        { provide: CheckoutConsentService, useValue: consentService },
+      ],
     })
       .overrideGuard(GeoBlockGuard)
       .useValue({ canActivate: () => true })
@@ -92,6 +101,7 @@ describe('GemPurchasesController (integration)', () => {
         controllers: [GemPurchasesController],
         providers: [
           { provide: GemPurchasesService, useValue: purchasesService },
+          { provide: CheckoutConsentService, useValue: consentService },
         ],
       })
         .overrideGuard(GeoBlockGuard)
@@ -113,7 +123,7 @@ describe('GemPurchasesController (integration)', () => {
     it('rejects POST / without auth (guard returns false)', async () => {
       await request(anonApp.getHttpServer())
         .post('/payments/gems/orders')
-        .send({ packageId: validPackageId })
+        .send({ packageId: validPackageId, ...CONSENT })
         .expect(403);
     });
 
@@ -133,14 +143,14 @@ describe('GemPurchasesController (integration)', () => {
   describe('POST /payments/gems/orders', () => {
     it('calls createOrder with correct userId and packageId', async () => {
       const orderResult = {
-        orderId: 'PP-NEW-ORDER',
+        paypalOrderId: 'PP-NEW-ORDER',
         approveUrl: 'https://paypal.com/approve',
       };
       purchasesService.createOrder.mockResolvedValue(orderResult);
 
       const res = await request(server())
         .post('/payments/gems/orders')
-        .send({ packageId: validPackageId })
+        .send({ packageId: validPackageId, ...CONSENT })
         .expect(201);
 
       expect(purchasesService.createOrder).toHaveBeenCalledWith(
@@ -148,12 +158,39 @@ describe('GemPurchasesController (integration)', () => {
         validPackageId,
       );
       expect(res.body as unknown).toEqual(orderResult);
+      expect(consentService.record).toHaveBeenCalledWith({
+        userId: requesterUserId,
+        channel: 'paypal_gems',
+        reference: 'PP-NEW-ORDER',
+        subjectKind: 'gems',
+        subjectId: validPackageId,
+      });
+    });
+
+    it('returns 400 and creates no order without the withdrawal-waiver consent', async () => {
+      await request(server())
+        .post('/payments/gems/orders')
+        .send({ packageId: validPackageId, acknowledgeVirtualCurrency: true })
+        .expect(400);
+      expect(purchasesService.createOrder).not.toHaveBeenCalled();
+    });
+
+    it('returns 400 when a consent is sent as false', async () => {
+      await request(server())
+        .post('/payments/gems/orders')
+        .send({
+          ...CONSENT,
+          packageId: validPackageId,
+          acceptImmediateDelivery: false,
+        })
+        .expect(400);
+      expect(purchasesService.createOrder).not.toHaveBeenCalled();
     });
 
     it('returns 400 when packageId is not a MongoId', async () => {
       await request(server())
         .post('/payments/gems/orders')
-        .send({ packageId: 'not-a-mongo-id' })
+        .send({ packageId: 'not-a-mongo-id', ...CONSENT })
         .expect(400);
 
       expect(purchasesService.createOrder).not.toHaveBeenCalled();
@@ -171,7 +208,7 @@ describe('GemPurchasesController (integration)', () => {
     it('returns 400 when packageId is a short numeric string', async () => {
       await request(server())
         .post('/payments/gems/orders')
-        .send({ packageId: '12345' })
+        .send({ packageId: '12345', ...CONSENT })
         .expect(400);
     });
   });

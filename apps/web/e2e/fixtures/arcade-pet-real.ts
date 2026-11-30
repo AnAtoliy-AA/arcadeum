@@ -1,4 +1,5 @@
 import type { APIRequestContext, Page } from '@playwright/test';
+import { CURRENT_TERMS_VERSION } from '../../src/shared/legal/documents';
 
 const PASSWORD = 'Passw0rd!Test1';
 const API_HEADERS = {
@@ -54,6 +55,18 @@ export async function createRealUser(
   });
   if (!login.ok()) throw new Error(`login failed: ${login.status()}`);
   const tokens = (await login.json()) as LoginResponse;
+  // Real users sign up through the API, so record the Terms acceptance the
+  // sign-up form would send; otherwise the re-acceptance dialog covers pages.
+  const accepted = await request.post(`${beUrl()}/legal/terms-acceptance`, {
+    headers: {
+      ...API_HEADERS,
+      authorization: `Bearer ${tokens.accessToken}`,
+    },
+    data: { version: CURRENT_TERMS_VERSION, source: 'signup' },
+  });
+  if (!accepted.ok()) {
+    throw new Error(`terms acceptance failed: ${accepted.status()}`);
+  }
   return {
     id,
     username,

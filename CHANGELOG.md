@@ -7,104 +7,140 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.42] - 2026-11-30
+
+### Added
+
+- record accepted Terms version and prompt for updated Terms
+
+## [1.32.41] - 2026-11-30
+
+### Added
+
+- include receipts and age data in erasure and export
+- personal data export backend
+
+## [1.32.40] - 2026-11-30
+
+### Added
+
+- report and block UI, reports and decisions page
+
+### Fixed
+
+- keep the noindex moderation page out of Lighthouse
+
+## [1.32.39] - 2026-11-30
+
+### Added
+
+- checkout consent, ARC risk acknowledgement and purchase receipts
+
+### Fixed
+
+- read compliance codes from the filtered error body
+
 ## [1.32.38] - 2026-11-30
 
 ### Added
+
 - add cookie consent manager and gate analytics on consent
 
 ### Fixed
-- server-render the cookie banner and fix mobile e2e
 
+- server-render the cookie banner and fix mobile e2e
 
 ## [1.32.37] - 2026-11-30
 
 ### Added
-- add refund policy, legal notice and accessibility statement
 
+- add refund policy, legal notice and accessibility statement
 
 ## [1.32.36] - 2026-11-30
 
 ### Added
-- add configurable AgePolicy service and age gate API
 
+- add configurable AgePolicy service and age gate API
 
 ## [1.32.35] - 2026-11-29
 
 ### Added
-- hide real-money purchases in native builds
 
+- hide real-money purchases in native builds
 
 ## [1.32.34] - 2026-11-29
 
 ### Added
+
 - self-service account deletion backend
 
 ### Fixed
-- use $eq for admin deletion status filter
 
+- use $eq for admin deletion status filter
 
 ## [1.32.33] - 2026-11-29
 
 ### Added
+
 - rewrite Terms of Service as a versioned, server-rendered document
 
 ### Fixed
-- describe recurring payments as PayPal sponsorships in the Terms
 
+- describe recurring payments as PayPal sponsorships in the Terms
 
 ## [1.32.32] - 2026-11-29
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.31] - 2026-11-29
 
 ### Added
-- accessible Checkbox component
 
+- accessible Checkbox component
 
 ## [1.32.30] - 2026-11-29
 
 ### Fixed
-- explicit String type on literal-union schema props for swc
 
+- explicit String type on literal-union schema props for swc
 
 ## [1.32.29] - 2026-11-29
 
 ### Added
-- sanctions geo-block for all payments and compliance switches
 
+- sanctions geo-block for all payments and compliance switches
 
 ## [1.32.28] - 2026-11-29
 
 ### Fixed
-- remove unverifiable support claims and fix FAQ answers
 
+- remove unverifiable support claims and fix FAQ answers
 
 ## [1.32.27] - 2026-11-29
 
 ### Fixed
-- stop opponent pets lingering after game over or leaving the room
 
+- stop opponent pets lingering after game over or leaving the room
 
 ## [1.32.26] - 2026-11-29
 
 ### Fixed
-- point hermesCommand at hermes-compiler and pin EAS node/pnpm
 
+- point hermesCommand at hermes-compiler and pin EAS node/pnpm
 
 ## [1.32.25] - 2026-11-29
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.24] - 2026-11-28
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.23] - 2026-11-28
 

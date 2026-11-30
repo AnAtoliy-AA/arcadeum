@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.38] - 2026-11-30
+
+### Added
+- add cookie consent manager and gate analytics on consent
+
+### Fixed
+- server-render the cookie banner and fix mobile e2e
+
+
+## [1.32.37] - 2026-11-30
+
+### Added
+- add refund policy, legal notice and accessibility statement
+
+
+## [1.32.36] - 2026-11-30
+
+### Added
+- add configurable AgePolicy service and age gate API
+
+
 ## [1.32.35] - 2026-11-29
 
 ### Added

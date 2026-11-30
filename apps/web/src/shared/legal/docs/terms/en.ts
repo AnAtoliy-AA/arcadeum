@@ -150,7 +150,7 @@ export const termsEn: LegalDocContent = {
         {
           p: 'Our Refund Policy explains when we give refunds. Nothing in these Terms limits the rights you have under the consumer law of your country, including for faulty digital content.',
         },
-        { link: 'contact', label: 'Ask for a refund' },
+        { link: 'refunds', label: 'Read the Refund Policy' },
       ],
     },
     {

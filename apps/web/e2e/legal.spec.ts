@@ -68,3 +68,52 @@ test.describe('Terms of Service document', () => {
     await expect(page.locator('body')).not.toContainText('{{');
   });
 });
+
+test.describe('Refund, legal notice and accessibility pages', () => {
+  const pages = [
+    {
+      path: '/refunds',
+      testId: 'refunds-page-wrapper',
+      sections: ['withdrawal', 'howToWithdraw', 'crypto', 'howToRequest'],
+    },
+    {
+      path: '/legal-notice',
+      testId: 'legalNotice-page-wrapper',
+      sections: ['operator', 'contact', 'disputes'],
+    },
+    {
+      path: '/accessibility',
+      testId: 'accessibility-page-wrapper',
+      sections: ['status', 'limitations', 'feedback'],
+    },
+  ];
+
+  for (const p of pages) {
+    test(`${p.path} renders a versioned document`, async ({ page }) => {
+      await navigateTo(page, p.path);
+      await expect(page.getByTestId(p.testId)).toBeVisible();
+      await expect(page.getByTestId('legal-doc-version')).toBeVisible();
+      for (const id of p.sections) {
+        await expect(page.locator(`section#${id}`)).toHaveCount(1);
+      }
+      await expect(page.locator('body')).not.toContainText('{{');
+    });
+  }
+
+  test('legal notice marks missing company facts instead of inventing them', async ({
+    page,
+  }) => {
+    await navigateTo(page, '/legal-notice');
+    await expect(page.locator('section#operator')).toBeVisible();
+    // Either a configured value or the explicit placeholder is shown.
+    await expect(page.locator('section#operator li')).toHaveCount(7);
+  });
+
+  test('terms link to the refund policy', async ({ page }) => {
+    await navigateTo(page, '/terms');
+    const link = page.locator('section#refunds a[href$="/refunds"]');
+    await expect(link).toHaveCount(1);
+    await link.click();
+    await expect(page.getByTestId('refunds-page-wrapper')).toBeVisible();
+  });
+});

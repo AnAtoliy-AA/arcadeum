@@ -1,6 +1,14 @@
 /** Internal pages a legal document may link to. */
 export type LegalLinkTarget =
-  'terms' | 'privacy' | 'cookies' | 'contact' | 'settings' | 'privacySettings';
+  | 'terms'
+  | 'privacy'
+  | 'cookies'
+  | 'contact'
+  | 'settings'
+  | 'privacySettings'
+  | 'refunds'
+  | 'legalNotice'
+  | 'accessibility';
 
 /** One renderable block of a legal document section. */
 export type LegalBlock =
@@ -22,6 +30,10 @@ export type LegalDocContent = {
   sections: LegalSection[];
 };
 
-export type LegalDocId = 'terms' | 'privacy';
+export type LegalDocId =
+  'terms' | 'privacy' | 'refunds' | 'legalNotice' | 'accessibility';
 
 export type LegalLocale = 'en' | 'ru' | 'es' | 'fr' | 'by';
+
+/** Documents whose content is rendered from `docs/` (Privacy follows). */
+export type RenderedLegalDocId = Exclude<LegalDocId, 'privacy'>;

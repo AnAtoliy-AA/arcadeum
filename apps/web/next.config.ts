@@ -117,7 +117,7 @@ function analyticsCspOrigins(): string[] {
   }
   if (provider === 'posthog' && process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim()) {
     const host = (
-      process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com'
+      process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || 'https://eu.i.posthog.com'
     ).replace(/\/$/, '');
     const assetsHost =
       host === 'https://eu.i.posthog.com'
@@ -384,6 +384,9 @@ const nextConfig: NextConfig = {
           'terms',
           'contact',
           'cookies',
+          'refunds',
+          'legalNotice',
+          'accessibility',
           'players',
         ] as const;
         const sources: string[] = [];

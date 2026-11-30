@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { navigateTo } from './fixtures/utils/navigation';
+import { restoreConsentCookie } from './fixtures/utils/consent';
 import { routes } from '../src/shared/config/routes';
 
 test.describe('Mobile Menu', () => {
-  test.beforeEach(async ({ page, context }) => {
-    // Clear state before each test
+  test.beforeEach(async ({ page, context, baseURL }) => {
+    // Clear state before each test (keeping the cookie choice so the
+    // consent banner does not cover the menu).
     await context.clearCookies();
+    await restoreConsentCookie(context, baseURL!);
 
     // Set viewport to mobile size
     await page.setViewportSize({ width: 375, height: 812 });

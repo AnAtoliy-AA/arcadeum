@@ -106,7 +106,9 @@ export const es: LegalMessages = {
       cookies: {
         title: '8. Cookies y Rastreo',
         content:
-          'Usamos cookies y tecnologías similares para mejorar su experiencia, analizar patrones de uso y recordar sus preferencias. Puede controlar la configuración de cookies a través de su navegador.',
+          'Usamos cookies estrictamente necesarias y almacenamiento similar para prestar el servicio: inicio de sesión, seguridad, juego como invitado, partidas guardadas, idioma y tema. El almacenamiento opcional de preferencias y analítica, y nuestro proveedor de analítica (PostHog, Plausible o Vercel Web Analytics), solo se usan con tu consentimiento cuando la ley lo exige, y nunca para publicidad. Respetamos las señales Global Privacy Control como una exclusión de la analítica y de cualquier venta o cesión de datos personales. La Política de cookies enumera cada cookie y elemento de almacenamiento con su finalidad, categoría, duración y proveedor, y puedes cambiar tu elección en cualquier momento desde "Configuración de cookies" en el pie de página.',
+        policyLink: 'Leer la Política de cookies',
+        settingsButton: 'Configuración de cookies',
       },
       children: {
         title: '9. Privacidad de los Niños',

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@arcadeum/ui';
+import { cx } from '@arcadeum/ui/utils/cx';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes } from '@/shared/config/useRoutes';
 import { useConsentStore } from '../model/consentStore';
@@ -14,8 +15,10 @@ const DESC_ID = 'cookie-consent-description';
  * First-visit consent banner. Fixed to the viewport bottom, so it never
  * shifts page content (no CLS) and is not modal: the page stays usable.
  * Accept all and Reject all share one style so neither is nudged.
+ * `pending` marks the server-rendered state before the stored choice is
+ * read; it is hidden pre-paint when the head script flags a stored choice.
  */
-export function ConsentBanner() {
+export function ConsentBanner({ pending = false }: { pending?: boolean }) {
   const { t } = useTranslation();
   const routes = useRoutes();
   const regime = useConsentStore((s) => s.regime);
@@ -36,9 +39,13 @@ export function ConsentBanner() {
       aria-labelledby={TITLE_ID}
       aria-describedby={DESC_ID}
       data-testid="cookie-banner"
-      className="fixed inset-x-0 bottom-0 z-[9000] flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none print:hidden"
+      data-consent-pending={pending ? '' : undefined}
+      className={cx(
+        'fixed inset-x-0 bottom-0 z-[9000] flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none print:hidden',
+        pending && '[html[data-consent-stored]_&]:hidden',
+      )}
     >
-      <div className="pointer-events-auto w-full max-w-3xl rounded-2xl border border-[var(--glassBorderStrong)] bg-[var(--background)] p-4 text-[var(--color)] shadow-2xl sm:p-5 motion-safe:animate-[fadeInUp_200ms_ease-out]">
+      <div className="pointer-events-auto w-full max-w-3xl rounded-2xl border border-[var(--glassBorderStrong)] bg-[var(--background)] p-4 text-[var(--color)] shadow-2xl sm:p-5">
         <h2 id={TITLE_ID} className="m-0 text-base font-bold">
           {t('pages.cookieConsent.banner.title')}
         </h2>

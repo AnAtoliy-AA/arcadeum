@@ -118,6 +118,15 @@ test.describe('Cookie consent', () => {
     await page.getByTestId('cookie-reject-all').click();
 
     const footerLink = page.getByTestId('footer-cookie-settings');
+    // On narrow screens the footer's legal column is collapsed: expand it.
+    if (!(await footerLink.isVisible())) {
+      const legalToggle = page
+        .getByTestId('app-footer')
+        .getByRole('button', { name: /legal/i });
+      await legalToggle.scrollIntoViewIfNeeded();
+      await legalToggle.click();
+    }
+    await expect(footerLink).toBeVisible();
     await footerLink.scrollIntoViewIfNeeded();
     await footerLink.click();
 

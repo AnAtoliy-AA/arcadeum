@@ -43,6 +43,8 @@ export type ConsentState = {
 
 export const useConsentStore = create<ConsentState>((set, get) => {
   const decide = (method: ConsentMethod, choices: ConsentChoices) => {
+    // A click can land before the mount effect has read browser state.
+    if (!get().ready) get().init();
     const record = createRecord(method, choices, get().gpc);
     writeStoredConsent(record);
     purgeDeclined(record.choices);

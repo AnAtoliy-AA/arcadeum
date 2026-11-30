@@ -10,6 +10,12 @@ vi.mock('@/shared/i18n/useTranslation', () => ({
 vi.mock('@/shared/i18n/useLanguage', () => ({
   useLanguage: () => ({ locale: 'en' }),
 }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/en',
+}));
+vi.mock('next/dynamic', () => ({
+  default: () => () => null,
+}));
 vi.mock('@/shared/config/useRoutes', () => ({
   useRoutes: () => ({ cookies: '/en/cookies' }),
 }));
@@ -130,5 +136,36 @@ describe('ConsentSettingsDialog', () => {
     const marketing = screen.getByTestId('cookie-toggle-marketing');
     expect(marketing).toBeDisabled();
     expect(marketing).toHaveAttribute('aria-checked', 'false');
+  });
+});
+
+describe('ConsentManager (server-rendered pending banner)', () => {
+  it('renders a pending banner before the stored choice is read', async () => {
+    const { ConsentManager } = await import('./ConsentManager');
+    useConsentStore.setState(initial, true);
+    // Simulate the server / pre-effect render: init has not run.
+    const html = (await import('react-dom/server')).renderToString(
+      <ConsentManager />,
+    );
+    expect(html).toContain('data-consent-pending');
+    expect(html).toContain('cookie-banner');
+  });
+
+  it('drops the banner after hydration when a choice is stored', async () => {
+    const { ConsentManager } = await import('./ConsentManager');
+    useConsentStore.setState(initial, true);
+    useConsentStore.getState().init();
+    useConsentStore.getState().rejectAll();
+    useConsentStore.setState(initial, true);
+    render(<ConsentManager />);
+    expect(screen.queryByTestId('cookie-banner')).toBeNull();
+  });
+
+  it('keeps the banner (no longer pending) on a first visit', async () => {
+    const { ConsentManager } = await import('./ConsentManager');
+    initWith();
+    render(<ConsentManager />);
+    const banner = screen.getByTestId('cookie-banner');
+    expect(banner).not.toHaveAttribute('data-consent-pending');
   });
 });

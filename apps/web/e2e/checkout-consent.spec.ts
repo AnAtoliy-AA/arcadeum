@@ -6,7 +6,7 @@
  * - the backend refuses ARC payment requests before the ARC risk
  *   acknowledgement, which needs all three confirmations
  */
-import { expect } from '@playwright/test';
+import { expect, type APIRequestContext } from '@playwright/test';
 import { test, navigateTo } from './fixtures/test-utils';
 import {
   beUrl,
@@ -19,6 +19,18 @@ const JSON_HEADERS = {
   'x-requested-with': 'XMLHttpRequest',
 };
 
+/** Payments are age-gated (AgePolicy): test buyers declare an adult age. */
+async function declareAdult(
+  request: APIRequestContext,
+  accessToken: string,
+): Promise<void> {
+  const res = await request.post(`${beUrl()}/age/declaration`, {
+    headers: { ...JSON_HEADERS, authorization: `Bearer ${accessToken}` },
+    data: { birthYear: 1990, birthMonth: 1 },
+  });
+  expect(res.ok()).toBe(true);
+}
+
 const WAIVER =
   'I want my purchase delivered immediately. I understand that I lose my right of withdrawal once delivery starts.';
 
@@ -28,6 +40,7 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'ckout');
+    await declareAdult(request, user.accessToken);
     await useRealSession(page, user);
     // The init script sets the session cookies during the first load, after
     // that request was sent; load once so the wallet SSR sees the session.
@@ -66,6 +79,7 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'ckapi');
+    await declareAdult(request, user.accessToken);
     const res = await request.post(`${beUrl()}/payments/gems/orders`, {
       headers: {
         ...JSON_HEADERS,
@@ -80,6 +94,7 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'arcack');
+    await declareAdult(request, user.accessToken);
     const auth = {
       ...JSON_HEADERS,
       authorization: `Bearer ${user.accessToken}`,
@@ -117,5 +132,29 @@ test.describe('Checkout consent', () => {
     });
     expect(ack.ok()).toBe(true);
     expect((await ack.json()).acknowledged).toBe(true);
+  });
+
+  test('purchases are refused until the buyer declares their age', async ({
+    request,
+  }) => {
+    const user = await createRealUser(request, 'ckage');
+    const res = await request.post(`${beUrl()}/payments/gems/orders`, {
+      headers: {
+        ...JSON_HEADERS,
+        authorization: `Bearer ${user.accessToken}`,
+      },
+      data: {
+        packageId: '665f1a000000000000000001',
+        acceptImmediateDelivery: true,
+        acknowledgeVirtualCurrency: true,
+      },
+    });
+    expect(res.status()).toBe(403);
+    const body = (await res.json()) as {
+      message?: string;
+      details?: { band?: string };
+    };
+    expect(body.message).toBe('age_restricted');
+    expect(body.details?.band).toBe('undeclared');
   });
 });

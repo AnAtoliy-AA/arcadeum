@@ -28,6 +28,29 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'ckout');
+    // The level-up rewards prompt opens asynchronously after
+    // GET /xp/level-rewards and could cover the inline checkout. Report
+    // nothing pending so it never opens for this buyer.
+    await page.route('**/xp/level-rewards', async (route) => {
+      if (route.request().method() !== 'GET') return route.continue();
+      await route.fulfill({
+        json: {
+          currentLevel: 1,
+          claimedLevel: 1,
+          unclaimedLevels: [],
+          pendingCoins: 0,
+          pendingBadges: [],
+        },
+      });
+    });
+    // Narrow fallback for that one prompt only: any OTHER dialog covering
+    // the checkout must still fail this test.
+    await page.addLocatorHandler(
+      page.getByTestId('level-up-modal'),
+      async () => {
+        await page.getByTestId('level-up-close-btn').click();
+      },
+    );
     await useRealSession(page, user);
     // The init script sets the session cookies during the first load, after
     // that request was sent; load once so the wallet SSR sees the session.

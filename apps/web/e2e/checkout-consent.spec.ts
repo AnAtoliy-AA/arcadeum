@@ -28,6 +28,16 @@ test.describe('Checkout consent', () => {
     request,
   }) => {
     const user = await createRealUser(request, 'ckout');
+    // Unrelated prompts (e.g. the level-up rewards modal) can open
+    // asynchronously over any page. The checkout panel is inline, not a
+    // modal, so close any modal dialog that appears before acting.
+    await page.addLocatorHandler(
+      page.locator('[role="dialog"][aria-modal="true"]'),
+      async (dialog) => {
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+      },
+    );
     await useRealSession(page, user);
     // The init script sets the session cookies during the first load, after
     // that request was sent; load once so the wallet SSR sees the session.

@@ -17,6 +17,7 @@ import {
   STREAM_SEGMENT,
 } from '@/features/stream/lib/streamConfig';
 import { ACCESS_COOKIE_NAMES, findCookie } from '@/shared/lib/auth-cookies';
+import { applyPrivacySignals } from '@/features/consent/lib/proxy-signals';
 import {
   applyRefreshedCookies,
   refreshSessionForRequest,
@@ -276,7 +277,7 @@ export async function proxy(req: NextRequest) {
     ) {
       return adminNotFound(req, localeFromUrl);
     }
-    return response;
+    return applyPrivacySignals(req, response);
   }
 
   // Case 2: URL has no locale prefix. Pick locale via cookie -> Accept-
@@ -306,7 +307,7 @@ export async function proxy(req: NextRequest) {
     if (locale === DEFAULT_LOCALE) {
       url.pathname = `/${locale}`;
       url.search = search;
-      return NextResponse.rewrite(url);
+      return applyPrivacySignals(req, NextResponse.rewrite(url));
     }
     url.pathname = `/${locale}`;
   } else {

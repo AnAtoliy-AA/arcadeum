@@ -6,152 +6,12 @@ export const fr: LegalMessages = {
     privacy: 'Confidentialité',
     contact: 'Contact',
   },
-  terms: {
-    title: 'Conditions Générales',
-    lastUpdated: 'Dernière mise à jour : 16 août 2026',
-    sections: {
-      agreement: {
-        title: '1. Acceptation des Conditions',
-        content:
-          "En accédant ou en utilisant {{appName}}, vous acceptez d'être lié par ces Conditions Générales. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser nos services.",
-      },
-      companyInfo: {
-        title: "2. Informations sur l'Entreprise",
-        companyName: "Nom de l'Entreprise :",
-        legalName: 'Raison Sociale :',
-        idCode: "Code d'Identification :",
-        contactEmail: 'Email de Contact :',
-        workingHours: "Heures d'Ouverture :",
-      },
-      services: {
-        title: '3. Description des Services',
-        intro:
-          '{{appName}} fournit une plateforme de jeux multijoueurs en ligne proposant des jeux de cartes de divertissement. Nos services comprennent :',
-        items: [
-          'Accès aux jeux de cartes multijoueurs via applications web et mobiles',
-          'Monnaie virtuelle et fonctionnalités premium en jeu',
-          'Création et gestion de salles de jeu',
-          'Expérience de jeu multijoueur en temps réel',
-        ],
-      },
-      accounts: {
-        title: '4. Comptes Utilisateurs et Éligibilité',
-        intro:
-          'Pour utiliser certaines fonctionnalités de {{appName}}, vous devez créer un compte. En vous inscrivant, vous confirmez avoir au moins 18 ans (ou l’âge légal de la majorité dans votre juridiction) et acceptez de :',
-        items: [
-          'Confirmer que vous avez au moins 18 ans ou plus',
-          "Fournir des informations d'inscription exactes et complètes",
-          'Maintenir la sécurité de vos identifiants de compte',
-          'Être responsable de toutes les activités sous votre compte',
-          'Nous notifier immédiatement de tout accès non autorisé',
-        ],
-      },
-      delivery: {
-        title: '5. Produits Numériques et Livraison',
-        content:
-          "Tous les produits proposés sur {{appName}} sont des services numériques livrés électroniquement. Après paiement réussi, l'accès au contenu acheté est accordé immédiatement. Les produits numériques incluent la monnaie virtuelle, les abonnements premium et les fonctionnalités intégrées.",
-      },
-      payment: {
-        title: '6. Conditions de Paiement',
-        content:
-          'Les paiements sont traités de manière sécurisée par nos prestataires de paiement agréés. Tous les prix sont affichés dans la devise applicable lors du paiement. En effectuant un achat, vous nous autorisez à débiter votre mode de paiement sélectionné.',
-      },
-      refund: {
-        title: '7. Politique de Remboursement',
-        intro:
-          'En raison de la nature numérique de nos produits, les remboursements sont traités comme suit :',
-        items: {
-          virtualCurrency:
-            "Monnaie virtuelle non utilisée : Éligible au remboursement dans les 14 jours suivant l'achat",
-          subscriptions:
-            "Abonnements : Remboursables dans les 48 heures si aucune fonctionnalité premium n'a été utilisée",
-          technicalIssues:
-            'Problèmes techniques : Remboursement intégral si nous ne pouvons pas résoudre le problème',
-          processingTime:
-            'Délai de traitement : Les remboursements sont traités sous 5 à 10 jours ouvrables',
-        },
-        contact:
-          'Pour demander un remboursement, veuillez nous contacter via notre page de support.',
-      },
-      acceptableUse: {
-        title: '8. Utilisation Acceptable et Jeu Équitable',
-        intro: 'Vous acceptez de ne pas :',
-        items: [
-          'Utiliser le service à des fins illégales',
-          "Harceler, abuser ou nuire à d'autres utilisateurs",
-          "Tenter d'exploiter, pirater ou perturber le service",
-          'Créer plusieurs comptes pour abuser des promotions ou accumuler des pièces',
-          'Utiliser des outils automatisés, des scripts ou des bots',
-          'Vous livrer au transfert intentionnel de jetons (chip dumping), au trucage de parties ou aux défaites volontaires pour transférer des pièces ou du classement',
-          'Vous entendre avec d’autres joueurs pour manipuler les parties, les cagnottes, les tournois ou les classements',
-        ],
-      },
-      intellectualProperty: {
-        title: '9. Propriété Intellectuelle',
-        content:
-          'Tout le contenu, les marques et la propriété intellectuelle sur {{appName}} nous appartiennent ou appartiennent à nos concédants de licence. Vous ne pouvez pas copier, modifier ou distribuer notre contenu sans consentement écrit préalable.',
-      },
-      liability: {
-        title: '10. Limitation de Responsabilité',
-        content:
-          '{{appName}} est fourni "tel quel" sans garantie d\'aucune sorte. Nous ne sommes pas responsables des dommages indirects, accessoires ou consécutifs résultant de votre utilisation du service.',
-      },
-      crypto: {
-        title: '11. Cryptomonnaies et Actifs Numériques',
-        content:
-          "Les jetons ARCADEUM et les points virtuels sont des actifs utilitaires destinés exclusivement au divertissement au sein de notre plateforme de jeux basés sur les compétences. Ils n'ont aucune valeur monétaire intrinsèque en dehors de la plateforme. Les utilisateurs sont seuls responsables de leurs obligations fiscales et réglementaires en matière de cryptomonnaies. Arcadeum Games ne garantit la valeur d'aucun actif numérique et les utilisateurs ne doivent pas les considérer comme des investissements.",
-      },
-      arcPayments: {
-        title: '12. Paiements par Jetons ARC',
-        content:
-          'Arcadeum Games accepte les jetons ARCADEUM (ARC) sur la blockchain Solana comme mode de paiement pour les biens et services virtuels. En utilisant les paiements ARC, vous reconnaissez et acceptez ce qui suit:',
-        items: [
-          'Les prix des jetons ARC sont calculés dynamiquement en fonction du taux de change USD actuel et peuvent fluctuer selon les conditions du marché.',
-          'Le pourcentage de réduction appliqué aux paiements ARC est défini par Arcadeum Games et peut être modifié à tout moment sans préavis.',
-          'Toutes les transactions ARC sont irréversibles une fois confirmées sur la blockchain Solana. Arcadeum Games ne peut pas annuler, rembourser ou annuler les paiements ARC confirmés.',
-          "Vous êtes seul responsable de la vérification de l'exactitude de l'adresse du portefeuille du destinataire et du montant de la transaction avant d'envoyer des jetons ARC.",
-          "Arcadeum Games n'est pas responsable des fonds envoyés à des adresses incorrectes ou perdus en raison d'erreurs de portefeuille.",
-          "L'adresse du portefeuille du trésor pour les paiements ARC est affichée lors du paiement. Vérifiez toujours que cette adresse correspond à celle affichée sur le site officiel d'Arcadeum Games.",
-          "Les jetons ARC utilisés pour les paiements sont convertis en monnaie virtuelle de la plateforme (gems) au taux de change actuel. Les gems converties n'ont aucune valeur monétaire et ne peuvent pas être reconverties en ARC ou en toute monnaie fiduciaire.",
-          'Les utilisateurs sont responsables de tous les frais de réseau (gas) associés aux transactions ARC.',
-          'Arcadeum Games se réserve le droit de suspendre ou de désactiver les paiements ARC à tout moment pour maintenance, sécurité ou raisons réglementaires.',
-        ],
-      },
-      noCashout: {
-        title: '13. Pas de Retrait en Argent',
-        content:
-          "Les jetons ARC, gems, pièces et toutes les autres monnaies virtuels et objets de la plateforme Arcadeum Games n'ont aucune valeur monétaire réelle et ne peuvent pas être échangés, convertis ou échangés contre des monnaies fiduciaires (USD, EUR, etc.), des cryptomonnaies ou des biens ou services en dehors de la plateforme. Arcadeum Games n'offre, ne facilite et ne soutient aucun retrait, retrait ou conversion d'actifs internes en valeur externe. Toute tentative de vente, d'échange ou de transfert d'actifs virtuels en dehors d'Arcadeum Games est strictement interdite et peut entraîner la résiliation du compte.",
-      },
-      notSecurity: {
-        title: '14. Pas une Valeur Mobilière',
-        content:
-          "Les jetons ARC et toutes les monnaies virtuelles de la plateforme Arcadeum Games sont des jetons utilitaires conçus uniquement pour une utilisation sur la plateforme. Ils ne sont pas des valeurs mobilières, des actions, des obligations, des contrats d'investissement ou des instruments financiers de quelque nature que ce soit. Rien dans la plateforme Arcadeum Games ne constitue une offre de vente ou une sollicitation d'offre d'achat de valeurs mobilières. Arcadeum Games ne fournit pas de conseils en investissement et l'achat de jetons ARC ne doit pas être considéré comme un investissement. Les prix passés des jetons ne garantissent pas les performances futures.",
-      },
-      taxes: {
-        title: '15. Obligations Fiscales',
-        content:
-          'Les utilisateurs sont seuls responsables de la compréhension et du respect de toutes les obligations fiscales applicables dans leur juridiction. Arcadeum Games ne fournit pas de conseils fiscaux, juridiques ou comptables. Les informations suivantes ne sont que génériques et peuvent ne pas refléter votre situation spécifique:',
-        items: [
-          "Les transactions en monnaie virtuelle peuvent être soumises à l'impôt sur le revenu, à l'impôt sur les plus-values ou à d'autres impôts dans votre juridiction.",
-          "Les utilisateurs doivent déclarer tous les événements imposables liés à leur utilisation d'Arcadeum Games aux autorités fiscales compétentes.",
-          'Arcadeum Games peut être tenu de fournir des rapports fiscaux ou de retenir des impôts dans certaines juridictions.',
-          "Les lois fiscales varient d'un pays à l'autre et changent fréquemment. Consultez un professionnel qualifié en fiscalité pour des conseils spécifiques à votre situation.",
-          "Arcadeum Games n'est pas responsable de quelconques obligations fiscales découlant de votre utilisation de la plateforme.",
-        ],
-        important:
-          "IMPORTANT: Les obligations fiscales varient selon la juridiction. Certains pays imposent les transactions en monnaie virtuelle, d'autres non. Vous êtes seul responsable de la compréhension et du respect des lois fiscales locales.",
-      },
-      governingLaw: {
-        title: '16. Droit Applicable',
-        content:
-          'Ces Conditions sont régies par les lois de la Géorgie. Tout litige sera résolu devant les tribunaux de Géorgie, conformément à la Loi géorgienne sur le Commerce Électronique.',
-      },
-      contact: {
-        title: '17. Nous Contacter',
-        content:
-          'Si vous avez des questions concernant ces Conditions, veuillez nous contacter via notre page de support ou nous envoyer un email à {{email}}.',
-      },
-    },
+  docsUi: {
+    badge: 'Mentions juridiques',
+    lastUpdated: 'Dernière mise à jour : {{date}}',
+    version: 'Version {{version}}',
+    onThisPage: 'Sur cette page',
+    notProvided: '[non encore communiqué]',
   },
   privacy: {
     title: 'Politique de Confidentialité',
@@ -234,7 +94,9 @@ export const fr: LegalMessages = {
       cookies: {
         title: '8. Cookies et Suivi',
         content:
-          "Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience, analyser les modèles d'utilisation et mémoriser vos préférences. Vous pouvez contrôler les paramètres des cookies via votre navigateur.",
+          'Nous utilisons des cookies strictement nécessaires et un stockage similaire pour faire fonctionner le service : connexion, sécurité, jeu en invité, parties sauvegardées, langue et thème. Le stockage optionnel de préférences et de mesure d’audience, ainsi que notre fournisseur de mesure d’audience (PostHog, Plausible ou Vercel Web Analytics), ne sont utilisés qu’avec votre consentement lorsque la loi l’exige, et jamais à des fins publicitaires. Nous respectons les signaux Global Privacy Control comme un refus de la mesure d’audience et de toute vente ou partage de données personnelles. La Politique de cookies liste chaque cookie et élément de stockage avec sa finalité, sa catégorie, sa durée et son fournisseur, et vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.',
+        policyLink: 'Lire la Politique de cookies',
+        settingsButton: 'Paramètres des cookies',
       },
       children: {
         title: '9. Confidentialité des Enfants',

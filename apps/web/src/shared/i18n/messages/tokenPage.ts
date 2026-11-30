@@ -9,13 +9,10 @@ export interface TokenPageMessages {
   treasuryArc: string;
   treasurySol: string;
   treasuryTooltip: string;
-  howToEarn: {
+  riskWarning: {
     title: string;
-    subtitle: string;
-    tournamentPrizes: {
-      title: string;
-      description: string;
-    };
+    body: string;
+    notAdvice: string;
   };
   howToSpend: {
     title: string;
@@ -51,15 +48,12 @@ export const en: TokenPageMessages = {
   treasuryArc: 'Treasury ARC',
   treasurySol: 'Treasury SOL',
   treasuryTooltip:
-    'Platform treasury: tournament prizes, rewards, and operational funds. All transactions are on-chain and transparent.',
-  howToEarn: {
-    title: 'How to Earn',
-    subtitle: 'Get ARC tokens through the platform',
-    tournamentPrizes: {
-      title: 'Tournament Prizes',
-      description:
-        'Win ARC tokens as prizes in skill-based tournaments. Top performers earn tokens for their achievements.',
-    },
+    'Treasury wallet of the platform. All transactions are on-chain and publicly visible.',
+  riskWarning: {
+    title: 'Important: crypto-asset risk',
+    body: 'ARC is a crypto token on the Solana blockchain. Its value can fall sharply or to zero, it may become impossible to sell, and payments on the blockchain cannot be reversed. We make no promise about its price, liquidity or future value, and ARC does not give you any rights to profits, revenue or ownership in the platform. Only use ARC for in-app purchases, and only with amounts you can afford to lose. Crypto-assets may be restricted where you live.',
+    notAdvice:
+      'Nothing on this page is investment, financial, legal or tax advice.',
   },
   howToSpend: {
     title: 'How to Spend',
@@ -99,15 +93,12 @@ export const ru: DeepPartial<TokenPageMessages> = {
   treasuryArc: 'Казна ARC',
   treasurySol: 'Казна SOL',
   treasuryTooltip:
-    'Казна платформы: призы турниров, награды и операционные фонды. Все транзакции прозрачны и записаны в блокчейне.',
-  howToEarn: {
-    title: 'Как заработать',
-    subtitle: 'Получайте токены ARC через платформу',
-    tournamentPrizes: {
-      title: 'Призы турниров',
-      description:
-        'Выигрывайте токены ARC в качестве призов в турнирах на основе навыков. Лучшие игроки получают токены за свои достижения.',
-    },
+    'Кошелёк казны платформы. Все транзакции записаны в блокчейне и публично видны.',
+  riskWarning: {
+    title: 'Важно: риски криптоактивов',
+    body: 'ARC - это криптотокен в блокчейне Solana. Его стоимость может резко упасть или обнулиться, его может быть невозможно продать, а платежи в блокчейне нельзя отменить. Мы не даём никаких обещаний относительно его цены, ликвидности или будущей стоимости, и ARC не даёт прав на прибыль, доход или долю в платформе. Используйте ARC только для покупок в приложении и только в суммах, потерю которых вы можете себе позволить. В вашей стране криптоактивы могут быть ограничены.',
+    notAdvice:
+      'Ничто на этой странице не является инвестиционной, финансовой, юридической или налоговой консультацией.',
   },
   howToSpend: {
     title: 'Как потратить',
@@ -147,15 +138,12 @@ export const es: DeepPartial<TokenPageMessages> = {
   treasuryArc: 'Tesoro ARC',
   treasurySol: 'Tesoro SOL',
   treasuryTooltip:
-    'Tesoro de la plataforma: premios de torneos, recompensas y fondos operativos. Todas las transacciones son en cadena y transparentes.',
-  howToEarn: {
-    title: 'Cómo Ganar',
-    subtitle: 'Obtén tokens ARC a través de la plataforma',
-    tournamentPrizes: {
-      title: 'Premios de Torneos',
-      description:
-        'Gana tokens ARC como premios en torneos basados en habilidad. Los mejores jugadores obtienen tokens por sus logros.',
-    },
+    'Monedero de tesorería de la plataforma. Todas las transacciones están en cadena y son públicas.',
+  riskWarning: {
+    title: 'Importante: riesgo de los criptoactivos',
+    body: 'ARC es un token cripto en la cadena de bloques Solana. Su valor puede caer bruscamente o llegar a cero, puede resultar imposible venderlo y los pagos en la cadena de bloques no se pueden revertir. No hacemos ninguna promesa sobre su precio, liquidez o valor futuro, y ARC no te da derecho a beneficios, ingresos ni propiedad en la plataforma. Usa ARC solo para compras dentro de la aplicación y solo con importes que puedas permitirte perder. Los criptoactivos pueden estar restringidos donde vives.',
+    notAdvice:
+      'Nada en esta página es asesoramiento de inversión, financiero, legal ni fiscal.',
   },
   howToSpend: {
     title: 'Cómo Gastar',
@@ -195,15 +183,12 @@ export const fr: DeepPartial<TokenPageMessages> = {
   treasuryArc: 'Trésor ARC',
   treasurySol: 'Trésor SOL',
   treasuryTooltip:
-    'Trésor de la plateforme : prix de tournois, récompenses et fonds opérationnels. Toutes les transactions sont en chaîne et transparentes.',
-  howToEarn: {
-    title: 'Comment Gagner',
-    subtitle: 'Obtenez des tokens ARC via la plateforme',
-    tournamentPrizes: {
-      title: 'Prix de Tournois',
-      description:
-        'Gagnez des tokens ARC comme prix dans les tournois basés sur les compétences. Les meilleurs joueurs reçoivent des tokens pour leurs performances.',
-    },
+    'Portefeuille de trésorerie de la plateforme. Toutes les transactions sont sur la blockchain et publiques.',
+  riskWarning: {
+    title: 'Important : risques des crypto-actifs',
+    body: "ARC est un jeton crypto sur la blockchain Solana. Sa valeur peut chuter fortement ou tomber à zéro, il peut devenir impossible de le vendre, et les paiements sur la blockchain sont irréversibles. Nous ne faisons aucune promesse sur son prix, sa liquidité ou sa valeur future, et ARC ne vous donne aucun droit aux bénéfices, aux revenus ou à la propriété de la plateforme. Utilisez ARC uniquement pour des achats dans l'application, et seulement avec des montants que vous pouvez vous permettre de perdre. Les crypto-actifs peuvent être restreints là où vous vivez.",
+    notAdvice:
+      'Rien sur cette page ne constitue un conseil en investissement, financier, juridique ou fiscal.',
   },
   howToSpend: {
     title: 'Comment Dépenser',
@@ -244,15 +229,12 @@ export const by: DeepPartial<TokenPageMessages> = {
   treasuryArc: 'Казна ARC',
   treasurySol: 'Казна SOL',
   treasuryTooltip:
-    'Казна платформы: прызы турніраў, узнагароды і аператыўныя сродкі. Усе транзакцыі прадвызначаны ў блокчейне і празрыстыя.',
-  howToEarn: {
-    title: 'Як зарабіць',
-    subtitle: 'Атрымлівайце токены ARC праз платформу',
-    tournamentPrizes: {
-      title: 'Прызы турніраў',
-      description:
-        'Выйгравайце токены ARC у якасці прызаў у турнірах, заснаваных на навыках. Лепшыя гульцы атрымліваюць токены за свае дасягненні.',
-    },
+    'Кашалёк казны платформы. Усе транзакцыі запісаны ў блокчейне і публічна бачныя.',
+  riskWarning: {
+    title: 'Важна: рызыкі крыптаактываў',
+    body: 'ARC - гэта крыптатокен у блокчейне Solana. Яго кошт можа рэзка ўпасці або стаць нулявым, яго можа быць немагчыма прадаць, а плацяжы ў блокчейне нельга адмяніць. Мы не даём ніякіх абяцанняў адносна яго цаны, ліквіднасці або будучага кошту, і ARC не дае правоў на прыбытак, даход або долю ў платформе. Выкарыстоўвайце ARC толькі для пакупак у праграме і толькі ў сумах, страту якіх вы можаце сабе дазволіць. У вашай краіне крыптаактывы могуць быць абмежаваныя.',
+    notAdvice:
+      "Нішто на гэтай старонцы не з'яўляецца інвестыцыйнай, фінансавай, юрыдычнай або падатковай кансультацыяй.",
   },
   howToSpend: {
     title: 'Як патраціць',

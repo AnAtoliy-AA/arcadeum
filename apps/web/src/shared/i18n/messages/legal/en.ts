@@ -6,151 +6,12 @@ export const en: LegalMessages = {
     privacy: 'Privacy',
     contact: 'Contact',
   },
-  terms: {
-    title: 'Terms and Conditions',
-    lastUpdated: 'Last updated: August 16, 2026',
-    sections: {
-      agreement: {
-        title: '1. Agreement to Terms',
-        content:
-          'By accessing or using {{appName}}, you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.',
-      },
-      companyInfo: {
-        title: '2. Company Information',
-        companyName: 'Company Name:',
-        legalName: 'Legal Name:',
-        idCode: 'Identification Code:',
-        contactEmail: 'Contact Email:',
-        workingHours: 'Working Hours:',
-      },
-      services: {
-        title: '3. Description of Services',
-        intro:
-          '{{appName}} provides an online multiplayer gaming platform offering card-based entertainment games. Our services include:',
-        items: [
-          'Access to multiplayer card games via web and mobile applications',
-          'In-game virtual currency and premium features',
-          'Game room creation and management',
-          'Real-time multiplayer gaming experience',
-        ],
-      },
-      accounts: {
-        title: '4. User Accounts & Eligibility',
-        intro:
-          'To use certain features of {{appName}}, you must register for an account. By registering, you confirm that you are at least 18 years of age (or the legal age of majority in your jurisdiction) and agree to:',
-        items: [
-          'Confirm that you are at least 18 years of age or older',
-          'Provide accurate and complete registration information',
-          'Maintain the security of your account credentials',
-          'Be responsible for all activities under your account',
-          'Notify us immediately of any unauthorized access',
-        ],
-      },
-      delivery: {
-        title: '5. Digital Products and Delivery',
-        content:
-          'All products offered on {{appName}} are digital services delivered electronically. Upon successful payment, access to purchased content is granted immediately. Digital products include virtual currency, premium subscriptions, and in-app features.',
-      },
-      payment: {
-        title: '6. Payment Terms',
-        content:
-          'Payments are processed securely through our authorized payment providers. All prices are displayed in the applicable currency at checkout. By making a purchase, you authorize us to charge your selected payment method.',
-      },
-      refund: {
-        title: '7. Refund Policy',
-        intro:
-          'Due to the digital nature of our products, refunds are handled as follows:',
-        items: {
-          virtualCurrency:
-            'Unused virtual currency: Eligible for refund within 14 days of purchase',
-          subscriptions:
-            'Subscriptions: Refundable within 48 hours if no premium features were used',
-          technicalIssues:
-            'Technical issues: Full refund if we cannot resolve the issue',
-          processingTime:
-            'Processing time: Refunds are processed within 5-10 business days',
-        },
-        contact: 'To request a refund, please contact us at our support page.',
-      },
-      acceptableUse: {
-        title: '8. Acceptable Use & Fair Play',
-        intro: 'You agree not to:',
-        items: [
-          'Use the service for any illegal purpose',
-          'Harass, abuse, or harm other users',
-          'Attempt to exploit, hack, or disrupt the service',
-          'Create multiple accounts to abuse promotions or farm currency',
-          'Use automated tools, scripts, or bots',
-          'Engage in chip dumping, match-fixing, or intentional loss to transfer coins or ratings',
-          'Collude with other players to manipulate games, pots, leaderboards, or tournaments',
-        ],
-      },
-      intellectualProperty: {
-        title: '9. Intellectual Property',
-        content:
-          'All content, trademarks, and intellectual property on {{appName}} are owned by us or our licensors. You may not copy, modify, or distribute our content without prior written consent.',
-      },
-      liability: {
-        title: '10. Limitation of Liability',
-        content:
-          '{{appName}} is provided "as is" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising from your use of the service.',
-      },
-      crypto: {
-        title: '11. Cryptocurrency & Digital Assets',
-        content:
-          'ARCADEUM tokens and virtual points are utility assets meant exclusively for entertainment within our skill-based gaming platform. They have no inherent monetary value outside the platform. Users are solely responsible for their local cryptocurrency tax compliance and regulatory obligations. Arcadeum does not guarantee the value of any digital assets and users should not treat them as investments.',
-      },
-      arcPayments: {
-        title: '12. ARC Token Payments',
-        content:
-          'Arcadeum Games accepts ARCADEUM (ARC) tokens on the Solana blockchain as payment for virtual goods and services. By using ARC payments, you acknowledge and agree to the following:',
-        items: [
-          'ARC token prices are dynamically calculated based on the current USD exchange rate and may fluctuate with market conditions.',
-          'A discount percentage applied to ARC payments is set by Arcadeum Games and may be changed at any time without prior notice.',
-          'All ARC transactions are irreversible once confirmed on the Solana blockchain. Arcadeum Games cannot reverse, refund, or cancel confirmed ARC payments.',
-          'You are solely responsible for verifying the correctness of the recipient wallet address and transaction amount before sending ARC tokens.',
-          'Arcadeum Games is not responsible for funds sent to incorrect addresses or lost due to wallet errors.',
-          'The treasury wallet address for ARC payments is displayed at checkout. Always verify this address matches what is shown on the official Arcadeum Games website.',
-          'ARC tokens used for payments are converted to in-platform virtual currency (gems) at the current exchange rate. The converted gems have no cash value and cannot be converted back to ARC or any fiat currency.',
-          'Users are responsible for all network fees (gas) associated with ARC transactions.',
-          'Arcadeum Games reserves the right to suspend or disable ARC payments at any time for maintenance, security, or regulatory reasons.',
-        ],
-      },
-      noCashout: {
-        title: '13. No Cash-Out',
-        content:
-          'ARC tokens, gems, coins, and all other virtual currencies and items within Arcadeum Games have no real-world monetary value and cannot be exchanged, converted, or redeemed for fiat currency (USD, EUR, etc.), cryptocurrency, or any goods or services outside the platform. Arcadeum Games does not offer, facilitate, or support any cash-out, withdrawal, or conversion of in-platform assets to external value. Any attempt to sell, trade, or transfer virtual assets outside Arcadeum Games is strictly prohibited and may result in account termination.',
-      },
-      notSecurity: {
-        title: '14. Not a Security',
-        content:
-          'ARC tokens and all virtual currencies within Arcadeum Games are utility tokens designed solely for use within the platform. They are not securities, stocks, bonds, investment contracts, or financial instruments of any kind. Nothing in the Arcadeum Games platform constitutes an offer to sell or a solicitation of an offer to buy any security. Arcadeum Games does not provide investment advice, and the purchase of ARC tokens should not be considered an investment. Past token prices do not guarantee future performance.',
-      },
-      taxes: {
-        title: '15. Tax Obligations',
-        content:
-          'Users are solely responsible for understanding and complying with all applicable tax obligations in their jurisdiction. Arcadeum Games does not provide tax, legal, or accounting advice. The following is general information only and may not reflect your specific situation:',
-        items: [
-          'Virtual currency transactions may be subject to income tax, capital gains tax, or other taxes in your jurisdiction.',
-          'Users must report any taxable events related to their use of Arcadeum Games to the appropriate tax authorities.',
-          'Arcadeum Games may be required to provide tax reports or withhold taxes in certain jurisdictions.',
-          'Tax laws vary by country and change frequently. Consult a qualified tax professional for advice specific to your situation.',
-          'Arcadeum Games is not responsible for any tax liabilities arising from your use of the platform.',
-        ],
-        important:
-          'IMPORTANT: Tax obligations vary by jurisdiction. Some countries tax virtual currency transactions, others do not. You are solely responsible for understanding and complying with your local tax laws.',
-      },
-      governingLaw: {
-        title: '16. Governing Law',
-        content:
-          'These Terms are governed by the laws of Georgia. Any disputes shall be resolved in the courts of Georgia, in accordance with the Georgian Law on Electronic Commerce.',
-      },
-      contact: {
-        title: '17. Contact Us',
-        content:
-          'If you have questions about these Terms, please contact us through our support page or email us at {{email}}.',
-      },
-    },
+  docsUi: {
+    badge: 'Legal',
+    lastUpdated: 'Last updated: {{date}}',
+    version: 'Version {{version}}',
+    onThisPage: 'On this page',
+    notProvided: '[not yet provided]',
   },
   privacy: {
     title: 'Privacy Policy',
@@ -229,7 +90,9 @@ export const en: LegalMessages = {
       cookies: {
         title: '8. Cookies and Tracking',
         content:
-          'We use cookies and similar technologies to enhance your experience, analyze usage patterns, and remember your preferences. You can control cookie settings through your browser.',
+          'We use strictly necessary cookies and similar storage to run the service: sign-in, security, guest play, saved games, language and theme. Optional preference and analytics storage, and our analytics provider (PostHog, Plausible or Vercel Web Analytics), are used only with your consent where the law requires it, and never for advertising. We honor Global Privacy Control signals as an opt-out of analytics and of any sale or sharing of personal data. The Cookie Policy lists every cookie and storage item with its purpose, category, duration and provider, and you can change your choice at any time from "Cookie settings" in the footer.',
+        policyLink: 'Read the Cookie Policy',
+        settingsButton: 'Cookie settings',
       },
       children: {
         title: "9. Children's Privacy",

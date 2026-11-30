@@ -76,7 +76,7 @@ export const en: WalletMessages = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) is a token on the Solana blockchain. Earn tokens through gameplay or tournament prizes.',
+      '{{name}} ({{ticker}}) is a token on the Solana blockchain that you can use to pay for items in Arcadeum.',
     mint: 'Mint',
     copy: 'Copy',
     copied: 'Copied!',
@@ -137,7 +137,7 @@ export const ru: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) - токен на блокчейне Solana. Зарабатывайте токены в игре или призовые в турнирах.',
+      '{{name}} ({{ticker}}) - токен в блокчейне Solana, которым можно оплачивать предметы в Arcadeum.',
     mint: 'Минт',
     copy: 'Копировать',
     copied: 'Скопировано!',
@@ -198,7 +198,7 @@ export const es: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) es un token en la blockchain de Solana. Gana tokens jugando o en premios de torneos.',
+      '{{name}} ({{ticker}}) es un token en la blockchain de Solana que puedes usar para pagar artículos en Arcadeum.',
     mint: 'Mint',
     copy: 'Copiar',
     copied: '¡Copiado!',
@@ -260,7 +260,7 @@ export const fr: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{name} ({ticker}) est un token sur la blockchain Solana. Gagnez des tokens en jouant ou en prix de tournois.',
+      '{{name}} ({{ticker}}) est un jeton sur la blockchain Solana que vous pouvez utiliser pour payer des articles dans Arcadeum.',
     mint: 'Mint',
     copy: 'Copier',
     copied: 'Copié !',
@@ -321,7 +321,7 @@ export const by: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{name} ({ticker}) - токен на блокчейне Solana. Зарабляйце токены ў гульні або прызавыя ў турнірах.',
+      '{{name}} ({{ticker}}) - токен у блокчейне Solana, якім можна плаціць за прадметы ў Arcadeum.',
     mint: 'Мінт',
     copy: 'Капіяваць',
     copied: 'Скапіявана!',

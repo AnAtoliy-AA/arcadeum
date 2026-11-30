@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.41] - 2026-11-30
+
+### Added
+- include receipts and age data in erasure and export
+- personal data export backend
+
+
 ## [1.32.40] - 2026-11-30
 
 ### Added

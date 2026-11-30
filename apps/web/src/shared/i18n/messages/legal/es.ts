@@ -6,6 +6,20 @@ export const es: LegalMessages = {
     privacy: 'Privacidad',
     contact: 'Contacto',
   },
+  termsPrompt: {
+    firstTitle: 'Revisa nuestras Condiciones',
+    updatedTitle: 'Hemos actualizado nuestras Condiciones',
+    body: 'Para seguir usando tu cuenta, lee y acepta las Condiciones del Servicio (actualizadas el {{date}}).',
+    termsLink: 'Condiciones del Servicio',
+    privacyLink: 'Política de Privacidad',
+    checkbox: 'He leído y acepto las Condiciones del Servicio.',
+    error: 'No se pudo guardar tu elección. Inténtalo de nuevo.',
+    declineHint:
+      'Si no las aceptas, puedes cerrar sesión y pedirnos que eliminemos tu cuenta.',
+    signOut: 'Cerrar sesión',
+    saving: 'Guardando...',
+    accept: 'Aceptar y continuar',
+  },
   docsUi: {
     badge: 'Legal',
     lastUpdated: 'Última actualización: {{date}}',

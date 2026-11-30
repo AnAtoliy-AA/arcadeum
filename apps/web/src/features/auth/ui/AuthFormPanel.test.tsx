@@ -246,7 +246,7 @@ describe('AuthFormPanel', () => {
     );
     const checkbox = screen.getByTestId('auth-age-terms-checkbox');
     expect(checkbox).toBeInTheDocument();
-    expect(checkbox).toHaveAttribute('aria-checked', 'false');
+    expect(checkbox).not.toBeChecked();
     fireEvent.click(checkbox);
     expect(setAgree).toHaveBeenCalledWith(true);
   });

@@ -11,6 +11,8 @@ import { useSearchParams } from 'next/navigation';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { useLocalAuth } from '@/entities/session/model/useLocalAuth';
 import { useOAuth } from '@/entities/session/model/useOAuth';
+import { useSessionStore } from '@/entities/session/store/sessionStore';
+import { beginSignupAcceptance } from '@/features/terms-acceptance/api';
 import {
   checkUsernameAvailable,
   checkEmailAvailable,
@@ -231,12 +233,19 @@ export function useAuthForm() {
       if (localSubmitDisabled) return;
       if (isRegisterMode) {
         // Referral capture will be moved to onboarding in a future update
-        await registerLocal({
-          email: trimmedEmail,
-          password,
-          username: trimmedUsername,
-          referralCode: referralCode.trim() || undefined,
-        });
+        const finishAcceptance = beginSignupAcceptance();
+        try {
+          await registerLocal({
+            email: trimmedEmail,
+            password,
+            username: trimmedUsername,
+            referralCode: referralCode.trim() || undefined,
+          });
+        } finally {
+          finishAcceptance(
+            Boolean(useSessionStore.getState().snapshot.accessToken),
+          );
+        }
         return;
       }
       // Pass rememberMe to the backend for extended refresh token TTL

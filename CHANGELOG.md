@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.44] - 2026-11-30
+
+### Fixed
+- close stray modal dialogs in the checkout e2e
+
+
+## [1.32.43] - 2026-11-30
+
+### Added
+- admin moderation queue, appeals and chat filter UI
+
+
 ## [1.32.42] - 2026-11-30
 
 ### Added

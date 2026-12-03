@@ -6,6 +6,33 @@ export const es: LegalMessages = {
     privacy: 'Privacidad',
     contact: 'Contacto',
   },
+  licensesPage: {
+    badge: 'Código abierto',
+    title: 'Licencias de código abierto',
+    intro:
+      'La app web usa {{count}} paquetes de código abierto. Agradecemos a sus autores. Esta lista se genera a partir de nuestras dependencias en cada compilación.',
+    fullText: 'Textos completos de licencias y avisos',
+    summaryTitle: 'Licencias usadas',
+    listTitle: 'Paquetes',
+    empty: 'La lista de paquetes no está disponible en esta versión.',
+    colPackage: 'Paquete',
+    colVersion: 'Versión',
+    colLicense: 'Licencia',
+  },
+  hub: {
+    title: 'Documentos legales',
+    intro:
+      'Todos los documentos que se aplican cuando usas {{appName}}, con su versión actual y la fecha de la última actualización.',
+    updated: 'Última actualización: {{date}}',
+    version: 'Versión {{version}}',
+    terms: 'Condiciones del Servicio',
+    privacy: 'Política de Privacidad',
+    cookies: 'Política de cookies',
+    refunds: 'Política de Reembolsos y Desistimiento',
+    legalNotice: 'Aviso Legal',
+    accessibility: 'Declaración de Accesibilidad',
+    licenses: 'Licencias de código abierto',
+  },
   termsPrompt: {
     firstTitle: 'Revisa nuestras Condiciones',
     updatedTitle: 'Hemos actualizado nuestras Condiciones',

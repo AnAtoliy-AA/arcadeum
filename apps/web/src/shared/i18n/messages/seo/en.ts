@@ -229,6 +229,14 @@ export const en = {
     title: `Accessibility Statement · ${APP}`,
     description: `How accessible ${APP} is, known limitations, and how to report accessibility problems.`,
   },
+  licenses: {
+    title: `Open-source Licences · ${APP}`,
+    description: `Open-source software used by ${APP} and its licences.`,
+  },
+  legal: {
+    title: `Legal Documents · ${APP}`,
+    description: `All legal documents of ${APP} with their current version and last update.`,
+  },
   blog: {
     title: `Blog · ${APP}`,
     description: `Updates, behind-the-scenes notes, and feature deep-dives from the ${APP} team.`,

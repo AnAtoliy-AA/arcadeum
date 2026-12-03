@@ -103,6 +103,8 @@ export const buildRoutes = (locale: Locale) => {
     refunds: `/${locale}/${s('refunds')}`,
     legalNotice: `/${locale}/${s('legalNotice')}`,
     accessibility: `/${locale}/${s('accessibility')}`,
+    licenses: `/${locale}/${s('licenses')}`,
+    legal: `/${locale}/${s('legal')}`,
     // Literal segments (no localized slug): moderation and DSA pages.
     moderationCenter: `/${locale}/moderation`,
     dsaContact: `/${locale}/dsa`,

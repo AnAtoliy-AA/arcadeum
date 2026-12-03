@@ -139,3 +139,25 @@ shared with the payments workstream (`docs/legal/payments-compliance.md`).
 - Review point: whether existing users may keep using the service without
   accepting (today they can only sign out from the prompt; guests are not
   prompted), and whether the record needs the IP address or the text shown.
+
+## 5. Open-source licences, footer and legal hub
+
+- `/licenses` lists every production dependency of the web app (name,
+  version, licence, homepage). `apps/web/scripts/generate-third-party-licenses.mjs`
+  regenerates the list on every build (`prebuild`) from
+  `pnpm licenses list --prod` and writes the full licence texts to
+  `/third-party-notices.txt`. A unit test fails if a strong-copyleft (GPL or
+  AGPL) package appears in the web inventory.
+- Not covered yet (owner or engineering follow-up):
+  - the mobile apps need their own notices screen (store builds bundle
+    different packages);
+  - the Stockfish engine (GPL-3.0) runs on the backend only; if it is ever
+    shipped to browsers or apps, GPL obligations apply;
+  - `@img/sharp-libvips` (LGPL-3.0) is a build/server-side image library, not
+    shipped to browsers; confirm with a lawyer;
+  - the licence of the music file `apps/web/public/music/clockwork-horizon.mp3`
+    and of fonts and other media assets is not recorded in the inventory.
+- The footer "Legal" column links to every legal document, the `/legal` hub
+  lists each document with its version and last-updated date. Links to the
+  DSA contact and illegal-content report pages are added when those pages
+  ship.

@@ -117,3 +117,34 @@ test.describe('Refund, legal notice and accessibility pages', () => {
     await expect(page.getByTestId('refunds-page-wrapper')).toBeVisible();
   });
 });
+
+test.describe('Legal hub and licences', () => {
+  test('lists every legal document with version and date', async ({ page }) => {
+    await navigateTo(page, '/legal');
+    await expect(page.getByTestId('legal-hub')).toBeVisible();
+    for (const key of [
+      'terms',
+      'privacy',
+      'cookies',
+      'refunds',
+      'legalNotice',
+      'accessibility',
+      'licenses',
+    ]) {
+      await expect(page.getByTestId(`legal-hub-${key}`)).toBeVisible();
+    }
+    await expect(page.getByTestId('legal-hub-terms')).toContainText(
+      /\d{4}-\d{2}-\d{2}/,
+    );
+    await page.getByTestId('legal-hub-accessibility').click();
+    await expect(page.getByTestId('accessibility-page-wrapper')).toBeVisible();
+  });
+
+  test('licences page lists open-source packages', async ({ page }) => {
+    await navigateTo(page, '/licenses');
+    const wrapper = page.getByTestId('licenses-page-wrapper');
+    await expect(wrapper).toBeVisible();
+    await expect(wrapper.locator('tbody tr').first()).toBeVisible();
+    await expect(wrapper).toContainText('MIT');
+  });
+});

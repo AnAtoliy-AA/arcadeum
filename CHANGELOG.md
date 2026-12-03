@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.45] - 2026-12-03
+
+### Added
+- footer legal links, legal documents hub and open-source licences page
+
+
 ## [1.32.44] - 2026-11-30
 
 ### Fixed

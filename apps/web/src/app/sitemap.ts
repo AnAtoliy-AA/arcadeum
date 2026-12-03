@@ -31,6 +31,8 @@ type RouteKey =
   | 'refunds'
   | 'legalNotice'
   | 'accessibility'
+  | 'licenses'
+  | 'legal'
   | 'developers'
   | 'help'
   | 'leaderboards'
@@ -84,6 +86,8 @@ const PAGE_LAST_MODIFIED: Record<RouteKey, string> = {
   refunds: '2026-12-01',
   legalNotice: '2026-12-01',
   accessibility: '2026-12-01',
+  licenses: '2026-12-01',
+  legal: '2026-12-01',
   developers: '2026-09-06',
   help: '2026-09-06',
   leaderboards: '2026-09-06',
@@ -213,6 +217,8 @@ const PAGE_CHANGE_FREQ: Partial<
   refunds: 'yearly',
   legalNotice: 'yearly',
   accessibility: 'yearly',
+  licenses: 'monthly',
+  legal: 'yearly',
   contact: 'monthly',
   help: 'monthly',
   developers: 'monthly',
@@ -275,6 +281,8 @@ const PAGE_PRIORITY: Record<RouteKey, number> = {
   refunds: 0.3,
   legalNotice: 0.3,
   accessibility: 0.3,
+  licenses: 0.3,
+  legal: 0.3,
   auth: 0.3,
   chat: 0.3,
   chats: 0.3,

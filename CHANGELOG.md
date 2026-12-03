@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.47] - 2026-12-03
+
+### Added
+- privacy section with in-app account deletion entry
+
+
 ## [1.32.46] - 2026-12-03
 
 ### Added

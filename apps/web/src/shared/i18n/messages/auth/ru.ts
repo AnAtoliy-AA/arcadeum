@@ -1,4 +1,5 @@
 import { appConfig } from '../../../config/app-config';
+import { ageGateRu } from './age-gate';
 
 export const ru = {
   badge: 'Ранний доступ',
@@ -96,7 +97,7 @@ export const ru = {
     legal:
       'Продолжая, вы принимаете {{termsLink}} и {{privacyLink}} {{appName}}.',
     legalAgeAgreement:
-      'Я подтверждаю, что мне исполнилось 18 лет, и принимаю {{termsLink}} и {{privacyLink}} {{appName}}.',
+      'Я принимаю {{termsLink}} и {{privacyLink}} {{appName}}.',
     termsLink: 'Условия',
     privacyLink: 'Политику конфиденциальности',
   },
@@ -176,4 +177,5 @@ export const ru = {
     passwordMismatch: 'Пароли не совпадают.',
     error: 'Не удалось обновить пароль. Попробуйте ещё раз.',
   },
+  ageGate: ageGateRu,
 };

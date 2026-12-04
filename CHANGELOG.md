@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.50] - 2026-12-04
+
+### Added
+- enforce age rules in chat, profile, activity feed and prize tournaments
+
+
+## [1.32.49] - 2026-12-04
+
+### Added
+- neutral age gate on sign-up, one-time prompt, guest chat gate
+
+### Fixed
+- load the age policy without React Query
+
+
 ## [1.32.48] - 2026-12-03
 
 ### Changed

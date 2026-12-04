@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.50] - 2026-12-04
+
+### Added
+- enforce age rules in chat, profile, activity feed and prize tournaments
+
+
 ## [1.32.49] - 2026-12-04
 
 ### Added

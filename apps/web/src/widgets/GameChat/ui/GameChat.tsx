@@ -52,6 +52,8 @@ import {
 
 export type { ResolvedEquipped, EquippedResolver } from './types';
 
+import { useChatAgeGate } from '@/features/age-gate/model/useChatAgeGate';
+import { ChatAgeGateNotice } from '@/features/age-gate/ui/ChatAgeGateNotice';
 interface GameChatProps {
   resolveDisplayName?: (id?: string, fallback?: string) => string | undefined;
   resolveEquipped?: EquippedResolver;
@@ -194,7 +196,8 @@ export function GameChat({
     [logs, scope],
   );
 
-  const canSend = isPlayer || isAuthenticated;
+  const ageGate = useChatAgeGate(Boolean(isAuthenticated));
+  const canSend = (isPlayer || isAuthenticated) && ageGate.state === 'allowed';
   const send = () => {
     const trimmed = draft.trim();
     if (!trimmed || !sendMessage || !canSend) return;
@@ -372,6 +375,7 @@ export function GameChat({
       </Body>
 
       <Foot>
+        {(isPlayer || isAuthenticated) && <ChatAgeGateNotice gate={ageGate} />}
         <ChatRestrictionNotice
           restriction={chatRestriction}
           onDismiss={() =>

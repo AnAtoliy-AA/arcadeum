@@ -37,7 +37,13 @@ export async function createRealUser(
   const email = `${username}@example.com`;
   const registered = await request.post(`${beUrl()}/auth/register`, {
     headers: API_HEADERS,
-    data: { email, username, password: PASSWORD },
+    data: {
+      email,
+      username,
+      password: PASSWORD,
+      birthYear: 1990,
+      birthMonth: 1,
+    },
   });
   if (!registered.ok()) {
     throw new Error(`register failed: ${registered.status()}`);

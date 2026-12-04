@@ -3,6 +3,7 @@ import { checkNoBackendErrors } from './backend';
 import { isExpectedConsoleNoise } from './console-noise';
 import { LIVE_INFO_FIXTURE } from './live-stats';
 import { handleRoute } from './network';
+import { mockAdultAgeStatus } from './age-gate-mocks';
 import { applyTestSpeedups } from './test-speedups';
 
 // Chunk-load suppression notes:
@@ -206,6 +207,8 @@ export const test = base.extend({
     await page.route('**/referrals/code', async (route) => {
       await handleRoute(route, { referralCode: 'TESTCODE' });
     });
+
+    await mockAdultAgeStatus(page);
 
     await page.route('**/auth/blocked', async (route) => {
       await handleRoute(route, []);

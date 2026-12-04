@@ -13,6 +13,7 @@ import type { UseAuthFormResult } from '../hooks/useAuthForm';
 import { isValidEmail } from '../lib/utils';
 import type { AuthFormLabels } from '../types';
 import { ArrowGlyph, MailGlyph } from './AuthProviderIcons';
+import { RegisterAgeField } from '@/features/age-gate/ui/RegisterAgeField';
 
 interface AvailabilityMessages {
   checking: string;
@@ -44,6 +45,7 @@ export function AuthFormCredentials({
     setRememberMe,
     agreeAgeTerms,
     setAgreeAgeTerms,
+    registerAge,
     localLoading,
     localError,
     localSubmitDisabled,
@@ -176,6 +178,14 @@ export function AuthFormCredentials({
           </FieldWithMessage>
         )}
 
+        {isRegisterMode && (
+          <RegisterAgeField
+            registerAge={registerAge}
+            disabled={localLoading}
+            serverError={localError}
+          />
+        )}
+
         {!isRegisterMode && (
           <div className="flex flex-row items-center justify-between gap-3">
             <RememberMeCheckbox
@@ -232,7 +242,7 @@ export function AuthFormCredentials({
           />
         )}
 
-        {localError && (
+        {localError && localError !== 'age_below_minimum' && (
           <Typography
             variant="body"
             uiSize="sm"

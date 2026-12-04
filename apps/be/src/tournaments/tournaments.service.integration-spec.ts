@@ -15,6 +15,7 @@ import { WalletModule } from '../wallet/wallet.module';
 import { WalletService } from '../wallet/wallet.service';
 import { WalletGateway } from '../wallet/wallet.gateway';
 import { AuthModule } from '../auth/auth.module';
+import { AgePolicyService } from '../age-policy/age-policy.service';
 import { User } from '../auth/schemas/user.schema';
 import {
   Tournament,
@@ -85,6 +86,10 @@ describe('TournamentsService (integration)', () => {
 
   const createUser = async (initialCoins = 0): Promise<string> => {
     const { id } = await createTestUser(userModel, { coins: initialCoins });
+    // Prize/paid tournaments are age-gated: register as a declared adult.
+    await moduleRef
+      .get(AgePolicyService)
+      .recordRegistration(id, { birthYear: 1990, birthMonth: 1 });
     return id;
   };
 

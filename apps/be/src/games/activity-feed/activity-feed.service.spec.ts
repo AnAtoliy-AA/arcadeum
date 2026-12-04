@@ -54,7 +54,11 @@ const USERS: FeedUserRecord[] = [
   { _id: { toString: () => BANNED }, username: 'banned', isBlocked: true },
 ];
 
-function makeService(rows: StoredFeedItem[], users = USERS) {
+function makeService(
+  rows: StoredFeedItem[],
+  users = USERS,
+  agePolicy?: { filterVisible: jest.Mock },
+) {
   const feedQuery = chain(rows);
   const feedModel = {
     find: jest.fn<QueryChain<StoredFeedItem[]>, [Record<string, unknown>]>(
@@ -74,6 +78,7 @@ function makeService(rows: StoredFeedItem[], users = USERS) {
   const service = new ActivityFeedService(
     feedModel as never,
     userModel as never,
+    agePolicy as never,
   );
   return { service, feedModel, feedQuery, userModel };
 }
@@ -128,6 +133,26 @@ describe('ActivityFeedService.getFeed', () => {
     const [filter, projection] = userModel.find.mock.calls[0];
     expect(filter._id.$in.sort()).toEqual([ALICE, BOB].sort());
     expect(projection).not.toHaveProperty('email');
+  });
+
+  it('hides accounts the age policy keeps private', async () => {
+    const filterVisible = jest.fn(() => Promise.resolve(new Set([ALICE])));
+    const { service } = makeService(
+      [row({ metadata: { result: 'win', opponentIds: [BOB] } })],
+      USERS,
+      { filterVisible },
+    );
+    const page = await service.getFeed();
+    expect(page.items[0].actor.name).toBe('Alice');
+    expect(page.items[0].opponents[0]).toMatchObject({
+      kind: 'hidden',
+      name: null,
+      profileId: null,
+    });
+    expect(filterVisible).toHaveBeenCalledWith(
+      expect.arrayContaining([ALICE, BOB]),
+      'public_activity',
+    );
   });
 
   it('hides deleted and blocked accounts', async () => {

@@ -31,19 +31,27 @@ export function MarketingPreferencesPanel({
     token,
     marketingApi.get,
   );
-  const [saving, setSaving] = useState(false);
+  // Optimistic values: a box flips as soon as it is clicked and reverts
+  // (with an error message) if the save fails.
+  const [optimistic, setOptimistic] = useState<MarketingUpdate>({});
   const [saveError, setSaveError] = useState(false);
 
   const save = useCallback(
     async (patch: MarketingUpdate) => {
-      setSaving(true);
+      setOptimistic((prev) => ({ ...prev, ...patch }));
       setSaveError(false);
       try {
         resource.setData(await marketingApi.update(patch, token));
       } catch {
         setSaveError(true);
       } finally {
-        setSaving(false);
+        setOptimistic((prev) => {
+          const next = { ...prev };
+          for (const key of Object.keys(patch) as (keyof MarketingUpdate)[]) {
+            delete next[key];
+          }
+          return next;
+        });
       }
     },
     [resource, token],
@@ -63,15 +71,18 @@ export function MarketingPreferencesPanel({
     return <LoadingState message={copy.loading} />;
   }
 
+  const emailChecked = optimistic.emailMarketing ?? prefs.emailMarketing;
+  const pushChecked = optimistic.pushPromotions ?? prefs.pushPromotions;
+
   const updated = (iso: string | null) =>
     iso ? formatMessage(copy.updatedAt, { date: formatDate(iso, locale) }) : '';
 
   return (
     <div className="flex flex-col gap-3" data-testid="privacy-marketing">
       <Checkbox
-        checked={prefs.emailMarketing}
+        checked={emailChecked}
         onCheckedChange={(next) => void save({ emailMarketing: next })}
-        disabled={saving}
+        disabled={optimistic.emailMarketing !== undefined}
         label={copy.emailLabel}
         description={[
           copy.emailDescription,
@@ -82,9 +93,9 @@ export function MarketingPreferencesPanel({
         testId="privacy-marketing-email"
       />
       <Checkbox
-        checked={prefs.pushPromotions}
+        checked={pushChecked}
         onCheckedChange={(next) => void save({ pushPromotions: next })}
-        disabled={saving}
+        disabled={optimistic.pushPromotions !== undefined}
         label={copy.pushLabel}
         description={[
           copy.pushDescription,

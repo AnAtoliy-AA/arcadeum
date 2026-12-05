@@ -196,6 +196,31 @@ export class AccountDeletionService {
   }
 
   /** Admin-initiated erasure (e.g. a request received by email). */
+  /**
+   * Schedules deletion of an inactive account (retention policy). Uses the
+   * normal grace period and emails the user, who can cancel by signing in.
+   * Returns false when a request is already pending.
+   */
+  async scheduleForRetention(userId: string): Promise<boolean> {
+    if (await this.findPending(userId)) return false;
+    const user = await this.loadActiveUser(userId);
+    const graceDays = Math.max(await this.getGraceDays(), 1);
+    const created = await this.createRequest(
+      user._id,
+      'retention',
+      new Date(Date.now() + graceDays * DAY_MS),
+      null,
+    );
+    void this.notify(
+      user.email,
+      'Your inactive account will be deleted',
+      `Your account (@${user.username}) has been inactive for a long time.\n\n` +
+        `Under our data retention policy it will be deleted on ${created.scheduledFor.toUTCString()}.\n` +
+        'To keep it, sign in and cancel the deletion in Settings > Your privacy.',
+    );
+    return true;
+  }
+
   async adminRequestForUser(
     userId: string,
     immediate: boolean,

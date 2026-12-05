@@ -10,7 +10,7 @@ export const ACCOUNT_DELETION_STATUSES = [
 ] as const;
 export type AccountDeletionStatus = (typeof ACCOUNT_DELETION_STATUSES)[number];
 
-export const ACCOUNT_DELETION_SOURCES = ['user', 'admin'] as const;
+export const ACCOUNT_DELETION_SOURCES = ['user', 'admin', 'retention'] as const;
 export type AccountDeletionSource = (typeof ACCOUNT_DELETION_SOURCES)[number];
 
 /**

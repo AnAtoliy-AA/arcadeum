@@ -34,6 +34,14 @@ export function setAnalyticsDispatcher(next: AnalyticsDispatcher | null): void {
   }
 }
 
+/**
+ * Drops buffered events. Called when the visitor declines analytics, so
+ * events recorded before the decision are never sent later.
+ */
+export function discardQueuedAnalytics(): void {
+  queue = [];
+}
+
 function enqueue(event: string, props: AnalyticsPayload): void {
   // Bounded so a misconfigured session can't grow memory indefinitely while
   // waiting for a provider that never registers.

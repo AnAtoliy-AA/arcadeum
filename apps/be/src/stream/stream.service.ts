@@ -42,6 +42,7 @@ import type { StreamStatusDto } from './dto/stream-status.dto';
 import type { AckCommandDto } from './dto/ack-command.dto';
 import type {
   StreamAuditView,
+  StreamCommandState,
   StreamCommandView,
   StreamConfigView,
   StreamSettingsView,
@@ -79,7 +80,23 @@ type CommandLean = {
   graceful: boolean;
   status: string;
   createdAt?: Date;
+  pickedUpAt?: Date;
+  ackedAt?: Date;
+  message?: string;
 };
+
+/** Admin-facing state of a command at `now` (see StreamCommandState). */
+export function commandState(
+  r: Pick<CommandLean, 'status' | 'createdAt' | 'pickedUpAt'>,
+  now = Date.now(),
+): StreamCommandState {
+  if (r.status === 'done' || r.status === 'failed' || r.status === 'expired') {
+    return r.status;
+  }
+  if (r.pickedUpAt) return 'picked_up';
+  const created = new Date(r.createdAt ?? now).getTime();
+  return now - created > COMMAND_TTL_MS ? 'expired' : 'pending';
+}
 
 const label = (u?: Labelled | null): string =>
   u?.displayName ?? u?.username ?? 'admin';
@@ -329,6 +346,25 @@ export class StreamService {
       .sort({ createdAt: 1 })
       .limit(10)
       .lean<CommandLean[]>();
+    const fresh = rows.filter((r) => !r.pickedUpAt).map((r) => r._id);
+    if (fresh.length) {
+      // Lets the admin page tell "nobody fetched it" from "director has it".
+      await this.commandModel.updateMany(
+        { _id: { $in: fresh }, pickedUpAt: { $exists: false } },
+        { $set: { pickedUpAt: new Date() } },
+      );
+    }
+    return rows.map((r) => this.toCommandView(r));
+  }
+
+  /** Most recent commands with their state, for the admin page. */
+  async listCommands(limit = 10): Promise<StreamCommandView[]> {
+    const n = Math.min(Math.max(Number.isFinite(limit) ? limit : 10, 1), 50);
+    const rows = await this.commandModel
+      .find({})
+      .sort({ createdAt: -1 })
+      .limit(n)
+      .lean<CommandLean[]>();
     return rows.map((r) => this.toCommandView(r));
   }
 
@@ -349,12 +385,19 @@ export class StreamService {
   }
 
   private toCommandView(r: CommandLean): StreamCommandView {
+    const created = new Date(r.createdAt ?? Date.now());
+    const iso = (d?: Date): string | null =>
+      d ? new Date(d).toISOString() : null;
     return {
       id: String(r._id),
       type: r.type as StreamCommandView['type'],
       graceful: !!r.graceful,
-      status: r.status,
-      createdAt: new Date(r.createdAt ?? Date.now()).toISOString(),
+      status: commandState(r),
+      createdAt: created.toISOString(),
+      expiresAt: new Date(created.getTime() + COMMAND_TTL_MS).toISOString(),
+      pickedUpAt: iso(r.pickedUpAt),
+      ackedAt: iso(r.ackedAt),
+      message: r.message ?? null,
     };
   }
 

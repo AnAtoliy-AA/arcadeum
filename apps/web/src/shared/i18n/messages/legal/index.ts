@@ -2,7 +2,7 @@ export type { en } from './en';
 
 export type {
   LegalMessages,
-  TermsMessages,
+  LegalDocsUiMessages,
   PrivacyMessages,
   ContactMessages,
 } from './types';

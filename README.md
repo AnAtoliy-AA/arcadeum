@@ -13,7 +13,7 @@ cp .env.example .env.local  # in each app directory
 pnpm dev              # starts web (:3000), backend (:4000), mobile (:8081)
 ```
 
-That's it. See [Prerequisites](#prerequisites) below for required tools (Node 24+, pnpm, MongoDB, Redis).
+That's it. See [Prerequisites](#prerequisites) below for required tools (Node 26 LTS, pnpm, MongoDB, Redis).
 
 ## Documentation
 

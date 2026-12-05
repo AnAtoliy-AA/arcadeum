@@ -116,3 +116,23 @@ export interface StreamAuditView {
 }
 
 export type StreamCommandType = 'start' | 'stop' | 'skip' | 'restart_browser';
+
+/**
+ * State of a queued command as the BE reports it. `picked_up` = the stream
+ * server fetched it but has not finished it; a `pending` command older than
+ * its TTL is `expired`.
+ */
+export type StreamCommandState =
+  'pending' | 'picked_up' | 'done' | 'failed' | 'expired';
+
+export interface StreamCommandView {
+  id: string;
+  type: StreamCommandType;
+  graceful: boolean;
+  status: StreamCommandState;
+  createdAt: string;
+  expiresAt: string;
+  pickedUpAt: string | null;
+  ackedAt: string | null;
+  message: string | null;
+}

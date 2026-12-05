@@ -14,16 +14,9 @@ import {
 } from './schemas/arc-redeemed-signature.schema';
 import { WalletModule } from '../wallet/wallet.module';
 import { EconomyModule } from '../economy/economy.module';
-import {
-  GeoBlockService,
-  GeoBlockGuard,
-} from '../common/guards/geo-block.guard';
-import { GeoBlockBootstrap } from '../common/lib/geo-block-bootstrap';
+import { GeoBlockModule } from '../common/geo/geo-block.module';
+import { ReceiptsModule } from '../payments/receipts';
 import { AdminGeoBlockController } from '../common/admin-geo-block.controller';
-import {
-  GeoBlockedCountry,
-  GeoBlockedCountrySchema,
-} from '../common/schemas/geo-blocked-country.schema';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { User, UserSchema } from '../auth/schemas/user.schema';
 
@@ -32,9 +25,10 @@ import { User, UserSchema } from '../auth/schemas/user.schema';
     ConfigModule,
     WalletModule,
     EconomyModule,
+    GeoBlockModule,
+    ReceiptsModule,
     MongooseModule.forFeature([
       { name: User.name, schema: UserSchema },
-      { name: GeoBlockedCountry.name, schema: GeoBlockedCountrySchema },
       {
         name: ArcRedeemedSignature.name,
         schema: ArcRedeemedSignatureSchema,
@@ -48,9 +42,6 @@ import { User, UserSchema } from '../auth/schemas/user.schema';
     ArcHealthService,
     ArcSignatureRegistry,
     ArcPaymentService,
-    GeoBlockService,
-    GeoBlockGuard,
-    GeoBlockBootstrap,
     RolesGuard,
   ],
   exports: [
@@ -58,8 +49,7 @@ import { User, UserSchema } from '../auth/schemas/user.schema';
     SolanaPayService,
     ArcSignatureRegistry,
     ArcPaymentService,
-    GeoBlockService,
-    GeoBlockGuard,
+    GeoBlockModule,
   ],
 })
 export class SolanaModule {}

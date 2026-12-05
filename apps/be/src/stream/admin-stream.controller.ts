@@ -52,6 +52,12 @@ export class AdminStreamController {
     return this.service.getAudit(limit ? parseInt(limit, 10) : undefined);
   }
 
+  /** Recent commands with their state (pending, picked up, done, expired). */
+  @Get('commands')
+  listCommands(@Query('limit') limit?: string) {
+    return this.service.listCommands(limit ? parseInt(limit, 10) : undefined);
+  }
+
   @Post('command')
   @HttpCode(HttpStatus.ACCEPTED)
   command(@Req() req: RequestWithUser, @Body() dto: StreamCommandDto) {

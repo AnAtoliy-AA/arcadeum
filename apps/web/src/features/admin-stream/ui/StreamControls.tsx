@@ -16,24 +16,65 @@ import {
 import type { StreamCommandType } from '../server/stream.types';
 import type { StreamT } from './useStreamT';
 
-export type CommandOutcome = 'sent' | 'failed' | 'forbidden';
+/**
+ * Feedback after every command. `queued` = accepted by the BE while the
+ * stream server is offline, so nothing runs it until the server connects.
+ */
+export interface CommandOutcome {
+  kind: 'sent' | 'queued' | 'failed' | 'forbidden';
+  type: StreamCommandType;
+}
+
+function outcomeText(o: CommandOutcome, t: StreamT): string {
+  const command = t(`commands.type.${o.type}`);
+  switch (o.kind) {
+    case 'sent':
+      return t('controls.sentCommand', { command });
+    case 'queued': {
+      const base = t('controls.queuedCommand', { command });
+      if (o.type === 'start') return `${base} ${t('controls.startSaved')}`;
+      if (o.type === 'stop') return `${base} ${t('controls.stopSaved')}`;
+      return base;
+    }
+    case 'forbidden':
+      return t('controls.forbidden');
+    default:
+      return t('controls.failed');
+  }
+}
+
+const OUTCOME_TONE = {
+  sent: 'success',
+  queued: 'warning',
+  failed: 'danger',
+  forbidden: 'danger',
+} as const;
 
 interface Props {
   phase: 'live' | 'stopping' | 'stopped' | 'killed' | 'offline' | 'starting';
   busy: boolean;
   outcome: CommandOutcome | null;
   onCommand: (type: StreamCommandType, graceful?: boolean) => void;
+  onDismissOutcome: () => void;
   t: StreamT;
 }
 
 /** Big Start/Stop and Skip buttons. Stop asks for confirmation first. */
-export function StreamControls({ phase, busy, outcome, onCommand, t }: Props) {
+export function StreamControls({
+  phase,
+  busy,
+  outcome,
+  onCommand,
+  onDismissOutcome,
+  t,
+}: Props) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [graceful, setGraceful] = useState(true);
   const titleId = useId();
   const gracefulId = useId();
   const running =
     phase === 'live' || phase === 'starting' || phase === 'stopping';
+  const offline = phase === 'offline';
 
   return (
     <GlassCard
@@ -64,7 +105,7 @@ export function StreamControls({ phase, busy, outcome, onCommand, t }: Props) {
             onClick={() => onCommand('start')}
             data-testid="stream-start"
           >
-            {t('controls.start')}
+            {offline ? t('controls.queueStart') : t('controls.start')}
           </Button>
         )}
         <Button
@@ -88,18 +129,33 @@ export function StreamControls({ phase, busy, outcome, onCommand, t }: Props) {
           {t('controls.restartBrowser')}
         </Button>
       </div>
+      {offline ? (
+        <p
+          className="m-0 text-sm text-[var(--warning)]"
+          data-testid="stream-offline-hint"
+        >
+          {t('controls.offlineHint')}
+        </p>
+      ) : null}
 
-      <div aria-live="polite" data-testid="stream-command-outcome">
+      <div
+        aria-live="polite"
+        data-testid="stream-command-outcome"
+        data-kind={outcome?.kind}
+      >
         {outcome ? (
           <Notice
-            tone={outcome === 'sent' ? 'success' : 'danger'}
-            role={outcome === 'sent' ? 'status' : 'alert'}
+            tone={OUTCOME_TONE[outcome.kind]}
+            role={
+              outcome.kind === 'failed' || outcome.kind === 'forbidden'
+                ? 'alert'
+                : 'status'
+            }
+            onDismiss={onDismissOutcome}
+            dismissLabel={t('controls.dismiss')}
+            data-testid="stream-command-feedback"
           >
-            {outcome === 'sent'
-              ? t('controls.sent')
-              : outcome === 'forbidden'
-                ? t('controls.forbidden')
-                : t('controls.failed')}
+            {outcomeText(outcome, t)}
           </Notice>
         ) : null}
       </div>

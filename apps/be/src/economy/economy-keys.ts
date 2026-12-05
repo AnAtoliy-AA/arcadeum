@@ -42,6 +42,17 @@ export const ECONOMY_KEYS_CONFIG = {
   arcadeum_discount_percent: { env: 'ARCADEUM_DISCOUNT_PERCENT', default: 0 },
   geo_block_enabled: { env: 'GEO_BLOCK_ENABLED', default: 0 },
   vpn_detection_enabled: { env: 'VPN_DETECTION_ENABLED', default: 0 },
+  // Compliance switches (owner decisions; see docs/legal/payments-compliance.md).
+  sanctions_block_enabled: { env: 'SANCTIONS_BLOCK_ENABLED', default: 1 },
+  geo_block_fail_closed: { env: 'GEO_BLOCK_FAIL_CLOSED', default: 0 },
+  gem_to_coin_conversion_enabled: {
+    env: 'GEM_TO_COIN_CONVERSION_ENABLED',
+    default: 1,
+  },
+  paid_tournament_entry_enabled: {
+    env: 'PAID_TOURNAMENT_ENTRY_ENABLED',
+    default: 1,
+  },
   signup_reward_coins: { env: 'SIGNUP_REWARD_COINS', default: 0 },
   signup_reward_gems: { env: 'SIGNUP_REWARD_GEMS', default: 0 },
   social_reward_gems: { env: 'SOCIAL_REWARD_GEMS', default: 1 },
@@ -66,6 +77,26 @@ export const ECONOMY_KEYS_CONFIG = {
   cleanup_anon_room_delete_days: {
     env: 'CLEANUP_ANON_ROOM_DELETE_DAYS',
     default: 1,
+  },
+  // Privacy / data rights (owner decision: grace period length).
+  account_deletion_grace_days: {
+    env: 'ACCOUNT_DELETION_GRACE_DAYS',
+    default: 14,
+  },
+  // How recent a fresh sign-in must be to confirm deletion without a password.
+  account_deletion_reauth_window_minutes: {
+    env: 'ACCOUNT_DELETION_REAUTH_WINDOW_MINUTES',
+    default: 15,
+  },
+  // Hours an export download link stays valid before the file is deleted.
+  data_export_link_ttl_hours: {
+    env: 'DATA_EXPORT_LINK_TTL_HOURS',
+    default: 48,
+  },
+  // Minimum hours between two export requests from the same user.
+  data_export_cooldown_hours: {
+    env: 'DATA_EXPORT_COOLDOWN_HOURS',
+    default: 24,
   },
 } as const;
 

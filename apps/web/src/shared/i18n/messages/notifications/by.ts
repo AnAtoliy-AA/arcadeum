@@ -96,4 +96,24 @@ export const by: DeepPartial<typeof en> = {
     title: 'Падарунак ад {{senderName}}',
     body: '{{itemName}}: {{message}}',
   },
+  moderation_report_actioned: {
+    title: 'Скарга {{reference}} разгледжана',
+    body: 'Дзякуй. Мы разгледзелі вашу скаргу і прынялі меры паводле нашых правілаў.',
+  },
+  moderation_report_dismissed: {
+    title: 'Скарга {{reference}} разгледжана',
+    body: 'Мы разгледзелі вашу скаргу і не знайшлі парушэнняў правілаў.',
+  },
+  moderation_decision: {
+    title: 'Рашэнне мадэрацыі па вашым акаўнце',
+    body: 'Мадэратар абмежаваў ваш акаўнт або кантэнт. Адкрыйце, каб даведацца прычыны і як падаць апеляцыю.',
+  },
+  moderation_appeal_upheld: {
+    title: 'Апеляцыя разгледжана',
+    body: 'Мы разгледзелі вашу апеляцыю і пакінулі рашэнне ў сіле.',
+  },
+  moderation_appeal_reversed: {
+    title: 'Апеляцыя прынята',
+    body: 'Мы разгледзелі вашу апеляцыю і адмянілі рашэнне.',
+  },
 };

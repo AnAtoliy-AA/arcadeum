@@ -58,7 +58,7 @@ apps/mobile/
 
 ### Prerequisites
 
-- Node.js v24+ (see `../../.nvmrc`)
+- Node.js 26 LTS (see `../../.nvmrc`)
 - pnpm
 - Git
 - Xcode (for iOS development)
@@ -86,7 +86,7 @@ cp .env.example .env
 | Variable                            | Description                           | Example                                             |
 | ----------------------------------- | ------------------------------------- | --------------------------------------------------- |
 | `APP_SCHEME`                        | App deep link scheme (non-OAuth)      | `mobile`                                            |
-| `EXPO_PUBLIC_APP_NAME`              | Display name shown in Expo clients    | `Arcadeum Games`                                          |
+| `EXPO_PUBLIC_APP_NAME`              | Display name shown in Expo clients    | `Arcadeum Games`                                    |
 | `EXPO_PUBLIC_SUPPORT_URL`           | Support website URL                   | `https://arcadeum.com/support`                      |
 | `EXPO_PUBLIC_SUPPORT_COFFEE_URL`    | Coffee donation URL                   | `https://buymeacoffee.com/arcadeum`                 |
 | `EXPO_PUBLIC_SUPPORT_IBAN`          | Bank account for donations            | `DE44500105170648489890`                            |

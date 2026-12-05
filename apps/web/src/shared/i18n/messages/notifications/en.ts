@@ -93,4 +93,24 @@ export const en = {
     title: 'Gift from {{senderName}}',
     body: '{{itemName}}: {{message}}',
   },
+  moderation_report_actioned: {
+    title: 'Report {{reference}} reviewed',
+    body: 'Thanks. We reviewed your report and took action under our rules.',
+  },
+  moderation_report_dismissed: {
+    title: 'Report {{reference}} reviewed',
+    body: 'We reviewed your report and found no violation of our rules.',
+  },
+  moderation_decision: {
+    title: 'Moderation decision on your account',
+    body: 'A moderator restricted your account or content. Open to read the reasons and how to appeal.',
+  },
+  moderation_appeal_upheld: {
+    title: 'Appeal reviewed',
+    body: 'We reviewed your appeal and kept the original decision.',
+  },
+  moderation_appeal_reversed: {
+    title: 'Appeal accepted',
+    body: 'We reviewed your appeal and reversed the decision.',
+  },
 };

@@ -10,9 +10,11 @@ const fetchMock = vi.hoisted(() => vi.fn());
 const TEST_API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000';
 vi.mock('@/shared/lib/server-auth-fetch', () => ({
-  serverAuthFetch: vi.fn().mockImplementation(async (path: string, init?: RequestInit) => {
-    return fetchMock(`${TEST_API_BASE}${path}`, init);
-  }),
+  serverAuthFetch: vi
+    .fn()
+    .mockImplementation(async (path: string, init?: RequestInit) => {
+      return fetchMock(`${TEST_API_BASE}${path}`, init);
+    }),
 }));
 
 vi.stubGlobal('fetch', fetchMock);
@@ -48,7 +50,46 @@ beforeEach(() => {
 
 // ─── buyGemsAction ────────────────────────────────────────────────────────────
 
+const CONSENT = {
+  acceptImmediateDelivery: true,
+  acknowledgeVirtualCurrency: true,
+} as const;
+
 describe('buyGemsAction', () => {
+  it('maps a sanctions 403 to a region block, not to unauthorized', async () => {
+    fetchMock.mockResolvedValue(
+      makeErrorResponse(403, { code: 'GEO_SANCTIONED', message: 'blocked' }),
+    );
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
+    expect(result).toEqual({
+      ok: false,
+      error: 'blocked',
+      blockKey: 'regionBlocked',
+    });
+  });
+
+  it('maps an age-policy 403 to the age message', async () => {
+    fetchMock.mockResolvedValue(
+      makeErrorResponse(403, { message: 'age_restricted', band: 'undeclared' }),
+    );
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
+    expect(result).toEqual({
+      ok: false,
+      error: 'blocked',
+      blockKey: 'ageUndeclared',
+    });
+  });
+
+  it('refuses to call the API without the consents', async () => {
+    const result = await buyGemsAction({
+      packageId: 'pkg-1',
+      acceptImmediateDelivery: false,
+      acknowledgeVirtualCurrency: true,
+    } as unknown as Parameters<typeof buyGemsAction>[0]);
+    expect(result).toEqual({ ok: false, error: 'generic' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('returns approveUrl and paypalOrderId on success', async () => {
     fetchMock.mockResolvedValue(
       makeOkResponse({
@@ -57,7 +98,7 @@ describe('buyGemsAction', () => {
       }),
     );
 
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
 
     expect(result).toEqual({
       ok: true,
@@ -68,14 +109,18 @@ describe('buyGemsAction', () => {
       'http://localhost:4000/payments/gems/orders',
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ packageId: 'pkg-1' }),
+        body: JSON.stringify({
+          packageId: 'pkg-1',
+          acceptImmediateDelivery: true,
+          acknowledgeVirtualCurrency: true,
+        }),
       }),
     );
   });
 
   it('returns not_found error on 404', async () => {
     fetchMock.mockResolvedValue(makeErrorResponse(404));
-    const result = await buyGemsAction({ packageId: 'missing' });
+    const result = await buyGemsAction({ packageId: 'missing', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'not_found' });
   });
 
@@ -83,31 +128,31 @@ describe('buyGemsAction', () => {
     fetchMock.mockResolvedValue(
       makeErrorResponse(400, { message: 'gems.packageInactive' }),
     );
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'inactive' });
   });
 
   it('returns unavailable error on 503', async () => {
     fetchMock.mockResolvedValue(makeErrorResponse(503));
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'unavailable' });
   });
 
   it('returns generic error on 500', async () => {
     fetchMock.mockResolvedValue(makeErrorResponse(500));
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'generic' });
   });
 
   it('returns unauthorized error on 401', async () => {
     fetchMock.mockResolvedValue(makeErrorResponse(401));
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'unauthorized' });
   });
 
   it('returns unauthorized error on 403', async () => {
     fetchMock.mockResolvedValue(makeErrorResponse(403));
-    const result = await buyGemsAction({ packageId: 'pkg-1' });
+    const result = await buyGemsAction({ packageId: 'pkg-1', ...CONSENT });
     expect(result).toEqual({ ok: false, error: 'unauthorized' });
   });
 });

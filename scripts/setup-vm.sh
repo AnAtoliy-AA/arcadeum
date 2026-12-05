@@ -41,8 +41,8 @@ if [ "${1:-}" = "--stream-only" ]; then
   exit 0
 fi
 
-echo "==> Installing Node.js 22..."
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+echo "==> Installing Node.js 26 LTS..."
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
 sudo apt install -y nodejs
 
 echo "==> Installing MongoDB 7..."

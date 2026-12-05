@@ -2,6 +2,13 @@ import type { TranslationMap } from '../types';
 
 export const settingsMessages = {
   en: {
+    privacyTitle: 'Your privacy',
+    privacyDescription:
+      'Download your data, choose which messages you get, or delete your account. These open in your browser.',
+    privacyPolicyLink: 'Privacy policy',
+    privacyManageData: 'Download my data and message choices',
+    privacyDeleteAccount: 'Delete my account',
+    privacyOpensBrowser: 'Opens in your browser',
     appearanceTitle: 'Appearance',
     appearanceDescription:
       'Tweak how the interface looks regardless of your device theme.',
@@ -52,6 +59,13 @@ export const settingsMessages = {
       'Access the latest Expo builds for installing on physical devices.',
   },
   es: {
+    privacyTitle: 'Tu privacidad',
+    privacyDescription:
+      'Descarga tus datos, elige qué mensajes recibes o elimina tu cuenta. Se abre en tu navegador.',
+    privacyPolicyLink: 'Política de privacidad',
+    privacyManageData: 'Descargar mis datos y opciones de mensajes',
+    privacyDeleteAccount: 'Eliminar mi cuenta',
+    privacyOpensBrowser: 'Se abre en tu navegador',
     appearanceTitle: 'Aspecto',
     appearanceDescription:
       'Ajusta el aspecto de la interfaz sin importar el tema del dispositivo.',
@@ -102,6 +116,13 @@ export const settingsMessages = {
       'Accede a las últimas compilaciones de Expo para instalarlas en tus dispositivos.',
   },
   fr: {
+    privacyTitle: 'Votre vie privée',
+    privacyDescription:
+      'Téléchargez vos données, choisissez les messages que vous recevez ou supprimez votre compte. Cela s’ouvre dans votre navigateur.',
+    privacyPolicyLink: 'Politique de confidentialité',
+    privacyManageData: 'Télécharger mes données et choix de messages',
+    privacyDeleteAccount: 'Supprimer mon compte',
+    privacyOpensBrowser: 'S’ouvre dans votre navigateur',
     appearanceTitle: 'Apparence',
     appearanceDescription:
       "Ajustez l'apparence de l'interface indépendamment du thème de votre appareil.",

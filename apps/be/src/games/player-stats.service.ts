@@ -9,6 +9,21 @@ import {
   executePlayerStats,
   executeTrends,
 } from './player-stats-trends.util';
+import {
+  isBotId,
+  resultFor,
+  statsIncrement,
+  type MatchResult,
+} from '../xp/lib/session-backfill';
+
+interface StatRecordInput {
+  userId: string;
+  gameId: string;
+  result: MatchResult;
+  sessionId: string;
+  timestamp: number;
+  hasBots: boolean;
+}
 
 interface SyncRecord {
   gameId: string;
@@ -37,6 +52,13 @@ export class PlayerStatsService {
     return { $eq: gameId };
   }
 
+  /**
+   * Record a finished live game. With a `sessionId` the write is idempotent
+   * per (userId, sessionId): the per-session record is inserted first and
+   * the aggregate PlayerStats only moves for records that are new, so a
+   * result the web client already synced (POST /games/stats) or a retried
+   * post-match never counts twice.
+   */
   async recordGameResult(
     playerIds: string[],
     gameId: string,
@@ -44,79 +66,112 @@ export class PlayerStatsService {
     hasBots = false,
     sessionId?: string,
   ): Promise<void> {
-    const humanIds = playerIds.filter(
-      (id) => !id.startsWith('anon_') && !id.startsWith('bot-'),
+    const humanIds = [...new Set(playerIds)].filter(
+      (id) => !id.startsWith('anon_') && !isBotId(id),
     );
+    if (humanIds.length === 0) return;
+    const results = humanIds.map((userId) => ({
+      userId,
+      result: resultFor(userId, winners),
+    }));
 
-    const bulkOps = humanIds.map((userId) => {
-      const isWinner = winners.includes(userId);
-      const isLoser = !isWinner && winners.length > 0;
-      const isDraw = winners.length === 0;
-      return {
-        updateOne: {
-          filter: { userId: { $eq: userId }, gameId: { $eq: gameId } },
-          update: {
-            $inc: {
-              totalGames: 1,
-              wins: isWinner ? 1 : 0,
-              losses: isLoser ? 1 : 0,
-              draws: isDraw ? 1 : 0,
-              pvpGames: !hasBots ? 1 : 0,
-              pvpWins: !hasBots && isWinner ? 1 : 0,
-              pvpLosses: !hasBots && isLoser ? 1 : 0,
-              pvpDraws: !hasBots && isDraw ? 1 : 0,
-              botGames: hasBots ? 1 : 0,
-              botWins: hasBots && isWinner ? 1 : 0,
-              botLosses: hasBots && isLoser ? 1 : 0,
-              botDraws: hasBots && isDraw ? 1 : 0,
-            },
-          },
-          upsert: true,
-        },
-      };
-    });
-
-    try {
-      await this.statsModel.bulkWrite(bulkOps);
-    } catch (err) {
-      this.logger.warn(
-        `Failed to record stats in batch: ${(err as Error).message}`,
-      );
-    }
-
+    let fresh = results;
     if (sessionId) {
       const timestamp = Date.now();
-      const recordOps = humanIds.map((userId) => {
-        const isWinner = winners.includes(userId);
-        const result = isWinner
-          ? 'won'
-          : winners.length === 0
-            ? 'draw'
-            : 'lost';
-        return {
+      fresh = await this.insertNewRecords(
+        results.map((r) => ({
+          ...r,
+          gameId,
+          sessionId,
+          timestamp,
+          hasBots,
+        })),
+      );
+    }
+    await this.incrementStats(
+      fresh.map((r) => ({
+        userId: r.userId,
+        gameId,
+        result: r.result,
+        hasBots,
+      })),
+    );
+  }
+
+  /**
+   * Upsert per-session records with `$setOnInsert` and return only the ones
+   * this call created. Existing records (client sync, earlier run) are left
+   * untouched and excluded.
+   */
+  private async insertNewRecords<T extends StatRecordInput>(
+    records: T[],
+  ): Promise<T[]> {
+    if (records.length === 0) return [];
+    try {
+      const res = await this.recordModel.bulkWrite(
+        records.map((r) => ({
           updateOne: {
-            filter: { userId: { $eq: userId }, sessionId: { $eq: sessionId } },
+            filter: {
+              userId: { $eq: r.userId },
+              sessionId: { $eq: r.sessionId },
+            },
             update: {
-              $set: {
-                userId,
-                gameId,
-                result,
-                sessionId,
-                timestamp,
-                hasBots,
+              $setOnInsert: {
+                userId: r.userId,
+                gameId: r.gameId,
+                result: r.result,
+                sessionId: r.sessionId,
+                timestamp: r.timestamp,
+                hasBots: r.hasBots,
               },
             },
             upsert: true,
           },
-        };
-      });
-      try {
-        await this.recordModel.bulkWrite(recordOps);
-      } catch (err) {
-        this.logger.warn(
-          `Failed to record player stat records in batch: ${(err as Error).message}`,
-        );
+        })),
+        { ordered: false },
+      );
+      const inserted = new Set(
+        Object.keys(res.upsertedIds ?? {}).map((k) => Number(k)),
+      );
+      return records.filter((_, i) => inserted.has(i));
+    } catch (err) {
+      // A concurrent insert of the same (userId, sessionId) loses the
+      // unique-index race: the other writer owns that increment.
+      const partial = (err as { result?: { upsertedIds?: object } }).result
+        ?.upsertedIds;
+      if ((err as { code?: number }).code === 11000 && partial) {
+        const inserted = new Set(Object.keys(partial).map((k) => Number(k)));
+        return records.filter((_, i) => inserted.has(i));
       }
+      this.logger.warn(
+        `Failed to record player stat records: ${(err as Error).message}`,
+      );
+      return [];
+    }
+  }
+
+  private async incrementStats(
+    rows: Array<{
+      userId: string;
+      gameId: string;
+      result: MatchResult;
+      hasBots: boolean;
+    }>,
+  ): Promise<void> {
+    if (rows.length === 0) return;
+    try {
+      await this.statsModel.bulkWrite(
+        rows.map((r) => ({
+          updateOne: {
+            filter: { userId: { $eq: r.userId }, gameId: { $eq: r.gameId } },
+            update: { $inc: statsIncrement(r.result, r.hasBots) },
+            upsert: true,
+          },
+        })),
+        { ordered: false },
+      );
+    } catch (err) {
+      this.logger.warn(`Failed to record stats: ${(err as Error).message}`);
     }
   }
 
@@ -343,76 +398,39 @@ export class PlayerStatsService {
     );
   }
 
+  /**
+   * Client sync (POST /games/stats). Same idempotent write as the live path:
+   * records the server already holds for (userId, sessionId), including
+   * ones written by post-match, are reported as duplicates and never bump
+   * the aggregate again.
+   */
   async syncRecords(
     userId: string,
     records: SyncRecord[],
   ): Promise<{ synced: number; duplicates: number }> {
     if (records.length === 0) return { synced: 0, duplicates: 0 };
-
-    const sessionIds = records.map((r) => r.sessionId);
-    const existing = await this.recordModel
-      .find({
-        userId: { $eq: userId },
-        sessionId: { $in: sessionIds },
-      })
-      .select('sessionId')
-      .lean<{ sessionId: string }[]>()
-      .exec();
-    const existingSet = new Set(existing.map((e) => e.sessionId));
-
-    const newRecords = records.filter((r) => !existingSet.has(r.sessionId));
-    const duplicates = records.length - newRecords.length;
-
-    if (newRecords.length === 0) return { synced: 0, duplicates };
-
-    const recordOps = newRecords.map((r) => ({
-      insertOne: {
-        document: {
-          userId,
-          gameId: r.gameId,
-          result: r.result,
-          sessionId: r.sessionId,
-          timestamp: r.timestamp,
-          hasBots: r.hasBots ?? false,
-        },
-      },
-    }));
-
-    const statsOps = newRecords.map((r) => ({
-      updateOne: {
-        filter: { userId: { $eq: userId }, gameId: { $eq: r.gameId } },
-        update: {
-          $inc: {
-            totalGames: 1,
-            wins: r.result === 'won' ? 1 : 0,
-            losses: r.result === 'lost' ? 1 : 0,
-            draws: r.result === 'draw' ? 1 : 0,
-            pvpGames: !r.hasBots ? 1 : 0,
-            pvpWins: !r.hasBots && r.result === 'won' ? 1 : 0,
-            pvpLosses: !r.hasBots && r.result === 'lost' ? 1 : 0,
-            pvpDraws: !r.hasBots && r.result === 'draw' ? 1 : 0,
-            botGames: r.hasBots ? 1 : 0,
-            botWins: r.hasBots && r.result === 'won' ? 1 : 0,
-            botLosses: r.hasBots && r.result === 'lost' ? 1 : 0,
-            botDraws: r.hasBots && r.result === 'draw' ? 1 : 0,
-          },
-        },
-        upsert: true,
-      },
-    }));
-
-    try {
-      await this.recordModel.bulkWrite(recordOps, { ordered: false });
-      await this.statsModel.bulkWrite(statsOps, { ordered: false });
-      return { synced: newRecords.length, duplicates };
-    } catch (err) {
-      if ((err as { code?: number }).code === 11000) {
-        return { synced: 0, duplicates: records.length };
-      }
-      this.logger.warn(
-        `Failed to batch sync records for ${userId}: ${(err as Error).message}`,
-      );
-      return { synced: 0, duplicates };
-    }
+    const unique = [...new Map(records.map((r) => [r.sessionId, r])).values()];
+    const inserted = await this.insertNewRecords(
+      unique.map((r) => ({
+        userId,
+        gameId: r.gameId,
+        result: r.result,
+        sessionId: r.sessionId,
+        timestamp: r.timestamp,
+        hasBots: r.hasBots ?? false,
+      })),
+    );
+    await this.incrementStats(
+      inserted.map((r) => ({
+        userId,
+        gameId: r.gameId,
+        result: r.result,
+        hasBots: r.hasBots,
+      })),
+    );
+    return {
+      synced: inserted.length,
+      duplicates: records.length - inserted.length,
+    };
   }
 }

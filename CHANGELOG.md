@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.68] - 2026-12-05
+
+### Fixed
+- step through every recorded move for all games
+
+
 ## [1.32.67] - 2026-12-05
 
 ### Fixed

@@ -100,10 +100,10 @@ export const termsEn: LegalDocContent = {
       title: '7. Reports, moderation, and appeals',
       blocks: [
         {
-          p: 'You can report content or players that break these Terms or the law by contacting us at {{email}}. Include what happened, where, and when.',
+          p: 'You can report content or players that break these Terms or the law with the Report option in chats and messages, or by contacting us at {{email}}. Include what happened, where, and when.',
         },
         {
-          p: 'We may remove content, limit features, or suspend accounts that break these Terms or the law. When we do, we will tell you what we did and why, unless the law or safety reasons prevent it. You can ask us to review the decision by replying to that message or writing to {{email}}.',
+          p: 'We may remove content, limit features, or suspend accounts that break these Terms or the law. When we do, we will tell you what we did and why, unless the law or safety reasons prevent it. You can see our decisions and ask for a review on the Reports and decisions page in Settings, or by writing to {{email}}.',
         },
       ],
     },

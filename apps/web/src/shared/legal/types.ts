@@ -6,6 +6,7 @@ export type LegalLinkTarget =
   | 'contact'
   | 'settings'
   | 'privacySettings'
+  | 'accountDelete'
   | 'refunds'
   | 'legalNotice'
   | 'accessibility';
@@ -35,5 +36,5 @@ export type LegalDocId =
 
 export type LegalLocale = 'en' | 'ru' | 'es' | 'fr' | 'by';
 
-/** Documents whose content is rendered from `docs/` (Privacy follows). */
-export type RenderedLegalDocId = Exclude<LegalDocId, 'privacy'>;
+/** Documents whose content is rendered from `docs/`. */
+export type RenderedLegalDocId = LegalDocId;

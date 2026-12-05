@@ -49,7 +49,8 @@ The declarative plan lives in `apps/be/src/privacy/erasure/erasure-plan.ts`.
 Erasure also calls `AgePolicyService.deleteForUser` (age declarations are
 deleted) and `ReceiptsService.pseudonymiseUser` (purchase receipts keep
 amounts, dates and references for `RECEIPT_RETENTION_YEARS`, without the
-user id or email).
+user id or email). Terms acceptance history is deleted through
+`LegalService.deleteForUser`.
 
 ## What is kept
 

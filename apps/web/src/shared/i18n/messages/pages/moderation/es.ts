@@ -1,3 +1,4 @@
+import { moderationDsaEs } from '../moderation-dsa/es';
 import type { moderationEn } from './en';
 import { adminModerationEs } from '../admin-moderation/es';
 
@@ -138,4 +139,5 @@ export const moderationEs: typeof moderationEn = {
     resolutionNote: 'Nota del revisor',
   },
   admin: adminModerationEs,
+  ...moderationDsaEs,
 };

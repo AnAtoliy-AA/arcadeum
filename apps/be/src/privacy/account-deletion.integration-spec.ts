@@ -25,6 +25,7 @@ import { AccountErasureService } from './erasure/account-erasure.service';
 import { AccountDeletionService } from './account-deletion.service';
 import { ReceiptsService } from '../payments/receipts';
 import { AgePolicyService } from '../age-policy';
+import { LegalService } from '../legal/legal.service';
 import {
   Friendship,
   FriendshipSchema,
@@ -69,6 +70,7 @@ describe('AccountDeletionService (integration)', () => {
     pseudonymiseUser: jest.fn().mockResolvedValue({ pseudonymised: 2 }),
   };
   const agePolicy = { deleteForUser: jest.fn().mockResolvedValue(undefined) };
+  const legal = { deleteForUser: jest.fn().mockResolvedValue(3) };
 
   const model = <T>(name: string, schema: never): Model<T> =>
     (connection.models[name] as Model<T> | undefined) ??
@@ -113,6 +115,7 @@ describe('AccountDeletionService (integration)', () => {
         { provide: MailerService, useValue: mailer },
         { provide: ReceiptsService, useValue: receipts },
         { provide: AgePolicyService, useValue: agePolicy },
+        { provide: LegalService, useValue: legal },
       ],
     }).compile();
 
@@ -122,7 +125,14 @@ describe('AccountDeletionService (integration)', () => {
     requestModel = moduleRef.get(getModelToken(AccountDeletionRequest.name));
     refreshModel = moduleRef.get(getModelToken(RefreshToken.name));
     await requestModel.syncIndexes();
-  });
+    // Warm-up: the first erasure registers every plan model and builds its
+    // indexes, which can take tens of seconds on a loaded machine. Doing it
+    // here keeps that one-off cost out of the individual tests' timeouts.
+    await moduleRef
+      .get(AccountErasureService)
+      .eraseUser(new Types.ObjectId().toHexString());
+    jest.clearAllMocks();
+  }, 180_000);
 
   afterAll(async () => {
     await connection.dropDatabase();
@@ -313,6 +323,8 @@ describe('AccountDeletionService (integration)', () => {
     // Other lanes: receipts pseudonymised (kept), age data deleted.
     expect(receipts.pseudonymiseUser).toHaveBeenCalledWith(id);
     expect(agePolicy.deleteForUser).toHaveBeenCalledWith(id);
+    expect(legal.deleteForUser).toHaveBeenCalledWith(id);
+    expect(req?.summary?.['TermsAcceptance:delete']).toBe(3);
     expect(req?.summary?.['PurchaseReceipt:pseudonymise']).toBe(2);
 
     // Friend is untouched.

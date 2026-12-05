@@ -23,6 +23,7 @@ export type LegalHubMessages = {
   legalNotice?: string;
   accessibility?: string;
   licenses?: string;
+  accountDelete?: string;
 };
 
 export type TermsPromptMessages = {
@@ -48,81 +49,24 @@ export type LegalDocsUiMessages = {
 };
 
 export type PrivacyMessages = {
-  title?: string;
-  lastUpdated?: string;
   sections?: {
-    introduction?: {
-      title?: string;
-      content?: string;
-    };
-    dataCollection?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        account?: string;
-        payment?: string;
-        usage?: string;
-        device?: string;
-        communications?: string;
-      };
-    };
-    dataUsage?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    dataSharing?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        serviceProviders?: string;
-        legal?: string;
-        businessTransfers?: string;
-      };
-    };
-    dataSecurity?: {
-      title?: string;
-      content?: string;
-    };
-    dataRetention?: {
-      title?: string;
-      content?: string;
-    };
-    userRights?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        access?: string;
-        correction?: string;
-        deletion?: string;
-        portability?: string;
-        objection?: string;
-      };
-      contact?: string;
-    };
+    /** Section 8, owned by the consent workstream. */
     cookies?: {
       title?: string;
       content?: string;
       policyLink?: string;
       settingsButton?: string;
     };
-    children?: {
-      title?: string;
-      content?: string;
-    };
-    internationalTransfers?: {
-      title?: string;
-      content?: string;
-    };
-    policyChanges?: {
-      title?: string;
-      content?: string;
-    };
-    contact?: {
-      title?: string;
-      content?: string;
-    };
   };
+};
+
+export type PrivacyChoicesMessages = {
+  title?: string;
+  body?: string;
+  gpcOn?: string;
+  optedOut?: string;
+  notOptedOut?: string;
+  button?: string;
 };
 
 export type FaqEntry = { question?: string; answer?: string };
@@ -233,5 +177,6 @@ export type LegalMessages = {
   hub?: LegalHubMessages;
   termsPrompt?: TermsPromptMessages;
   privacy?: PrivacyMessages;
+  privacyChoices?: PrivacyChoicesMessages;
   contact?: ContactMessages;
 };

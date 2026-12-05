@@ -118,6 +118,50 @@ test.describe('Refund, legal notice and accessibility pages', () => {
   });
 });
 
+test.describe('Privacy Policy document', () => {
+  test('has the required sections, the cookie section and privacy choices', async ({
+    page,
+  }) => {
+    await navigateTo(page, '/privacy');
+    await expect(page.getByTestId('privacy-page-wrapper')).toBeVisible();
+    for (const id of [
+      'controller',
+      'purposes',
+      'recipients',
+      'transfers',
+      'retention',
+      'rights',
+      'cookies',
+      'children',
+      'california',
+      'privacy-choices',
+      'brazil',
+      'contact',
+    ]) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.getByTestId('privacy-cookie-policy-link')).toBeVisible();
+    await expect(
+      page.locator('section#rights a[href$="/account/delete"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('body')).not.toContainText('{{');
+  });
+
+  test('records a do-not-sell-or-share choice', async ({ page }) => {
+    await navigateTo(page, '/privacy');
+    const choices = page.getByTestId('privacy-choices');
+    await choices.scrollIntoViewIfNeeded();
+    await expect(choices).toBeVisible();
+    // Opt-in regions (and GPC) start opted out, so the button is hidden.
+    const optOut = page.getByTestId('privacy-choices-optout');
+    if ((await optOut.count()) > 0) {
+      await optOut.click();
+      await expect(optOut).toHaveCount(0);
+    }
+    await expect(choices).toContainText(/opted out/i);
+  });
+});
+
 test.describe('Legal hub and licences', () => {
   test('lists every legal document with version and date', async ({ page }) => {
     await navigateTo(page, '/legal');

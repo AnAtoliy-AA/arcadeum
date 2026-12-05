@@ -11,6 +11,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - admin XP backfill now credits finished live games whose post-match rewards never ran (XP and stats once per game, dry run by default)
 
+## [1.32.61] - 2026-12-05
+
+### Fixed
+
+- stay stopped after a restart until admin config says enabled
+
+## [1.32.60] - 2026-12-05
+
+### Added
+
+- account deletion requests page
+
+## [1.32.59] - 2026-12-05
+
+### Added
+
+- rewrite the Privacy Policy with legal bases, recipients and regional notices
+
+## [1.32.58] - 2026-12-05
+
+### Added
+
+- marketing email and promotional push consent
+
+## [1.32.57] - 2026-12-05
+
+### Added
+
+- data export, marketing preferences and unsubscribe UI
+
+## [1.32.56] - 2026-12-05
+
+### Added
+
+- scheduled data retention job
+
+## [1.32.55] - 2026-12-05
+
+### Added
+
+- erase and export terms acceptance history
+
+## [1.32.54] - 2026-12-05
+
+### Fixed
+
+- lift transitive zod 4.x to the patched 4.6.x
+
+## [1.32.53] - 2026-12-05
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.52] - 2026-12-05
+
+### Added
+
+- DSA contact point and public illegal content form
+
 ## [1.32.51] - 2026-12-05
 
 ### Added

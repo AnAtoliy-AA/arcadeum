@@ -78,4 +78,38 @@ describe('LegalDocumentView', () => {
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Important')).toBeInTheDocument();
   });
+
+  it('renders slots after their section and lists them in the TOC', () => {
+    render(
+      <LegalDocumentView
+        locale="en"
+        doc={doc}
+        values={{}}
+        updated="x"
+        version="v"
+        testId="doc"
+        slots={[
+          {
+            afterId: 'one',
+            id: 'extra',
+            title: 'Extra section',
+            node: <p>Slot content</p>,
+          },
+        ]}
+      />,
+    );
+    const slot = document.getElementById('extra');
+    expect(slot).toHaveTextContent('Slot content');
+    expect(
+      screen.getAllByRole('link', { name: 'Extra section' })[0],
+    ).toHaveAttribute('href', '#extra');
+    const one = document.getElementById('one')!;
+    const two = document.getElementById('two')!;
+    expect(
+      one.compareDocumentPosition(slot!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      slot!.compareDocumentPosition(two) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });

@@ -150,6 +150,7 @@ export const privacyEs: LegalDocContent = {
           link: 'privacySettings',
           label: 'Abrir ajustes de privacidad',
         },
+        { link: 'accountDelete', label: 'Eliminar tu cuenta' },
       ],
     },
     {

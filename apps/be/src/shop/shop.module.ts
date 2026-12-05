@@ -8,6 +8,7 @@ import { WalletModule } from '../wallet/wallet.module';
 import { EconomyModule } from '../economy/economy.module';
 import { SolanaModule } from '../solana/solana.module';
 import { GeoBlockModule } from '../common/geo/geo-block.module';
+import { ReceiptsModule } from '../payments/receipts';
 import { FriendsModule } from '../friends/friends.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import {
@@ -41,6 +42,7 @@ import { AdminShopController } from './admin-shop.controller';
     forwardRef(() => NotificationsModule),
     EconomyModule,
     GeoBlockModule,
+    ReceiptsModule,
     MongooseModule.forFeature([
       { name: User.name, schema: UserSchema },
       { name: ShopItemOverride.name, schema: ShopItemOverrideSchema },

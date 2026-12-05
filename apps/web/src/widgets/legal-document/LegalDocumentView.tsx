@@ -43,6 +43,8 @@ function hrefFor(target: LegalLinkTarget, locale: Locale): string {
   switch (target) {
     case 'privacySettings':
       return `${r.settings}#privacy`;
+    case 'accountDelete':
+      return `${r.home}/account/delete`;
     default:
       return r[target];
   }

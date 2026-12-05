@@ -36,6 +36,7 @@ import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
 import { GeoBlockGuard } from '../common/guards/geo-block.guard';
+import { AgeCapabilityGuard } from '../age-policy';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -72,6 +73,8 @@ describe('SolanaController', () => {
       ],
     })
       .overrideGuard(GeoBlockGuard)
+      .useValue({ canActivate: () => true })
+      .overrideGuard(AgeCapabilityGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({

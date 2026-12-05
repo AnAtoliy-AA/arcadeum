@@ -1,3 +1,4 @@
+import { WITHDRAWAL_WAIVER_TEXT_EN } from './consent/checkout-consent.constants';
 import type { ReceiptView } from './receipt.types';
 
 function formatAmount(view: ReceiptView): string {
@@ -37,13 +38,20 @@ export function formatReceiptEmail(view: ReceiptView): {
   ];
   if (view.withdrawalWaiverAcceptedAt) {
     lines.push(
-      `On ${view.withdrawalWaiverAcceptedAt} you asked for immediate delivery of this digital content and acknowledged that you lose your 14-day right of withdrawal once delivery starts.`,
+      `Before paying, on ${view.withdrawalWaiverAcceptedAt}, you confirmed: "${WITHDRAWAL_WAIVER_TEXT_EN}"`,
       '',
     );
   }
   if (view.virtualCurrencyNoticeAcceptedAt) {
     lines.push(
       'Virtual items and currency have no real-world monetary value and cannot be exchanged for cash or withdrawn.',
+      '',
+    );
+  }
+  if (view.termsAcceptedVersion) {
+    const when = view.termsAcceptedAt ? ` on ${view.termsAcceptedAt}` : '';
+    lines.push(
+      `Terms of Service accepted: version ${view.termsAcceptedVersion}${when}.`,
       '',
     );
   }

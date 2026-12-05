@@ -27,6 +27,12 @@ import { useEquippedCosmetics } from '@/features/shop/hooks/useEquippedCosmetics
 import { nameColorRenderProps } from '@/features/shop/lib/nameColor';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar';
 import { formatSafeTime } from '@/shared/lib/date';
+import { ReportDialog } from '@/features/moderation/ui/ReportDialog';
+import { ReportMessageButton } from '@/features/moderation/ui/ReportMessageButton';
+import { BlockUserButton } from '@/features/moderation/ui/BlockUserButton';
+import { ChatRestrictionNotice } from '@/features/moderation/ui/ChatRestrictionNotice';
+import { useBlockedUsersSync } from '@/features/moderation/hooks/useBlockedUsersSync';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
 
 /**
  * The chat route is statically prerendered, so the server never sees the URL
@@ -61,6 +67,11 @@ function ChatPageContent() {
   const reset = useChatStore((s) => s.reset);
   const isLoading = useChatStore((s) => s.loading);
   const setLoading = useChatStore((s) => s.setLoading);
+  const restriction = useChatStore((s) => s.restriction);
+  const clearRestriction = useChatStore((s) => s.clearRestriction);
+  const blockedIds = useModerationStore((s) => s.blockedIds);
+  useBlockedUsersSync();
+  const otherIds = receiverIds.split(',').filter(Boolean);
 
   // Handle chatId changes: reset messages and set loading state
   // We do this during render to avoid cascading renders in useEffect
@@ -162,6 +173,11 @@ function ChatPageContent() {
                 : t('chat.status.connecting') || 'Connecting...'
             }
           />
+          {otherIds.length === 1 ? (
+            <div className="flex justify-end px-4 pt-2">
+              <BlockUserButton userId={otherIds[0]} name={title} />
+            </div>
+          ) : null}
 
           <div
             className="overflow-auto flex-1 px-4 py-4"
@@ -186,14 +202,29 @@ function ChatPageContent() {
                   if (!msg.content && !isEncrypted) return null;
 
                   const isOwn = msg.senderId === snapshot.userId;
+                  if (!isOwn && blockedIds.includes(msg.senderId)) return null;
+                  const canReport = !isOwn && !msg.id.startsWith('temp-');
 
                   return (
-                    <ChatMessageRow
-                      key={msg.id}
-                      msg={msg}
-                      isOwn={isOwn}
-                      isEncrypted={isEncrypted}
-                    />
+                    <div key={msg.id} className="group relative">
+                      <ChatMessageRow
+                        msg={msg}
+                        isOwn={isOwn}
+                        isEncrypted={isEncrypted}
+                      />
+                      {canReport ? (
+                        <ReportMessageButton
+                          className="absolute right-0 top-0"
+                          target={{
+                            targetType: 'chat_message',
+                            targetId: msg.id,
+                            subjectName: msg.senderUsername,
+                            preview: msg.content,
+                            blockUserId: msg.senderId,
+                          }}
+                        />
+                      ) : null}
+                    </div>
                   );
                 })
               )}
@@ -201,6 +232,12 @@ function ChatPageContent() {
             </div>
           </div>
 
+          <div className="px-4">
+            <ChatRestrictionNotice
+              restriction={restriction}
+              onDismiss={clearRestriction}
+            />
+          </div>
           <ChatInput
             value={inputValue}
             onChange={setInputValue}
@@ -210,6 +247,7 @@ function ChatPageContent() {
           />
         </GlassCard>
       </Container>
+      <ReportDialog />
     </PageLayout>
   );
 }

@@ -26,6 +26,8 @@ test.describe('Auth Data Segregation and Encryption flow', () => {
     const ageTermsCheckbox = page.getByTestId('auth-age-terms-checkbox');
     await expect(ageTermsCheckbox).toBeVisible();
     await ageTermsCheckbox.click();
+    await page.getByTestId('auth-age-month').selectOption('1');
+    await page.getByTestId('auth-age-year').selectOption('1990');
 
     const submitBtn = page.getByTestId('auth-submit-button');
     await expect(submitBtn).not.toHaveAttribute('aria-disabled', 'true');

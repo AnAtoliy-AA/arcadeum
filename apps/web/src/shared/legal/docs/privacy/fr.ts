@@ -150,6 +150,7 @@ export const privacyFr: LegalDocContent = {
           link: 'privacySettings',
           label: 'Ouvrir les paramètres de confidentialité',
         },
+        { link: 'accountDelete', label: 'Supprimer votre compte' },
       ],
     },
     {

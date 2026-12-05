@@ -13,7 +13,16 @@ import {
   type ReceiptKind,
   type ReceiptLine,
 } from './schemas/purchase-receipt.schema';
+import {
+  CheckoutConsent,
+  type CheckoutConsentDocument,
+} from './schemas/checkout-consent.schema';
+import {
+  ArcRiskAcknowledgement,
+  type ArcRiskAcknowledgementDocument,
+} from './schemas/arc-risk-acknowledgement.schema';
 import { readSellerIdentity } from './seller-identity';
+import { LegalService } from '../../legal/legal.service';
 import { formatReceiptEmail } from './receipt-email';
 import type { ReceiptView } from './receipt.types';
 
@@ -42,6 +51,8 @@ interface ReceiptLean {
   amountUsdCents?: number;
   taxIncluded: boolean;
   consent?: ReceiptConsent;
+  termsAcceptedVersion?: string;
+  termsAcceptedAt?: Date;
   seller: Record<string, string>;
   issuedAt: Date;
 }
@@ -62,8 +73,13 @@ export class ReceiptsService {
     private readonly receiptModel: Model<PurchaseReceiptDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
+    @InjectModel(CheckoutConsent.name)
+    private readonly consentModel: Model<CheckoutConsentDocument>,
+    @InjectModel(ArcRiskAcknowledgement.name)
+    private readonly ackModel: Model<ArcRiskAcknowledgementDocument>,
     private readonly config: ConfigService,
     @Optional() private readonly mailer?: MailerService,
+    @Optional() private readonly legal?: LegalService,
   ) {}
 
   /** Retention in years from `RECEIPT_RETENTION_YEARS` (owner decision). */
@@ -91,6 +107,7 @@ export class ReceiptsService {
         .findById(new Types.ObjectId(input.userId))
         .select('email')
         .lean<{ email?: string } | null>();
+      const terms = await this.termsSnapshot(input.userId);
       const issuedAt = new Date();
       const retainUntil = new Date(issuedAt);
       retainUntil.setUTCFullYear(
@@ -108,6 +125,8 @@ export class ReceiptsService {
         amountUsdCents: input.amountUsdCents,
         taxIncluded: input.taxIncluded ?? true,
         consent: input.consent ?? {},
+        termsAcceptedVersion: terms.version,
+        termsAcceptedAt: terms.acceptedAt,
         seller: readSellerIdentity(this.config),
         buyerEmail: user?.email || undefined,
         issuedAt,
@@ -135,32 +154,49 @@ export class ReceiptsService {
   }
 
   /**
-   * Account deletion hook: detaches receipts from the user (userId and
-   * email removed, a keyed pseudonym kept) while amounts, dates, references
-   * and the consent record stay for the retention period.
+   * Account deletion hook: detaches receipts, checkout consents and ARC risk
+   * acknowledgements from the user (userId and email removed, a keyed
+   * pseudonym kept) while amounts, dates, references and the consent record
+   * stay for the retention period. `pseudonymised` counts receipts.
    */
   async pseudonymiseUser(userId: string): Promise<{ pseudonymised: number }> {
     if (!Types.ObjectId.isValid(userId)) return { pseudonymised: 0 };
-    const result = await this.receiptModel.updateMany(
-      { userId: new Types.ObjectId(userId) },
-      {
-        $set: {
-          userId: null,
-          userPseudonym: this.pseudonym(userId),
-          pseudonymisedAt: new Date(),
-        },
-        $unset: { buyerEmail: '' },
-      },
-    );
+    const owner = { userId: new Types.ObjectId(userId) };
+    const detach = { userId: null, userPseudonym: this.pseudonym(userId) };
+    const result = await this.receiptModel.updateMany(owner, {
+      $set: { ...detach, pseudonymisedAt: new Date() },
+      $unset: { buyerEmail: '' },
+    });
+    await this.consentModel.updateMany(owner, { $set: detach });
+    await this.ackModel.updateMany(owner, { $set: detach });
     return { pseudonymised: result.modifiedCount };
   }
 
   /** Deletes receipts whose retention period has ended. */
   async purgeExpired(now = new Date()): Promise<{ deleted: number }> {
-    const result = await this.receiptModel.deleteMany({
-      retainUntil: { $lt: now },
-    });
+    const expired = { retainUntil: { $lt: now } };
+    const result = await this.receiptModel.deleteMany(expired);
+    await this.consentModel.deleteMany(expired);
+    await this.ackModel.deleteMany(expired);
     return { deleted: result.deletedCount };
+  }
+
+  /** Accepted Terms version at purchase time; never blocks the receipt. */
+  private async termsSnapshot(
+    userId: string,
+  ): Promise<{ version?: string; acceptedAt?: Date }> {
+    try {
+      const acceptance = await this.legal?.getTermsAcceptance(userId);
+      if (!acceptance?.version) return {};
+      return {
+        version: acceptance.version,
+        acceptedAt: acceptance.acceptedAt
+          ? new Date(acceptance.acceptedAt)
+          : undefined,
+      };
+    } catch {
+      return {};
+    }
   }
 
   private pseudonym(userId: string): string {
@@ -206,6 +242,8 @@ export class ReceiptsService {
         row.consent?.withdrawalWaiverAcceptedAt?.toISOString() ?? null,
       virtualCurrencyNoticeAcceptedAt:
         row.consent?.virtualCurrencyNoticeAcceptedAt?.toISOString() ?? null,
+      termsAcceptedVersion: row.termsAcceptedVersion ?? null,
+      termsAcceptedAt: row.termsAcceptedAt?.toISOString() ?? null,
       seller: row.seller,
       issuedAt: row.issuedAt.toISOString(),
     };

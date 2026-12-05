@@ -231,6 +231,14 @@ export const fr: DeepPartial<SeoMessages> = {
     title: `Déclaration d’accessibilité · ${APP}`,
     description: `Le niveau d’accessibilité de ${APP}, les limites connues et comment signaler un problème d’accessibilité.`,
   },
+  licenses: {
+    title: `Licences open source · ${APP}`,
+    description: `Logiciels open source utilisés par ${APP} et leurs licences.`,
+  },
+  legal: {
+    title: `Documents juridiques · ${APP}`,
+    description: `Tous les documents juridiques de ${APP} avec leur version actuelle et leur dernière mise à jour.`,
+  },
   blog: {
     title: `Blog · ${APP}`,
     description: `Actualités, coulisses et analyses des fonctionnalités par l'équipe ${APP}.`,

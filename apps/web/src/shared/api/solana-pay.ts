@@ -32,14 +32,33 @@ export interface ArcPricing {
   shopAllowArc: boolean;
 }
 
+export interface SolanaPayCheckout {
+  purpose: 'gems' | 'shop';
+  /** Gem package id or shop item id. */
+  subjectId: string;
+}
+
+/**
+ * Creates the Solana Pay request. Only call after the buyer confirmed the
+ * checkout review (immediate delivery + virtual-currency notice): the flags
+ * are stored by the backend as the consent record of this purchase.
+ */
 export async function createSolanaPayRequest(
   amount: number,
   tokenAddress: string,
+  checkout: SolanaPayCheckout,
   token?: string,
 ): Promise<SolanaPayRequest> {
   return apiClient.post<SolanaPayRequest>(
     '/solana/pay/create',
-    { amount, tokenAddress },
+    {
+      amount,
+      tokenAddress,
+      purpose: checkout.purpose,
+      subjectId: checkout.subjectId,
+      acceptImmediateDelivery: true,
+      acknowledgeVirtualCurrency: true,
+    },
     { token },
   );
 }

@@ -3,6 +3,7 @@ import { checkNoBackendErrors } from './backend';
 import { isExpectedConsoleNoise } from './console-noise';
 import { LIVE_INFO_FIXTURE } from './live-stats';
 import { handleRoute } from './network';
+import { mockAdultAgeStatus } from './age-gate-mocks';
 import { applyTestSpeedups } from './test-speedups';
 
 // Chunk-load suppression notes:
@@ -207,8 +208,20 @@ export const test = base.extend({
       await handleRoute(route, { referralCode: 'TESTCODE' });
     });
 
+    await mockAdultAgeStatus(page);
+
     await page.route('**/auth/blocked', async (route) => {
       await handleRoute(route, []);
+    });
+
+    // Treat every signed-in test user as having accepted the latest Terms so
+    // the re-acceptance prompt does not cover pages under test. Specs for the
+    // prompt override this route.
+    await page.route('**/legal/terms-acceptance', async (route) => {
+      await handleRoute(route, {
+        version: '9999-12-31',
+        acceptedAt: new Date().toISOString(),
+      });
     });
 
     // Registration availability mocks

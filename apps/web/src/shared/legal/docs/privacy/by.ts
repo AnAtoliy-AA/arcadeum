@@ -150,6 +150,7 @@ export const privacyBy: LegalDocContent = {
           link: 'privacySettings',
           label: 'Адкрыць налады прыватнасці',
         },
+        { link: 'accountDelete', label: 'Выдаліць акаўнт' },
       ],
     },
     {

@@ -6,6 +6,48 @@ export const en: LegalMessages = {
     privacy: 'Privacy',
     contact: 'Contact',
   },
+  licensesPage: {
+    badge: 'Open source',
+    title: 'Open-source licences',
+    intro:
+      'The web app uses {{count}} open-source packages. We thank their authors. This list is generated from our dependencies at every build.',
+    fullText: 'Full licence texts and notices',
+    summaryTitle: 'Licences used',
+    listTitle: 'Packages',
+    empty: 'The package list is not available in this build.',
+    colPackage: 'Package',
+    colVersion: 'Version',
+    colLicense: 'Licence',
+  },
+  hub: {
+    title: 'Legal documents',
+    intro:
+      'All documents that apply when you use {{appName}}, with their current version and the date of the last update.',
+    updated: 'Last updated: {{date}}',
+    version: 'Version {{version}}',
+    terms: 'Terms of Service',
+    privacy: 'Privacy Policy',
+    cookies: 'Cookie Policy',
+    refunds: 'Refund and Withdrawal Policy',
+    legalNotice: 'Legal Notice',
+    accessibility: 'Accessibility Statement',
+    licenses: 'Open-source Licences',
+    accountDelete: 'Delete your account',
+  },
+  termsPrompt: {
+    firstTitle: 'Please review our Terms',
+    updatedTitle: 'We updated our Terms',
+    body: 'To keep using your account, please read and accept the Terms of Service (updated {{date}}).',
+    termsLink: 'Terms of Service',
+    privacyLink: 'Privacy Policy',
+    checkbox: 'I have read and accept the Terms of Service.',
+    error: 'Could not save your choice. Please try again.',
+    declineHint:
+      'If you do not accept, you can sign out and ask us to delete your account.',
+    signOut: 'Sign out',
+    saving: 'Saving...',
+    accept: 'Accept and continue',
+  },
   docsUi: {
     badge: 'Legal',
     lastUpdated: 'Last updated: {{date}}',
@@ -149,7 +191,7 @@ export const en: LegalMessages = {
         deleteAccount: {
           question: 'How can I delete my account?',
           answer:
-            'Email {{email}} from the address linked to your account and ask us to delete it. Deletion is permanent and removes your profile, stats, friends list, and game history, except records we must keep by law (for example, payment records).',
+            'Go to Settings, open Privacy, and choose Delete account, or use the account deletion page. Deletion is permanent and removes your profile, stats, friends list, and game history, except records we must keep by law (for example, payment records). If you cannot sign in, email {{email}} from the address linked to your account.',
         },
         multiplayerLag: {
           question: 'Why is my game laggy in multiplayer?',

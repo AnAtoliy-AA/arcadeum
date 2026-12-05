@@ -6,6 +6,7 @@ export type LegalLinkTarget =
   | 'contact'
   | 'settings'
   | 'privacySettings'
+  | 'accountDelete'
   | 'refunds'
   | 'legalNotice'
   | 'accessibility';

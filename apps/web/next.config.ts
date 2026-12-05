@@ -9,7 +9,7 @@ import {
   SUPPORTED_LOCALES,
 } from './src/shared/config/locale-slugs';
 import { buildGameOgRewrites } from './src/shared/seo/gameOgRewrites';
-
+import { localBuildOverrides } from './src/shared/config/local-build-overrides';
 // Build rewrite rules that map localized URLs (`/fr/jeux/...`) to the
 // English filesystem directories Next.js actually serves
 // (`/fr/games/...`). One pair per (locale, slug) where the localized
@@ -174,6 +174,7 @@ const cspMediaSrc = `'self' ${process.env.NEXT_PUBLIC_CDN_URL || ''}`;
 const isVercel = !!process.env.VERCEL;
 
 const nextConfig: NextConfig = {
+  ...localBuildOverrides(process.env),
   output: isVercel ? undefined : 'standalone',
   headers: async () => {
     const isDev = process.env.NODE_ENV === 'development';
@@ -387,6 +388,8 @@ const nextConfig: NextConfig = {
           'refunds',
           'legalNotice',
           'accessibility',
+          'licenses',
+          'legal',
           'players',
         ] as const;
         const sources: string[] = [];

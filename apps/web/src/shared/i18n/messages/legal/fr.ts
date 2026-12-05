@@ -6,6 +6,48 @@ export const fr: LegalMessages = {
     privacy: 'Confidentialité',
     contact: 'Contact',
   },
+  licensesPage: {
+    badge: 'Open source',
+    title: 'Licences open source',
+    intro:
+      'L’application web utilise {{count}} paquets open source. Nous remercions leurs auteurs. Cette liste est générée à partir de nos dépendances à chaque compilation.',
+    fullText: 'Textes complets des licences et notices',
+    summaryTitle: 'Licences utilisées',
+    listTitle: 'Paquets',
+    empty: 'La liste des paquets n’est pas disponible dans cette version.',
+    colPackage: 'Paquet',
+    colVersion: 'Version',
+    colLicense: 'Licence',
+  },
+  hub: {
+    title: 'Documents juridiques',
+    intro:
+      'Tous les documents qui s’appliquent lorsque vous utilisez {{appName}}, avec leur version actuelle et la date de dernière mise à jour.',
+    updated: 'Dernière mise à jour : {{date}}',
+    version: 'Version {{version}}',
+    terms: 'Conditions d’utilisation',
+    privacy: 'Politique de confidentialité',
+    cookies: 'Politique de cookies',
+    refunds: 'Politique de remboursement et de rétractation',
+    legalNotice: 'Mentions légales',
+    accessibility: 'Déclaration d’accessibilité',
+    licenses: 'Licences open source',
+    accountDelete: 'Supprimer votre compte',
+  },
+  termsPrompt: {
+    firstTitle: 'Veuillez lire nos Conditions',
+    updatedTitle: 'Nous avons mis à jour nos Conditions',
+    body: 'Pour continuer à utiliser votre compte, lisez et acceptez les Conditions d’utilisation (mises à jour le {{date}}).',
+    termsLink: 'Conditions d’utilisation',
+    privacyLink: 'Politique de confidentialité',
+    checkbox: 'J’ai lu et j’accepte les Conditions d’utilisation.',
+    error: 'Impossible d’enregistrer votre choix. Veuillez réessayer.',
+    declineHint:
+      'Si vous ne les acceptez pas, vous pouvez vous déconnecter et nous demander de supprimer votre compte.',
+    signOut: 'Se déconnecter',
+    saving: 'Enregistrement...',
+    accept: 'Accepter et continuer',
+  },
   docsUi: {
     badge: 'Mentions juridiques',
     lastUpdated: 'Dernière mise à jour : {{date}}',
@@ -153,7 +195,7 @@ export const fr: LegalMessages = {
         deleteAccount: {
           question: 'Comment supprimer mon compte ?',
           answer:
-            "Écrivez à {{email}} depuis l'adresse liée à votre compte et demandez sa suppression. La suppression est définitive et efface votre profil, vos statistiques, votre liste d'amis et votre historique de parties, sauf les données que la loi nous oblige à conserver (par exemple les enregistrements de paiement).",
+            'Allez dans les Paramètres, ouvrez Confidentialité et choisissez Supprimer le compte, ou utilisez la page de suppression de compte. La suppression est définitive et efface votre profil, vos statistiques, votre liste d’amis et votre historique de parties, sauf les données que la loi nous oblige à conserver (par exemple les enregistrements de paiement). Si vous ne pouvez pas vous connecter, écrivez à {{email}} depuis l’adresse liée à votre compte.',
         },
         multiplayerLag: {
           question: 'Pourquoi mon jeu lague en multijoueur ?',

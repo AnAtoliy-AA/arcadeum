@@ -150,6 +150,7 @@ export const privacyRu: LegalDocContent = {
           link: 'privacySettings',
           label: 'Открыть настройки конфиденциальности',
         },
+        { link: 'accountDelete', label: 'Удалить аккаунт' },
       ],
     },
     {

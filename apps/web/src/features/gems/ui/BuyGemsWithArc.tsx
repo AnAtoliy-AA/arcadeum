@@ -8,6 +8,8 @@ interface BuyGemsWithArcProps {
   packageId: string;
   amount: number;
   token?: string;
+  /** Shown on the review step. */
+  itemLabel: string;
   onPurchased?: () => void;
   onCancel?: () => void;
 }
@@ -16,6 +18,7 @@ export function BuyGemsWithArc({
   packageId,
   amount,
   token,
+  itemLabel,
   onPurchased,
   onCancel,
 }: BuyGemsWithArcProps) {
@@ -37,6 +40,10 @@ export function BuyGemsWithArc({
       amount={amount}
       deliver={deliver}
       successKey="successGems"
+      itemLabel={itemLabel}
+      purpose="gems"
+      subjectId={packageId}
+      token={token}
       onPurchased={onPurchased}
       onCancel={onCancel}
     />

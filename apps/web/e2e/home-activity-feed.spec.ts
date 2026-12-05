@@ -108,17 +108,19 @@ test.describe('Home "Just finished" panel', () => {
   });
 
   test('a failed load shows a compact error with Retry', async ({ page }) => {
-    let calls = 0;
-    await page.route('**/activity/feed**', (route) => {
-      calls += 1;
-      return calls === 1
+    let fail = true;
+    await page.route('**/activity/feed**', (route) =>
+      fail
         ? route.fulfill({ status: 500, json: {} })
-        : route.fulfill({ json: FEED });
-    });
+        : route.fulfill({ json: FEED }),
+    );
     await navigateTo(page, '/en');
     const panel = page.getByTestId('activity-just-finished');
     await panel.scrollIntoViewIfNeeded();
-    await panel.getByTestId('just-finished-error-retry').click();
+    const retry = panel.getByTestId('just-finished-error-retry');
+    await expect(retry).toBeVisible();
+    fail = false;
+    await retry.click();
     await expect(panel.getByTestId('activity-compact-row')).toHaveCount(5);
   });
 });

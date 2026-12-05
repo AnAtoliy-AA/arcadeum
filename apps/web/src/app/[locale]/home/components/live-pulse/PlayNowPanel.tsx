@@ -88,7 +88,7 @@ export function PlayNowPanel({
           <LinkButton
             href={routes.gameCreate}
             size="sm"
-            variant="secondary"
+            variant="outline"
             data-testid="live-create-room"
           >
             {t('home.liveCreateRoomAction')}

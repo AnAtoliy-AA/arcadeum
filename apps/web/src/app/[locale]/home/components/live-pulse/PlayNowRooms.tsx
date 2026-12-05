@@ -38,7 +38,7 @@ function RoomRow({ room }: { room: LiveRoomItem }) {
             </span>
           )}
         </span>
-        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[12px] text-[var(--textSecondary)]">
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-[12px] text-[var(--textSecondary)]">
           <span
             className={cx(
               'inline-flex items-center gap-1 font-semibold',
@@ -58,8 +58,10 @@ function RoomRow({ room }: { room: LiveRoomItem }) {
             />
             {live ? t('home.liveRoomLive') : t('home.liveRoomWaiting')}
           </span>
-          <span aria-hidden>·</span>
-          <span className="tabular-nums">
+          <span aria-hidden className="hidden sm:inline">
+            ·
+          </span>
+          <span className="whitespace-nowrap tabular-nums">
             {t('home.liveRoomSeats', {
               current: room.currentPlayers,
               max: room.maxPlayers,
@@ -70,7 +72,7 @@ function RoomRow({ room }: { room: LiveRoomItem }) {
       <LinkButton
         href={routes.gameRoom(room.id)}
         size="sm"
-        variant={live ? 'ghost' : 'secondary'}
+        variant={live ? 'ghost' : 'outline'}
         className="shrink-0 px-4"
         data-testid={live ? 'live-room-watch' : 'live-room-join'}
         aria-label={`${action}: ${game.name}`}

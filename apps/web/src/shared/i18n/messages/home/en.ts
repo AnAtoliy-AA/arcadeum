@@ -152,7 +152,7 @@ export const en = {
     listLabel: 'Recent activity',
     guest: 'Guest',
     bot: 'Bot',
-    hiddenPlayer: 'Player',
+    hiddenPlayer: 'Private player',
     someGame: 'a game',
     resultWin: 'Win',
     resultDraw: 'Draw',
@@ -183,6 +183,9 @@ export const en = {
     emptyFiltered:
       'Nothing here yet for this filter. Try another one or play a match.',
     emptyCta: 'Play a game',
+    ctaTileTitle: 'Your match could be next',
+    ctaTileBody: 'Finish a game and it shows up here for everyone to see.',
+    endOfFeed: "You're all caught up.",
   },
   eventBadgeLive: 'LIVE NOW',
   eventBadgeUpcoming: 'UPCOMING',

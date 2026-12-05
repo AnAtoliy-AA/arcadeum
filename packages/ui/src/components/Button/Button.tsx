@@ -54,7 +54,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     'aria-expanded': ariaExpanded,
     'aria-haspopup': ariaHaspopup,
     'aria-controls': ariaControls,
+    'aria-describedby': ariaDescribedBy,
     'aria-live': ariaLive,
+    'data-autofocus': dataAutofocus,
     role,
     onMouseEnter,
     onMouseLeave,
@@ -118,7 +120,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-expanded={ariaExpanded}
       aria-haspopup={ariaHaspopup}
       aria-controls={ariaControls}
+      aria-describedby={ariaDescribedBy}
       aria-live={ariaLive}
+      data-autofocus={dataAutofocus || undefined}
       role={role}
       data-testid={dataTestId}
       data-active={dataActive}

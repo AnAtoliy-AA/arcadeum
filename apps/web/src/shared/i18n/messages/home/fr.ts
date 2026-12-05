@@ -160,7 +160,7 @@ export const fr = {
     listLabel: 'Activité récente',
     guest: 'Invité',
     bot: 'Bot',
-    hiddenPlayer: 'Joueur',
+    hiddenPlayer: 'Joueur privé',
     someGame: 'un jeu',
     resultWin: 'Victoire',
     resultDraw: 'Nul',
@@ -191,6 +191,10 @@ export const fr = {
     emptyFiltered:
       'Rien pour ce filtre pour le moment. Essayez-en un autre ou jouez une partie.',
     emptyCta: 'Jouer une partie',
+    ctaTileTitle: 'Votre partie pourrait être la prochaine',
+    ctaTileBody:
+      'Terminez une partie et elle apparaîtra ici pour tout le monde.',
+    endOfFeed: 'Vous avez tout vu.',
   },
   eventBadgeLive: 'EN DIRECT',
   eventBadgeUpcoming: 'À VENIR',

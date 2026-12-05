@@ -159,7 +159,7 @@ export const by = {
     listLabel: 'Нядаўняя актыўнасць',
     guest: 'Госць',
     bot: 'Бот',
-    hiddenPlayer: 'Гулец',
+    hiddenPlayer: 'Схаваны гулец',
     someGame: 'гульня',
     resultWin: 'Перамога',
     resultDraw: 'Нічыя',
@@ -190,6 +190,9 @@ export const by = {
     emptyFiltered:
       'Па гэтым фільтры пакуль пуста. Абярыце іншы або згуляйце матч.',
     emptyCta: 'Згуляць',
+    ctaTileTitle: 'Наступнай можа быць ваша партыя',
+    ctaTileBody: 'Згуляйце партыю, і яна з’явіцца тут для ўсіх.',
+    endOfFeed: 'Вы паглядзелі ўсё.',
   },
   eventBadgeLive: 'ЗАРАЗ',
   eventBadgeUpcoming: 'СКОРА',

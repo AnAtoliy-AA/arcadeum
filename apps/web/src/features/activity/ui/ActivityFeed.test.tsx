@@ -43,6 +43,12 @@ const ALICE = {
 };
 const BOT = { ...ALICE, kind: 'bot' as const, name: null, profileId: null };
 const GUEST = { ...ALICE, kind: 'guest' as const, name: null, profileId: null };
+const HIDDEN = {
+  ...ALICE,
+  kind: 'hidden' as const,
+  name: null,
+  profileId: null,
+};
 
 function item(
   id: string,
@@ -226,5 +232,80 @@ describe('ActivityFeed', () => {
     fireEvent.click(pill);
     expect(screen.getAllByTestId('activity-card')).toHaveLength(2);
     expect(screen.queryByTestId('activity-feed-new')).toBeNull();
+  });
+  it('fills a single-item feed with a call-to-action tile', async () => {
+    mocked.mockResolvedValue({ items: [item('a')], hasMore: false });
+    render(<ActivityFeed />);
+    await screen.findByTestId('activity-card');
+    const cta = screen.getByTestId('activity-feed-cta');
+    expect(cta.className).toContain('xl:col-span-2');
+    expect(
+      within(cta).getByText('home.activityFeed.ctaTileTitle'),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('activity-feed-end')).toBeNull();
+  });
+
+  it('shows an end-of-feed note for longer complete lists', async () => {
+    mocked.mockResolvedValue({
+      items: [
+        item('a'),
+        item('b', { actor: GUEST }),
+        item('c', { result: 'draw' }),
+      ],
+      hasMore: false,
+    });
+    render(<ActivityFeed />);
+    await screen.findAllByTestId('activity-card');
+    expect(screen.queryByTestId('activity-feed-cta')).toBeNull();
+    expect(screen.getByTestId('activity-feed-end')).toBeInTheDocument();
+    expect(screen.queryByTestId('activity-feed-more')).toBeNull();
+  });
+
+  it('keeps the CTA tile out while more pages can load', async () => {
+    mocked.mockResolvedValue({ items: [item('a')], hasMore: true });
+    render(<ActivityFeed />);
+    await screen.findByTestId('activity-feed-more');
+    expect(screen.queryByTestId('activity-feed-cta')).toBeNull();
+  });
+
+  it('renders private players with a neutral avatar and label', async () => {
+    mocked.mockResolvedValue({
+      items: [item('a', { actor: HIDDEN })],
+      hasMore: false,
+    });
+    render(<ActivityFeed />);
+    const card = await screen.findByTestId('activity-card');
+    expect(
+      within(card).getByTestId('activity-avatar-hidden'),
+    ).toBeInTheDocument();
+    expect(
+      within(card).getByText('home.activityFeed.hiddenPlayer'),
+    ).toBeInTheDocument();
+    expect(
+      within(card).queryByRole('link', { name: /hiddenPlayer/ }),
+    ).toBeNull();
+  });
+
+  it('names each card by its actor and what happened', async () => {
+    mocked.mockResolvedValue({ items: [item('a')], hasMore: false });
+    render(<ActivityFeed />);
+    const card = await screen.findByTestId('activity-card');
+    const article = card.querySelector('article') as HTMLElement;
+    const ids = (article.getAttribute('aria-labelledby') ?? '').split(' ');
+    expect(ids).toHaveLength(2);
+    expect(document.getElementById(ids[0])?.textContent).toBe('Alice');
+    expect(document.getElementById(ids[1])?.textContent).toBeTruthy();
+  });
+
+  it('puts the filters and the game select in one toolbar', async () => {
+    mocked.mockResolvedValue({ items: [], hasMore: false });
+    render(<ActivityFeed />);
+    const toolbar = screen.getByTestId('activity-feed-toolbar');
+    expect(
+      within(toolbar).getByTestId('activity-filter-wins'),
+    ).toBeInTheDocument();
+    expect(
+      within(toolbar).getByLabelText('home.activityFeed.gameFilterLabel'),
+    ).toBeInTheDocument();
   });
 });

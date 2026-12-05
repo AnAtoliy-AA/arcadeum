@@ -69,7 +69,10 @@ export type ButtonProps = {
   'aria-expanded'?: boolean | 'true' | 'false';
   'aria-haspopup'?: React.AriaAttributes['aria-haspopup'];
   'aria-controls'?: string;
+  'aria-describedby'?: string;
   'aria-live'?: React.AriaAttributes['aria-live'];
+  /** Marks the control a `Modal` focuses first when it opens. */
+  'data-autofocus'?: boolean;
   role?: React.AriaRole;
   onMouseEnter?: React.MouseEventHandler<HTMLButtonElement>;
   onMouseLeave?: React.MouseEventHandler<HTMLButtonElement>;

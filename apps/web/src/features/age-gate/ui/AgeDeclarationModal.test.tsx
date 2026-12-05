@@ -38,13 +38,48 @@ describe('AgeDeclarationModal', () => {
     expect(screen.queryByLabelText('Close')).toBeNull();
   });
 
-  it('requires both fields before submitting', () => {
+  it('keeps Continue disabled with a hint until both fields are chosen', () => {
     const props = renderModal();
-    fireEvent.click(screen.getByTestId('age-prompt-submit'));
+    const submit = screen.getByTestId('age-prompt-submit');
+    expect(submit).toBeDisabled();
+    const hint = screen.getByTestId('age-prompt-hint');
+    expect(hint.textContent).toBe('auth.ageGate.promptChooseBoth');
+    expect(submit.getAttribute('aria-describedby')).toBe(hint.id);
+    fireEvent.click(submit);
     expect(props.onSubmit).not.toHaveBeenCalled();
-    expect(screen.getByTestId('age-prompt-error').textContent).toBe(
-      'auth.ageGate.required',
-    );
+
+    fireEvent.change(screen.getByTestId('age-prompt-month'), {
+      target: { value: '4' },
+    });
+    expect(submit).toBeDisabled();
+    fireEvent.change(screen.getByTestId('age-prompt-year'), {
+      target: { value: '1990' },
+    });
+    expect(submit).not.toBeDisabled();
+    expect(screen.queryByTestId('age-prompt-hint')).toBeNull();
+  });
+
+  it('focuses the month select when it opens', () => {
+    renderModal();
+    expect(document.activeElement).toBe(screen.getByTestId('age-prompt-month'));
+  });
+
+  it('lists recent years first and localized month names', () => {
+    renderModal();
+    const year = screen.getByTestId('age-prompt-year') as HTMLSelectElement;
+    const thisYear = new Date().getUTCFullYear();
+    expect(year.options[1].value).toBe(String(thisYear));
+    expect(Number(year.options[2].value)).toBe(thisYear - 1);
+    const month = screen.getByTestId('age-prompt-month') as HTMLSelectElement;
+    expect(month.options[1].textContent).toBe('January');
+  });
+
+  it('offers sign out as a secondary text action', () => {
+    const props = renderModal();
+    const signOut = screen.getByTestId('age-prompt-sign-out');
+    expect(signOut.className).toContain('underline-offset-4');
+    fireEvent.click(signOut);
+    expect(props.onSignOut).toHaveBeenCalled();
   });
 
   it('submits the chosen month and year', () => {

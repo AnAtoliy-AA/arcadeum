@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.67] - 2026-12-05
+
+### Fixed
+- require sign-in before any purchase starts (ARC-000) (ARC-000)
+
+
 ## [1.32.66] - 2026-12-05
 
 ### Fixed

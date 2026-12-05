@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.66] - 2026-12-05
+
+### Fixed
+- friendlier age and terms prompts, wider activity feed
+
+
 ## [1.32.65] - 2026-12-05
 
 ### Added

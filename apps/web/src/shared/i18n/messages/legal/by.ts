@@ -49,6 +49,7 @@ export const by: LegalMessages = {
     signOut: 'Выйсці',
     saving: 'Захоўваем...',
     accept: 'Прыняць і працягнуць',
+    acceptHint: 'Пастаўце галачку вышэй, каб працягнуць.',
   },
   docsUi: {
     badge: 'Прававая інфармацыя',

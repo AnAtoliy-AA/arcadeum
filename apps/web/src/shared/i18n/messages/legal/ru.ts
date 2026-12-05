@@ -49,6 +49,7 @@ export const ru: LegalMessages = {
     signOut: 'Выйти',
     saving: 'Сохраняем...',
     accept: 'Принять и продолжить',
+    acceptHint: 'Отметьте галочку выше, чтобы продолжить.',
   },
   docsUi: {
     badge: 'Правовая информация',

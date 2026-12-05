@@ -117,11 +117,16 @@ test.describe('Age gate: one-time sign-in prompt', () => {
     await page.keyboard.press('Escape');
     await expect(modal).toBeVisible();
 
-    await page.getByTestId('age-prompt-submit').click();
-    await expect(page.getByTestId('age-prompt-error')).toBeVisible();
+    // Focus starts on the first field, not on the dialog wrapper.
+    await expect(page.getByTestId('age-prompt-month')).toBeFocused();
+    const submit = page.getByTestId('age-prompt-submit');
+    await expect(submit).toBeDisabled();
+    await expect(page.getByTestId('age-prompt-hint')).toBeVisible();
 
     await page.getByTestId('age-prompt-month').selectOption('6');
     await page.getByTestId('age-prompt-year').selectOption('1985');
+    await expect(submit).toBeEnabled();
+    await expect(page.getByTestId('age-prompt-hint')).toHaveCount(0);
     const req = page.waitForRequest(
       (r) => r.url().includes('/age/declaration') && r.method() === 'POST',
     );

@@ -26,6 +26,12 @@ interface BirthMonthYearFieldsProps {
   /** Prefix for data-testid attributes. */
   testIdPrefix?: string;
   className?: string;
+  /** Keep the legend for screen readers only (a dialog title says it). */
+  hideLegend?: boolean;
+  /** Hide the privacy hint (the caller shows its own note). */
+  hideHint?: boolean;
+  /** Mark the month select as the dialog's initial focus target. */
+  autoFocus?: boolean;
 }
 
 const selectClasses =
@@ -43,6 +49,9 @@ export function BirthMonthYearFields({
   error,
   testIdPrefix = 'age-gate',
   className,
+  hideLegend = false,
+  hideHint = false,
+  autoFocus = false,
 }: BirthMonthYearFieldsProps) {
   const { t } = useTranslation();
   const { locale } = useLanguage();
@@ -65,7 +74,10 @@ export function BirthMonthYearFields({
     [locale],
   );
   const years = useMemo(() => birthYearOptions(), []);
-  const describedBy = error ? `${hintId} ${errorId}` : hintId;
+  const describedBy =
+    [hideHint ? null : hintId, error ? errorId : null]
+      .filter(Boolean)
+      .join(' ') || undefined;
   const borderClass = error
     ? 'border-[var(--danger)]'
     : 'border-[var(--glassBorder)]';
@@ -75,7 +87,12 @@ export function BirthMonthYearFields({
       className={cx('m-0 flex flex-col gap-2 border-0 p-0', className)}
       data-testid={`${testIdPrefix}-fields`}
     >
-      <legend className="mb-1 p-0 text-[13px] font-semibold text-[var(--color)]">
+      <legend
+        className={cx(
+          'mb-1 p-0 text-[13px] font-semibold text-[var(--color)]',
+          hideLegend && 'sr-only',
+        )}
+      >
         {t('auth.ageGate.legend')}
       </legend>
       <div className="grid grid-cols-2 gap-3">
@@ -96,6 +113,7 @@ export function BirthMonthYearFields({
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy}
             autoComplete="bday-month"
+            data-autofocus={autoFocus || undefined}
             data-testid={`${testIdPrefix}-month`}
           >
             <option value="">{t('auth.ageGate.monthPlaceholder')}</option>
@@ -134,9 +152,11 @@ export function BirthMonthYearFields({
           </select>
         </div>
       </div>
-      <p id={hintId} className="m-0 text-xs text-[var(--textSecondary)]">
-        {t('auth.ageGate.hint')}
-      </p>
+      {!hideHint && (
+        <p id={hintId} className="m-0 text-xs text-[var(--textSecondary)]">
+          {t('auth.ageGate.hint')}
+        </p>
+      )}
       {error && (
         <p
           id={errorId}

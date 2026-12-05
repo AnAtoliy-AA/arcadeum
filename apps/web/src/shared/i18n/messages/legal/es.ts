@@ -49,6 +49,7 @@ export const es: LegalMessages = {
     signOut: 'Cerrar sesión',
     saving: 'Guardando...',
     accept: 'Aceptar y continuar',
+    acceptHint: 'Marca la casilla de arriba para continuar.',
   },
   docsUi: {
     badge: 'Legal',

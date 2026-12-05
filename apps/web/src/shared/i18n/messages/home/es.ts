@@ -161,7 +161,7 @@ export const es = {
     listLabel: 'Actividad reciente',
     guest: 'Invitado',
     bot: 'Bot',
-    hiddenPlayer: 'Jugador',
+    hiddenPlayer: 'Jugador privado',
     someGame: 'un juego',
     resultWin: 'Victoria',
     resultDraw: 'Empate',
@@ -192,6 +192,9 @@ export const es = {
     emptyFiltered:
       'Aún no hay nada con este filtro. Prueba otro o juega una partida.',
     emptyCta: 'Jugar una partida',
+    ctaTileTitle: 'Tu partida puede ser la siguiente',
+    ctaTileBody: 'Termina una partida y aparecerá aquí para que todos la vean.',
+    endOfFeed: 'Ya lo has visto todo.',
   },
   eventBadgeLive: 'EN VIVO',
   eventBadgeUpcoming: 'PRÓXIMAMENTE',

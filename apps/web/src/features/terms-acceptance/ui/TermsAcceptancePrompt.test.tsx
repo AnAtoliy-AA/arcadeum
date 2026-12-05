@@ -70,8 +70,11 @@ describe('TermsAcceptancePrompt', () => {
     expect(await screen.findByText('We updated our Terms')).toBeInTheDocument();
     const accept = screen.getByTestId('terms-acceptance-accept');
     expect(accept).toBeDisabled();
+    const hint = screen.getByTestId('terms-acceptance-hint');
+    expect(accept.getAttribute('aria-describedby')).toBe(hint.id);
     fireEvent.click(screen.getByTestId('terms-acceptance-checkbox'));
     expect(accept).not.toBeDisabled();
+    expect(screen.queryByTestId('terms-acceptance-hint')).toBeNull();
     fireEvent.click(accept);
     await waitFor(() =>
       expect(screen.queryByTestId('terms-acceptance-prompt')).toBeNull(),

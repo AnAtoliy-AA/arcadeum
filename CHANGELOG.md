@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.62] - 2026-12-05
+
+### Fixed
+- load older items from rendered state
+- optimistic marketing opt-in checkboxes
+
+
 ## [1.32.61] - 2026-12-05
 
 ### Fixed

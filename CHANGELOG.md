@@ -7,11 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- admin XP backfill now credits finished live games whose post-match rewards never ran (XP and stats once per game, dry run by default)
+
 ## [1.32.51] - 2026-12-05
 
 ### Added
-- age-policy gates on purchase and crypto endpoints
 
+- age-policy gates on purchase and crypto endpoints
 
 ## [1.32.50] - 2026-12-04
 

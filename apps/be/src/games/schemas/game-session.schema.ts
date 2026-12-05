@@ -39,6 +39,10 @@ export class GameSession extends Document {
   @Prop({ type: Date })
   postMatchProcessedAt?: Date;
 
+  /** Set when the admin XP backfill (not the live path) credited this session. */
+  @Prop({ type: Date })
+  postMatchBackfilledAt?: Date;
+
   createdAt: Date;
   updatedAt: Date;
 }

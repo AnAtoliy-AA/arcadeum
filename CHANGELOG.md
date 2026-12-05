@@ -7,42 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- admin XP backfill now credits finished live games whose post-match rewards never ran (XP and stats once per game, dry run by default)
+
 ## [1.32.64] - 2026-12-05
 
 ### Added
-- neutral age gate on sign-up and one-time age prompt
 
+- neutral age gate on sign-up and one-time age prompt
 
 ## [1.32.63] - 2026-12-05
 
 ### Added
-- link the DSA contact point and illegal-content reporting from the footer
 
+- link the DSA contact point and illegal-content reporting from the footer
 
 ## [1.32.62] - 2026-12-05
 
 ### Fixed
+
 - load older items from rendered state
 - optimistic marketing opt-in checkboxes
-
 
 ## [1.32.61] - 2026-12-05
 
 ### Fixed
-- stay stopped after a restart until admin config says enabled
 
+- stay stopped after a restart until admin config says enabled
 
 ## [1.32.60] - 2026-12-05
 
 ### Added
-- account deletion requests page
 
+- account deletion requests page
 
 ## [1.32.59] - 2026-12-05
 
 ### Added
-- rewrite the Privacy Policy with legal bases, recipients and regional notices
 
+- rewrite the Privacy Policy with legal bases, recipients and regional notices
 
 ## [1.32.58] - 2026-12-05
 

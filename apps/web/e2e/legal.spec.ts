@@ -149,13 +149,16 @@ test.describe('Privacy Policy document', () => {
 
   test('records a do-not-sell-or-share choice', async ({ page }) => {
     await navigateTo(page, '/privacy');
+    const choices = page.getByTestId('privacy-choices');
+    await choices.scrollIntoViewIfNeeded();
+    await expect(choices).toBeVisible();
+    // Opt-in regions (and GPC) start opted out, so the button is hidden.
     const optOut = page.getByTestId('privacy-choices-optout');
-    await optOut.scrollIntoViewIfNeeded();
-    await optOut.click();
-    await expect(optOut).toHaveCount(0);
-    await expect(page.getByTestId('privacy-choices')).toContainText(
-      /opted out/i,
-    );
+    if ((await optOut.count()) > 0) {
+      await optOut.click();
+      await expect(optOut).toHaveCount(0);
+    }
+    await expect(choices).toContainText(/opted out/i);
   });
 });
 

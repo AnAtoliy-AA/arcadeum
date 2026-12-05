@@ -8,6 +8,7 @@ import {
 import { EconomyModule } from '../economy/economy.module';
 import { MailerModule } from '../support/mailer.module';
 import { ReceiptsModule } from '../payments/receipts';
+import { LegalModule } from '../legal/legal.module';
 import {
   AccountDeletionRequest,
   AccountDeletionRequestSchema,
@@ -51,6 +52,7 @@ import { MarketingController } from './marketing/marketing.controller';
     EconomyModule,
     MailerModule,
     ReceiptsModule,
+    LegalModule,
   ],
   controllers: [
     AccountDeletionController,

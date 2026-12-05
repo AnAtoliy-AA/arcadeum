@@ -25,6 +25,7 @@ import {
 import { ERASURE_PLAN, type ModelRef } from '../erasure/erasure-plan';
 import { ReceiptsService } from '../../payments/receipts';
 import { AgePolicyService } from '../../age-policy';
+import { LegalService } from '../../legal/legal.service';
 
 /** Fields that are secrets or internal crypto material, never exported. */
 const REDACTED_KEYS = new Set([
@@ -93,6 +94,7 @@ export class UserDataCollectorService {
     @InjectConnection() private readonly connection: Connection,
     @Optional() private readonly receipts?: ReceiptsService,
     @Optional() private readonly agePolicy?: AgePolicyService,
+    @Optional() private readonly legal?: LegalService,
   ) {}
 
   async collect(userId: string): Promise<UserDataExport> {
@@ -175,6 +177,10 @@ export class UserDataCollectorService {
     if (this.agePolicy) {
       const age = await this.agePolicy.exportForUser(userId);
       if (age) collections.UserAgeDeclaration = [age];
+    }
+    if (this.legal) {
+      const terms = await this.legal.listForUser(userId);
+      if (terms.length > 0) collections.TermsAcceptance = terms;
     }
 
     return {

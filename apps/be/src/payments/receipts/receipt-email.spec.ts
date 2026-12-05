@@ -15,6 +15,8 @@ const base: ReceiptView = {
   taxIncluded: true,
   withdrawalWaiverAcceptedAt: '2026-11-29T10:00:00.000Z',
   virtualCurrencyNoticeAcceptedAt: '2026-11-29T10:00:00.000Z',
+  termsAcceptedVersion: '2026-11-30',
+  termsAcceptedAt: '2026-11-28T09:00:00.000Z',
   seller: {
     name: 'Seller',
     address: 'Street 1',
@@ -37,6 +39,9 @@ describe('formatReceiptEmail', () => {
     expect(text).toContain('no real-world monetary value');
     expect(text).toContain('Seller:');
     expect(text).toContain('Tax ID: TAX');
+    expect(text).toContain(
+      'Terms of Service accepted: version 2026-11-30 on 2026-11-28T09:00:00.000Z.',
+    );
   });
 
   it('formats ARC totals with the USD equivalent', () => {
@@ -54,8 +59,11 @@ describe('formatReceiptEmail', () => {
       ...base,
       withdrawalWaiverAcceptedAt: null,
       virtualCurrencyNoticeAcceptedAt: null,
+      termsAcceptedVersion: null,
+      termsAcceptedAt: null,
       taxIncluded: false,
     });
+    expect(text).not.toContain('Terms of Service accepted');
     expect(text).not.toContain('right of withdrawal');
     expect(text).toContain('shown separately');
     expect(text).not.toContain(String.fromCharCode(0x2014));

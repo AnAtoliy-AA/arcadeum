@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.58] - 2026-12-05
+
+### Added
+- marketing email and promotional push consent
+
+
 ## [1.32.57] - 2026-12-05
 
 ### Added

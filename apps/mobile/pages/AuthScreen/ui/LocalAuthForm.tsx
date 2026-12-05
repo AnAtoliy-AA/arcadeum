@@ -12,6 +12,14 @@ import { useLocalAuth } from '../model/useLocalAuth';
 import { ThemedButton } from '@/components/ui/ThemedButton';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useThemedStyles, type Palette } from '@/hooks/useThemedStyles';
+import {
+  BirthInputs,
+  EMPTY_BIRTH,
+  type BirthInputValue,
+} from '@/features/age-gate/ui/BirthInputs';
+import { computeAge, parseBirth } from '@/features/age-gate/lib/age';
+import { getAppName } from '@/lib/appInfo';
+import { useMinimumAge } from '@/features/age-gate/api/ageApi';
 
 interface Props {
   onAuthenticated?: (accessToken: string) => void;
@@ -29,6 +37,9 @@ export const LocalAuthForm: React.FC<Props> = ({ onAuthenticated }) => {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [username, setUsername] = useState('');
+  const [birth, setBirth] = useState<BirthInputValue>(EMPTY_BIRTH);
+  const [underMinimum, setUnderMinimum] = useState(false);
+  const minimumAge = useMinimumAge();
   const isRegister = auth.mode === 'register';
 
   useEffect(() => {
@@ -61,10 +72,15 @@ export const LocalAuthForm: React.FC<Props> = ({ onAuthenticated }) => {
 
   const submit = () => {
     if (isRegister) {
-      if (passwordMismatch || usernameInvalid) {
+      const dob = parseBirth(birth.year, birth.month);
+      if (passwordMismatch || usernameInvalid || !dob || underMinimum) {
         return;
       }
-      auth.register(emailTrimmed, password, usernameTrimmed);
+      if (computeAge(dob) < minimumAge) {
+        setUnderMinimum(true);
+        return;
+      }
+      auth.register(emailTrimmed, password, usernameTrimmed, dob);
     } else {
       auth.login(emailTrimmed, password);
     }
@@ -116,6 +132,22 @@ export const LocalAuthForm: React.FC<Props> = ({ onAuthenticated }) => {
           style={styles.input}
           value={confirm}
           onChangeText={setConfirm}
+        />
+      )}
+      {isRegister && (
+        <BirthInputs
+          value={birth}
+          onChange={setBirth}
+          disabled={disabled || underMinimum}
+          error={
+            underMinimum
+              ? t('ageGate.underMinimum', {
+                  age: minimumAge,
+                  appName: getAppName(),
+                })
+              : null
+          }
+          testIdPrefix="register-age"
         />
       )}
       {passwordMismatch && (

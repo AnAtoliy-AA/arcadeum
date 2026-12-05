@@ -77,14 +77,55 @@ async function mockFeed(page: Page, body: unknown) {
 }
 
 async function openFeed(page: Page) {
-  await navigateTo(page, '/en');
-  const section = page.getByTestId('home-recent-activity');
-  await section.scrollIntoViewIfNeeded();
+  await navigateTo(page, '/en/activity');
+  const section = page.getByTestId('activity-page');
   await expect(section).toBeVisible();
   return section;
 }
 
-test.describe('Home recent activity feed', () => {
+test.describe('Home "Just finished" panel', () => {
+  test('shows the latest results as sentences and links to all results', async ({
+    page,
+  }) => {
+    await mockFeed(page, FEED);
+    await navigateTo(page, '/en');
+    const panel = page.getByTestId('activity-just-finished');
+    await panel.scrollIntoViewIfNeeded();
+    const rows = panel.getByTestId('activity-compact-row');
+    await expect(rows).toHaveCount(5);
+    await expect(rows.first()).toContainText('Alice Feed beat Bot at');
+    await expect(
+      rows.nth(4).getByTestId('activity-action-replay'),
+    ).toHaveAttribute('href', '/en/replay/rp-e2e');
+
+    const seeAll = panel.getByTestId('activity-see-all-results');
+    await expect(seeAll).toHaveAttribute('href', '/en/activity');
+    await expect(async () => {
+      await seeAll.click();
+      await expect(page).toHaveURL(/\/en\/activity$/);
+    }).toPass();
+    await expect(page.getByTestId('activity-feed-toolbar')).toBeVisible();
+  });
+
+  test('a failed load shows a compact error with Retry', async ({ page }) => {
+    let fail = true;
+    await page.route('**/activity/feed**', (route) =>
+      fail
+        ? route.fulfill({ status: 500, json: {} })
+        : route.fulfill({ json: FEED }),
+    );
+    await navigateTo(page, '/en');
+    const panel = page.getByTestId('activity-just-finished');
+    await panel.scrollIntoViewIfNeeded();
+    const retry = panel.getByTestId('just-finished-error-retry');
+    await expect(retry).toBeVisible();
+    fail = false;
+    await retry.click();
+    await expect(panel.getByTestId('activity-compact-row')).toHaveCount(5);
+  });
+});
+
+test.describe('Recent results page (full feed)', () => {
   test('shows real names, grouped wins, result chips and links', async ({
     page,
   }) => {

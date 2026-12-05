@@ -72,6 +72,8 @@ interface LiveStatsState {
   isLoading: boolean;
   isPopoverOpen: boolean;
   lastFetchedAt: number | null;
+  /** True when the last fetch failed (network error or non-OK response). */
+  fetchError: boolean;
   fetchLiveStats: (force?: boolean) => Promise<void>;
   togglePopover: () => void;
   setPopoverOpen: (open: boolean) => void;
@@ -83,6 +85,7 @@ export const useLiveStatsStore = create<LiveStatsState>((set, get) => ({
   isLoading: false,
   isPopoverOpen: false,
   lastFetchedAt: null,
+  fetchError: false,
 
   fetchLiveStats: async (force = false) => {
     const now = Date.now();
@@ -105,10 +108,14 @@ export const useLiveStatsStore = create<LiveStatsState>((set, get) => ({
         set((state) => ({
           stats: { ...state.stats, ...data },
           lastFetchedAt: Date.now(),
+          fetchError: false,
         }));
+      } else {
+        set({ fetchError: true });
       }
     } catch {
-      // Graceful fallback to existing or default stats
+      // Keep existing or default stats; the UI shows "unavailable".
+      set({ fetchError: true });
     } finally {
       set({ isLoading: false });
     }
@@ -129,7 +136,7 @@ export const useLiveStatsStore = create<LiveStatsState>((set, get) => ({
         (key) => stats[key] !== state.stats[key],
       );
       if (!changed) return state;
-      return { stats, lastFetchedAt: Date.now() };
+      return { stats, lastFetchedAt: Date.now(), fetchError: false };
     });
   },
 }));

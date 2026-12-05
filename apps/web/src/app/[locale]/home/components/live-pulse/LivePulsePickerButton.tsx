@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, lazy, Suspense } from 'react';
-import { livePulseActionClass, type LivePulseTone } from './LivePulseCard';
+import { Button } from '@arcadeum/ui';
+import type { ButtonVariant } from '@arcadeum/ui';
 
 const GamePickerModal = lazy(() =>
   import('@/features/games/ui/GamePickerModal').then((m) => ({
@@ -10,24 +11,31 @@ const GamePickerModal = lazy(() =>
 );
 
 interface Props {
-  tone: LivePulseTone;
   label: string;
   testId: string;
+  variant?: ButtonVariant;
+  fullWidth?: boolean;
 }
 
-/** Action button that opens the game picker (play vs bot / quick match). */
-export function LivePulsePickerButton({ tone, label, testId }: Props) {
+/** Opens the game picker (quick match / play vs bot). */
+export function LivePulsePickerButton({
+  label,
+  testId,
+  variant = 'primary',
+  fullWidth,
+}: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button
-        type="button"
+      <Button
+        variant={variant}
+        size="sm"
+        fullWidth={fullWidth}
         data-testid={testId}
         onClick={() => setOpen(true)}
-        className={livePulseActionClass(tone)}
       >
         {label}
-      </button>
+      </Button>
       {open && (
         <Suspense fallback={null}>
           <GamePickerModal open={open} onClose={() => setOpen(false)} />

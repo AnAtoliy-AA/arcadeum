@@ -27,7 +27,7 @@ test.describe('PageSpeed resilience and hero LCP', () => {
     const liveBadge = page.getByTestId('header-live-pulse-badge');
     await expect(liveBadge).toBeVisible();
 
-    const homeLivePulse = page.getByTestId('home-live-pulse-section');
+    const homeLivePulse = page.getByTestId('home-activity-section');
     await expect(homeLivePulse).toBeVisible();
 
     const socketErrors = consoleErrors.filter(

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.64] - 2026-12-05
+
+### Added
+- neutral age gate on sign-up and one-time age prompt
+
+
 ## [1.32.63] - 2026-12-05
 
 ### Added

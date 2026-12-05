@@ -19,6 +19,10 @@ import { OCI_CONNECTION } from '../../common/providers/mongo-connections.provide
 import { enforceStateSizeLimit } from './game-sessions.size-check';
 import { KeyedLock } from './session-lock';
 import {
+  appendReplayFrame,
+  initialReplayFields,
+} from './game-sessions.replay-frames';
+import {
   SessionCompletionHooks,
   claimPostMatchProcessing,
   type SessionCompletionListener,
@@ -95,6 +99,7 @@ export class GameSessionsService {
       engine: gameId, // Engine identifier
       state: initialState as unknown as Record<string, unknown>,
       options: sessionOptions,
+      ...initialReplayFields(gameId, initialState),
       status: 'active',
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -288,6 +293,7 @@ export class GameSessionsService {
       if (result.state) {
         session.state = result.state;
         session.markModified('state');
+        appendReplayFrame(session, action, userId, context.timestamp);
       }
 
       // Check if game is over
@@ -331,9 +337,7 @@ export class GameSessionsService {
     return this.toSessionSummary(session);
   }
 
-  /**
-   * Get sanitized state for a specific player
-   */
+  /** Get sanitized state for a specific player */
   async getSanitizedStateForPlayer(
     sessionId: string,
     playerId: string,
@@ -372,9 +376,7 @@ export class GameSessionsService {
     );
   }
 
-  /**
-   * Get available actions for a player
-   */
+  /** Get available actions for a player */
   async getAvailableActions(
     sessionId: string,
     playerId: string,
@@ -397,9 +399,7 @@ export class GameSessionsService {
     );
   }
 
-  /**
-   * Check if game is over
-   */
+  /** Check if game is over */
   async isGameOver(sessionId: string): Promise<boolean> {
     const session = await this.ociSessionModel
       .findById(sessionId)
@@ -416,9 +416,7 @@ export class GameSessionsService {
     return engine.isGameOver(session.state as unknown as BaseGameState);
   }
 
-  /**
-   * Get winners if game is over
-   */
+  /** Get winners if game is over */
   async getWinners(sessionId: string): Promise<string[]> {
     const session = await this.ociSessionModel
       .findById(sessionId)
@@ -435,9 +433,7 @@ export class GameSessionsService {
     return engine.getWinners(session.state as unknown as BaseGameState);
   }
 
-  /**
-   * Remove a player from the session
-   */
+  /** Remove a player from the session */
   async removePlayer(
     sessionId: string,
     playerId: string,

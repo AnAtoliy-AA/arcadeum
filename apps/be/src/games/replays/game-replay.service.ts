@@ -16,6 +16,9 @@ import type { BaseGameState } from '../engines/base/game-engine.interface';
 import type { GameRoom } from '../schemas/game-room.schema';
 import { User } from '../../auth/schemas/user.schema';
 import { validateGameId } from '../game-validation.util';
+import { GameSession } from '../schemas/game-session.schema';
+import { ActivityFeedService } from '../activity-feed/activity-feed.service';
+import { REPLAY_FORMAT_VERSION } from '@arcadeum/games-core/replay/index';
 
 export interface ReplaySummary {
   replayId: string;
@@ -34,6 +37,14 @@ export interface ReplayDetail extends ReplaySummary {
   initialState: Record<string, unknown>;
   actions: ReplayAction[];
   gameOptions?: Record<string, unknown>;
+  format?: number;
+  start?: Record<string, unknown> | null;
+  frames?: Record<string, unknown>[];
+}
+
+interface RecordedFrames {
+  start: Record<string, unknown> | null;
+  frames: Record<string, unknown>[];
 }
 
 @Injectable()
@@ -43,9 +54,12 @@ export class GameReplayService {
   constructor(
     @InjectModel(GameReplay.name, OCI_CONNECTION)
     private readonly replayModel: Model<GameReplay>,
+    @InjectModel(GameSession.name, OCI_CONNECTION)
+    private readonly sessionModel: Model<GameSession>,
     @Optional()
     @InjectModel(User.name, ATLAS_CONNECTION)
     private readonly userModel?: Model<User>,
+    @Optional() private readonly activityFeed?: ActivityFeedService,
   ) {}
 
   async createReplay(
@@ -57,8 +71,9 @@ export class GameReplayService {
       if (!state || !state.logs) return null;
 
       const actionLogs = state.logs.filter((log) => log.type === 'action');
+      const recorded = await this.loadRecordedFrames(session.id);
 
-      if (actionLogs.length === 0) return null;
+      if (!recorded && actionLogs.length === 0) return null;
 
       const actions: ReplayAction[] = actionLogs.map((log) => ({
         action: log.kind ?? log.type,
@@ -70,7 +85,9 @@ export class GameReplayService {
       const playerIds = room.participants.map((p) => p.userId);
       const players = await this.resolvePlayerNames(playerIds, room);
 
-      const initialState = this.extractInitialState(state, session.gameId);
+      const initialState = recorded
+        ? {}
+        : this.extractInitialState(state, session.gameId);
 
       const result = state.gameResult
         ? {
@@ -94,9 +111,14 @@ export class GameReplayService {
         players,
         initialState,
         actions,
+        ...(recorded && {
+          format: REPLAY_FORMAT_VERSION,
+          start: recorded.start,
+          frames: recorded.frames,
+        }),
         result,
         gameOptions: room.gameOptions,
-        totalMoves: actions.length,
+        totalMoves: recorded ? recorded.frames.length : actions.length,
         durationMs,
       });
 
@@ -125,7 +147,62 @@ export class GameReplayService {
 
     if (!replay) return null;
 
-    return this.toDetail(replay as unknown as GameReplay);
+    const detail = this.toDetail(replay as unknown as GameReplay);
+    const [withActors] = await this.attachActors([detail]);
+    return withActors;
+  }
+
+  /** Recorded frames of a session (null for sessions without recording). */
+  private async loadRecordedFrames(
+    sessionId: string,
+  ): Promise<RecordedFrames | null> {
+    try {
+      const doc = await this.sessionModel
+        .findById(sessionId)
+        .select('replayStart replayFrames')
+        .lean()
+        .exec();
+      // Lean docs of Mixed paths are untyped: narrow to the stored shape.
+      const recorded = doc as {
+        replayFrames?: Record<string, unknown>[];
+        replayStart?: Record<string, unknown> | null;
+      } | null;
+      const frames = recorded?.replayFrames;
+      if (!Array.isArray(frames) || frames.length === 0) return null;
+      return { start: recorded?.replayStart ?? null, frames };
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Attach the public actor view (age policy aware). Names of accounts that
+   * must stay private are blanked so clients show the neutral label.
+   */
+  private async attachActors<T extends ReplaySummary>(
+    replays: T[],
+  ): Promise<T[]> {
+    if (!this.activityFeed || replays.length === 0) return replays;
+    const ids = [
+      ...new Set(replays.flatMap((r) => r.players.map((p) => p.id))),
+    ];
+    try {
+      const actors = await this.activityFeed.resolveActors(ids);
+      return replays.map((r) => ({
+        ...r,
+        players: r.players.map((p) => {
+          const actor = actors[p.id];
+          if (!actor) return p;
+          return {
+            ...p,
+            displayName: actor.kind === 'user' ? (actor.name ?? '') : '',
+            actor,
+          };
+        }),
+      }));
+    } catch {
+      return replays;
+    }
   }
 
   async listReplaysForUser(
@@ -171,8 +248,8 @@ export class GameReplayService {
     if (hasMore) replays.pop();
 
     return {
-      entries: (replays as unknown as GameReplay[]).map((r) =>
-        this.toSummary(r),
+      entries: await this.attachActors(
+        (replays as unknown as GameReplay[]).map((r) => this.toSummary(r)),
       ),
       total,
       hasMore,
@@ -229,8 +306,8 @@ export class GameReplayService {
     if (hasMore) replays.pop();
 
     return {
-      entries: (replays as unknown as GameReplay[]).map((r) =>
-        this.toSummary(r),
+      entries: await this.attachActors(
+        (replays as unknown as GameReplay[]).map((r) => this.toSummary(r)),
       ),
       total,
       hasMore,
@@ -257,7 +334,10 @@ export class GameReplayService {
 
     if (!replay) return null;
 
-    return this.toSummary(replay as unknown as GameReplay);
+    const [summary] = await this.attachActors([
+      this.toSummary(replay as unknown as GameReplay),
+    ]);
+    return summary;
   }
 
   private extractInitialState(
@@ -353,6 +433,9 @@ export class GameReplayService {
       initialState: replay.initialState,
       actions: replay.actions,
       gameOptions: replay.gameOptions,
+      format: replay.format,
+      start: replay.start,
+      frames: replay.frames,
     };
   }
 }

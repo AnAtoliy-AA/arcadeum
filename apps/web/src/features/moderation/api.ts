@@ -4,6 +4,9 @@ import type {
   CreateReportResult,
   Decision,
   MyReport,
+  NoticePayload,
+  NoticeReceipt,
+  NoticeStatus,
 } from './types';
 
 export const moderationApi = {
@@ -50,4 +53,20 @@ export const moderationApi = {
     );
     return rows.map((r) => r.id);
   },
+
+  /** Public DSA Art. 16 notice: no account needed. */
+  submitNotice: (
+    payload: NoticePayload,
+    options?: ApiClientOptions,
+  ): Promise<NoticeReceipt> =>
+    apiClient.post<NoticeReceipt>('/moderation/notices', payload, options),
+
+  noticeStatus: (
+    reference: string,
+    options?: ApiClientOptions,
+  ): Promise<NoticeStatus> =>
+    apiClient.get<NoticeStatus>(
+      `/moderation/notices/${encodeURIComponent(reference)}`,
+      options,
+    ),
 };

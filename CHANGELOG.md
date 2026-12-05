@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.69] - 2026-12-05
+
+### Fixed
+- run post-match on leave/abandon, bot XP rate, idempotent stats
+
+
 ## [1.32.68] - 2026-12-05
 
 ### Fixed

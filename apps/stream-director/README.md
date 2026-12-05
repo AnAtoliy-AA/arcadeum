@@ -226,6 +226,11 @@ How it works:
   the BE env), otherwise the stream user's JWT (`STREAM_BOT_PASSWORD`). Admin
   JWTs are rejected on these endpoints. Without credentials (or with
   `--stub`) the control loop is off and env settings apply as before.
+- Startup: with admin control on, a (re)started director stays stopped until
+  the first successful config read says `enabled` (or a Start command
+  arrives), so a restart never starts a game the admin had stopped. With the
+  backend unreachable at boot it stays stopped. Without control credentials
+  (env-only mode) it starts right away as before. The kill switch always wins.
 - Remote values are validated with zod. An invalid payload is ignored and
   logged (`ignoring invalid remote config`); the last good config keeps
   running.

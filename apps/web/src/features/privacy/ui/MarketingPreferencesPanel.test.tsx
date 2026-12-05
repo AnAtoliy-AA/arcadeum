@@ -52,6 +52,24 @@ describe('MarketingPreferencesPanel', () => {
     expect(screen.getByLabelText(copy.pushLabel)).not.toBeChecked();
   });
 
+  it('flips at once (optimistic) and reverts with an error if the save fails', async () => {
+    api.get.mockResolvedValue(off);
+    let reject: (e: Error) => void = () => undefined;
+    api.update.mockReturnValue(
+      new Promise((_resolve, rej) => {
+        reject = rej;
+      }),
+    );
+    render(<MarketingPreferencesPanel token="tok" copy={copy} locale="en" />);
+    fireEvent.click(await screen.findByLabelText(copy.emailLabel));
+    // Checked before the request settles.
+    expect(screen.getByLabelText(copy.emailLabel)).toBeChecked();
+
+    reject(new Error('nope'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(copy.saveError);
+    expect(screen.getByLabelText(copy.emailLabel)).not.toBeChecked();
+  });
+
   it('shows an error state with retry when loading fails', async () => {
     api.get.mockRejectedValueOnce(new Error('down'));
     api.get.mockResolvedValueOnce(off);

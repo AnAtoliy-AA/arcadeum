@@ -82,7 +82,9 @@ test.describe('Privacy: export, marketing, unsubscribe', () => {
       .getByRole('checkbox')
       .first();
     await expect(email).not.toBeChecked();
-    await email.check();
+    // The box is controlled by the saved value (shown optimistically), so
+    // click and assert instead of check(), which demands a synchronous flip.
+    await email.click();
     await expect(email).toBeChecked();
     expect(marketingBody).toEqual({ emailMarketing: true });
   });

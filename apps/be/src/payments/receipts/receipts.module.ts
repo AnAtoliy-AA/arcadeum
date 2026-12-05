@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { MailerModule } from '../../support/mailer.module';
+import { LegalModule } from '../../legal/legal.module';
 import { User, UserSchema } from '../../auth/schemas/user.schema';
 import {
   PurchaseReceipt,
@@ -30,6 +31,7 @@ import { ArcRiskAckController } from './consent/arc-risk-ack.controller';
   imports: [
     ConfigModule,
     MailerModule,
+    LegalModule,
     MongooseModule.forFeature([
       { name: PurchaseReceipt.name, schema: PurchaseReceiptSchema },
       { name: User.name, schema: UserSchema },

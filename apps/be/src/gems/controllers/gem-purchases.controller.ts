@@ -17,6 +17,7 @@ import {
   GeoBlockGuard,
   PaymentsGeoGuard,
 } from '../../common/guards/geo-block.guard';
+import { RequireAgeCapability } from '../../age-policy';
 
 @Controller('payments/gems/orders')
 @UseGuards(JwtAuthGuard)
@@ -27,6 +28,7 @@ export class GemPurchasesController {
   ) {}
 
   @Post()
+  @RequireAgeCapability('purchases')
   @UseGuards(PaymentsGeoGuard)
   async create(
     @Req() req: { user: AuthenticatedUser },
@@ -49,6 +51,7 @@ export class GemPurchasesController {
   }
 
   @Post('arc')
+  @RequireAgeCapability('crypto')
   @UseGuards(GeoBlockGuard)
   purchaseWithArc(
     @Req() req: { user: AuthenticatedUser },

@@ -14,6 +14,7 @@ import { SolanaPayService } from './lib/solana-pay.service';
 import { CreateSolanaPayDto } from './dto/create-solana-pay.dto';
 import type { PaymentRequest, PaymentStatus } from './lib/solana-pay.service';
 import { CheckoutConsentService } from '../payments/receipts/consent/checkout-consent.service';
+import { RequireAgeCapability } from '../age-policy';
 
 type AuthedReq = { user: AuthenticatedUser };
 
@@ -26,6 +27,7 @@ export class SolanaPayController {
   ) {}
 
   @Post('create')
+  @RequireAgeCapability('crypto')
   async create(
     @Req() req: AuthedReq,
     @Body() dto: CreateSolanaPayDto,

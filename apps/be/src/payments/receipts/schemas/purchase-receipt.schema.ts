@@ -90,6 +90,17 @@ export class PurchaseReceipt {
   @Prop({ type: ReceiptConsentSchema, default: () => ({}) })
   consent!: ReceiptConsent;
 
+  /**
+   * Terms of Service version the buyer had accepted at purchase time.
+   * Copied here because terms_acceptances is deleted with the account,
+   * while receipts are kept for the legal retention period.
+   */
+  @Prop({ type: String, maxlength: 64 })
+  termsAcceptedVersion?: string;
+
+  @Prop({ type: Date })
+  termsAcceptedAt?: Date;
+
   /** Snapshot of the seller identity printed on the receipt. */
   @Prop({ type: Object, default: () => ({}) })
   seller!: Record<string, string>;

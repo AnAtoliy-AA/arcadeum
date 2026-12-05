@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.54] - 2026-12-05
+
+### Fixed
+- lift transitive zod 4.x to the patched 4.6.x
+
+
 ## [1.32.53] - 2026-12-05
 
 ### Changed

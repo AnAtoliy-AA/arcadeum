@@ -13,6 +13,26 @@ import {
   checkoutBlockKey,
   type CheckoutBlockKey,
 } from '@/features/checkout-consent';
+import { SignInRequiredPanel, withResumeIntent } from '@/features/auth-gate';
+import {
+  arcCreateErrorKey,
+  isUnauthorizedError,
+  type ArcErrorKey,
+} from '../lib/arc-errors';
+
+/** Reasons where pressing "Try again" can actually help. */
+const RETRYABLE_CREATE: ReadonlySet<ArcErrorKey> = new Set([
+  'serviceUnavailable',
+  'offline',
+  'rpcUnavailable',
+  'arcPriceUnavailable',
+]);
+
+function currentPath(): string {
+  if (typeof window === 'undefined') return '/';
+  const { pathname, search } = window.location;
+  return `${pathname}${search}`;
+}
 
 interface SolanaPayQRProps {
   amount: number;
@@ -23,6 +43,8 @@ interface SolanaPayQRProps {
   onConfirmed: (signature: string) => void;
   onError?: (error: string) => void;
   onCancel?: () => void;
+  /** Resume intent (`arc:<itemId>`) used if the session expired mid-checkout. */
+  resume?: string;
 }
 
 type PayState = 'pending' | 'failed' | 'expired';
@@ -36,12 +58,15 @@ export function SolanaPayQR({
   onConfirmed,
   onError,
   onCancel,
+  resume,
 }: SolanaPayQRProps) {
   const [request, setRequest] = useState<SolanaPayRequest | null>(null);
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
   const [error, setError] = useState(false);
   const [blockKey, setBlockKey] = useState<CheckoutBlockKey | null>(null);
+  const [reasonKey, setReasonKey] = useState<ArcErrorKey | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [payState, setPayState] = useState<PayState>('pending');
   const [attempt, setAttempt] = useState(0);
   const [copied, setCopied] = useState<'address' | 'amount' | null>(null);
@@ -62,10 +87,13 @@ export function SolanaPayQR({
         }
       } catch (err) {
         if (!cancelled) {
-          setBlockKey(checkoutBlockKey(err));
+          const unauthorized = isUnauthorizedError(err);
+          setNeedsSignIn(unauthorized);
+          setBlockKey(unauthorized ? null : checkoutBlockKey(err));
+          setReasonKey(unauthorized ? null : arcCreateErrorKey(err));
           setError(true);
           setLoading(false);
-          onError?.('create_failed');
+          onError?.(unauthorized ? 'unauthorized' : 'create_failed');
         }
       }
     }
@@ -132,6 +160,8 @@ export function SolanaPayQR({
     setRequest(null);
     setLoading(true);
     setError(false);
+    setNeedsSignIn(false);
+    setReasonKey(null);
     setPayState('pending');
     setAttempt((n) => n + 1);
   };
@@ -167,6 +197,17 @@ export function SolanaPayQR({
     );
   }
 
+  if (error && needsSignIn) {
+    // 401: the session is missing or expired. Never show a payment error.
+    return (
+      <SignInRequiredPanel
+        returnTo={withResumeIntent(currentPath(), resume ?? null)}
+        reason="expired"
+        onCancel={onCancel}
+      />
+    );
+  }
+
   if (error && blockKey) {
     // Compliance block (region, VPN, age, risk notice): retrying cannot help.
     return (
@@ -179,7 +220,7 @@ export function SolanaPayQR({
           {t(`wallet.checkoutConsent.errors.${blockKey}`)}
         </Typography>
         {onCancel && (
-          <Button onClick={onCancel} variant="secondary">
+          <Button onClick={onCancel} variant="outline">
             {t('wallet.arcCheckout.cancel')}
           </Button>
         )}
@@ -188,16 +229,34 @@ export function SolanaPayQR({
   }
 
   if (error) {
+    const canRetry = reasonKey === null || RETRYABLE_CREATE.has(reasonKey);
     return (
-      <div className="flex flex-col items-center p-4 gap-3">
-        <Typography className={'text-[#dc2626]'} variant="body">
-          {t('wallet.arcCheckout.errorCreate')}
+      <div
+        className="flex flex-col items-stretch p-4 gap-3"
+        role="alert"
+        data-testid="arc-create-error"
+      >
+        <Typography
+          className={'text-[var(--danger)] text-center'}
+          variant="body"
+          data-testid="arc-create-error-message"
+        >
+          {reasonKey
+            ? t(`wallet.arcCheckout.errors.${reasonKey}`)
+            : t('wallet.arcCheckout.errorCreate')}
         </Typography>
-        <Button onClick={retry} variant="primary">
-          {t('wallet.arcCheckout.retry')}
-        </Button>
+        {canRetry && (
+          <Button onClick={retry} variant="primary" fullWidth>
+            {t('wallet.arcCheckout.retry')}
+          </Button>
+        )}
         {onCancel && (
-          <Button onClick={onCancel} variant="secondary">
+          <Button
+            onClick={onCancel}
+            variant={canRetry ? 'outline' : 'primary'}
+            fullWidth
+            data-testid="arc-create-error-cancel"
+          >
             {t('wallet.arcCheckout.cancel')}
           </Button>
         )}
@@ -223,7 +282,7 @@ export function SolanaPayQR({
           {t('wallet.arcCheckout.retry')}
         </Button>
         {onCancel && (
-          <Button onClick={onCancel} variant="secondary">
+          <Button onClick={onCancel} variant="outline">
             {t('wallet.arcCheckout.cancel')}
           </Button>
         )}
@@ -339,7 +398,7 @@ export function SolanaPayQR({
 
       {onCancel && (
         <Button className="mt-2" onClick={onCancel} variant="ghost" size="sm">
-          Cancel
+          {t('wallet.arcCheckout.cancel')}
         </Button>
       )}
     </div>

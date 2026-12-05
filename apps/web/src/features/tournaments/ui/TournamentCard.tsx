@@ -44,6 +44,8 @@ export interface TournamentCardProps {
   isPending?: boolean;
   onRegister: (id: string) => void;
   onUnregister: (id: string) => void;
+  /** Signed-out users: open the sign-in prompt instead of registering. */
+  onSignIn?: () => void;
   labels: TournamentCardLabels;
 }
 
@@ -65,6 +67,7 @@ export function TournamentCard({
   isPending,
   onRegister,
   onUnregister,
+  onSignIn,
   labels,
 }: TournamentCardProps) {
   const { locale } = useLanguage();
@@ -78,7 +81,16 @@ export function TournamentCard({
   ) {
     cta = null;
   } else if (!isAuthenticated) {
-    cta = (
+    cta = onSignIn ? (
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={onSignIn}
+        data-testid={`signin-register-${item.id}`}
+      >
+        {labels.signInToRegister}
+      </Button>
+    ) : (
       <span className="text-[12px] opacity-[0.7]">
         {labels.signInToRegister}
       </span>

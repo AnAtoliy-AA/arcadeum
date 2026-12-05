@@ -5,7 +5,12 @@ import { Typography, Button } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { SolanaPayQR } from './SolanaPayQR';
 import { useArcConfig } from '../hooks/useArcConfig';
-import { arcErrorKey, isRetryableArcError } from '../lib/arc-errors';
+import {
+  arcErrorKey,
+  isRetryableArcError,
+  isUnauthorizedError,
+} from '../lib/arc-errors';
+import { SignInRequiredPanel, withResumeIntent } from '@/features/auth-gate';
 import { getArcRiskAck } from '@/shared/api/arc-risk-ack';
 import {
   ArcRiskAcknowledgementPanel,
@@ -22,6 +27,7 @@ type Step =
   | 'qr'
   | 'confirming'
   | 'done'
+  | 'signIn'
   | 'error';
 
 interface ArcPurchaseFlowProps {
@@ -37,6 +43,14 @@ interface ArcPurchaseFlowProps {
   token?: string;
   onPurchased?: () => void;
   onCancel?: () => void;
+  /** Resume intent (`arc:<itemId>`) restored after a sign-in round-trip. */
+  resume?: string;
+}
+
+function currentPath(): string {
+  if (typeof window === 'undefined') return '/';
+  const { pathname, search } = window.location;
+  return `${pathname}${search}`;
 }
 
 /**
@@ -55,6 +69,7 @@ export function ArcPurchaseFlow({
   token,
   onPurchased,
   onCancel,
+  resume,
 }: ArcPurchaseFlowProps) {
   const { t } = useTranslation();
   const { locale } = useLanguage();
@@ -70,8 +85,10 @@ export function ArcPurchaseFlow({
       .then((status) => {
         if (!cancelled) setStep(status.acknowledged ? 'consent' : 'risk');
       })
-      .catch(() => {
-        if (!cancelled) setStep('checkFailed');
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setStep(isUnauthorizedError(err) ? 'signIn' : 'checkFailed');
+        }
       });
     return () => {
       cancelled = true;
@@ -93,14 +110,29 @@ export function ArcPurchaseFlow({
         setStep('done');
         onPurchased?.();
       } catch (err) {
-        setErrorKey(arcErrorKey(err));
-        setStep('error');
+        if (isUnauthorizedError(err)) {
+          setStep('signIn');
+        } else {
+          setErrorKey(arcErrorKey(err));
+          setStep('error');
+        }
       } finally {
         inFlightRef.current = false;
       }
     },
     [deliver, onPurchased],
   );
+
+  if (step === 'signIn') {
+    // 401 from the backend: ask to sign in, never show a payment error.
+    return (
+      <SignInRequiredPanel
+        returnTo={withResumeIntent(currentPath(), resume ?? null)}
+        reason="expired"
+        onCancel={onCancel}
+      />
+    );
+  }
 
   if (step === 'done') {
     return (
@@ -140,7 +172,7 @@ export function ArcPurchaseFlow({
             {t('wallet.arcCheckout.retry')}
           </Button>
         )}
-        <Button onClick={onCancel} variant="secondary">
+        <Button onClick={onCancel} variant="outline">
           {t('wallet.arcCheckout.close')}
         </Button>
       </div>
@@ -212,7 +244,7 @@ export function ArcPurchaseFlow({
         >
           {t('wallet.checkoutConsent.arcRisk.retry')}
         </Button>
-        <Button onClick={onCancel} variant="secondary">
+        <Button onClick={onCancel} variant="outline">
           {t('wallet.arcCheckout.close')}
         </Button>
       </div>
@@ -251,6 +283,7 @@ export function ArcPurchaseFlow({
       token={token}
       onConfirmed={(sig) => void run(sig)}
       onCancel={onCancel}
+      resume={resume}
     />
   );
 }

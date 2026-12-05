@@ -1,10 +1,14 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { CheckoutConsentPanel } from '@/features/checkout-consent';
 import { buyGemsAction } from '../server/gems.actions';
+import {
+  resumeIntent,
+  useRequireSession,
+  useResumeIntent,
+} from '@/features/auth-gate';
 
 interface BuyGemsButtonProps {
   packageId: string;
@@ -52,13 +56,20 @@ export function BuyGemsButton({
   const [isPending, startTransition] = useTransition();
   const [reviewing, setReviewing] = useState(false);
   const [errorKey, setErrorKey] = useState<ErrorKey | null>(null);
-  const router = useRouter();
+  const resume = resumeIntent('gems-paypal', packageId);
+  const { isSignedIn, requireSession, promptSignIn } =
+    useRequireSession(isAuthenticated);
+
+  // Back from sign-in: reopen the review step for this package.
+  useResumeIntent(
+    isSignedIn,
+    () => setReviewing(true),
+    (intent) => intent.kind === 'gems-paypal' && intent.subjectId === packageId,
+  );
 
   const startCheckout = () => {
-    if (!isAuthenticated) {
-      router.push('/auth');
-      return;
-    }
+    // No PayPal order without a session: sign in first.
+    if (!requireSession({ resume })) return;
     setErrorKey(null);
     setReviewing(true);
   };
@@ -76,7 +87,8 @@ export function BuyGemsButton({
         return;
       }
       if (result.error === 'unauthorized') {
-        router.push('/auth');
+        setReviewing(false);
+        promptSignIn({ resume });
         return;
       }
       setErrorKey(

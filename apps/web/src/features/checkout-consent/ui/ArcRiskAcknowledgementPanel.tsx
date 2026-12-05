@@ -103,7 +103,7 @@ export function ArcRiskAcknowledgementPanel({
         </Button>
         {onCancel && (
           <Button
-            variant="secondary"
+            variant="outline"
             onClick={onCancel}
             disabled={busy}
             className="w-full sm:w-auto"

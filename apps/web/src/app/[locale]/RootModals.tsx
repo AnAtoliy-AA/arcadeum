@@ -40,6 +40,14 @@ const AgePromptHost = dynamic(
   { ssr: false },
 );
 
+const SignInPromptHost = dynamic(
+  () =>
+    import('@/features/auth-gate/ui/SignInPromptHost').then(
+      (m) => m.SignInPromptHost,
+    ),
+  { ssr: false },
+);
+
 export function RootModals() {
   return (
     <>
@@ -48,6 +56,7 @@ export function RootModals() {
       <AchievementPopupHost />
       <LevelUpModalHost />
       <AgePromptHost />
+      <SignInPromptHost />
     </>
   );
 }

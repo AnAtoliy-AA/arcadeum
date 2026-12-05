@@ -33,6 +33,8 @@ export const fr: LegalMessages = {
     accessibility: 'Déclaration d’accessibilité',
     licenses: 'Licences open source',
     accountDelete: 'Supprimer votre compte',
+    dsaContact: 'Point de contact DSA',
+    reportContent: 'Signaler un contenu illicite',
   },
   termsPrompt: {
     firstTitle: 'Veuillez lire nos Conditions',

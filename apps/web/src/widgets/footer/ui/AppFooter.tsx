@@ -76,6 +76,8 @@ export default function AppFooter() {
         { href: routes.legalNotice, label: t('home.footerLegalNotice') },
         { href: routes.accessibility, label: t('home.footerAccessibility') },
         { href: routes.licenses, label: t('home.footerLicenses') },
+        { href: routes.dsaContact, label: t('home.footerDsaContact') },
+        { href: routes.reportContent, label: t('home.footerReportContent') },
         { href: routes.legal, label: t('home.footerAllLegal') },
         { href: routes.contact, label: t('home.footerContactUs') },
       ],

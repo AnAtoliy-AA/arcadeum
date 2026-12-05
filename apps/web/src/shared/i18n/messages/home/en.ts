@@ -223,6 +223,8 @@ export const en = {
   footerAccessibility: 'Accessibility',
   footerLicenses: 'Open-source Licences',
   footerAllLegal: 'All legal documents',
+  footerDsaContact: 'DSA contact point',
+  footerReportContent: 'Report illegal content',
   footerContactUs: 'Contact Us',
   footerStableRelease: 'STABLE RELEASE',
   footerCraftedWithLove: 'Crafted with passion for gamers worldwide.',

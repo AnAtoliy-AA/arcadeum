@@ -228,6 +228,8 @@ export const ru = {
   footerAccessibility: 'Доступность',
   footerLicenses: 'Лицензии открытого ПО',
   footerAllLegal: 'Все правовые документы',
+  footerDsaContact: 'Контакт по DSA',
+  footerReportContent: 'Сообщить о незаконном контенте',
   footerContactUs: 'Связаться с нами',
   footerStableRelease: 'СТАБИЛЬНЫЙ ВЫПУСК',
   footerCraftedWithLove: 'Создано с любовью для игроков со всего мира.',

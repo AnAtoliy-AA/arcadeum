@@ -69,6 +69,8 @@ test.describe('Footer Links', () => {
       routes.accessibility,
       routes.licenses,
       routes.legal,
+      routes.dsaContact,
+      routes.reportContent,
     ]) {
       await expect(footer.locator(`a[href="${href}"]`)).toBeVisible();
     }

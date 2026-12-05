@@ -230,6 +230,8 @@ export const by = {
   footerAccessibility: 'Даступнасць',
   footerLicenses: 'Ліцэнзіі адкрытага ПЗ',
   footerAllLegal: 'Усе прававыя дакументы',
+  footerDsaContact: 'Кантакт па DSA',
+  footerReportContent: 'Паведаміць пра незаконны кантэнт',
   footerContactUs: 'Звязацца з намі',
   footerStableRelease: 'СТАБІЛЬНЫ ВЫПУСК',
   footerCraftedWithLove: 'Створана з любоўю для гульцоў з усяго свету.',

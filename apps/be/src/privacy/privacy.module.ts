@@ -8,6 +8,7 @@ import {
 import { EconomyModule } from '../economy/economy.module';
 import { MailerModule } from '../support/mailer.module';
 import { ReceiptsModule } from '../payments/receipts';
+import { LegalModule } from '../legal/legal.module';
 import {
   AccountDeletionRequest,
   AccountDeletionRequestSchema,
@@ -42,6 +43,7 @@ import { DataExportCron } from './data-export.cron';
     EconomyModule,
     MailerModule,
     ReceiptsModule,
+    LegalModule,
   ],
   controllers: [
     AccountDeletionController,

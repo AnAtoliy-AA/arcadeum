@@ -19,6 +19,7 @@ import { UserDataCollectorService } from './export/user-data-collector.service';
 import { DataExportService } from './data-export.service';
 import { ReceiptsService } from '../payments/receipts';
 import { AgePolicyService } from '../age-policy';
+import { LegalService } from '../legal/legal.service';
 
 // The first collection registers every plan model and builds its indexes.
 jest.setTimeout(30_000);
@@ -97,6 +98,16 @@ describe('DataExportService (integration)', () => {
           },
         },
         {
+          provide: LegalService,
+          useValue: {
+            listForUser: jest
+              .fn()
+              .mockResolvedValue([
+                { version: '2026-11', acceptedAt: '2026-11-01T00:00:00.000Z' },
+              ]),
+          },
+        },
+        {
           provide: EconomySettingsService,
           useValue: {
             getNumber: jest.fn((key: string) =>
@@ -161,6 +172,9 @@ describe('DataExportService (integration)', () => {
       { receiptNumber: 'R-1', amount: 499, currency: 'USD' },
     ]);
     expect(json.collections.UserAgeDeclaration[0].birthYear).toBe(2000);
+    expect(json.collections.TermsAcceptance).toEqual([
+      { version: '2026-11', acceptedAt: '2026-11-01T00:00:00.000Z' },
+    ]);
     // Shared replay: only the user's own player entry is exported.
     expect(json.collections.GameReplay[0].players).toEqual([
       { id, displayName: 'alice' },

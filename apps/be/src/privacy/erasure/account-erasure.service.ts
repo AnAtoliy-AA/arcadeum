@@ -21,6 +21,7 @@ import {
 import { BCRYPT_SALT_ROUNDS } from '../../common/constants/bcrypt';
 import { ReceiptsService } from '../../payments/receipts';
 import { AgePolicyService } from '../../age-policy';
+import { LegalService } from '../../legal/legal.service';
 import {
   DELETED_USER_LABEL,
   ERASURE_PLAN,
@@ -59,6 +60,7 @@ export class AccountErasureService {
     // both are always provided (ReceiptsModule import, global AgePolicyModule).
     @Optional() private readonly receipts?: ReceiptsService,
     @Optional() private readonly agePolicy?: AgePolicyService,
+    @Optional() private readonly legal?: LegalService,
   ) {}
 
   async eraseUser(userId: string): Promise<ErasureSummary> {
@@ -89,6 +91,11 @@ export class AccountErasureService {
     if (this.agePolicy) {
       await this.agePolicy.deleteForUser(userId);
       summary['UserAgeDeclaration:delete'] = 1;
+    }
+    // Terms acceptance history (LEGAL-PAGES lane).
+    if (this.legal) {
+      summary['TermsAcceptance:delete'] =
+        await this.legal.deleteForUser(userId);
     }
 
     for (const step of ERASURE_PLAN) {

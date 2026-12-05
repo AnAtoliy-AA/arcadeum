@@ -48,6 +48,13 @@ export function formatReceiptEmail(view: ReceiptView): {
       '',
     );
   }
+  if (view.termsAcceptedVersion) {
+    const when = view.termsAcceptedAt ? ` on ${view.termsAcceptedAt}` : '';
+    lines.push(
+      `Terms of Service accepted: version ${view.termsAcceptedVersion}${when}.`,
+      '',
+    );
+  }
   lines.push(
     'Seller:',
     seller.name ?? '',

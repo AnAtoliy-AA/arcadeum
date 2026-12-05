@@ -7,23 +7,106 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.52] - 2026-12-05
+
+### Added
+- DSA contact point and public illegal content form
+
+
+## [1.32.51] - 2026-12-05
+
+### Added
+- age-policy gates on purchase and crypto endpoints
+
+
+## [1.32.50] - 2026-12-04
+
+### Added
+
+- enforce age rules in chat, profile, activity feed and prize tournaments
+
+## [1.32.49] - 2026-12-04
+
+### Added
+
+- neutral age gate on sign-up, one-time prompt, guest chat gate
+
+### Fixed
+
+- load the age policy without React Query
+
+## [1.32.48] - 2026-12-03
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.47] - 2026-12-03
+
+### Added
+
+- privacy section with in-app account deletion entry
+
+## [1.32.46] - 2026-12-03
+
+### Added
+
+- account deletion UI and public deletion page
+
+### Fixed
+
+- exclude noindex data-rights pages from Lighthouse
+
+## [1.32.45] - 2026-12-03
+
+### Added
+
+- footer legal links, legal documents hub and open-source licences page
+
+## [1.32.44] - 2026-11-30
+
+### Fixed
+
+- close stray modal dialogs in the checkout e2e
+
+## [1.32.43] - 2026-11-30
+
+### Added
+
+- admin moderation queue, appeals and chat filter UI
+
+## [1.32.42] - 2026-11-30
+
+### Added
+
+- record accepted Terms version and prompt for updated Terms
+
+## [1.32.41] - 2026-11-30
+
+### Added
+
+- include receipts and age data in erasure and export
+- personal data export backend
+
 ## [1.32.40] - 2026-11-30
 
 ### Added
+
 - report and block UI, reports and decisions page
 
 ### Fixed
-- keep the noindex moderation page out of Lighthouse
 
+- keep the noindex moderation page out of Lighthouse
 
 ## [1.32.39] - 2026-11-30
 
 ### Added
+
 - checkout consent, ARC risk acknowledgement and purchase receipts
 
 ### Fixed
-- read compliance codes from the filtered error body
 
+- read compliance codes from the filtered error body
 
 ## [1.32.38] - 2026-11-30
 

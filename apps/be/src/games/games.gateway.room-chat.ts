@@ -8,6 +8,7 @@ import {
 } from '../common/utils/socket-encryption.util';
 import type { GamesService } from './games.service';
 import type { GamesRealtimeService } from './games.realtime.service';
+import type { ChatAgePolicyService } from '../age-policy/chat-age-policy.service';
 import { chatRestrictionFrom } from '../moderation/services/chat-policy.service';
 
 function validateUserId(
@@ -48,6 +49,7 @@ export async function handleRoomChat(
   realtime: GamesRealtimeService,
   gamesService: GamesService,
   payload: Record<string, unknown>,
+  chatAge?: ChatAgePolicyService,
 ): Promise<void> {
   const decrypted = maybeDecrypt<{
     roomId?: string;
@@ -71,6 +73,20 @@ export async function handleRoomChat(
 
   const channel = realtime.roomChannel(roomId);
   if (!client.rooms.has(channel)) return;
+
+  if (chatAge && !(await chatAge.canPostPublic(userId))) {
+    // Same event as moderation refusals, so clients handle one channel.
+    client.emit(
+      'games.room.chat.rejected',
+      maybeEncrypt({
+        roomId,
+        message: 'age_restricted',
+        reason: 'age_restricted',
+        mutedUntil: null,
+      }),
+    );
+    return;
+  }
 
   let senderName = '';
   try {

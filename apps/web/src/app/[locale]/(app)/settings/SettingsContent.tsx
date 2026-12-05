@@ -42,6 +42,7 @@ import { ModerationCenterLink } from '@/features/moderation/ui/ModerationCenterL
 import { NotificationSettingsSection } from '@/features/notifications/NotificationSettingsSection';
 import { InstallAppCta } from '@/widgets/install-app';
 import { OfflineDownloadsSection } from '@/features/offline-download/ui/OfflineDownloadsSection';
+import { PrivacySettingsSection } from '@/features/privacy/ui/PrivacySettingsSection';
 
 type DownloadConfig = {
   title: string;
@@ -419,6 +420,8 @@ export default function SettingsContent({
           <ModerationCenterLink />
 
           <NotificationSettingsSection />
+
+          <PrivacySettingsSection />
 
           <Section title={accountTitle} description={accountDescription}>
             <AccountStatus>

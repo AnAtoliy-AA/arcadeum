@@ -88,3 +88,27 @@ export interface ReportTarget {
   /** User id to offer blocking for, when known. */
   blockUserId?: string;
 }
+
+export interface NoticePayload {
+  location: string;
+  reason: ReportReason;
+  explanation: string;
+  name?: string;
+  email?: string;
+  goodFaith: true;
+  isAuthority?: boolean;
+  locale?: string;
+}
+
+export interface NoticeReceipt {
+  reference: string;
+  receivedAt: string;
+}
+
+export interface NoticeStatus {
+  reference: string;
+  status: ReportStatus;
+  outcome: ReportOutcome;
+  receivedAt: string;
+  resolvedAt: string | null;
+}

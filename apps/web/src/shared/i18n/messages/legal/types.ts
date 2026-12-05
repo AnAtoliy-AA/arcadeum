@@ -1,3 +1,44 @@
+export type LicensesPageMessages = {
+  badge?: string;
+  title?: string;
+  intro?: string;
+  fullText?: string;
+  summaryTitle?: string;
+  listTitle?: string;
+  empty?: string;
+  colPackage?: string;
+  colVersion?: string;
+  colLicense?: string;
+};
+
+export type LegalHubMessages = {
+  title?: string;
+  intro?: string;
+  updated?: string;
+  version?: string;
+  terms?: string;
+  privacy?: string;
+  cookies?: string;
+  refunds?: string;
+  legalNotice?: string;
+  accessibility?: string;
+  licenses?: string;
+};
+
+export type TermsPromptMessages = {
+  firstTitle?: string;
+  updatedTitle?: string;
+  body?: string;
+  termsLink?: string;
+  privacyLink?: string;
+  checkbox?: string;
+  error?: string;
+  declineHint?: string;
+  signOut?: string;
+  saving?: string;
+  accept?: string;
+};
+
 export type LegalDocsUiMessages = {
   badge?: string;
   lastUpdated?: string;
@@ -188,6 +229,9 @@ export type LegalMessages = {
     contact?: string;
   };
   docsUi?: LegalDocsUiMessages;
+  licensesPage?: LicensesPageMessages;
+  hub?: LegalHubMessages;
+  termsPrompt?: TermsPromptMessages;
   privacy?: PrivacyMessages;
   contact?: ContactMessages;
 };

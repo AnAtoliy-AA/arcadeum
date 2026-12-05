@@ -11,17 +11,23 @@ import {
   type PurchaseReceiptDocument,
 } from './schemas/purchase-receipt.schema';
 import {
+  TermsAcceptance,
+  type TermsAcceptanceDocument,
+} from '../../legal/schemas/terms-acceptance.schema';
+import {
   closeTestDatabase,
   createTestUser,
   getSharedMongoUri,
   resetTestUsers,
 } from '../../../test/integration-helpers';
+import { AgeCapabilityGuard } from '../../age-policy';
 
 describe('ReceiptsService (integration)', () => {
   let moduleRef: TestingModule;
   let receipts: ReceiptsService;
   let userModel: Model<User>;
   let receiptModel: Model<PurchaseReceiptDocument>;
+  let termsModel: Model<TermsAcceptanceDocument>;
   const sendTo = jest.fn<
     Promise<{ status: string }>,
     [{ to: string; subject: string; text: string }]
@@ -46,6 +52,9 @@ describe('ReceiptsService (integration)', () => {
         ReceiptsModule,
       ],
     })
+      // AgePolicyModule is global in the app; this module-level test stubs it.
+      .overrideGuard(AgeCapabilityGuard)
+      .useValue({ canActivate: () => true })
       .overrideProvider(MailerService)
       .useValue({ sendTo })
       .compile();
@@ -54,6 +63,9 @@ describe('ReceiptsService (integration)', () => {
     userModel = moduleRef.get<Model<User>>(getModelToken(User.name));
     receiptModel = moduleRef.get<Model<PurchaseReceiptDocument>>(
       getModelToken(PurchaseReceipt.name),
+    );
+    termsModel = moduleRef.get<Model<TermsAcceptanceDocument>>(
+      getModelToken(TermsAcceptance.name),
     );
     await receiptModel.syncIndexes();
   }, 60_000);
@@ -69,6 +81,7 @@ describe('ReceiptsService (integration)', () => {
   afterEach(async () => {
     await userModel.deleteMany({});
     await receiptModel.deleteMany({});
+    await termsModel.deleteMany({});
     resetTestUsers();
   });
 
@@ -166,5 +179,31 @@ describe('ReceiptsService (integration)', () => {
 
   it('never throws into the purchase flow', async () => {
     await expect(receipts.issue(input('bad-id'))).resolves.toBeNull();
+  });
+
+  it('stores the Terms version the buyer had accepted', async () => {
+    const { id } = await createTestUser(userModel);
+    await termsModel.create({
+      userId: id,
+      version: '2026-11-30',
+      source: 'signup',
+      acceptedAt: new Date('2026-11-28T09:00:00Z'),
+    });
+    const view = await receipts.issue(input(id, 'TERMS-1'));
+    expect(view?.termsAcceptedVersion).toBe('2026-11-30');
+    expect(view?.termsAcceptedAt).toBe('2026-11-28T09:00:00.000Z');
+
+    // Kept after account deletion even though terms_acceptances is not.
+    await termsModel.deleteMany({ userId: id });
+    await receipts.pseudonymiseUser(id);
+    const row = await receiptModel.findOne({ reference: 'TERMS-1' }).lean();
+    expect(row?.termsAcceptedVersion).toBe('2026-11-30');
+  });
+
+  it('leaves the Terms fields empty when none were accepted', async () => {
+    const { id } = await createTestUser(userModel);
+    const view = await receipts.issue(input(id, 'TERMS-2'));
+    expect(view?.termsAcceptedVersion).toBeNull();
+    expect(view?.termsAcceptedAt).toBeNull();
   });
 });

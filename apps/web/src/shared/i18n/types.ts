@@ -126,4 +126,5 @@ export type TranslationBundle = {
   arcadePetCompanion?: import('./messages/arcade-pet-companion').ArcadePetCompanionMessages;
   createRoom?: import('./messages/create-room').CreateRoomBundle;
   roomsBrowser?: DeepPartial<typeof import('./messages/roomsBrowser').en>;
+  privacy?: import('./messages/privacy').PrivacyMessages;
 };

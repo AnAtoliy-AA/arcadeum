@@ -61,7 +61,40 @@ export type WebAppConfig = {
   privacyEmail: string;
   legalName: string;
   idCode: string;
+  dsaContact: DsaContactConfig;
 };
+
+/**
+ * DSA Art. 11/12 single point of contact. Owner-provided values come from
+ * env; anything missing is shown as a placeholder, never invented.
+ */
+export type DsaContactConfig = {
+  /** NEXT_PUBLIC_DSA_CONTACT_EMAIL, falls back to the privacy email. */
+  email: string;
+  /** NEXT_PUBLIC_DSA_CONTACT_LANGUAGES (comma separated locale names). */
+  languages: string[];
+  /** NEXT_PUBLIC_DSA_RESPONSE_TIME: free text; empty means no promise. */
+  responseTime?: string;
+  /** NEXT_PUBLIC_DSA_LEGAL_REPRESENTATIVE (DSA Art. 13), if appointed. */
+  legalRepresentative?: string;
+};
+
+/** Pure reader, exported for tests. */
+export function readDsaContact(
+  env: Record<string, string | undefined>,
+  privacyEmail: string,
+): DsaContactConfig {
+  const languages = (trim(env.NEXT_PUBLIC_DSA_CONTACT_LANGUAGES) ?? 'English')
+    .split(',')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return {
+    email: trim(env.NEXT_PUBLIC_DSA_CONTACT_EMAIL) ?? privacyEmail,
+    languages,
+    responseTime: trim(env.NEXT_PUBLIC_DSA_RESPONSE_TIME),
+    legalRepresentative: trim(env.NEXT_PUBLIC_DSA_LEGAL_REPRESENTATIVE),
+  };
+}
 
 export function trim(value?: string | null): string | undefined {
   if (!value) {
@@ -184,6 +217,19 @@ function readAppConfig(): WebAppConfig {
       trim(process.env.NEXT_PUBLIC_LEGAL_NAME) ??
       'Individual Entrepreneur Anatoliy Aliaksandrau',
     idCode: trim(process.env.NEXT_PUBLIC_ID_CODE) ?? '',
+    dsaContact: readDsaContact(
+      {
+        NEXT_PUBLIC_DSA_CONTACT_EMAIL:
+          process.env.NEXT_PUBLIC_DSA_CONTACT_EMAIL,
+        NEXT_PUBLIC_DSA_CONTACT_LANGUAGES:
+          process.env.NEXT_PUBLIC_DSA_CONTACT_LANGUAGES,
+        NEXT_PUBLIC_DSA_RESPONSE_TIME:
+          process.env.NEXT_PUBLIC_DSA_RESPONSE_TIME,
+        NEXT_PUBLIC_DSA_LEGAL_REPRESENTATIVE:
+          process.env.NEXT_PUBLIC_DSA_LEGAL_REPRESENTATIVE,
+      },
+      trim(process.env.NEXT_PUBLIC_PRIVACY_EMAIL) ?? 'arcadeum.care@gmail.com',
+    ),
   };
 }
 

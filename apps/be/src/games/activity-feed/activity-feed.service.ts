@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService } from '../../age-policy/age-policy.service';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -56,6 +57,7 @@ export class ActivityFeedService {
     private readonly feedModel: Model<ActivityFeedItemDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async recordEvent(event: CreateActivityEvent): Promise<void> {
@@ -173,7 +175,16 @@ export class ActivityFeedService {
         .find({ _id: { $in: userIds } }, FEED_USER_PROJECTION)
         .lean<FeedUserRecord[]>()
         .exec();
-      return new Map(users.map((u) => [u._id.toString(), u]));
+      // Age policy: accounts without public visibility (minors, or not
+      // yet age-declared) render as hidden actors.
+      const visible = this.agePolicy
+        ? await this.agePolicy.filterVisible(userIds, 'public_activity')
+        : null;
+      return new Map(
+        users
+          .filter((u) => !visible || visible.has(u._id.toString()))
+          .map((u) => [u._id.toString(), u]),
+      );
     } catch (err) {
       this.logger.warn(`Feed user lookup failed: ${(err as Error).message}`);
       return new Map();

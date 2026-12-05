@@ -17,6 +17,9 @@ export interface ReceiptView {
   taxIncluded: boolean;
   withdrawalWaiverAcceptedAt: string | null;
   virtualCurrencyNoticeAcceptedAt: string | null;
+  /** Terms of Service version accepted before the purchase, if any. */
+  termsAcceptedVersion: string | null;
+  termsAcceptedAt: string | null;
   seller: Record<string, string>;
   issuedAt: string;
 }

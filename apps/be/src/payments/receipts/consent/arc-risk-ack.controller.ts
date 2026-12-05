@@ -6,6 +6,7 @@ import {
   CheckoutConsentService,
   type ArcRiskAckStatus,
 } from './checkout-consent.service';
+import { RequireAgeCapability } from '../../../age-policy';
 
 /** The signed-in user's ARC risk acknowledgement (required before paying with ARC). */
 @Controller('payments/arc-risk-ack')
@@ -19,6 +20,7 @@ export class ArcRiskAckController {
   }
 
   @Post()
+  @RequireAgeCapability('crypto')
   acknowledge(
     @Req() req: { user: AuthenticatedUser },
     // Validation is the point: all three flags must be literally true.

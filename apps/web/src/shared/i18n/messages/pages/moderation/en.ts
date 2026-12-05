@@ -1,3 +1,6 @@
+import { moderationDsaEn } from '../moderation-dsa/en';
+import { adminModerationEn } from '../admin-moderation/en';
+
 export const moderationEn = {
   report: {
     action: 'Report',
@@ -134,4 +137,6 @@ export const moderationEn = {
     },
     resolutionNote: 'Reviewer note',
   },
+  admin: adminModerationEn,
+  ...moderationDsaEn,
 };

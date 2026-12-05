@@ -6,11 +6,14 @@ import { Typography } from '@arcadeum/ui/components/Typography/Typography';
 import { Button } from '@arcadeum/ui/components/Button/Button';
 import { FloatingLabelInput } from '@arcadeum/ui/components/FloatingLabelInput';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { Checkbox } from '@arcadeum/ui';
+import { useRoutes } from '@/shared/config/useRoutes';
 import { appConfig } from '@/shared/config/app-config';
 import type { UseAuthFormResult } from '../hooks/useAuthForm';
 import { isValidEmail } from '../lib/utils';
 import type { AuthFormLabels } from '../types';
 import { ArrowGlyph, MailGlyph } from './AuthProviderIcons';
+import { RegisterAgeField } from '@/features/age-gate/ui/RegisterAgeField';
 
 interface AvailabilityMessages {
   checking: string;
@@ -42,6 +45,7 @@ export function AuthFormCredentials({
     setRememberMe,
     agreeAgeTerms,
     setAgreeAgeTerms,
+    registerAge,
     localLoading,
     localError,
     localSubmitDisabled,
@@ -61,6 +65,7 @@ export function AuthFormCredentials({
   } = auth;
 
   const [showPassword, setShowPassword] = useState(false);
+  const routes = useRoutes();
 
   const submitLabel = isRegisterMode ? form.submitRegister : form.submitSignIn;
   const canSendMagicLink = isValidEmail(email);
@@ -173,6 +178,14 @@ export function AuthFormCredentials({
           </FieldWithMessage>
         )}
 
+        {isRegisterMode && (
+          <RegisterAgeField
+            registerAge={registerAge}
+            disabled={localLoading}
+            serverError={localError}
+          />
+        )}
+
         {!isRegisterMode && (
           <div className="flex flex-row items-center justify-between gap-3">
             <RememberMeCheckbox
@@ -194,67 +207,42 @@ export function AuthFormCredentials({
         )}
 
         {isRegisterMode && (
-          <div className="flex flex-row items-start gap-2.5 pt-1">
-            <button
-              type="button"
-              role="checkbox"
-              aria-checked={agreeAgeTerms ? 'true' : 'false'}
-              onClick={() => setAgreeAgeTerms(!agreeAgeTerms)}
-              data-testid="auth-age-terms-checkbox"
-              className={cx(
-                'inline-flex items-center justify-center w-[18px] h-[18px] rounded-[5px] border-[1.5px] shrink-0 mt-0.5 transition-colors cursor-pointer',
-                agreeAgeTerms
-                  ? 'bg-[var(--accent,#38bdf8)] border-[var(--accent,#38bdf8)] text-slate-950'
-                  : 'bg-transparent border-white/25 hover:border-white/40',
-              )}
-            >
-              {agreeAgeTerms && (
-                <svg
-                  width="11"
-                  height="11"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+          <Checkbox
+            className="pt-1"
+            checked={agreeAgeTerms}
+            onCheckedChange={setAgreeAgeTerms}
+            required
+            testId="auth-age-terms-checkbox"
+            label={
+              <span
+                className="text-xs text-[var(--textSecondary)] leading-relaxed"
+                data-testid="auth-age-terms-label"
+              >
+                <span>{form.legalAgePrefix}</span>{' '}
+                <Link
+                  href={routes.terms}
+                  className="underline text-[var(--textSecondary)] font-semibold hover:text-[var(--color)]"
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              )}
-            </button>
-            <div
-              onClick={() => setAgreeAgeTerms(!agreeAgeTerms)}
-              className="cursor-pointer select-none text-xs text-[var(--textSecondary)] leading-relaxed"
-              data-testid="auth-age-terms-label"
-            >
-              <span>{form.legalAgePrefix}</span>{' '}
-              <Link
-                href="/terms"
-                className="underline text-[var(--textSecondary)] font-semibold hover:text-white"
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {form.termsLink}
-              </Link>{' '}
-              <span>{form.legalAgeConjunction}</span>{' '}
-              <Link
-                href="/privacy"
-                className="underline text-[var(--textSecondary)] font-semibold hover:text-white"
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {form.privacyLink}
-              </Link>
-              <span>{form.legalAgeSuffix}</span>
-            </div>
-          </div>
+                  {form.termsLink}
+                </Link>{' '}
+                <span>{form.legalAgeConjunction}</span>{' '}
+                <Link
+                  href={routes.privacy}
+                  className="underline text-[var(--textSecondary)] font-semibold hover:text-[var(--color)]"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {form.privacyLink}
+                </Link>
+                <span>{form.legalAgeSuffix}</span>
+              </span>
+            }
+          />
         )}
 
-        {localError && (
+        {localError && localError !== 'age_below_minimum' && (
           <Typography
             variant="body"
             uiSize="sm"
@@ -309,7 +297,7 @@ export function AuthFormCredentials({
               textCenter
             >
               {form.legalPrefix.replace('{{appName}}', appConfig.appName)}
-              <Link href="/terms" className="underline">
+              <Link href={routes.terms} className="underline">
                 <Typography
                   variant="caption"
                   uiSize="xs"
@@ -320,7 +308,7 @@ export function AuthFormCredentials({
                 </Typography>
               </Link>
               {form.legalConjunction}
-              <Link href="/privacy" className="underline">
+              <Link href={routes.privacy} className="underline">
                 <Typography
                   variant="caption"
                   uiSize="xs"

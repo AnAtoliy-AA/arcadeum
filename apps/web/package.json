@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.32.31",
+  "version": "1.32.55",
   "private": true,
   "browserslist": [
     "chrome >= 100",
@@ -14,7 +14,7 @@
     "dev": "pnpm --filter @arcadeum/games-core build && rm -rf .next && node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next dev",
     "dev:next": "rm -rf .next && node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next dev",
     "start": "node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next start",
-    "prebuild": "node scripts/generate-roadmap.mjs",
+    "prebuild": "node scripts/generate-roadmap.mjs && node scripts/generate-third-party-licenses.mjs",
     "build": "next build",
     "postbuild": "node scripts/fix-standalone-swc.mjs && node scripts/generate-build-id.mjs && node scripts/generate-game-sizes.mjs",
     "lint": "eslint",
@@ -32,7 +32,8 @@
     "test:coverage": "vitest run --coverage",
     "i18n:audit": "vitest run src/shared/i18n/messages/completeness.test.ts",
     "i18n:audit:update": "vitest run src/shared/i18n/messages/completeness.test.ts -u",
-    "seo:hreflang:audit": "vitest run src/shared/seo/__tests__/hreflang.test.ts"
+    "seo:hreflang:audit": "vitest run src/shared/seo/__tests__/hreflang.test.ts",
+    "licenses:generate": "node scripts/generate-third-party-licenses.mjs"
   },
   "dependencies": {
     "@arcadeum/games-core": "workspace:*",

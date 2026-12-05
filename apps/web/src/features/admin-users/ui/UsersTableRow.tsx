@@ -4,6 +4,7 @@ import type { AdminUserItem } from '../api';
 import type { UserRole } from '@/entities/session/model/types';
 import { RoleBadge } from './RoleBadge';
 import { RoleSelect } from './RoleSelect';
+import { AdminAgeButton } from '@/features/age-gate/ui/AdminAgeButton';
 
 export interface UsersTableRowProps {
   item: AdminUserItem;
@@ -117,6 +118,7 @@ export function UsersTableRow({
         >
           {walletButtonLabel}
         </Button>
+        <AdminAgeButton userId={item.id} />
         {!isDeleted && !isSelf && (
           <>
             {isBlocked ? (

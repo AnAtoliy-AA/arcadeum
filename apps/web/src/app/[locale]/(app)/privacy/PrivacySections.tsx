@@ -5,6 +5,7 @@ import { appConfig } from '@/shared/config/app-config';
 import { formatMessage } from '@/shared/i18n';
 import Link from 'next/link';
 import { useRoutes } from '@/shared/config/useRoutes';
+import { PrivacyCookiesSection } from './PrivacyCookiesSection';
 import { GlassCard, Typography } from '@arcadeum/ui';
 import { ShieldIcon, LockIcon } from '@arcadeum/ui/components/Icons/index';
 
@@ -369,26 +370,7 @@ export function PrivacySectionGroup2({
       </GlassCard>
 
       {/* Section 8: Cookies */}
-      <GlassCard
-        id="section-cookies"
-        className="p-7 bg-[var(--glassBg)] border-[var(--glassBorder)] rounded-2xl flex flex-col gap-4"
-      >
-        <Typography
-          variant="heading"
-          uiSize="md"
-          className="font-bold text-[var(--color)]"
-        >
-          {s?.cookies?.title ?? '8. Cookies & Tracking'}
-        </Typography>
-        <Typography
-          variant="body"
-          uiSize="md"
-          alpha="high"
-          className="text-[var(--textSecondary)] leading-relaxed"
-        >
-          {s?.cookies?.content}
-        </Typography>
-      </GlassCard>
+      <PrivacyCookiesSection s={s?.cookies} />
 
       {/* Section 9: Children */}
       <GlassCard

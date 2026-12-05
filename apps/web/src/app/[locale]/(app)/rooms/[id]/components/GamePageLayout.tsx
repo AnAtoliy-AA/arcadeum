@@ -26,6 +26,8 @@ import type { GameRoomSummary, GameSessionSummary } from '@/shared/types/games';
 import { useGameRematchStore } from '@/features/games/store/gameRematchStore';
 import { useSessionStore } from '@/entities/session/store/sessionStore';
 import { GuestTermsNotice } from '@/features/games/ui/GuestTermsNotice';
+import { ReportDialog } from '@/features/moderation/ui/ReportDialog';
+import { useBlockedUsersSync } from '@/features/moderation/hooks/useBlockedUsersSync';
 import { AutoExitFullscreenOnFinish } from './AutoExitFullscreenOnFinish';
 import { roomStyles } from './styles';
 import { GameRow, ChatPanel } from './layout-styles';
@@ -145,6 +147,7 @@ export function GamePageLayout(props: GamePageLayoutProps) {
     [room.members, userId],
   );
 
+  useBlockedUsersSync();
   const gameRegisteredResolver = useGameChatStore((s) => s.resolveDisplayName);
   const resolveDisplayNameForList = useCallback(
     (id?: string, fallback?: string): string | undefined => {
@@ -337,6 +340,7 @@ export function GamePageLayout(props: GamePageLayoutProps) {
               isSpectating={isSpectating}
             />
           </ChatPanel>
+          <ReportDialog roomId={roomId} />
 
           {/* Mobile: spacer for fixed start button */}
           <div className="h-0 shrink-0 max-[1150px]:h-[80px]" />

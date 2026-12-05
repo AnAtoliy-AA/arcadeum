@@ -16,7 +16,8 @@ export interface AdminSidebarItem {
     | 'bulkRewards'
     | 'xpBackfill'
     | 'blockedIps'
-    | 'geoBlock';
+    | 'geoBlock'
+    | 'moderation';
   href: string | null;
   enabled: boolean;
 }
@@ -26,6 +27,7 @@ export const ADMIN_SIDEBAR_ITEMS: readonly AdminSidebarItem[] = [
   { id: 'statistics', href: '/admin/statistics', enabled: true },
   { id: 'monitoring', href: '/admin/monitoring', enabled: true },
   { id: 'users', href: '/admin/users', enabled: true },
+  { id: 'moderation', href: '/admin/moderation', enabled: true },
   { id: 'payments', href: '/admin/payments', enabled: true },
   { id: 'tournaments', href: '/admin/tournaments', enabled: true },
   { id: 'economy', href: '/admin/economy', enabled: true },

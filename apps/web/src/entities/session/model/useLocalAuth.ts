@@ -27,6 +27,8 @@ export type UseLocalAuthResult = LocalAuthState & {
     password: string;
     username: string;
     referralCode?: string;
+    birthYear?: number;
+    birthMonth?: number;
   }) => Promise<void>;
   login: (params: {
     email: string;
@@ -113,11 +115,15 @@ export function useLocalAuth(session: SessionTokensValue): UseLocalAuthResult {
       password,
       username,
       referralCode,
+      birthYear,
+      birthMonth,
     }: {
       email: string;
       password: string;
       username: string;
       referralCode?: string;
+      birthYear?: number;
+      birthMonth?: number;
     }) => {
       // Manual state management is replaced by query, but we need to update our local composite state
       // or we can rely on query state.
@@ -129,6 +135,8 @@ export function useLocalAuth(session: SessionTokensValue): UseLocalAuthResult {
           password,
           username: username.trim(),
           referralCode,
+          birthYear,
+          birthMonth,
         });
         setState((current) => ({
           ...current,

@@ -1,3 +1,4 @@
+import { AgePolicyService } from '../age-policy/age-policy.service';
 import {
   BadRequestException,
   ConflictException,
@@ -55,6 +56,19 @@ function isTournamentGameType(raw: unknown): raw is TournamentGameType {
   );
 }
 
+/** Paid entry or any prize counts as a prize tournament (age-gated). */
+function hasPrizeOrFee(doc: {
+  entryFeeCoins?: number | null;
+  prizePoolCoins?: number | null;
+  prizeDescription?: string | null;
+}): boolean {
+  return (
+    (doc.entryFeeCoins ?? 0) > 0 ||
+    (doc.prizePoolCoins ?? 0) > 0 ||
+    Boolean(doc.prizeDescription?.trim())
+  );
+}
+
 @Injectable()
 export class TournamentsService {
   private readonly walletOps: TournamentWalletOps;
@@ -68,6 +82,8 @@ export class TournamentsService {
     private readonly activityFeed?: ActivityFeedService,
     @Optional()
     private readonly entryPolicy?: TournamentEntryPolicy,
+    @Optional()
+    private readonly agePolicy?: AgePolicyService,
   ) {
     this.walletOps = new TournamentWalletOps(connection, wallet, model);
   }
@@ -288,6 +304,9 @@ export class TournamentsService {
         code: 'REGISTRATION_NOT_OPEN',
         status: doc.status,
       });
+    }
+    if (hasPrizeOrFee(doc)) {
+      await this.agePolicy?.assertCan(userId, 'prize_tournaments');
     }
     const userOid = new Types.ObjectId(userId);
     const already = doc.registrations.find(

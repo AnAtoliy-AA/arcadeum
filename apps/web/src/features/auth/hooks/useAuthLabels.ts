@@ -360,7 +360,7 @@ function buildFormLabels(
   const legalAgeTemplate =
     copy.legalAgeAgreement ??
     fallback.legalAgeAgreement ??
-    "I confirm that I am at least 18 years old and agree to {{appName}}'s {{termsLink}} and {{privacyLink}}.";
+    "I agree to {{appName}}'s {{termsLink}} and {{privacyLink}}.";
   const legalAge = splitLegalCopy(legalAgeTemplate);
   return {
     tabSignIn: copy.tabSignIn ?? fallback.tabSignIn ?? 'Sign in',

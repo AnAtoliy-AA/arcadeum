@@ -112,6 +112,9 @@ test.describe('Account deletion', () => {
     await page.getByTestId('account-deletion-confirm').fill('testuser');
     await page.getByTestId('account-deletion-password').fill('wrong');
     await page.getByTestId('account-deletion-submit').click();
-    await expect(page.getByRole('alert')).toContainText(/password/i);
+    // Scope to the form: Next.js also renders a route announcer with role=alert.
+    await expect(
+      page.getByTestId('account-deletion-form').getByRole('alert'),
+    ).toContainText(/password/i);
   });
 });

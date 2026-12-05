@@ -56,7 +56,7 @@ export type {
 
 // Export legal types for easier access
 export type {
-  TermsMessages,
+  LegalDocsUiMessages,
   PrivacyMessages,
   ContactMessages,
   LegalMessages,

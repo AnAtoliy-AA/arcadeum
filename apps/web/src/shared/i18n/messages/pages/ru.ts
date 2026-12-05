@@ -1,3 +1,4 @@
+import { cookieConsentRu, cookiePolicyRu } from './cookie-consent/ru';
 import { tournamentsRu } from './tournaments/ru';
 import { helpRu } from './help/ru';
 import { adminAnnouncementsRu } from './admin-announcements/ru';
@@ -8,6 +9,7 @@ import { gemsRu } from './gems/ru';
 import { adminGemPackagesRu } from './admin-gem-packages/ru';
 import { adminEconomyRu } from './admin-economy/ru';
 import { adminStreamRu } from './admin-stream/ru';
+import { moderationRu } from './moderation/ru';
 import { adminStatisticsRu } from './admin-statistics/ru';
 import { dailyRewardsRu } from './daily-rewards/ru';
 import { dailyChallengesRu } from './daily-challenges/ru';
@@ -233,41 +235,8 @@ export const ru = {
   tournaments: tournamentsRu,
   blog: blogRu,
   community: communityRu,
-  cookies: {
-    title: 'Политика использования файлов cookie',
-    lastUpdated: 'Последнее обновление: 16 августа 2026 г.',
-    sections: {
-      whatAreCookies: {
-        title: 'Что такое файлы cookie?',
-        content:
-          'Файлы cookie - небольшие текстовые файлы, сохраняемые на вашем устройстве при посещении нашей платформы. Они помогают запомнить ваши настройки и оставаться в системе.',
-      },
-      howWeUse: {
-        title: 'Как мы используем файлы cookie',
-        intro: 'Мы используем файлы cookie в следующих целях:',
-        items: [
-          'Обязательные cookie - необходимы для корректной работы платформы.',
-          'Файлы cookie настроек - запоминают язык, тему и параметры интерфейса.',
-          'Аналитические cookie - помогают нам улучшать платформу.',
-        ],
-      },
-      thirdParty: {
-        title: 'Файлы cookie третьих сторон',
-        content:
-          'Мы не используем файлы cookie для отслеживания на сторонних сайтах.',
-      },
-      managing: {
-        title: 'Управление файлами cookie',
-        content:
-          'Вы можете отключить или удалить файлы cookie в настройках браузера в любое время.',
-      },
-      contact: {
-        title: 'Вопросы?',
-        content:
-          'Если у вас есть вопросы об использовании файлов cookie, свяжитесь с нами через страницу поддержки.',
-      },
-    },
-  },
+  cookies: cookiePolicyRu,
+  cookieConsent: cookieConsentRu,
   developers: developersRu,
   help: helpRu,
   leaderboards: {
@@ -480,6 +449,7 @@ export const ru = {
   adminGemPackages: adminGemPackagesRu,
   adminEconomy: adminEconomyRu,
   adminStream: adminStreamRu,
+  moderation: moderationRu,
   dailyRewards: dailyRewardsRu,
   dailyChallenges: dailyChallengesRu,
   achievements: achievementsRu,

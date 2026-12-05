@@ -1,3 +1,4 @@
+import { replayViewerEs } from './replay-viewer-es';
 import { createEs } from './create-es';
 import { tableEs } from './table-es';
 import { themesEs } from './themes';
@@ -561,6 +562,7 @@ export const esMessages = {
     soloHint: 'Gratis, sin registro',
   },
   replay: {
+    viewer: replayViewerEs,
     loading: 'Cargando repetición…',
     error: 'Repetición no encontrada',
     controls: {

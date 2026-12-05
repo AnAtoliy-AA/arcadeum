@@ -1,0 +1,512 @@
+{
+  "gameId": "cascade_v1",
+  "finished": true,
+  "result": { "winnerIds": ["user-1"], "isDraw": false },
+  "start": {
+    "kind": "table",
+    "players": [
+      { "playerId": "user-1", "out": false, "cards": 7 },
+      { "playerId": "bot-2", "out": false, "cards": 7 }
+    ],
+    "deck": 93,
+    "discard": 1,
+    "cards": ["Y:5"]
+  },
+  "frames": [
+    {
+      "action": "draw",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:01.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 8 },
+          { "playerId": "bot-2", "out": false, "cards": 7 }
+        ],
+        "deck": 92,
+        "discard": 1,
+        "cards": ["Y:5"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:03.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 8 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 92,
+        "discard": 2,
+        "cards": ["Y:2"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:04.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 7 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 92,
+        "discard": 3,
+        "cards": ["G:2"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:06.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 7 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 92,
+        "discard": 4,
+        "cards": ["W:WILD"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:07.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 6 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 92,
+        "discard": 5,
+        "cards": ["R:8"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:09.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 6 },
+          { "playerId": "bot-2", "out": false, "cards": 4 }
+        ],
+        "deck": 92,
+        "discard": 6,
+        "cards": ["R:REVERSE"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:10.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 6 },
+          { "playerId": "bot-2", "out": false, "cards": 3 }
+        ],
+        "deck": 92,
+        "discard": 7,
+        "cards": ["R:6"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:12.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 5 },
+          { "playerId": "bot-2", "out": false, "cards": 3 }
+        ],
+        "deck": 92,
+        "discard": 8,
+        "cards": ["W:WILD_DRAW_FOUR"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:13.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 5 },
+          { "playerId": "bot-2", "out": false, "cards": 7 }
+        ],
+        "deck": 88,
+        "discard": 8,
+        "cards": ["W:WILD_DRAW_FOUR"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:15.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 7 }
+        ],
+        "deck": 88,
+        "discard": 9,
+        "cards": ["B:9"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:16.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 88,
+        "discard": 10,
+        "cards": ["B:5"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:18.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 3 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 88,
+        "discard": 11,
+        "cards": ["B:REVERSE"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:19.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 88,
+        "discard": 12,
+        "cards": ["B:4"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:21.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 88,
+        "discard": 13,
+        "cards": ["B:SKIP"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:22.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 4 }
+        ],
+        "deck": 88,
+        "discard": 14,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:24.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 4 }
+        ],
+        "deck": 86,
+        "discard": 14,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:25.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 85,
+        "discard": 14,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:27.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 3 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 85,
+        "discard": 15,
+        "cards": ["B:7"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:28.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 3 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 84,
+        "discard": 15,
+        "cards": ["B:7"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:30.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 84,
+        "discard": 16,
+        "cards": ["B:8"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:31.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 84,
+        "discard": 17,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:33.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 5 }
+        ],
+        "deck": 82,
+        "discard": 17,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:34.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 4 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 81,
+        "discard": 17,
+        "cards": ["B:DRAW_TWO"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:36.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 3 },
+          { "playerId": "bot-2", "out": false, "cards": 6 }
+        ],
+        "deck": 81,
+        "discard": 18,
+        "cards": ["W:WILD_DRAW_FOUR"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:37.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 3 },
+          { "playerId": "bot-2", "out": false, "cards": 10 }
+        ],
+        "deck": 77,
+        "discard": 18,
+        "cards": ["W:WILD_DRAW_FOUR"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:39.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 10 }
+        ],
+        "deck": 77,
+        "discard": 19,
+        "cards": ["Y:6"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:40.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 9 }
+        ],
+        "deck": 77,
+        "discard": 20,
+        "cards": ["G:6"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:42.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 1 },
+          { "playerId": "bot-2", "out": false, "cards": 9 }
+        ],
+        "deck": 77,
+        "discard": 21,
+        "cards": ["G:SKIP"]
+      }
+    },
+    {
+      "action": "draw",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:43.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 9 }
+        ],
+        "deck": 76,
+        "discard": 21,
+        "cards": ["G:SKIP"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:45.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 2 },
+          { "playerId": "bot-2", "out": false, "cards": 8 }
+        ],
+        "deck": 76,
+        "discard": 22,
+        "cards": ["G:1"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:46.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 1 },
+          { "playerId": "bot-2", "out": false, "cards": 8 }
+        ],
+        "deck": 76,
+        "discard": 23,
+        "cards": ["G:4"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:48.000Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 1 },
+          { "playerId": "bot-2", "out": false, "cards": 7 }
+        ],
+        "deck": 76,
+        "discard": 24,
+        "cards": ["Y:4"]
+      }
+    },
+    {
+      "action": "play_card",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:49.500Z",
+      "snapshot": {
+        "kind": "table",
+        "players": [
+          { "playerId": "user-1", "out": false, "cards": 0 },
+          { "playerId": "bot-2", "out": false, "cards": 7 }
+        ],
+        "deck": 76,
+        "discard": 25,
+        "cards": ["Y:8"]
+      }
+    }
+  ]
+}

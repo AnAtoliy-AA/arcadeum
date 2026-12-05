@@ -1,3 +1,4 @@
+import { replayViewerEn } from './replay-viewer-en';
 import { themesEn } from './themes';
 import { tableEn } from './table-en';
 import { createEn } from './create-en';
@@ -556,6 +557,7 @@ export const enMessages = {
     soloHint: 'Free to play, no sign-up needed',
   },
   replay: {
+    viewer: replayViewerEn,
     loading: 'Loading replay…',
     error: 'Replay not found',
     controls: {

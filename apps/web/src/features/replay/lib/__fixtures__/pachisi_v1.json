@@ -1,0 +1,6108 @@
+{
+  "gameId": "pachisi_v1",
+  "finished": true,
+  "result": { "winnerIds": ["bot-2"], "isDraw": false },
+  "start": {
+    "kind": "race",
+    "length": 56,
+    "players": [
+      { "playerId": "user-1", "color": "red", "tokens": [-1, -1, -1, -1] },
+      { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+    ],
+    "die": null
+  },
+  "frames": [
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [-1, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [-1, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [0, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [0, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [3, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [3, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [3, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [-1, -1, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [0, -1, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [0, -1, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [0, 0, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [0, 0, -1, -1] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [4, 0, -1, -1] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [5, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [4, 0, -1, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [4, 0, -1, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [4, 0, -1, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, -1, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [6, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [5, 0, -1, -1] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, -1, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [8, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, 0, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [9, 0, 0, -1] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [13, 0, 0, -1] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [11, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [13, 0, 0, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [12, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [13, 0, 0, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [12, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [13, 0, 0, -1] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [12, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [16, 0, 0, -1] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [12, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [16, 0, 0, -1] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [15, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [16, 0, 0, -1] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [15, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [16, 0, 0, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [15, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [15, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, -1] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, -1] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [17, 0, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [21, 0, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [20, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [21, 0, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [25, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [21, 0, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [25, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [21, 0, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [25, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [25, 0, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [25, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [25, 0, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [25, 0, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [25, 0, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [31, 0, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [31, 0, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [34, 0, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [30, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [34, 0, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [32, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [34, 0, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [32, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [34, 0, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [32, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [37, 0, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [32, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [37, 0, 0, 0] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [37, 0, 0, 0] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [37, 0, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, -1] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [33, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [40, 0, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [46, 0, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [46, 0, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [50, 0, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [35, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [50, 0, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [38, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [50, 0, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [38, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [50, 0, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [38, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 0, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [38, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 0, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:01:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [41, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 0, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:01:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [41, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 0, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [41, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 5, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [41, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 5, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [46, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 5, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [46, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [55, 5, 0, 0] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [46, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 5, 0, 0] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [46, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 5, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [51, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 5, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [51, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 5, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [51, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 10, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [51, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 10, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 10, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 10, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 12, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 0, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 12, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 12, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 12, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 18, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 18, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 20, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 5, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 20, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 20, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 20, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 22, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [53, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 22, 0, 0] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 22, 0, 0] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 22, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 10, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 16, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 16, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 21, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 21, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 25, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 21, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 27, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 21, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 27, 0, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 26, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 27, -1, -1] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 26, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 27, -1, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:02:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 26, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 26, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 32, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:02:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 32, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 35, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 35, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 28, -1, -1] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 35, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, -1, -1] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 35, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, -1, -1] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, -1, -1] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, -1, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, 0, -1] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, 0, -1] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 29, 0, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 31, 0, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [54, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 31, 0, 0] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 31, 0, 0] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 31, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 35, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 39, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 35, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 35, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 35, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 41, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 41, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 47, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 47, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 51, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 43, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 51, 0, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 46, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 51, 0, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 46, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 51, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 46, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 46, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 52, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 52, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 0, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 4, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 0, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 4, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 3, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 4, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 3, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 4, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:03:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 3, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 3, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 9, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:03:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 9, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 14, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 14, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 7, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 14, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 9, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 14, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 9, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 9, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 9, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 15, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 15, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 21, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 21, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 16, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 21, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 21, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 21, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 27, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 27, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 33, 0] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 33, 0] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 20, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 33, 0] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 25, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 33, 0] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 25, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 33, 0] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 25, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 37, 0] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 25, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 37, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 27, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 37, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 27, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 37, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 27, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 27, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 0] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 29, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 0] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, 29, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 0] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 3] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 0] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 3] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 4] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 3] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 4] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 39, 3] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 4] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 43, 3] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 4] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 43, 3] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 43, 3] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 43, 3] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 45, 3] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [55, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 45, 3] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:04:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 45, 3] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:04:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 55, 45, 3] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 45, 3] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 9] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 45, 3] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 45, 3] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 45, 3] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 51, 3] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 51, 3] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 53, 3] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 13] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 53, 3] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 16] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 53, 3] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 16] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 53, 3] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 16] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 3] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 16] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 3] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 3] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 3] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 9] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 9] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 20] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 25] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 25] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 54, 14] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 25] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 14] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 25] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 14] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 27] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 14] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 27] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 14] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 27] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 27] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 33] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 33] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 37] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 37] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 16] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 37] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 20] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 37] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 20] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 42] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 20] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:52.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 42] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 20] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:54.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 42] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 21] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:55.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 42] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 21] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:05:57.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 46] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 21] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:05:58.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 46] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 21] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:00.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 46] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 26] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 46] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 26] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 26] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 26] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 32] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 32] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, -1, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 48] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 5
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 33] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 39] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 39] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 42] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 0, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 42] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 42] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 42] }
+        ],
+        "die": 6
+      },
+      "dice": [6]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 48] }
+        ],
+        "die": 6
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 48] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 50] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 4, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 50] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 8, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 50] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 8, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 50] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 8, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 3
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 8, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 4
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 4
+      },
+      "dice": [4]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 53] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 1
+      },
+      "dice": [1]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 54] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 1
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 54] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 5
+      },
+      "dice": [5]
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 54] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 2
+      },
+      "dice": [2]
+    },
+    {
+      "action": "move_token",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:06:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 56] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 2
+      }
+    },
+    {
+      "action": "roll_dice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 56] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 53] }
+        ],
+        "die": 3
+      },
+      "dice": [3]
+    },
+    {
+      "action": "move_token",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:06:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 56,
+        "players": [
+          { "playerId": "user-1", "color": "red", "tokens": [56, 56, 12, 56] },
+          { "playerId": "bot-2", "color": "yellow", "tokens": [56, 56, 56, 56] }
+        ],
+        "die": 3
+      }
+    }
+  ],
+  "legacy": {
+    "initialState": {
+      "phase": "game_over",
+      "options": {
+        "theme": "adventure",
+        "mode": "standard",
+        "aiDifficulty": "medium",
+        "teams": false
+      },
+      "seats": { "user-1": 0, "bot-2": 2 },
+      "tokens": {
+        "user-1": [
+          { "id": 0, "progress": 56 },
+          { "id": 1, "progress": 56 },
+          { "id": 2, "progress": 12 },
+          { "id": 3, "progress": 56 }
+        ],
+        "bot-2": [
+          { "id": 0, "progress": 56 },
+          { "id": 1, "progress": 56 },
+          { "id": 2, "progress": 56 },
+          { "id": 3, "progress": 56 }
+        ]
+      },
+      "die": null,
+      "lastDie": 3,
+      "lastRollerId": "bot-2",
+      "consecutiveSixes": 0,
+      "currentTurnIndex": 1,
+      "playerOrder": ["user-1", "bot-2"],
+      "players": [
+        { "playerId": "user-1", "seat": 0, "color": "red", "alive": true },
+        { "playerId": "bot-2", "seat": 2, "color": "yellow", "alive": true }
+      ],
+      "winnerId": "bot-2",
+      "winnerIds": ["bot-2"],
+      "isDraw": false,
+      "teamMode": false,
+      "winnerTeam": null
+    },
+    "actions": [
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.629Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.629Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 0) Moved token to position 3. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (5, 0) Moved token to position 5. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (4, 0) Moved token to position 4. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (6, 0) Moved token to position 6. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (5, 0) Moved token to position 5. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 0) Moved token to position 8. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 0) Moved token to position 9. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (11, 0) Moved token to position 11. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (10, 1) Moved token to position 13. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (11, 1) Moved token to position 12. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 1) Moved token to position 16. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 1) Moved token to position 15. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (6, 1) Moved token to position 17. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 1) Moved token to position 20. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.632Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (2, 1) Moved token to position 21. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 2) Moved token to position 25. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (1, 2) Moved token to position 25. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (6, 2) Moved token to position 30. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 2) Moved token to position 31. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (10, 2) Moved token to position 34. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 2) Moved token to position 32. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (10, 3) Moved token to position 37. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 2) Moved token to position 33. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 3) Moved token to position 40. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (11, 2) Moved token to position 35. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (1, 3) Moved token to position 46. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-3, 3) Moved token to position 50. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 3) Moved token to position 38. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-8, 3) Moved token to position 55. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (6, 3) Moved token to position 41. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (5, 0) Moved token to position 5. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 3) Moved token to position 46. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-4, 3) Moved token to position 51. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (10, 0) Moved token to position 10. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-6, 3) Moved token to position 53. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (11, 1) Moved token to position 12. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (5, 0) Moved token to position 5. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (5, 1) Moved token to position 18. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (3, 1) Moved token to position 20. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (10, 0) Moved token to position 10. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (1, 1) Moved token to position 22. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-7, 3) Moved token to position 54. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (1, 2) Moved token to position 25. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (7, 1) Moved token to position 16. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (2, 1) Moved token to position 21. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (3, 2) Moved token to position 27. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Captured 2 opponent token(s)!",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (2, 2) Moved token to position 26. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (4, 2) Moved token to position 28. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 2) Moved token to position 32. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (11, 2) Moved token to position 35. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (5, 2) Moved token to position 29. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 3) Moved token to position 39. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.633Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 2) Moved token to position 31. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-8, 3) Moved token to position 55. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (11, 2) Moved token to position 35. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (4, 3) Moved token to position 43. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (6, 3) Moved token to position 41. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (0, 3) Moved token to position 47. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-4, 3) Moved token to position 51. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 3) Moved token to position 46. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-8, 3) Moved token to position 55. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-5, 3) Moved token to position 52. (0/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (4, 0) Moved token to position 4. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 0) Moved token to position 3. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 0) Moved token to position 7. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 0) Moved token to position 9. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 1) Moved token to position 14. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 0) Moved token to position 9. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (7, 1) Moved token to position 16. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (8, 1) Moved token to position 15. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (2, 1) Moved token to position 21. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 1) Moved token to position 20. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (3, 2) Moved token to position 27. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 2) Moved token to position 33. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 2) Moved token to position 25. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (10, 3) Moved token to position 37. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 2) Moved token to position 27. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (8, 3) Moved token to position 39. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (5, 2) Moved token to position 29. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Captured 1 opponent token(s)!",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (3, 0) Moved token to position 3. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (4, 0) Moved token to position 4. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (4, 3) Moved token to position 43. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 0) Moved token to position 9. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (2, 3) Moved token to position 45. (1/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (10, 1) Moved token to position 13. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-4, 3) Moved token to position 51. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-6, 3) Moved token to position 53. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (7, 1) Moved token to position 16. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-7, 3) Moved token to position 54. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 1) Moved token to position 20. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 0) Moved token to position 9. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 1) Moved token to position 14. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 2) Moved token to position 25. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (3, 2) Moved token to position 27. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (7, 1) Moved token to position 16. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (9, 2) Moved token to position 33. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (10, 3) Moved token to position 37. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (3, 1) Moved token to position 20. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.634Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (5, 3) Moved token to position 42. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (2, 1) Moved token to position 21. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (1, 3) Moved token to position 46. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Captured 1 opponent token(s)!",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (2, 2) Moved token to position 26. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-1, 3) Moved token to position 48. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (8, 2) Moved token to position 32. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (9, 2) Moved token to position 33. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (0, 0) Moved token to position 0. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-6, 3) Moved token to position 53. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (8, 3) Moved token to position 39. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (5, 3) Moved token to position 42. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (4, 0) Moved token to position 4. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 6.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-1, 3) Moved token to position 48. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-3, 3) Moved token to position 50. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (8, 0) Moved token to position 8. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-6, 3) Moved token to position 53. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (11, 1) Moved token to position 12. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 4.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 1.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-7, 3) Moved token to position 54. (2/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 5.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": { "message": "Player rolled a 2.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "user-1",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (3/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": { "message": "Player rolled a 3.", "targetId": null },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      },
+      {
+        "action": "action",
+        "userId": "bot-2",
+        "payload": {
+          "message": "Move at (-9, 3) Moved token to position 56. (4/4 home)",
+          "targetId": null
+        },
+        "timestamp": "2026-12-05T21:05:58.635Z"
+      }
+    ]
+  }
+}

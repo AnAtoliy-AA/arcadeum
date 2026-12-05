@@ -1,0 +1,492 @@
+{
+  "gameId": "cat_dash_v1",
+  "finished": true,
+  "result": { "winnerIds": ["bot-2"], "isDraw": false },
+  "start": {
+    "kind": "race",
+    "length": 60,
+    "players": [
+      { "playerId": "user-1", "color": "neon", "tokens": [0] },
+      { "playerId": "bot-2", "color": "whiskers", "tokens": [0] }
+    ],
+    "die": null
+  },
+  "frames": [
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:01.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [4] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [0] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:03.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [4] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [6] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:04.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [6] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [5] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:06.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [6] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [8] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:07.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [8] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [7] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:09.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [8] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [11] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:10.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [11] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [10] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:12.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [11] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [16] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:13.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [12] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [16] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:15.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [12] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [19] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:16.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [16] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [19] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:18.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [16] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [20] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:19.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [20] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [19] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:21.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [20] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [22] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:22.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [24] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [22] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:24.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [24] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [26] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:25.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [27] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [26] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:27.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [27] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [32] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:28.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [29] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [32] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:30.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [29] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [36] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:31.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [34] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [36] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:33.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [34] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [42] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:34.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [35] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [42] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:36.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [35] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [45] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:37.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [37] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [45] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:39.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [37] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [46] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:40.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [41] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [46] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:42.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [41] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [50] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:43.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [43] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [50] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:45.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [43] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [54] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:46.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [48] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [54] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:48.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [48] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [58] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "user-1",
+      "at": "2026-11-29T12:00:49.500Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [50] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [58] }
+        ],
+        "die": null
+      }
+    },
+    {
+      "action": "rollDice",
+      "actorId": "bot-2",
+      "at": "2026-11-29T12:00:51.000Z",
+      "snapshot": {
+        "kind": "race",
+        "length": 60,
+        "players": [
+          { "playerId": "user-1", "color": "neon", "tokens": [50] },
+          { "playerId": "bot-2", "color": "whiskers", "tokens": [59] }
+        ],
+        "die": null
+      }
+    }
+  ]
+}

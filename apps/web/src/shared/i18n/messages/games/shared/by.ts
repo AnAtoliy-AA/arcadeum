@@ -1,3 +1,4 @@
+import { replayViewerBy } from './replay-viewer-by';
 import { themesBy } from './themes';
 import { tableBy } from './table-by';
 import { createBy } from './create-by';
@@ -556,6 +557,7 @@ export const byMessages = {
     soloHint: 'Бясплатна, рэгістрацыя не патрэбная',
   },
   replay: {
+    viewer: replayViewerBy,
     loading: 'Загрузка паўтору…',
     error: 'Паўтор не знойдзены',
     controls: {

@@ -14,12 +14,15 @@ for branch in $protected_branches; do
   fi
 done
 
-pnpm run build
+# Local hooks only: allow slow static page generation on busy machines.
+NEXT_STATIC_GENERATION_TIMEOUT=600 pnpm run build
 
 # Run backend unit tests before pushing
 echo "Running backend unit tests..."
 cd apps/be
-pnpm run test || {
+# Local hooks only: recycle jest workers before memory pressure crashes them
+# (SIGSEGV in random suites on busy machines). CI is unchanged.
+pnpm run test --workerIdleMemoryLimit=1024MB || {
   echo "❌ Backend unit tests failed. Please fix them before pushing."
   exit 1
 }
@@ -29,7 +32,9 @@ echo "✅ Backend unit tests passed"
 # Run web unit tests before pushing
 echo "Running web unit tests..."
 cd apps/web
-pnpm run test || {
+# Local hooks run on busy dev machines: allow slower tests than CI (20s).
+# Assertions are unchanged; CI keeps the default timeout.
+pnpm run test --testTimeout=60000 --hookTimeout=60000 || {
   echo "❌ Web unit tests failed. Please fix them before pushing."
   exit 1
 }

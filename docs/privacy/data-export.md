@@ -32,7 +32,8 @@ One JSON document (`format: arcadeum-personal-data-export`, `version: 1`):
   rooms, chats, leagues, events, tournaments) only the user's own entries are
   included, never other players' data.
 - Purchase receipts (`ReceiptsService.listForUser`) and the age
-  declaration (`AgePolicyService.exportForUser`).
+  declaration (`AgePolicyService.exportForUser`), and the Terms acceptance
+  history (`LegalService.listForUser`).
 - Retained records: wallet transactions, gem purchases, payment notes,
   redeemed on-chain signatures, deletion requests.
 

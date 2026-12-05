@@ -113,7 +113,10 @@ export function useActivityFeed(filter: ActivityFeedFilter, gameId: string) {
   }, [pendingItems]);
 
   const loadMore = useCallback(async () => {
-    const last = itemsRef.current[itemsRef.current.length - 1];
+    // Read the rendered items, not itemsRef: the ref is synced in an effect,
+    // so a click right after the first page renders could see an empty ref
+    // and silently skip loading the next page.
+    const last = items[items.length - 1];
     if (!last || loadingMore) return;
     setLoadingMore(true);
     try {
@@ -137,7 +140,7 @@ export function useActivityFeed(filter: ActivityFeedFilter, gameId: string) {
     } finally {
       setLoadingMore(false);
     }
-  }, [filter, gameId, key, loadingMore]);
+  }, [filter, gameId, items, key, loadingMore]);
 
   const retry = useCallback(() => setReloadKey((k) => k + 1), []);
 

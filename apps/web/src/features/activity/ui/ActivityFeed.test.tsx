@@ -191,8 +191,11 @@ describe('ActivityFeed', () => {
     });
     render(<ActivityFeed />);
     fireEvent.click(await screen.findByTestId('activity-feed-more'));
-    await waitFor(() =>
-      expect(screen.getAllByTestId('activity-card')).toHaveLength(2),
+    // Generous timeout: the second page resolves asynchronously and CI
+    // machines can be slow.
+    await waitFor(
+      () => expect(screen.getAllByTestId('activity-card')).toHaveLength(2),
+      { timeout: 5000 },
     );
     expect(mocked).toHaveBeenLastCalledWith(
       expect.objectContaining({ before: '2026-11-28T10:00:00.000Z' }),

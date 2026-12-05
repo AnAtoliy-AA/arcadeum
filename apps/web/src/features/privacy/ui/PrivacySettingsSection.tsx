@@ -11,6 +11,8 @@ import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { useRoutes } from '@/shared/config/useRoutes';
 import { useAccountDeletion } from '../model/useAccountDeletion';
 import { formatDate, privacyCopy } from '../lib/copy';
+import { DataExportPanel } from './DataExportPanel';
+import { MarketingPreferencesPanel } from './MarketingPreferencesPanel';
 
 /**
  * "Your privacy" block in Settings (anchor `#privacy`). Ties together the
@@ -89,6 +91,38 @@ export function PrivacySettingsSection() {
           <LinkButton href={routes.privacy} variant="secondary" size="sm">
             {copy.section.policyLink}
           </LinkButton>
+
+          {token && (
+            <div className="flex flex-col gap-3">
+              <h3 className="text-[16px] font-semibold text-[var(--color)]">
+                {copy.dataExport.title}
+              </h3>
+              <p className="text-[15px] text-[var(--color)] opacity-75">
+                {copy.dataExport.summary}
+              </p>
+              <DataExportPanel
+                token={token}
+                copy={copy.dataExport}
+                locale={locale}
+              />
+            </div>
+          )}
+
+          {token && (
+            <div className="flex flex-col gap-3">
+              <h3 className="text-[16px] font-semibold text-[var(--color)]">
+                {copy.marketing.title}
+              </h3>
+              <p className="text-[15px] text-[var(--color)] opacity-75">
+                {copy.marketing.summary}
+              </p>
+              <MarketingPreferencesPanel
+                token={token}
+                copy={copy.marketing}
+                locale={locale}
+              />
+            </div>
+          )}
 
           <div className="flex flex-col gap-3">
             <h3 className="text-[16px] font-semibold text-[var(--color)]">

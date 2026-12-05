@@ -65,4 +65,47 @@ export const en = {
     loading: 'Loading...',
     backToSettings: 'Back to settings',
   },
+  dataExport: {
+    title: 'Download your data',
+    summary:
+      'Get a copy of your personal data as a machine-readable JSON file. We prepare it in the background.',
+    request: 'Request my data',
+    preparing: 'We are preparing your file. This usually takes a minute.',
+    refresh: 'Check again',
+    ready: 'Your file is ready. The download link works until {date}.',
+    download: 'Download (JSON)',
+    failed: 'We could not create your file. Please request it again.',
+    expired: 'Your last file has expired. Request a new one any time.',
+    nextAllowed: 'You can request a new copy after {date}.',
+    rateLimited: 'You requested a copy recently. Please try again later.',
+    error: 'Something went wrong. Please try again.',
+    loadError: 'Could not load your data export status.',
+    loading: 'Loading...',
+    retry: 'Try again',
+  },
+  marketing: {
+    title: 'News and offers',
+    summary:
+      'Choose which optional messages you want. Security, account and purchase messages are always sent.',
+    emailLabel: 'Marketing emails',
+    emailDescription: 'News, events and special offers by email.',
+    pushLabel: 'Promotional notifications',
+    pushDescription: 'Offers and promotions as push notifications.',
+    updatedAt: '(changed {date})',
+    saveError: 'Could not save your choice. Please try again.',
+    loadError: 'Could not load your preferences.',
+    loading: 'Loading...',
+    retry: 'Try again',
+  },
+  unsubscribe: {
+    title: 'Unsubscribe',
+    working: 'Updating your preferences...',
+    doneTitle: 'You are unsubscribed.',
+    doneText: 'You will no longer receive marketing emails from us.',
+    invalid:
+      'This unsubscribe link is not valid. You can change your choices in Settings.',
+    missing:
+      'This link is incomplete. You can change your choices in Settings.',
+    manage: 'Manage preferences',
+  },
 };

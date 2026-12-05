@@ -68,4 +68,50 @@ export const fr: typeof en = {
     loading: 'Chargement...',
     backToSettings: 'Retour aux paramètres',
   },
+  dataExport: {
+    title: 'Télécharger vos données',
+    summary:
+      'Obtenez une copie de vos données personnelles dans un fichier JSON lisible par machine. Nous le préparons en arrière-plan.',
+    request: 'Demander mes données',
+    preparing:
+      'Nous préparons votre fichier. Cela prend généralement une minute.',
+    refresh: 'Vérifier à nouveau',
+    ready:
+      'Votre fichier est prêt. Le lien de téléchargement fonctionne jusqu’au {date}.',
+    download: 'Télécharger (JSON)',
+    failed: 'Impossible de créer votre fichier. Veuillez refaire la demande.',
+    expired:
+      'Votre dernier fichier a expiré. Vous pouvez en demander un nouveau.',
+    nextAllowed: 'Vous pourrez demander une nouvelle copie après le {date}.',
+    rateLimited: 'Vous avez demandé une copie récemment. Réessayez plus tard.',
+    error: 'Une erreur est survenue. Veuillez réessayer.',
+    loadError: 'Impossible de charger l’état de l’export.',
+    loading: 'Chargement...',
+    retry: 'Réessayer',
+  },
+  marketing: {
+    title: 'Actualités et offres',
+    summary:
+      'Choisissez les messages facultatifs que vous souhaitez recevoir. Les messages de sécurité, de compte et d’achat sont toujours envoyés.',
+    emailLabel: 'E-mails marketing',
+    emailDescription: 'Actualités, événements et offres spéciales par e-mail.',
+    pushLabel: 'Notifications promotionnelles',
+    pushDescription: 'Offres et promotions en notifications push.',
+    updatedAt: '(modifié le {date})',
+    saveError: 'Impossible d’enregistrer votre choix. Veuillez réessayer.',
+    loadError: 'Impossible de charger vos préférences.',
+    loading: 'Chargement...',
+    retry: 'Réessayer',
+  },
+  unsubscribe: {
+    title: 'Se désabonner',
+    working: 'Mise à jour de vos préférences...',
+    doneTitle: 'Vous êtes désabonné.',
+    doneText: 'Vous ne recevrez plus d’e-mails marketing de notre part.',
+    invalid:
+      'Ce lien de désabonnement n’est pas valide. Vous pouvez modifier vos choix dans les Paramètres.',
+    missing:
+      'Ce lien est incomplet. Vous pouvez modifier vos choix dans les Paramètres.',
+    manage: 'Gérer les préférences',
+  },
 };

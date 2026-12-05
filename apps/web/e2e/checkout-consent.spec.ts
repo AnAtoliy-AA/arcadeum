@@ -28,7 +28,33 @@ async function declareAdult(
     headers: { ...JSON_HEADERS, authorization: `Bearer ${accessToken}` },
     data: { birthYear: 1990, birthMonth: 1 },
   });
-  expect(res.ok()).toBe(true);
+  // createRealUser already declares an adult birth date at sign-up; a second
+  // declaration is refused with 409 and the user is an adult either way.
+  expect(res.ok() || res.status() === 409).toBe(true);
+}
+
+/**
+ * Registers a user WITHOUT a birth date (legacy-style account), so the age
+ * policy sees them as undeclared. createRealUser always declares 1990.
+ */
+async function createUndeclaredUser(
+  request: APIRequestContext,
+): Promise<string> {
+  const suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+  const username = `ckund${suffix}`.slice(0, 24);
+  const email = `${username}@example.com`;
+  const password = 'Passw0rd!Test1';
+  const registered = await request.post(`${beUrl()}/auth/register`, {
+    headers: JSON_HEADERS,
+    data: { email, username, password },
+  });
+  expect(registered.ok()).toBe(true);
+  const login = await request.post(`${beUrl()}/auth/login`, {
+    headers: JSON_HEADERS,
+    data: { email, password },
+  });
+  expect(login.ok()).toBe(true);
+  return ((await login.json()) as { accessToken: string }).accessToken;
 }
 
 const WAIVER =
@@ -41,6 +67,29 @@ test.describe('Checkout consent', () => {
   }) => {
     const user = await createRealUser(request, 'ckout');
     await declareAdult(request, user.accessToken);
+    // The level-up rewards prompt opens asynchronously after
+    // GET /xp/level-rewards and could cover the inline checkout. Report
+    // nothing pending so it never opens for this buyer.
+    await page.route('**/xp/level-rewards', async (route) => {
+      if (route.request().method() !== 'GET') return route.continue();
+      await route.fulfill({
+        json: {
+          currentLevel: 1,
+          claimedLevel: 1,
+          unclaimedLevels: [],
+          pendingCoins: 0,
+          pendingBadges: [],
+        },
+      });
+    });
+    // Narrow fallback for that one prompt only: any OTHER dialog covering
+    // the checkout must still fail this test.
+    await page.addLocatorHandler(
+      page.getByTestId('level-up-modal'),
+      async () => {
+        await page.getByTestId('level-up-close-btn').click();
+      },
+    );
     await useRealSession(page, user);
     // The init script sets the session cookies during the first load, after
     // that request was sent; load once so the wallet SSR sees the session.
@@ -137,11 +186,11 @@ test.describe('Checkout consent', () => {
   test('purchases are refused until the buyer declares their age', async ({
     request,
   }) => {
-    const user = await createRealUser(request, 'ckage');
+    const accessToken = await createUndeclaredUser(request);
     const res = await request.post(`${beUrl()}/payments/gems/orders`, {
       headers: {
         ...JSON_HEADERS,
-        authorization: `Bearer ${user.accessToken}`,
+        authorization: `Bearer ${accessToken}`,
       },
       data: {
         packageId: '665f1a000000000000000001',

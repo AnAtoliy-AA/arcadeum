@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import type { ChatLogEntry } from '../store/gameChatStore';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
 
 interface LatestChatMessage {
   id: string;
@@ -27,12 +28,14 @@ export function useLatestChatMessage(
 ): UseLatestChatMessageResult {
   const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [mountTime] = useState<number>(() => Date.now());
+  const blockedIds = useModerationStore((s) => s.blockedIds);
 
   const derivedMessage = useMemo<LatestChatMessage | null>(() => {
     if (logs.length === 0) return null;
 
     const lastChatMessage = [...logs].reverse().find((log) => {
       if (log.type !== 'message' || !log.senderId) return false;
+      if (blockedIds.includes(log.senderId)) return false;
       if (isEmoteMessage(log.message)) return false;
       const t = log.createdAt
         ? new Date(log.createdAt).getTime()
@@ -48,7 +51,7 @@ export function useLatestChatMessage(
       senderName: lastChatMessage.senderName || 'Player',
       message: lastChatMessage.message,
     };
-  }, [logs, mountTime]);
+  }, [logs, mountTime, blockedIds]);
 
   const latestMessage = useMemo(() => {
     return derivedMessage && derivedMessage.id !== dismissedId

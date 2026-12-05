@@ -9,6 +9,7 @@ import { gemsEs } from './gems/es';
 import { adminGemPackagesEs } from './admin-gem-packages/es';
 import { adminEconomyEs } from './admin-economy/es';
 import { adminStreamEs } from './admin-stream/es';
+import { moderationEs } from './moderation/es';
 import { adminStatisticsEs } from './admin-statistics/es';
 import { dailyRewardsEs } from './daily-rewards/es';
 import { dailyChallengesEs } from './daily-challenges/es';
@@ -445,6 +446,7 @@ export const es = {
   adminGemPackages: adminGemPackagesEs,
   adminEconomy: adminEconomyEs,
   adminStream: adminStreamEs,
+  moderation: moderationEs,
   dailyRewards: dailyRewardsEs,
   dailyChallenges: dailyChallengesEs,
   achievements: achievementsEs,

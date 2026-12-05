@@ -11,12 +11,15 @@ import { useSearchParams } from 'next/navigation';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { useLocalAuth } from '@/entities/session/model/useLocalAuth';
 import { useOAuth } from '@/entities/session/model/useOAuth';
+import { useSessionStore } from '@/entities/session/store/sessionStore';
+import { beginSignupAcceptance } from '@/features/terms-acceptance/api';
 import {
   checkUsernameAvailable,
   checkEmailAvailable,
   requestMagicLink as requestMagicLinkApi,
 } from '@/entities/session/api/authApi';
 import { sanitizeUsername, scheduleStateUpdate } from '../lib/utils';
+import { useRegisterAge } from '@/features/age-gate/model/useRegisterAge';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -84,6 +87,7 @@ export function useAuthForm() {
   const [referralCode, setReferralCode] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [agreeAgeTerms, setAgreeAgeTerms] = useState(false);
+  const registerAge = useRegisterAge();
   const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [magicLinkEmail, setMagicLinkEmail] = useState('');
 
@@ -205,7 +209,8 @@ export function useAuthForm() {
     setPassword('');
     setUsername(storedUsername ? sanitizeUsername(storedUsername) : '');
     setAgreeAgeTerms(false);
-  }, [toggleMode, storedUsername]);
+    registerAge.reset();
+  }, [toggleMode, storedUsername, registerAge]);
 
   const trimmedEmail = email.trim();
   const trimmedUsername = username.trim();
@@ -222,6 +227,7 @@ export function useAuthForm() {
     (isRegisterMode && !trimmedUsername) ||
     showUsernameTooShort ||
     (isRegisterMode && !agreeAgeTerms) ||
+    (isRegisterMode && (registerAge.blocked || !registerAge.dob)) ||
     (isRegisterMode && usernameAvailability === 'taken') ||
     (isRegisterMode && emailAvailability === 'taken');
 
@@ -230,13 +236,26 @@ export function useAuthForm() {
       event.preventDefault();
       if (localSubmitDisabled) return;
       if (isRegisterMode) {
+        if (registerAge.state === 'under_minimum') {
+          registerAge.markBlocked();
+          return;
+        }
         // Referral capture will be moved to onboarding in a future update
-        await registerLocal({
-          email: trimmedEmail,
-          password,
-          username: trimmedUsername,
-          referralCode: referralCode.trim() || undefined,
-        });
+        const finishAcceptance = beginSignupAcceptance();
+        try {
+          await registerLocal({
+            birthYear: registerAge.dob?.birthYear,
+            birthMonth: registerAge.dob?.birthMonth,
+            email: trimmedEmail,
+            password,
+            username: trimmedUsername,
+            referralCode: referralCode.trim() || undefined,
+          });
+        } finally {
+          finishAcceptance(
+            Boolean(useSessionStore.getState().snapshot.accessToken),
+          );
+        }
         return;
       }
       // Pass rememberMe to the backend for extended refresh token TTL
@@ -252,6 +271,7 @@ export function useAuthForm() {
       trimmedUsername,
       referralCode,
       rememberMe,
+      registerAge,
     ],
   );
 
@@ -325,6 +345,7 @@ export function useAuthForm() {
     setRememberMe,
     agreeAgeTerms,
     setAgreeAgeTerms,
+    registerAge,
     magicLinkSent,
     magicLinkEmail,
 

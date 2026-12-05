@@ -46,7 +46,11 @@ import {
 } from '../friends/schemas/friendship.schema';
 import { AuthOAuthHandler } from './auth-oauth.handler';
 import { AgePolicyService } from '../age-policy/age-policy.service';
-import { loadPublicProfile, type PublicProfile } from './lib/public-profile';
+import {
+  loadPublicProfile,
+  toPrivateProfile,
+  type PublicProfile,
+} from './lib/public-profile';
 
 export type {
   OAuthTokenResponse,
@@ -398,7 +402,9 @@ export class AuthService {
   }
 
   async getPublicProfile(userId: string): Promise<PublicProfile> {
-    return loadPublicProfile(this.userModel, userId);
+    const profile = await loadPublicProfile(this.userModel, userId);
+    const visible = await this.agePolicy.can(userId, 'public_profile');
+    return visible ? profile : toPrivateProfile(profile);
   }
 
   async blockUser(userId: string, blockedUserId: string): Promise<void> {

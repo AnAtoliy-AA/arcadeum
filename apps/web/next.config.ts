@@ -387,6 +387,8 @@ const nextConfig: NextConfig = {
           'refunds',
           'legalNotice',
           'accessibility',
+          'licenses',
+          'legal',
           'players',
         ] as const;
         const sources: string[] = [];

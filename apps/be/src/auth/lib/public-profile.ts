@@ -20,6 +20,8 @@ export interface PublicProfile {
   equippedBannerId: string | null;
   countryCode: string | null;
   createdAt: string | null;
+  /** True when the age policy keeps this profile private. */
+  isPrivate?: boolean;
 }
 
 const PUBLIC_PROFILE_FIELDS =
@@ -74,5 +76,25 @@ export async function loadPublicProfile(
     equippedBannerId: doc.equippedBannerId ?? null,
     countryCode: doc.countryCode ?? null,
     createdAt: doc.createdAt?.toISOString() ?? null,
+  };
+}
+
+/**
+ * Age policy (privacy by default for minors and not-yet-declared
+ * accounts): keep only what other players already see in a game room.
+ */
+export function toPrivateProfile(profile: PublicProfile): PublicProfile {
+  return {
+    ...profile,
+    xp: 0,
+    level: 1,
+    prestige: 0,
+    equippedBadgeId: null,
+    equippedNameColorId: null,
+    equippedAuraId: null,
+    equippedBannerId: null,
+    countryCode: null,
+    createdAt: null,
+    isPrivate: true,
   };
 }

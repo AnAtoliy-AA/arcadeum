@@ -69,6 +69,8 @@ function getItemIcon(id: AdminSidebarItem['id']): ReactElement {
       return <LockIcon size={18} />;
     case 'geoBlock':
       return <GlobeIcon size={18} />;
+    case 'moderation':
+      return <LockIcon size={18} />;
     default:
       return <SettingsIcon size={18} />;
   }

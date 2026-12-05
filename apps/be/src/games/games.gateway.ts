@@ -47,6 +47,7 @@ import {
   handleMatchmakingJoin,
   handleMatchmakingLeave,
 } from './games.gateway.matchmaking';
+import { ChatAgePolicyService } from '../age-policy/chat-age-policy.service';
 
 @WebSocketGateway({
   namespace: 'games',
@@ -74,6 +75,7 @@ export class GamesGateway {
     @Optional()
     @Inject(forwardRef(() => LiveStatsService))
     private readonly liveStatsService?: LiveStatsService,
+    @Optional() private readonly chatAge?: ChatAgePolicyService,
   ) {}
   afterInit(): void {
     this.realtime.registerServer(this.server);
@@ -92,6 +94,7 @@ export class GamesGateway {
       gamesService: this.gamesService,
       sessionsService: this.sessionsService,
       validateUserId: (c, u) => this.validateUserId(c, u),
+      chatAge: this.chatAge,
     });
 
     this.server.on('connection', (socket: Socket) => {

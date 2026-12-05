@@ -97,4 +97,24 @@ export const es: DeepPartial<typeof en> = {
     title: 'Regalo de {{senderName}}',
     body: '{{itemName}}: {{message}}',
   },
+  moderation_report_actioned: {
+    title: 'Denuncia {{reference}} revisada',
+    body: 'Gracias. Revisamos tu denuncia y tomamos medidas según nuestras normas.',
+  },
+  moderation_report_dismissed: {
+    title: 'Denuncia {{reference}} revisada',
+    body: 'Revisamos tu denuncia y no encontramos ninguna infracción de nuestras normas.',
+  },
+  moderation_decision: {
+    title: 'Decisión de moderación sobre tu cuenta',
+    body: 'Un moderador restringió tu cuenta o contenido. Ábrelo para ver los motivos y cómo apelar.',
+  },
+  moderation_appeal_upheld: {
+    title: 'Apelación revisada',
+    body: 'Revisamos tu apelación y mantuvimos la decisión original.',
+  },
+  moderation_appeal_reversed: {
+    title: 'Apelación aceptada',
+    body: 'Revisamos tu apelación y revertimos la decisión.',
+  },
 };

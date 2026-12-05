@@ -11,27 +11,47 @@ import { JwtAuthGuard } from '../../auth/jwt/jwt.guard';
 import { GemPurchasesService } from '../services/gem-purchases.service';
 import { CreateGemOrderDto } from '../dto/create-gem-order.dto';
 import { PurchaseGemsWithArcDto } from '../dto/purchase-gems-with-arc.dto';
+import { CheckoutConsentService } from '../../payments/receipts/consent/checkout-consent.service';
 import type { AuthenticatedUser } from '../../auth/jwt/jwt.strategy';
 import {
   GeoBlockGuard,
   PaymentsGeoGuard,
 } from '../../common/guards/geo-block.guard';
+import { RequireAgeCapability } from '../../age-policy';
 
 @Controller('payments/gems/orders')
 @UseGuards(JwtAuthGuard)
 export class GemPurchasesController {
-  constructor(private readonly service: GemPurchasesService) {}
+  constructor(
+    private readonly service: GemPurchasesService,
+    private readonly consent: CheckoutConsentService,
+  ) {}
 
   @Post()
+  @RequireAgeCapability('purchases')
   @UseGuards(PaymentsGeoGuard)
-  create(
+  async create(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: CreateGemOrderDto,
   ) {
-    return this.service.createOrder(req.user.userId, dto.packageId);
+    const order = await this.service.createOrder(
+      req.user.userId,
+      dto.packageId,
+    );
+    // The DTO already guarantees both consents are true; store them with
+    // the order so the receipt can carry the record.
+    await this.consent.record({
+      userId: req.user.userId,
+      channel: 'paypal_gems',
+      reference: order.paypalOrderId,
+      subjectKind: 'gems',
+      subjectId: dto.packageId,
+    });
+    return order;
   }
 
   @Post('arc')
+  @RequireAgeCapability('crypto')
   @UseGuards(GeoBlockGuard)
   purchaseWithArc(
     @Req() req: { user: AuthenticatedUser },

@@ -75,7 +75,7 @@ export const by = {
   tokenTitle: 'Наш токен',
   tokenSubtitle: 'Рухавік экасістэмы Arcadeum на Solana',
   tokenDescription:
-    'Зарабляйце токены ў гульні або прызавыя ў турнірах. Тратаце іх у краме.',
+    'Выкарыстоўвайце ARC для аплаты касметыкі ў краме. ARC - крыптатокен: яго кошт можа ўпасці да нуля.',
   stepCreateTitle: 'Стварыце або ўвайдзіце ў пакой',
   stepCreateDescription:
     'Пачніце новы гульнявы пакой або ўвядзіце код запрашэння, каб далучыцца да існуючай сесіі.',
@@ -225,6 +225,11 @@ export const by = {
   footerPrivacyPolicy: 'Палітыка прыватнасці',
   footerTermsOfService: 'Умовы карыстання',
   footerCookiePolicy: 'Паліка выкарыстання файлаў cookie',
+  footerRefundPolicy: 'Палітыка вяртання',
+  footerLegalNotice: 'Прававая інфармацыя',
+  footerAccessibility: 'Даступнасць',
+  footerLicenses: 'Ліцэнзіі адкрытага ПЗ',
+  footerAllLegal: 'Усе прававыя дакументы',
   footerContactUs: 'Звязацца з намі',
   footerStableRelease: 'СТАБІЛЬНЫ ВЫПУСК',
   footerCraftedWithLove: 'Створана з любоўю для гульцоў з усяго свету.',

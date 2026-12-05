@@ -7,6 +7,7 @@ import {
 } from '../common/utils/socket-encryption.util';
 import type { GamesService } from './games.service';
 import type { GamesRealtimeService } from './games.realtime.service';
+import { chatRestrictionFrom } from '../moderation/services/chat-policy.service';
 
 export async function handleHistoryNote(
   logger: Logger,
@@ -78,6 +79,14 @@ export async function handleHistoryNote(
       maybeEncrypt({ roomId, userId, scope }),
     );
   } catch (error) {
+    const restriction = chatRestrictionFrom(error);
+    if (restriction) {
+      client.emit(
+        'games.room.chat.rejected',
+        maybeEncrypt({ roomId, ...restriction }),
+      );
+      return;
+    }
     logger.error(`handleHistoryNote failed for room ${roomId}: ${error}`);
   }
 }

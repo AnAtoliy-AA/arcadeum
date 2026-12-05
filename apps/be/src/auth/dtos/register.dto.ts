@@ -6,7 +6,11 @@ import {
   Matches,
   IsString,
   IsOptional,
+  IsInt,
+  Min,
+  Max,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 
 export class RegisterDto {
   @IsEmail()
@@ -34,4 +38,23 @@ export class RegisterDto {
   @IsOptional()
   @IsString()
   referralCode?: string;
+
+  /**
+   * Neutral age gate (never preselected). Required unless
+   * AGE_REQUIRE_AT_REGISTRATION=false; plausibility and the minimum age
+   * are enforced by AgePolicyService.assertRegistrationAllowed.
+   */
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1900)
+  @Max(2100)
+  birthYear?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(12)
+  birthMonth?: number;
 }

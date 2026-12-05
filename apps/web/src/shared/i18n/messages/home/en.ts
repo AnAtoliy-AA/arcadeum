@@ -71,7 +71,7 @@ export const en = {
   tokenTitle: 'Our Token',
   tokenSubtitle: 'Powering the Arcadeum ecosystem on Solana',
   tokenDescription:
-    'Earn tokens through gameplay or tournament prizes. Spend them in the shop.',
+    'Use ARC to pay for cosmetics in the shop. ARC is a crypto token: its value can go down to zero.',
   stepCreateTitle: 'Create or Join a Room',
   stepCreateDescription:
     'Start a new game room or enter an invite code to join an existing session.',
@@ -218,6 +218,11 @@ export const en = {
   footerPrivacyPolicy: 'Privacy Policy',
   footerTermsOfService: 'Terms of Service',
   footerCookiePolicy: 'Cookie Policy',
+  footerRefundPolicy: 'Refund Policy',
+  footerLegalNotice: 'Legal Notice',
+  footerAccessibility: 'Accessibility',
+  footerLicenses: 'Open-source Licences',
+  footerAllLegal: 'All legal documents',
   footerContactUs: 'Contact Us',
   footerStableRelease: 'STABLE RELEASE',
   footerCraftedWithLove: 'Crafted with passion for gamers worldwide.',

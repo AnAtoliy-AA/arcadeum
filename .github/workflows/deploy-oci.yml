@@ -18,6 +18,8 @@ on:
       - 'packages/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'apps/stream-director/**'
+      - 'scripts/deploy-stream-director.sh'
   workflow_dispatch:
     inputs:
       branch:
@@ -35,6 +37,7 @@ on:
           - web
           - task-bot
           - shorts-factory
+          - stream
           - all
 
 jobs:
@@ -46,6 +49,7 @@ jobs:
       web: ${{ steps.filter.outputs.web }}
       task-bot: ${{ steps.filter.outputs.task-bot }}
       shorts-factory: ${{ steps.filter.outputs.shorts-factory }}
+      stream: ${{ steps.filter.outputs.stream }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -65,6 +69,10 @@ jobs:
               - 'bots/task-bot/**'
             shorts-factory:
               - 'scripts/shorts-factory/**'
+            stream:
+              - 'apps/stream-director/**'
+              - 'scripts/deploy-stream-director.sh'
+              - 'pnpm-lock.yaml'
 
   deploy-tg-bot:
     name: Deploy TG Bot + Backend (pm2)
@@ -412,3 +420,56 @@ jobs:
             sudo systemctl restart shorts-factory.timer 2>/dev/null || true
 
             echo "==> Deploy complete"
+
+  deploy-stream-director:
+    name: Deploy Stream Director (Prod)
+    needs: [changes, deploy-web]
+    # Gated: runs only when the repo variable STREAM_ENABLED is "true", so
+    # prod never starts streaming by accident. Also skipped on the VM until the
+    # owner creates /etc/arcadeum-stream/stream.env.
+    if: >-
+      !failure() && !cancelled() && needs.changes.result == 'success' &&
+      vars.STREAM_ENABLED == 'true' &&
+      ((github.event_name == 'workflow_dispatch' &&
+        (inputs.component == 'all' || inputs.component == 'stream')) ||
+       (github.event_name == 'push' && needs.changes.outputs.stream == 'true'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.OCI_SSH_HOST }}
+          username: ${{ secrets.OCI_SSH_USER }}
+          key: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.OCI_SSH_PORT || 22 }}
+          command_timeout: 20m
+          script: |
+            set -euo pipefail
+            exec 200>/tmp/arcadeum-deploy.lock
+            flock -x 200
+            DEPLOY_DIR="/opt/arcadeum"
+            cd "$DEPLOY_DIR"
+
+            rm -f "$DEPLOY_DIR/.git/index.lock"
+
+            BRANCH="${{ inputs.branch || github.ref_name }}"
+
+            for attempt in 1 2 3; do
+              if git fetch origin "$BRANCH"; then
+                break
+              fi
+              echo "==> Git fetch failed (attempt $attempt), retrying in 5s..."
+              rm -f "$DEPLOY_DIR/.git/index.lock"
+              sleep 5
+            done
+            git reset --hard "origin/$BRANCH"
+
+            pnpm install --frozen-lockfile
+
+            # Builds apps/stream-director, refreshes the systemd unit, restarts
+            # it, health-checks 127.0.0.1:$STREAM_STATUS_PORT (default 9477) and
+            # rolls back to the previous build on failure. The env file
+            # /etc/arcadeum-stream/stream.env is owner-managed: never written here; when
+            # it is missing the step is skipped (stream not set up yet).
+            DEPLOY_DIR="$DEPLOY_DIR" STREAM_UNIT=arcadeum-stream \
+              bash "$DEPLOY_DIR/scripts/deploy-stream-director.sh"

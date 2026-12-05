@@ -1,5 +1,7 @@
-# Template. Copy to /etc/systemd/system/arcadeum-stream.service and adjust
-# User, WorkingDirectory and paths. See ../README.md.
+# Template. scripts/deploy-stream-director.sh renders it to
+# /etc/systemd/system/<unit>.service (User, WorkingDirectory, EnvironmentFile,
+# ExecStart and the state paths are substituted per environment). By hand:
+# copy it and adjust those lines. See ../README.md.
 [Unit]
 Description=Arcadeum 24/7 live stream (director + ffmpeg push)
 After=network-online.target
@@ -21,9 +23,12 @@ RestartSec=10
 # Graceful stop: the director asks ffmpeg to finalize before exiting.
 KillSignal=SIGINT
 TimeoutStopSec=30
-# ARM friendly: keep the stream from starving the BE on a shared 3-core box.
+# ARM friendly: keep the stream from starving the BE on a shared 3-core box
+# (the main OCI VM also runs prod + staging web/BE). CPUQuota is a hard cap:
+# 150% = at most 1.5 of the 3 cores. Use STREAM_PROFILE=lite on that VM.
 Nice=10
 CPUWeight=50
+CPUQuota=150%
 # Chromium + x264 on ARM: cap memory so the OOM killer hits this unit first.
 MemoryHigh=2200M
 MemoryMax=3000M

@@ -1,2 +1,5 @@
 *.mp4
 stream-status.json
+dist.next/
+dist.prev/
+dist.failed/

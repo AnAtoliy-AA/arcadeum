@@ -17,6 +17,8 @@ import {
 } from './schemas/data-export-request.schema';
 import { UserDataCollectorService } from './export/user-data-collector.service';
 import { DataExportService } from './data-export.service';
+import { ReceiptsService } from '../payments/receipts';
+import { AgePolicyService } from '../age-policy';
 
 // The first collection registers every plan model and builds its indexes.
 jest.setTimeout(30_000);
@@ -73,6 +75,27 @@ describe('DataExportService (integration)', () => {
       providers: [
         DataExportService,
         UserDataCollectorService,
+        {
+          provide: ReceiptsService,
+          useValue: {
+            listForUser: jest
+              .fn()
+              .mockResolvedValue([
+                { receiptNumber: 'R-1', amount: 499, currency: 'USD' },
+              ]),
+          },
+        },
+        {
+          provide: AgePolicyService,
+          useValue: {
+            exportForUser: jest.fn().mockResolvedValue({
+              birthYear: 2000,
+              birthMonth: 1,
+              declaredAt: '2026-01-01T00:00:00.000Z',
+              source: 'signup',
+            }),
+          },
+        },
         {
           provide: EconomySettingsService,
           useValue: {
@@ -134,6 +157,10 @@ describe('DataExportService (integration)', () => {
     expect(json.account).not.toHaveProperty('passwordHash');
     expect(json.account).not.toHaveProperty('emailEncrypted');
     expect(json.collections.Friendship).toHaveLength(1);
+    expect(json.collections.PurchaseReceipt).toEqual([
+      { receiptNumber: 'R-1', amount: 499, currency: 'USD' },
+    ]);
+    expect(json.collections.UserAgeDeclaration[0].birthYear).toBe(2000);
     // Shared replay: only the user's own player entry is exported.
     expect(json.collections.GameReplay[0].players).toEqual([
       { id, displayName: 'alice' },

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection, Types, mongo } from 'mongoose';
 import { User, UserSchema } from '../../auth/schemas/user.schema';
@@ -23,6 +23,8 @@ import {
   AccountDeletionRequestSchema,
 } from '../schemas/account-deletion-request.schema';
 import { ERASURE_PLAN, type ModelRef } from '../erasure/erasure-plan';
+import { ReceiptsService } from '../../payments/receipts';
+import { AgePolicyService } from '../../age-policy';
 
 /** Fields that are secrets or internal crypto material, never exported. */
 const REDACTED_KEYS = new Set([
@@ -87,7 +89,11 @@ export function sanitizeForExport(value: unknown): unknown {
  */
 @Injectable()
 export class UserDataCollectorService {
-  constructor(@InjectConnection() private readonly connection: Connection) {}
+  constructor(
+    @InjectConnection() private readonly connection: Connection,
+    @Optional() private readonly receipts?: ReceiptsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
+  ) {}
 
   async collect(userId: string): Promise<UserDataExport> {
     const oid = new Types.ObjectId(userId);
@@ -158,6 +164,17 @@ export class UserDataCollectorService {
       if (rows.length > 0) {
         collections[model.name] = rows.map((r) => sanitizeForExport(r));
       }
+    }
+
+    if (this.receipts) {
+      const receipts = await this.receipts.listForUser(userId, 1000);
+      if (receipts.length > 0) {
+        collections.PurchaseReceipt = receipts.map((r) => sanitizeForExport(r));
+      }
+    }
+    if (this.agePolicy) {
+      const age = await this.agePolicy.exportForUser(userId);
+      if (age) collections.UserAgeDeclaration = [age];
     }
 
     return {

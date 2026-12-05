@@ -55,3 +55,6 @@ storybook-static
 # offline-downloads — generated per build (see scripts/generate-build-id.mjs)
 /public/build-id.json
 /public/game-sizes.json
+
+# Third-party licence texts, generated at build time
+/public/third-party-notices.txt

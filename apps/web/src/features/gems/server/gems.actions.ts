@@ -3,20 +3,27 @@
 import { revalidatePath } from 'next/cache';
 import { serverAuthFetch } from '@/shared/lib/server-auth-fetch';
 import type { ConversionResult } from './gems.types';
+import {
+  checkoutBlockKey,
+  type CheckoutBlockKey,
+} from '../../checkout-consent/lib/checkout-errors';
 
 // ─── Result types ──────────────────────────────────────────────────────────────
 
 export type BuyGemsResult =
   | { ok: true; approveUrl: string; paypalOrderId: string }
+  | { ok: false; error: 'blocked'; blockKey: CheckoutBlockKey }
   | {
       ok: false;
       error:
-        | 'not_found'
-        | 'inactive'
-        | 'unavailable'
-        | 'unauthorized'
-        | 'generic';
+        'not_found' | 'inactive' | 'unavailable' | 'unauthorized' | 'generic';
     };
+
+/** Consents given on the checkout review step (both must be true). */
+export interface GemCheckoutConsent {
+  acceptImmediateDelivery: true;
+  acknowledgeVirtualCurrency: true;
+}
 
 export type FinalizeGemPurchaseResult =
   | {
@@ -34,8 +41,7 @@ export type ConvertGemsResult =
   | { ok: false; error: 'insufficient' | 'invalid' | 'generic' };
 
 export type CancelGemPurchaseResult =
-  | { ok: true }
-  | { ok: false; error: 'not_found' | 'generic' };
+  { ok: true } | { ok: false; error: 'not_found' | 'generic' };
 
 // ─── Actions ──────────────────────────────────────────────────────────────────
 
@@ -43,19 +49,37 @@ export type CancelGemPurchaseResult =
  * Creates a PayPal gem purchase order.
  * Returns the PayPal approve URL for redirect on success.
  */
-export async function buyGemsAction(input: {
-  packageId: string;
-}): Promise<BuyGemsResult> {
+export async function buyGemsAction(
+  input: { packageId: string } & GemCheckoutConsent,
+): Promise<BuyGemsResult> {
   if (!input.packageId || typeof input.packageId !== 'string') {
+    return { ok: false, error: 'generic' };
+  }
+  // Never forward a purchase without both explicit consents.
+  if (
+    input.acceptImmediateDelivery !== true ||
+    input.acknowledgeVirtualCurrency !== true
+  ) {
     return { ok: false, error: 'generic' };
   }
 
   const res = await serverAuthFetch('/payments/gems/orders', {
     method: 'POST',
-    body: JSON.stringify({ packageId: input.packageId }),
+    body: JSON.stringify({
+      packageId: input.packageId,
+      acceptImmediateDelivery: true,
+      acknowledgeVirtualCurrency: true,
+    }),
   });
 
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 403) {
+    // Compliance blocks (sanctioned region, age policy) are not auth errors.
+    const body: unknown = await res.json().catch(() => null);
+    const blockKey = checkoutBlockKey(body);
+    if (blockKey) return { ok: false, error: 'blocked', blockKey };
+    return { ok: false, error: 'unauthorized' };
+  }
+  if (res.status === 401) {
     return { ok: false, error: 'unauthorized' };
   }
   if (res.status === 404) return { ok: false, error: 'not_found' };

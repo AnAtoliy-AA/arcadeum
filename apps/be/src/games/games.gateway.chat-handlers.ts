@@ -8,6 +8,7 @@ import {
   handleDeleteRoomChat,
 } from './games.gateway.room-chat';
 import { handleHistoryNote } from './games.gateway.history-note';
+import type { ChatAgePolicyService } from '../age-policy/chat-age-policy.service';
 import { handleSessionDeleteChat } from './games.gateway.session-delete-chat';
 
 type RegistryHandler = (
@@ -22,6 +23,8 @@ export interface ChatHandlerDeps {
   gamesService: GamesService;
   sessionsService: GameSessionsService;
   validateUserId: (client: Socket, payloadUserId: string) => void;
+  /** Age policy: room chat needs the `chat_public` capability. */
+  chatAge?: ChatAgePolicyService;
 }
 
 /**
@@ -36,7 +39,15 @@ export function registerChatHandlers(
   const { logger, server, realtime, gamesService, sessionsService } = deps;
 
   registry.set('games.room.chat', (socket, payload) =>
-    handleRoomChat(logger, server, socket, realtime, gamesService, payload),
+    handleRoomChat(
+      logger,
+      server,
+      socket,
+      realtime,
+      gamesService,
+      payload,
+      deps.chatAge,
+    ),
   );
 
   registry.set('games.room.delete_chat', (socket, payload) =>

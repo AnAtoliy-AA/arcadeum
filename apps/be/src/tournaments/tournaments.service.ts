@@ -1,3 +1,4 @@
+import { AgePolicyService } from '../age-policy/age-policy.service';
 import {
   BadRequestException,
   ConflictException,
@@ -21,6 +22,7 @@ import { escapeRegExp } from '../common/utils/escape-regexp';
 import { deriveEffectiveWindow } from './lib/derive-effective-window';
 import { canDelete, canTransition } from './lib/transition';
 import { TournamentWalletOps } from './lib/tournament-wallet-ops';
+import { TournamentEntryPolicy } from './lib/tournament-entry-policy';
 import type {
   AdminTournamentItem,
   AdminTournamentsListResponse,
@@ -54,6 +56,19 @@ function isTournamentGameType(raw: unknown): raw is TournamentGameType {
   );
 }
 
+/** Paid entry or any prize counts as a prize tournament (age-gated). */
+function hasPrizeOrFee(doc: {
+  entryFeeCoins?: number | null;
+  prizePoolCoins?: number | null;
+  prizeDescription?: string | null;
+}): boolean {
+  return (
+    (doc.entryFeeCoins ?? 0) > 0 ||
+    (doc.prizePoolCoins ?? 0) > 0 ||
+    Boolean(doc.prizeDescription?.trim())
+  );
+}
+
 @Injectable()
 export class TournamentsService {
   private readonly walletOps: TournamentWalletOps;
@@ -65,6 +80,10 @@ export class TournamentsService {
     private readonly wallet: WalletService,
     @Optional()
     private readonly activityFeed?: ActivityFeedService,
+    @Optional()
+    private readonly entryPolicy?: TournamentEntryPolicy,
+    @Optional()
+    private readonly agePolicy?: AgePolicyService,
   ) {
     this.walletOps = new TournamentWalletOps(connection, wallet, model);
   }
@@ -271,6 +290,7 @@ export class TournamentsService {
     id: string,
     userId: string,
     displayName: string | null,
+    requesterIp?: string,
   ): Promise<{ ok: true; waitlist: boolean }> {
     if (!Types.ObjectId.isValid(id)) {
       throw new BadRequestException({ code: 'INVALID_TOURNAMENT_ID' });
@@ -284,6 +304,9 @@ export class TournamentsService {
         code: 'REGISTRATION_NOT_OPEN',
         status: doc.status,
       });
+    }
+    if (hasPrizeOrFee(doc)) {
+      await this.agePolicy?.assertCan(userId, 'prize_tournaments');
     }
     const userOid = new Types.ObjectId(userId);
     const already = doc.registrations.find(
@@ -306,6 +329,7 @@ export class TournamentsService {
       return { ok: true, waitlist };
     }
 
+    await this.entryPolicy?.assertPaidEntryAllowed(requesterIp);
     await this.walletOps.chargeEntryFee(doc, userId, regRow);
     return { ok: true, waitlist };
   }

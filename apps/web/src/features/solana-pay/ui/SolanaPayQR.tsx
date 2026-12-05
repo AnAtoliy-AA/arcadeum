@@ -9,10 +9,17 @@ import {
   getSolanaPayStatus,
   type SolanaPayRequest,
 } from '@/shared/api/solana-pay';
+import {
+  checkoutBlockKey,
+  type CheckoutBlockKey,
+} from '@/features/checkout-consent';
 
 interface SolanaPayQRProps {
   amount: number;
   tokenAddress: string;
+  purpose: 'gems' | 'shop';
+  subjectId: string;
+  token?: string;
   onConfirmed: (signature: string) => void;
   onError?: (error: string) => void;
   onCancel?: () => void;
@@ -23,6 +30,9 @@ type PayState = 'pending' | 'failed' | 'expired';
 export function SolanaPayQR({
   amount,
   tokenAddress,
+  purpose,
+  subjectId,
+  token,
   onConfirmed,
   onError,
   onCancel,
@@ -31,6 +41,7 @@ export function SolanaPayQR({
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
   const [error, setError] = useState(false);
+  const [blockKey, setBlockKey] = useState<CheckoutBlockKey | null>(null);
   const [payState, setPayState] = useState<PayState>('pending');
   const [attempt, setAttempt] = useState(0);
   const [copied, setCopied] = useState<'address' | 'amount' | null>(null);
@@ -39,13 +50,19 @@ export function SolanaPayQR({
     let cancelled = false;
     async function createRequest() {
       try {
-        const req = await createSolanaPayRequest(amount, tokenAddress);
+        const req = await createSolanaPayRequest(
+          amount,
+          tokenAddress,
+          { purpose, subjectId },
+          token,
+        );
         if (!cancelled) {
           setRequest(req);
           setLoading(false);
         }
-      } catch {
+      } catch (err) {
         if (!cancelled) {
+          setBlockKey(checkoutBlockKey(err));
           setError(true);
           setLoading(false);
           onError?.('create_failed');
@@ -57,7 +74,7 @@ export function SolanaPayQR({
     return () => {
       cancelled = true;
     };
-  }, [amount, tokenAddress, onError, attempt]);
+  }, [amount, tokenAddress, purpose, subjectId, token, onError, attempt]);
 
   useEffect(() => {
     if (!request) return;
@@ -146,6 +163,26 @@ export function SolanaPayQR({
         <Typography variant="body" alpha="high">
           {t('wallet.arcCheckout.creating')}
         </Typography>
+      </div>
+    );
+  }
+
+  if (error && blockKey) {
+    // Compliance block (region, VPN, age, risk notice): retrying cannot help.
+    return (
+      <div
+        className="flex flex-col items-center p-4 gap-3"
+        role="alert"
+        data-testid="arc-checkout-blocked"
+      >
+        <Typography className={'text-[#dc2626] text-center'} variant="body">
+          {t(`wallet.checkoutConsent.errors.${blockKey}`)}
+        </Typography>
+        {onCancel && (
+          <Button onClick={onCancel} variant="secondary">
+            {t('wallet.arcCheckout.cancel')}
+          </Button>
+        )}
       </div>
     );
   }

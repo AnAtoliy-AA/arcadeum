@@ -38,9 +38,11 @@ import { Button } from '@arcadeum/ui/components/Button/Button';
 import { LinkButton } from '@arcadeum/ui/components/Button/LinkButton';
 import { OptionCard } from '@/shared/ui/OptionCard/OptionCard';
 import { BlockedUsersSection } from './BlockedUsersSection';
+import { ModerationCenterLink } from '@/features/moderation/ui/ModerationCenterLink';
 import { NotificationSettingsSection } from '@/features/notifications/NotificationSettingsSection';
 import { InstallAppCta } from '@/widgets/install-app';
 import { OfflineDownloadsSection } from '@/features/offline-download/ui/OfflineDownloadsSection';
+import { PrivacySettingsSection } from '@/features/privacy/ui/PrivacySettingsSection';
 
 type DownloadConfig = {
   title: string;
@@ -415,8 +417,11 @@ export default function SettingsContent({
           </div>
 
           <BlockedUsersSection />
+          <ModerationCenterLink />
 
           <NotificationSettingsSection />
+
+          <PrivacySettingsSection />
 
           <Section title={accountTitle} description={accountDescription}>
             <AccountStatus>

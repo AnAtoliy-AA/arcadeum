@@ -379,6 +379,7 @@ export function ShopCard({
         {showArcPayment && (
           <ShopArcPaymentOverlay
             itemId={item.id}
+            itemLabel={name}
             arcPrice={arcPrice}
             purchaseId={uuid()}
             token={token}

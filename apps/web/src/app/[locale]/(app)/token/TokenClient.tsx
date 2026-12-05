@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import dynamic from 'next/dynamic';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { Notice } from '@arcadeum/ui';
 import type { TokenMetadata } from '@/shared/api/tokenMetadata';
 
 const MarketCapSparkline = dynamic(() => import('./MarketCapSparkline'), {
@@ -44,12 +45,19 @@ interface Props {
   /** ARC/USDC pool from the backend config (NEXT_PUBLIC_ARC_POOL_ADDRESS still overrides). */
   poolAddress?: string;
   initialMetadata?: TokenMetadata | null;
+  /**
+   * Market data (market cap, price chart, trading link). Off by default:
+   * promoting a token's market price is a regulated financial promotion in
+   * some jurisdictions (owner decision, TOKEN_MARKET_DATA_ENABLED).
+   */
+  showMarketData?: boolean;
 }
 
 export default function TokenClient({
   mintAddress: mintProp = '',
   poolAddress,
   initialMetadata = null,
+  showMarketData = false,
 }: Props) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
@@ -181,7 +189,7 @@ export default function TokenClient({
           >
             🎮 {t('wallet.tokenPage.viewWallet')}
           </Link>
-          {metadata?.pumpfunUrl && (
+          {showMarketData && metadata?.pumpfunUrl && (
             <a
               href={metadata.pumpfunUrl}
               target="_blank"
@@ -203,6 +211,23 @@ export default function TokenClient({
           )}
         </div>
       </div>
+
+      <Notice
+        tone="warning"
+        icon="⚠️"
+        className="mb-8 px-5 py-4 text-sm"
+        data-testid="token-risk-warning"
+      >
+        <h2 className="m-0 mb-1 text-[15px] font-bold text-[var(--color)]">
+          {t('wallet.tokenPage.riskWarning.title')}
+        </h2>
+        <p className="m-0 leading-[1.6]">
+          {t('wallet.tokenPage.riskWarning.body')}
+        </p>
+        <p className="m-0 mt-1.5 font-semibold leading-[1.6]">
+          {t('wallet.tokenPage.riskWarning.notAdvice')}
+        </p>
+      </Notice>
 
       {mintAddress && (
         <div className="flex items-center gap-2.5 px-5 py-4 rounded-xl bg-[var(--backgroundHover)] border border-[var(--glassBorder)] mb-8 max-[480px]:flex-wrap max-[480px]:gap-2">
@@ -244,10 +269,10 @@ export default function TokenClient({
         </div>
       )}
 
-      <MarketCapSparkline poolAddress={poolAddress} />
+      {showMarketData && <MarketCapSparkline poolAddress={poolAddress} />}
 
       <div className="grid grid-cols-3 gap-4 mb-[48px] max-[480px]:grid-cols-1 max-[480px]:gap-3">
-        {metadata?.marketCapUsd != null && (
+        {showMarketData && metadata?.marketCapUsd != null && (
           <div className="flex flex-col items-center px-6 py-6 rounded-[16px] bg-[var(--background)] border border-[var(--glassBorder)] transition-all duration-[0.25s] ease-out relative hover:border-[rgba(52,211,153,0.4)] hover:bg-[var(--backgroundHover)] hover:-translate-y-0.5">
             <span className="text-2xl mb-3">📊</span>
             <span className="text-[11px] text-[var(--textSecondary)] uppercase tracking-[0.08em] mb-1.5 flex items-center gap-1">
@@ -368,26 +393,6 @@ export default function TokenClient({
             )}
           </div>
         )}
-      </div>
-
-      <div className="mb-[48px]">
-        <h2 className="text-[22px] font-bold text-[var(--color)] m-0 mb-2">
-          {t('wallet.tokenPage.howToEarn.title')}
-        </h2>
-        <p className="text-sm text-[var(--textSecondary)] m-0 mb-6">
-          {t('wallet.tokenPage.howToEarn.subtitle')}
-        </p>
-        <div className="grid grid-cols-2 gap-4 max-[480px]:grid-cols-1">
-          <div className="p-5 rounded-xl bg-[var(--background)] border border-[var(--glassBorder)] transition-all duration-[0.25s] ease-out hover:border-[rgba(52,211,153,0.3)] hover:bg-[var(--backgroundHover)]">
-            <div className="text-[28px] mb-3">🏆</div>
-            <h3 className="text-[15px] font-semibold text-[var(--color)] m-0 mb-1.5">
-              {t('wallet.tokenPage.howToEarn.tournamentPrizes.title')}
-            </h3>
-            <p className="text-[13px] text-[var(--textSecondary)] leading-[1.6] m-0">
-              {t('wallet.tokenPage.howToEarn.tournamentPrizes.description')}
-            </p>
-          </div>
-        </div>
       </div>
 
       <div className="mb-[48px]">

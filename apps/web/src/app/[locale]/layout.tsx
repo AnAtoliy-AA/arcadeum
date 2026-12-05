@@ -8,6 +8,7 @@ import { Header } from '@/widgets/header/ui/Header';
 import { AnnouncementBanner } from '@/widgets/AnnouncementBanner/ui/AnnouncementBanner';
 import { getActiveAnnouncement } from '@/widgets/AnnouncementBanner/server/getActiveAnnouncement';
 import { LayoutFooter } from '@/widgets/footer';
+import { ConsentManager } from '@/features/consent/ui/ConsentManager';
 import { LanguageProvider } from '@/app/i18n/LanguageProvider';
 import { PWAProvider } from '@/features/pwa/PWAContext';
 import { SoundProvider } from '@/shared/lib/sound';
@@ -201,6 +202,8 @@ export default async function LocaleLayout({
           <SoundProvider>
             <InteractiveShell>
               <LayoutShell>
+                {/* Not mounted on /stream: that branch returns above. */}
+                <ConsentManager />
                 <AnnouncementBanner initialAnnouncement={announcement} />
                 <Header />
                 <main id="main-content" className="layout-main">

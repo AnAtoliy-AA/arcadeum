@@ -458,30 +458,37 @@ test.describe('ArcadePet Virtual Pet Simulation', () => {
     await page.waitForLoadState('domcontentloaded');
 
     const booth = page.getByTestId('arcade-pet-home-booth');
+    const handle = page.getByTestId('arcade-pet-home-drag-handle');
     await expect(booth).toBeVisible();
-    await expect(page.getByTestId('arcade-pet-home-drag-handle')).toBeVisible();
+    await expect(handle).toBeVisible();
+
+    // page.mouse works in viewport coordinates and does no actionability
+    // checks. The stage can sit below the fold (or under another layer), so
+    // a raw press at boundingBox() coordinates could land on nothing and the
+    // booth never moved. Scroll the drag handle into view and hover it first:
+    // hover() waits until the handle itself receives pointer events.
+    await handle.scrollIntoViewIfNeeded();
+    await handle.hover();
 
     const initialBox = await booth.boundingBox();
+    const handleBox = await handle.boundingBox();
     expect(initialBox).not.toBeNull();
+    expect(handleBox).not.toBeNull();
+    if (!initialBox || !handleBox) return;
 
-    if (initialBox) {
-      await page.mouse.move(
-        initialBox.x + initialBox.width / 2,
-        initialBox.y + 10,
-      );
-      await page.mouse.down();
-      await page.mouse.move(
-        initialBox.x + initialBox.width / 2 - 120,
-        initialBox.y - 60,
-        { steps: 5 },
-      );
-      await page.mouse.up();
+    const startX = handleBox.x + handleBox.width / 2;
+    const startY = handleBox.y + handleBox.height / 2;
+    await page.mouse.move(startX, startY);
+    await page.mouse.down();
+    // Horizontal drag to the left: the booth starts on the right side of the
+    // stage, so a 120px move stays clear of the 10px viewport clamp.
+    await page.mouse.move(startX - 120, startY, { steps: 8 });
+    await page.mouse.up();
 
-      const newBox = await booth.boundingBox();
-      expect(newBox).not.toBeNull();
-      if (newBox) {
-        expect(newBox.x).not.toBe(initialBox.x);
-      }
-    }
+    // The booth must actually follow the pointer to the left (not just shift
+    // by a pixel); poll because the position is applied on pointermove.
+    await expect
+      .poll(async () => (await booth.boundingBox())?.x ?? initialBox.x)
+      .toBeLessThan(initialBox.x - 60);
   });
 });

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.52] - 2026-12-05
+
+### Added
+- DSA contact point and public illegal content form
+
+
 ## [1.32.51] - 2026-12-05
 
 ### Added

@@ -10,50 +10,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.32.50] - 2026-12-04
 
 ### Added
-- enforce age rules in chat, profile, activity feed and prize tournaments
 
+- enforce age rules in chat, profile, activity feed and prize tournaments
 
 ## [1.32.49] - 2026-12-04
 
 ### Added
+
 - neutral age gate on sign-up, one-time prompt, guest chat gate
 
 ### Fixed
-- load the age policy without React Query
 
+- load the age policy without React Query
 
 ## [1.32.48] - 2026-12-03
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.47] - 2026-12-03
 
 ### Added
-- privacy section with in-app account deletion entry
 
+- privacy section with in-app account deletion entry
 
 ## [1.32.46] - 2026-12-03
 
 ### Added
+
 - account deletion UI and public deletion page
 
 ### Fixed
-- exclude noindex data-rights pages from Lighthouse
 
+- exclude noindex data-rights pages from Lighthouse
 
 ## [1.32.45] - 2026-12-03
 
 ### Added
-- footer legal links, legal documents hub and open-source licences page
 
+- footer legal links, legal documents hub and open-source licences page
 
 ## [1.32.44] - 2026-11-30
 
 ### Fixed
-- close stray modal dialogs in the checkout e2e
 
+- close stray modal dialogs in the checkout e2e
 
 ## [1.32.43] - 2026-11-30
 

@@ -19,6 +19,7 @@ import {
   PaymentsGeoGuard,
 } from '../../common/guards/geo-block.guard';
 import { CheckoutConsentService } from '../../payments/receipts/consent/checkout-consent.service';
+import { AgeCapabilityGuard } from '../../age-policy';
 
 interface RequestWithUser {
   user?: AuthenticatedUser;
@@ -56,6 +57,8 @@ describe('GemPurchasesController (integration)', () => {
       .overrideGuard(GeoBlockGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(PaymentsGeoGuard)
+      .useValue({ canActivate: () => true })
+      .overrideGuard(AgeCapabilityGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({
@@ -107,6 +110,8 @@ describe('GemPurchasesController (integration)', () => {
         .overrideGuard(GeoBlockGuard)
         .useValue({ canActivate: () => true })
         .overrideGuard(PaymentsGeoGuard)
+        .useValue({ canActivate: () => true })
+        .overrideGuard(AgeCapabilityGuard)
         .useValue({ canActivate: () => true })
         .overrideGuard(JwtAuthGuard)
         .useValue({ canActivate: () => false })

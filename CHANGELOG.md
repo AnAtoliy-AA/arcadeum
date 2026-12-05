@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [1.32.65] - 2026-12-05
 
-- admin XP backfill now credits finished live games whose post-match rewards never ran (XP and stats once per game, dry run by default)
+### Added
+- credit unrewarded live games in the admin XP backfill
+
 
 ## [1.32.64] - 2026-12-05
 

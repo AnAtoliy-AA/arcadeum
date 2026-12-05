@@ -13,9 +13,11 @@ export const ageGateEn = {
   invalid: 'Please select a valid date of birth.',
   underMinimum:
     'Sorry, you need to be at least {{age}} to create an account on {{appName}}.',
-  promptTitle: 'Confirm your date of birth',
+  promptTitle: 'When were you born?',
   promptBody:
-    'We need your month and year of birth once to keep {{appName}} safe and lawful. Until you answer, purchases, crypto, prize tournaments and public chat are paused.',
+    'We ask once so {{appName}} can set up the right protections for your age.',
+  promptPrivacy: 'We only keep your birth month and year, never the full date.',
+  promptChooseBoth: 'Choose a month and a year to continue.',
   submit: 'Continue',
   submitting: 'Saving...',
   signOut: 'Sign out',
@@ -84,9 +86,11 @@ export const ageGateRu: AgeGateMessages = {
   invalid: 'Выберите корректную дату рождения.',
   underMinimum:
     'К сожалению, для создания аккаунта в {{appName}} вам должно быть не менее {{age}} лет.',
-  promptTitle: 'Подтвердите дату рождения',
+  promptTitle: 'Когда вы родились?',
   promptBody:
-    'Нам один раз нужны месяц и год вашего рождения, чтобы {{appName}} оставался безопасным и законным. Пока вы не ответите, покупки, криптовалюта, призовые турниры и публичный чат приостановлены.',
+    'Мы спрашиваем один раз, чтобы {{appName}} настроил подходящую для вашего возраста защиту.',
+  promptPrivacy: 'Мы храним только месяц и год рождения, без точной даты.',
+  promptChooseBoth: 'Выберите месяц и год, чтобы продолжить.',
   submit: 'Продолжить',
   submitting: 'Сохранение...',
   signOut: 'Выйти',
@@ -154,9 +158,12 @@ export const ageGateEs: AgeGateMessages = {
   invalid: 'Selecciona una fecha de nacimiento válida.',
   underMinimum:
     'Lo sentimos, necesitas tener al menos {{age}} años para crear una cuenta en {{appName}}.',
-  promptTitle: 'Confirma tu fecha de nacimiento',
+  promptTitle: '¿Cuándo naciste?',
   promptBody:
-    'Necesitamos tu mes y año de nacimiento una sola vez para que {{appName}} sea seguro y legal. Hasta que respondas, las compras, las criptomonedas, los torneos con premios y el chat público quedan en pausa.',
+    'Lo preguntamos una sola vez para que {{appName}} aplique las protecciones adecuadas a tu edad.',
+  promptPrivacy:
+    'Solo guardamos tu mes y año de nacimiento, nunca la fecha completa.',
+  promptChooseBoth: 'Elige un mes y un año para continuar.',
   submit: 'Continuar',
   submitting: 'Guardando...',
   signOut: 'Cerrar sesión',
@@ -226,9 +233,12 @@ export const ageGateFr: AgeGateMessages = {
   invalid: 'Veuillez choisir une date de naissance valide.',
   underMinimum:
     'Désolé, vous devez avoir au moins {{age}} ans pour créer un compte sur {{appName}}.',
-  promptTitle: 'Confirmez votre date de naissance',
+  promptTitle: 'Quand êtes-vous né(e) ?',
   promptBody:
-    'Nous avons besoin une seule fois de votre mois et de votre année de naissance pour que {{appName}} reste sûr et conforme. En attendant votre réponse, les achats, la crypto, les tournois à prix et le chat public sont suspendus.',
+    'Nous le demandons une seule fois pour que {{appName}} applique les protections adaptées à votre âge.',
+  promptPrivacy:
+    'Nous ne conservons que votre mois et votre année de naissance, jamais la date complète.',
+  promptChooseBoth: 'Choisissez un mois et une année pour continuer.',
   submit: 'Continuer',
   submitting: 'Enregistrement...',
   signOut: 'Se déconnecter',
@@ -299,9 +309,12 @@ export const ageGateBy: AgeGateMessages = {
   invalid: 'Абярыце карэктную дату нараджэння.',
   underMinimum:
     'На жаль, каб стварыць акаўнт у {{appName}}, вам павінна быць не менш за {{age}} гадоў.',
-  promptTitle: 'Пацвердзіце дату нараджэння',
+  promptTitle: 'Калі вы нарадзіліся?',
   promptBody:
-    'Нам адзін раз патрэбныя месяц і год вашага нараджэння, каб {{appName}} заставаўся бяспечным і законным. Пакуль вы не адкажаце, пакупкі, крыптавалюта, прызавыя турніры і публічны чат прыпынены.',
+    'Мы пытаемся адзін раз, каб {{appName}} наладзіў абарону, патрэбную для вашага ўзросту.',
+  promptPrivacy:
+    'Мы захоўваем толькі месяц і год нараджэння, без дакладнай даты.',
+  promptChooseBoth: 'Абярыце месяц і год, каб працягнуць.',
   submit: 'Працягнуць',
   submitting: 'Захаванне...',
   signOut: 'Выйсці',

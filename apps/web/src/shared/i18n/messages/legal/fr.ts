@@ -49,6 +49,7 @@ export const fr: LegalMessages = {
     signOut: 'Se déconnecter',
     saving: 'Enregistrement...',
     accept: 'Accepter et continuer',
+    acceptHint: 'Cochez la case ci-dessus pour continuer.',
   },
   docsUi: {
     badge: 'Mentions juridiques',

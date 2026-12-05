@@ -49,6 +49,7 @@ export const en: LegalMessages = {
     signOut: 'Sign out',
     saving: 'Saving...',
     accept: 'Accept and continue',
+    acceptHint: 'Tick the box above to continue.',
   },
   docsUi: {
     badge: 'Legal',

@@ -157,7 +157,7 @@ export const ru = {
     listLabel: 'Недавняя активность',
     guest: 'Гость',
     bot: 'Бот',
-    hiddenPlayer: 'Игрок',
+    hiddenPlayer: 'Скрытый игрок',
     someGame: 'игра',
     resultWin: 'Победа',
     resultDraw: 'Ничья',
@@ -188,6 +188,9 @@ export const ru = {
     emptyFiltered:
       'По этому фильтру пока пусто. Выберите другой или сыграйте матч.',
     emptyCta: 'Сыграть',
+    ctaTileTitle: 'Следующей может быть ваша партия',
+    ctaTileBody: 'Сыграйте партию, и она появится здесь для всех.',
+    endOfFeed: 'Вы посмотрели всё.',
   },
   eventBadgeLive: 'СЕЙЧАС',
   eventBadgeUpcoming: 'СКОРО',

@@ -11,6 +11,7 @@ const ALICE = {
 };
 const BOT = { ...ALICE, kind: 'bot', name: null, profileId: null };
 const GUEST = { ...ALICE, kind: 'guest', name: null, profileId: null };
+const HIDDEN = { ...ALICE, kind: 'hidden', name: null, profileId: null };
 
 const minutesAgo = (m: number) =>
   new Date(Date.now() - m * 60_000).toISOString();
@@ -148,5 +149,37 @@ test.describe('Home recent activity feed', () => {
         document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+  test('a single item fills the row with a call to action', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await mockFeed(page, {
+      items: [item('solo', { actor: HIDDEN, result: 'draw' })],
+      hasMore: false,
+    });
+    const section = await openFeed(page);
+    const card = section.getByTestId('activity-card');
+    await expect(card).toContainText('Private player');
+    await expect(card.getByTestId('activity-avatar-hidden')).toBeVisible();
+    const cta = section.getByTestId('activity-feed-cta');
+    await expect(cta).toBeVisible();
+    const [cardBox, ctaBox] = await Promise.all([
+      card.boundingBox(),
+      cta.boundingBox(),
+    ]);
+    // Same row, and together they span the list width.
+    expect(Math.abs((cardBox?.y ?? 0) - (ctaBox?.y ?? 1))).toBeLessThan(2);
+    expect(ctaBox?.width ?? 0).toBeGreaterThan(cardBox?.width ?? 0);
+  });
+
+  test('filters and the game select share one toolbar', async ({ page }) => {
+    await mockFeed(page, FEED);
+    const section = await openFeed(page);
+    const toolbar = section.getByTestId('activity-feed-toolbar');
+    await expect(toolbar.getByTestId('activity-filter-all')).toBeVisible();
+    await expect(
+      toolbar.getByRole('button', { name: 'Filter by game' }),
+    ).toBeVisible();
   });
 });

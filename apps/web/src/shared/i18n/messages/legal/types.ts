@@ -40,6 +40,7 @@ export type TermsPromptMessages = {
   signOut?: string;
   saving?: string;
   accept?: string;
+  acceptHint?: string;
 };
 
 export type LegalDocsUiMessages = {

@@ -24,6 +24,7 @@ import {
 } from '../api';
 
 const TITLE_ID = 'terms-acceptance-title';
+const HINT_ID = 'terms-acceptance-hint';
 
 /**
  * Asks a signed-in user to accept the current Terms of Service when they
@@ -92,7 +93,7 @@ export function TermsAcceptancePrompt() {
 
   return (
     <Modal open={open} ariaLabelledBy={TITLE_ID}>
-      <ModalContent maxWidth={520} data-testid="terms-acceptance-prompt">
+      <ModalContent maxWidth={460} data-testid="terms-acceptance-prompt">
         <ModalHeader>
           <ModalTitle id={TITLE_ID}>
             {isFirst
@@ -148,24 +149,38 @@ export function TermsAcceptancePrompt() {
           </div>
         </ModalBody>
         <ModalFooter>
-          <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button
-              variant="ghost"
-              onClick={onSignOut}
-              data-testid="terms-acceptance-signout"
-            >
-              {t?.signOut ?? 'Sign out'}
-            </Button>
+          <div className="flex w-full flex-col gap-2">
             <Button
               variant="primary"
+              fullWidth
               disabled={!checked || saving}
+              loading={saving}
               onClick={onAccept}
+              aria-describedby={checked ? undefined : HINT_ID}
+              className="disabled:shadow-none disabled:saturate-50"
               data-testid="terms-acceptance-accept"
             >
               {saving
                 ? (t?.saving ?? 'Saving...')
                 : (t?.accept ?? 'Accept and continue')}
             </Button>
+            {!checked && (
+              <p
+                id={HINT_ID}
+                className="m-0 text-center text-xs text-[var(--textSecondary)]"
+                data-testid="terms-acceptance-hint"
+              >
+                {t?.acceptHint ?? 'Tick the box above to continue.'}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="mx-auto min-h-[44px] rounded-lg px-3 text-[13px] font-semibold text-[var(--textSecondary)] underline-offset-4 hover:text-[var(--color)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+              data-testid="terms-acceptance-signout"
+            >
+              {t?.signOut ?? 'Sign out'}
+            </button>
           </div>
         </ModalFooter>
       </ModalContent>

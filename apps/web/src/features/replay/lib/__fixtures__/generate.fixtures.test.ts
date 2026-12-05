@@ -31,6 +31,12 @@ const FALLBACK_ACTIONS = [
 /** Actions that would loop forever if repeated (re-shuffles placement). */
 const NO_REPEAT = new Set(['autoPlace']);
 const MAX_ACTIONS = 300;
+/** Long multi-hand games are trimmed to keep the repository small. */
+const MAX_SAVED_FRAMES: Record<string, number> = {
+  backgammon_v1: 120,
+  hearts_v1: 120,
+  spades_v1: 120,
+};
 const LEGACY_GAMES = new Set([
   'tic_tac_toe_v1',
   'chess_v1',
@@ -147,15 +153,18 @@ async function record(gameId: string): Promise<ReplayFixture> {
     if (!moved) break;
   }
 
-  const result = engine.isGameOver(state) ? engine.getResult(state) : undefined;
+  const cap = MAX_SAVED_FRAMES[gameId];
+  const trimmed = cap !== undefined && frames.length > cap;
+  const over = engine.isGameOver(state) && !trimmed;
+  const result = over ? engine.getResult(state) : undefined;
   const fixture: ReplayFixture = {
     gameId,
-    finished: engine.isGameOver(state),
+    finished: over,
     result: result
       ? { winnerIds: result.winnerIds, isDraw: result.isDraw }
       : undefined,
     start,
-    frames,
+    frames: trimmed ? frames.slice(0, cap) : frames,
   };
   if (LEGACY_GAMES.has(gameId)) {
     const actions: ReplayAction[] = state.logs

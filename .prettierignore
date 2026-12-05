@@ -12,3 +12,6 @@ build
 out
 public/build
 *.min.js
+
+# Generated replay fixtures (recorded games, kept compact)
+**/__fixtures__/*.json

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.70] - 2026-12-05
+
+### Added
+- combine live and recent activity into one Activity section
+- rework Live Platform Activity into rooms and games panels
+
+### Fixed
+- avoid extra header elements in Activity panels
+- keep Quick Match the only primary action in Play now
+
+
 ## [1.32.69] - 2026-12-05
 
 ### Fixed

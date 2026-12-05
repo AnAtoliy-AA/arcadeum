@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useLanguage } from '@/shared/i18n';
 import { PageLayout, Container, PageTitle, Typography } from '@arcadeum/ui';
 import { Spinner } from '@/shared/ui/CSSSpinner';
-import { useSessionStore } from '@/entities/session/store/sessionStore';
+import { useRequireSession } from '@/features/auth-gate';
 import {
   usePublicTournaments,
   useRegisterTournament,
@@ -42,8 +42,12 @@ export default function TournamentsPageContent({
   const t = messages.pages?.tournaments as TournamentsTopMessages | undefined;
   const listT = t?.list;
 
-  const accessToken = useSessionStore((s) => s.snapshot.accessToken);
-  const isAuthenticated = !!accessToken;
+  // Paid entry debits coins: never register without a session.
+  const {
+    isSignedIn: isAuthenticated,
+    requireSession,
+    promptSignIn,
+  } = useRequireSession();
   const { data, isLoading } = usePublicTournaments({
     initialData: initialTournaments,
   });
@@ -61,6 +65,7 @@ export default function TournamentsPageContent({
   const handleRegisterClick = (id: string) => {
     const item = items.find((it) => it.id === id);
     if (!item) return;
+    if (!requireSession()) return;
     if (item.entryFeeCoins > 0) {
       setPendingRegister(item);
     } else {
@@ -121,6 +126,7 @@ export default function TournamentsPageContent({
                   isPending={registerMut.isPending || unregisterMut.isPending}
                   onRegister={handleRegisterClick}
                   onUnregister={handleUnregisterClick}
+                  onSignIn={() => promptSignIn()}
                   labels={listT.card}
                 />
               ))}

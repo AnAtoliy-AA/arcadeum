@@ -1,15 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BuyGemsButton } from './BuyGemsButton';
+import { useSignInPromptStore } from '@/features/auth-gate';
 
 const mockBuyGemsAction = vi.hoisted(() => vi.fn());
 vi.mock('../server/gems.actions', () => ({
   buyGemsAction: mockBuyGemsAction,
-}));
-
-const mockRouterPush = vi.fn();
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: mockRouterPush }),
 }));
 
 vi.mock('@/shared/i18n/useTranslation', async () => {
@@ -31,7 +27,12 @@ vi.mock('@/shared/i18n/useTranslation', async () => {
   };
 });
 
-const locationMock = { href: '' };
+const locationMock = {
+  href: '',
+  pathname: '/en/wallet',
+  search: '',
+  hash: '',
+};
 Object.defineProperty(window, 'location', {
   value: locationMock,
   writable: true,
@@ -40,6 +41,8 @@ Object.defineProperty(window, 'location', {
 beforeEach(() => {
   vi.clearAllMocks();
   locationMock.href = '';
+  locationMock.search = '';
+  useSignInPromptStore.getState().hide();
 });
 
 const renderButton = (isAuthenticated = true) =>
@@ -67,11 +70,23 @@ describe('BuyGemsButton', () => {
     );
   });
 
-  it('sends unauthenticated users to sign in without opening checkout', () => {
+  it('asks unauthenticated users to sign in without opening checkout', () => {
     renderButton(false);
     fireEvent.click(screen.getByTestId('buy-gems-btn-pkg-1'));
-    expect(mockRouterPush).toHaveBeenCalledWith('/auth');
+    expect(useSignInPromptStore.getState()).toMatchObject({
+      open: true,
+      returnTo: '/en/wallet?resume=gems-paypal%3Apkg-1',
+    });
     expect(screen.queryByTestId('checkout-consent-panel')).toBeNull();
+    expect(mockBuyGemsAction).not.toHaveBeenCalled();
+  });
+
+  it('reopens the review step after sign-in via the resume intent', () => {
+    locationMock.search = '?resume=gems-paypal%3Apkg-1';
+    window.history.replaceState = vi.fn();
+    renderButton(true);
+    expect(screen.getByTestId('checkout-consent-panel')).toBeTruthy();
+    expect(mockBuyGemsAction).not.toHaveBeenCalled();
   });
 
   it('shows the review step with total, tax line and virtual-currency notice before any order', () => {
@@ -140,10 +155,13 @@ describe('BuyGemsButton', () => {
     ).toBe('This package was not found.');
   });
 
-  it('redirects to /auth when the action returns unauthorized', async () => {
+  it('asks to sign in when the action returns unauthorized', async () => {
     mockBuyGemsAction.mockResolvedValue({ ok: false, error: 'unauthorized' });
     renderButton();
     reviewAndConfirm();
-    await waitFor(() => expect(mockRouterPush).toHaveBeenCalledWith('/auth'));
+    await waitFor(() =>
+      expect(useSignInPromptStore.getState().open).toBe(true),
+    );
+    expect(locationMock.href).toBe('');
   });
 });

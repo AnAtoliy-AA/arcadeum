@@ -9,6 +9,11 @@ import { BuyGemsButton } from './BuyGemsButton';
 import { BuyGemsWithArc } from './BuyGemsWithArc';
 import { useArcPricing } from '@/features/solana-pay/hooks/useArcPricing';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import {
+  resumeIntent,
+  useRequireSession,
+  useResumeIntent,
+} from '@/features/auth-gate';
 
 interface GemPackageCardProps {
   pkg: GemPackagePublic;
@@ -25,7 +30,16 @@ export function GemPackageCard({
 }: GemPackageCardProps) {
   const { t } = useTranslation();
   const [showArcPayment, setShowArcPayment] = useState(false);
+  // Set when the user comes back from sign-in to finish an ARC purchase;
+  // the checkout opens once live ARC pricing is known.
+  const [resumeArc, setResumeArc] = useState(false);
   const { pricing, calculateArcPrice } = useArcPricing();
+  const { isSignedIn, requireSession } = useRequireSession(isAuthenticated);
+  useResumeIntent(
+    isSignedIn,
+    () => setResumeArc(true),
+    (intent) => intent.kind === 'gems-arc' && intent.subjectId === pkg.id,
+  );
 
   const priceUsd = pkg.priceUsdCents / 100;
   const priceDisplay = formatCurrency(priceUsd, locale, 'USD');
@@ -36,7 +50,16 @@ export function GemPackageCard({
   const arcUsdEquivalent =
     priceUsd * (1 - (pricing?.discountPercent ?? 0) / 100);
 
-  if (showArcPayment) {
+  const closeArc = () => {
+    setShowArcPayment(false);
+    setResumeArc(false);
+  };
+
+  const arcOpen =
+    showArcPayment ||
+    (resumeArc && arcPrice > 0 && pricing?.gemsAllowArc !== false);
+
+  if (arcOpen) {
     return createPortal(
       <div
         style={{
@@ -75,8 +98,8 @@ export function GemPackageCard({
             itemLabel={itemLabel}
             amount={arcPrice}
             token={token}
-            onPurchased={() => setShowArcPayment(false)}
-            onCancel={() => setShowArcPayment(false)}
+            onPurchased={closeArc}
+            onCancel={closeArc}
           />
         </div>
       </div>,
@@ -198,8 +221,16 @@ export function GemPackageCard({
         {arcPrice > 0 && pricing?.gemsAllowArc !== false && (
           <button
             type="button"
-            onClick={() => setShowArcPayment(true)}
-            disabled={!isAuthenticated}
+            data-testid={`gem-package-arc-${pkg.id}`}
+            onClick={() => {
+              // No payment request without a session: sign in first.
+              if (
+                !requireSession({ resume: resumeIntent('gems-arc', pkg.id) })
+              ) {
+                return;
+              }
+              setShowArcPayment(true);
+            }}
             style={{
               width: '100%',
               padding: '10px 16px',
@@ -207,10 +238,9 @@ export function GemPackageCard({
               border: 'none',
               background: '#22c55e',
               color: '#fff',
-              cursor: isAuthenticated ? 'pointer' : 'not-allowed',
+              cursor: 'pointer',
               fontSize: '14px',
               fontWeight: 600,
-              opacity: isAuthenticated ? 1 : 0.5,
             }}
           >
             {t('wallet.checkoutConsent.card.payWithArc')}

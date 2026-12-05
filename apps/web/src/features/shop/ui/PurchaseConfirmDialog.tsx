@@ -7,6 +7,12 @@ import { Button, Typography } from '@arcadeum/ui';
 import { useLanguage } from '@/shared/i18n';
 import { formatNumber } from '@/shared/i18n/formatters';
 import { DialogShell } from './dialogShell';
+import {
+  buildSignInHref,
+  rememberReturnTo,
+  resumeIntent,
+  withResumeIntent,
+} from '@/features/auth-gate';
 import { purchaseItemAction } from '../server/shop.actions';
 import { syncEquippedToSession } from '../lib/syncEquippedToSession';
 import type {
@@ -89,6 +95,14 @@ function PurchaseConfirmDialogInner({
   const [isUnauthorized, setIsUnauthorized] = useState(!isAuthenticated);
 
   if (!item) return null;
+
+  // Back to this item with the confirm dialog reopened after sign-in.
+  const signInReturnTo = withResumeIntent(
+    typeof window === 'undefined'
+      ? '/'
+      : `${window.location.pathname}${window.location.search}`,
+    resumeIntent('buy', item.id),
+  );
 
   const { coins: coinBalance, gems: gemBalance } = balance;
   const balanceForCurrency =
@@ -214,7 +228,10 @@ function PurchaseConfirmDialogInner({
             {labels.cancel}
           </Button>
           {!isAuthenticated || isUnauthorized ? (
-            <Link href="/auth">
+            <Link
+              href={buildSignInHref(signInReturnTo)}
+              onClick={() => rememberReturnTo(signInReturnTo)}
+            >
               <Button variant="primary" data-testid="purchase-signin-button">
                 {labels.signIn ?? 'Sign In'}
               </Button>

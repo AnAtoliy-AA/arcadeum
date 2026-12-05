@@ -88,6 +88,7 @@ const CROSS_BROWSER_SPECS = [
   'responsive',
   'sea-battle-tablet',
   'settings',
+  'shop-purchase-auth',
   'shorts-factory-anti-white-screen',
   'signin',
   'single-player-games',

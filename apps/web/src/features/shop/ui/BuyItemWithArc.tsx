@@ -3,6 +3,7 @@
 import { useCallback } from 'react';
 import { ArcPurchaseFlow } from '@/features/solana-pay/ui/ArcPurchaseFlow';
 import { apiClient } from '@/shared/lib/api-client';
+import { resumeIntent } from '@/features/auth-gate';
 
 interface BuyItemWithArcProps {
   itemId: string;
@@ -46,6 +47,7 @@ export function BuyItemWithArc({
       token={token}
       onPurchased={onPurchased}
       onCancel={onCancel}
+      resume={resumeIntent('arc', itemId)}
     />
   );
 }

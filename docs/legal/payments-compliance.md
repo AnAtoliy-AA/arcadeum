@@ -95,7 +95,9 @@ capabilities) when it lands.
 **Receipts** (`purchase_receipts`) are issued for PayPal gem orders, ARC gem
 packs and ARC shop items. Each one holds the seller identity
 (`LEGAL_ENTITY_*` env, placeholders until set), the lines, the total and
-currency, the tax flag and the consent record. A plain-text receipt is
+currency, the tax flag, the consent record and the Terms of Service version the
+buyer had accepted (copied from `LegalService.getTermsAcceptance`, because
+`terms_acceptances` is deleted with the account). A plain-text receipt is
 emailed when SMTP is configured, and the buyer can list receipts at
 `GET /payments/receipts`.
 

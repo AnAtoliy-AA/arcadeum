@@ -27,14 +27,14 @@ export default async function ActivityPage({ params }: Params) {
       data-testid="activity-page"
       className="mx-auto flex w-full max-w-[1400px] flex-col gap-4 px-4 py-8"
     >
-      <header className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1">
         <h1 className="m-0 text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-[var(--color)]">
           {home?.activityPageTitle}
         </h1>
         <p className="m-0 text-[14px] text-[var(--textSecondary)]">
           {home?.activityFeed?.subtitle}
         </p>
-      </header>
+      </div>
       <ActivityFeed />
     </div>
   );

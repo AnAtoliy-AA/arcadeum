@@ -23,10 +23,10 @@ export function ActivityPanel({
       aria-label={title}
       className="flex min-w-0 flex-col gap-4 rounded-3xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-4 sm:p-5"
     >
-      <header className="flex flex-col gap-0.5">
+      <div className="flex flex-col gap-0.5">
         <h3 className="text-[17px] font-bold text-[var(--color)]">{title}</h3>
         <p className="text-[13px] text-[var(--textSecondary)]">{subtitle}</p>
-      </header>
+      </div>
       <div className="flex flex-1 flex-col gap-4">{children}</div>
       {footer && (
         <div className="mt-auto flex flex-col gap-2 border-t border-[var(--glassBorder)] pt-4 sm:flex-row sm:flex-wrap sm:items-center">

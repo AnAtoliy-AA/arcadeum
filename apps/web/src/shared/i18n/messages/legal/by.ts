@@ -33,6 +33,8 @@ export const by: LegalMessages = {
     accessibility: 'Заява аб даступнасці',
     licenses: 'Ліцэнзіі адкрытага ПЗ',
     accountDelete: 'Выдаленне акаўнта',
+    dsaContact: 'Кантакт па DSA',
+    reportContent: 'Паведаміць пра незаконны кантэнт',
   },
   termsPrompt: {
     firstTitle: 'Азнаёмцеся з нашымі Умовамі',

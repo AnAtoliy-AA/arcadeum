@@ -24,6 +24,8 @@ export type LegalHubMessages = {
   accessibility?: string;
   licenses?: string;
   accountDelete?: string;
+  dsaContact?: string;
+  reportContent?: string;
 };
 
 export type TermsPromptMessages = {

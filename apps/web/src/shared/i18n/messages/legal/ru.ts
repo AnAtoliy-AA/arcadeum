@@ -33,6 +33,8 @@ export const ru: LegalMessages = {
     accessibility: 'Заявление о доступности',
     licenses: 'Лицензии открытого ПО',
     accountDelete: 'Удаление аккаунта',
+    dsaContact: 'Контакт по DSA',
+    reportContent: 'Сообщить о незаконном контенте',
   },
   termsPrompt: {
     firstTitle: 'Ознакомьтесь с нашими Условиями',

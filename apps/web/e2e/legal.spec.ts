@@ -174,6 +174,8 @@ test.describe('Legal hub and licences', () => {
       'legalNotice',
       'accessibility',
       'licenses',
+      'dsaContact',
+      'reportContent',
     ]) {
       await expect(page.getByTestId(`legal-hub-${key}`)).toBeVisible();
     }

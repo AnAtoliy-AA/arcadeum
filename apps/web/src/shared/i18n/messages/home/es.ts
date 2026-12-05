@@ -234,6 +234,8 @@ export const es = {
   footerAccessibility: 'Accesibilidad',
   footerLicenses: 'Licencias de código abierto',
   footerAllLegal: 'Todos los documentos legales',
+  footerDsaContact: 'Punto de contacto DSA',
+  footerReportContent: 'Denunciar contenido ilegal',
   footerContactUs: 'Contáctenos',
   footerStableRelease: 'VERSIÓN ESTABLE',
   footerCraftedWithLove: 'Creado con pasión para jugadores de todo el mundo.',

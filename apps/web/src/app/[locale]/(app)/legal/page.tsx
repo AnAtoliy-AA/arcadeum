@@ -44,6 +44,8 @@ export default async function LegalHubPage({ params }: Props) {
     versioned('accessibility'),
     { key: 'licenses', href: r.licenses },
     { key: 'accountDelete', href: `${r.home}/account/delete` },
+    { key: 'dsaContact', href: r.dsaContact },
+    { key: 'reportContent', href: r.reportContent },
   ];
 
   return (

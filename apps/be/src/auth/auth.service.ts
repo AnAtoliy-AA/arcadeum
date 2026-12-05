@@ -2,7 +2,6 @@ import {
   Injectable,
   ConflictException,
   UnauthorizedException,
-  NotFoundException,
   Inject,
   forwardRef,
 } from '@nestjs/common';
@@ -30,7 +29,6 @@ import {
   ensureUserUsername,
   resolveDisplayName,
 } from './auth-helpers';
-import { levelFromXp } from '../xp/lib/xp-level';
 import type {
   AuthUserProfile,
   AuthTokensResponse,
@@ -47,6 +45,12 @@ import {
   FriendshipDocument,
 } from '../friends/schemas/friendship.schema';
 import { AuthOAuthHandler } from './auth-oauth.handler';
+import { AgePolicyService } from '../age-policy/age-policy.service';
+import {
+  loadPublicProfile,
+  toPrivateProfile,
+  type PublicProfile,
+} from './lib/public-profile';
 
 export type {
   OAuthTokenResponse,
@@ -73,6 +77,7 @@ export class AuthService {
     private readonly lockoutService: LoginLockoutService,
     private readonly geoLookup: GeoLookupService,
     private readonly dataSegregation: UserDataSegregationService,
+    private readonly agePolicy: AgePolicyService,
   ) {}
 
   private async grantStarterItems(userId: string): Promise<void> {
@@ -139,6 +144,11 @@ export class AuthService {
       throw new ConflictException('Username already taken');
     }
 
+    // Age gate before anything is stored: an under-minimum attempt leaves
+    // no account and no birth date behind.
+    const dob = { birthYear: data.birthYear, birthMonth: data.birthMonth };
+    this.agePolicy.assertRegistrationAllowed(dob);
+
     const passwordHash = await bcrypt.hash(data.password, BCRYPT_SALT_ROUNDS);
     const { emailEncrypted } = this.dataSegregation.encryptEmail(email);
     const created = await this.userModel.create({
@@ -156,6 +166,11 @@ export class AuthService {
       passwordHash,
       username,
     });
+
+    await this.agePolicy.recordRegistration(
+      (created as UserDocument).id as string,
+      dob,
+    );
 
     if (data.referralCode) {
       try {
@@ -386,44 +401,10 @@ export class AuthService {
     return buildAuthUserProfile(ensured);
   }
 
-  async getPublicProfile(userId: string) {
-    if (!Types.ObjectId.isValid(userId)) {
-      throw new NotFoundException('User not found');
-    }
-    const doc = await this.userModel
-      .findById(userId)
-      .select(
-        'username displayName role xp equippedAvatarId equippedBadgeId equippedNameColorId equippedFrameId equippedAuraId equippedBannerId countryCode createdAt',
-      )
-      .lean();
-    if (!doc) {
-      throw new NotFoundException('User not found');
-    }
-    const xp = (doc as { xp?: number }).xp ?? 0;
-    return {
-      id: String(doc._id),
-      username: doc.username,
-      displayName: (doc as { displayName?: string }).displayName ?? null,
-      role: doc.role ?? 'free',
-      xp,
-      level: levelFromXp(xp),
-      prestige: (doc as { prestige?: number }).prestige ?? 0,
-      equippedAvatarId:
-        (doc as { equippedAvatarId?: string | null }).equippedAvatarId ?? null,
-      equippedBadgeId:
-        (doc as { equippedBadgeId?: string | null }).equippedBadgeId ?? null,
-      equippedNameColorId:
-        (doc as { equippedNameColorId?: string | null }).equippedNameColorId ??
-        null,
-      equippedFrameId:
-        (doc as { equippedFrameId?: string | null }).equippedFrameId ?? null,
-      equippedAuraId:
-        (doc as { equippedAuraId?: string | null }).equippedAuraId ?? null,
-      equippedBannerId:
-        (doc as { equippedBannerId?: string | null }).equippedBannerId ?? null,
-      countryCode: (doc as { countryCode?: string | null }).countryCode ?? null,
-      createdAt: (doc as { createdAt?: Date }).createdAt?.toISOString() ?? null,
-    };
+  async getPublicProfile(userId: string): Promise<PublicProfile> {
+    const profile = await loadPublicProfile(this.userModel, userId);
+    const visible = await this.agePolicy.can(userId, 'public_profile');
+    return visible ? profile : toPrivateProfile(profile);
   }
 
   async blockUser(userId: string, blockedUserId: string): Promise<void> {

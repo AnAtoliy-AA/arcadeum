@@ -61,6 +61,96 @@ On non-Linux machines capture falls back to an ffmpeg test pattern
    (`chmod 600`), put the key in `STREAM_KEY_FILE`, then
    `systemctl enable --now arcadeum-stream`.
 
+## Deploy (OCI VM)
+
+CI deploys the director to the **main OCI VM** (the same host as the staging
+and prod web/BE, `secrets.OCI_SSH_HOST`). The worker VM (1 core) is too small
+to encode video.
+
+| Workflow                                 | Unit                  | Checkout            | Env file (owner-managed)              | Runs when                                                                                               |
+| ---------------------------------------- | --------------------- | ------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `deploy-oci-dev.yml` (push to `staging`) | `arcadeum-stream-dev` | `/opt/arcadeum-dev` | `/etc/arcadeum-stream-dev/stream.env` | `apps/stream-director/**` changed, or manual run                                                        |
+| `deploy-oci.yml` (push to `main`)        | `arcadeum-stream`     | `/opt/arcadeum`     | `/etc/arcadeum-stream/stream.env`     | only if the repo variable `STREAM_ENABLED` is `true`, and director files changed or manual run `stream` |
+
+Each job runs `scripts/deploy-stream-director.sh` over SSH:
+
+1. Exits 0 (skip) when the env file does not exist: nothing is set up yet.
+2. Builds into `dist.next`. A failed build leaves the running service alone.
+3. Ensures Playwright Chromium, renders `systemd/arcadeum-stream.service` for
+   the unit (user, paths, `CPUQuota=150%`, `Nice=10`, `MemoryMax=3000M`) and
+   installs it only if it changed.
+4. Swaps in the new build and restarts the unit (a short stream blip).
+5. Health-checks `127.0.0.1:$STREAM_STATUS_PORT` (default 9477) for 90 s. On
+   failure it restores the previous build, restarts it and fails the job. If
+   there is no previous build, it stops the unit so it does not crash-loop.
+
+CI never writes, prints or reads secrets from the env file (only the
+`STREAM_STATUS_PORT` line is parsed), and the repo holds no stream secrets.
+
+**Run one stream at a time on this VM.** Staging and prod each get a 1.5 core
+cap, but the box has 3 cores and also serves prod. Before enabling prod, stop
+staging: `sudo systemctl disable --now arcadeum-stream-dev`.
+
+### One-time owner steps
+
+On the main VM, as the deploy user (`ubuntu`):
+
+1. Packages (safe to re-run, does not touch env files, nginx or pm2):
+   `bash /opt/arcadeum-dev/scripts/setup-vm.sh --stream-only /opt/arcadeum-dev`
+2. Service token: `openssl rand -hex 32`. Put it in the BE env as
+   `STREAM_SERVICE_TOKEN=...` (staging: `/opt/arcadeum-dev/apps/be/.env.dev`,
+   prod: `/opt/arcadeum/apps/be/.env`) and restart that BE
+   (`pm2 restart arcadeum-be-dev --update-env`). The BE ignores tokens shorter
+   than 24 characters.
+3. Stream user (once per BE database). Build first with
+   `pnpm --filter stream-director build`, then:
+   `STREAM_BE_URL=http://127.0.0.1:4002 STREAM_BOT_PASSWORD='<strong password>' node apps/stream-director/dist/setup-stream-user.js`
+   (prod BE: port 4000).
+4. Env file (staging shown; prod uses `/etc/arcadeum-stream/` and
+   `/var/lib/arcadeum-stream/`):
+
+   ```bash
+   sudo install -d -m 700 /etc/arcadeum-stream-dev
+   sudo install -m 600 /opt/arcadeum-dev/apps/stream-director/stream.env.example \
+     /etc/arcadeum-stream-dev/stream.env
+   sudo nano /etc/arcadeum-stream-dev/stream.env
+   ```
+
+   Set at least:
+
+   ```
+   STREAM_BE_URL=http://127.0.0.1:4002        # prod: http://127.0.0.1:4000
+   STREAM_WEB_URL=https://<staging web URL>   # the site that serves /en/stream/*
+   STREAM_BOT_PASSWORD=<from step 3>
+   STREAM_SERVICE_TOKEN=<same value as the BE>
+   STREAM_PROFILE=lite
+   STREAM_NICE=10
+   STREAM_STATUS_PORT=9477
+   STREAM_KILL_FILE=/var/lib/arcadeum-stream-dev/KILL
+   STREAM_STATUS_FILE=/var/lib/arcadeum-stream-dev/status.json
+   STREAM_MUSIC_DIR=/var/lib/arcadeum-stream-dev/music
+   # STREAM_RTMP_URL / STREAM_KEY_FILE: leave UNSET for the first run (dry run)
+   ```
+
+   With `STREAM_RTMP_URL` unset the director runs the full pipeline but
+   writes a short sample (`STREAM_DRYRUN_SECONDS`, default 180) instead of
+   broadcasting. Add `STREAM_DRYRUN_OUT=/var/lib/arcadeum-stream-dev/dry-run.mp4`
+   to keep it out of the checkout, or `STREAM_DRYRUN_SINK=null` to discard it.
+
+5. Music (optional): copy LICENSED tracks into `STREAM_MUSIC_DIR` (the
+   directory is created by systemd on first start, owned by the service user).
+6. Deploy: run "Deploy to OCI (Dev)" manually (or push to `staging`). Check:
+   `curl -s localhost:9477`, `journalctl -u arcadeum-stream-dev -o cat -f`,
+   and `/admin/stream` on the staging site shows the server online in about 10 s.
+7. Go live: add `STREAM_RTMP_URL` and `STREAM_KEY_FILE` (key file chmod 600)
+   to the env file, then `sudo systemctl restart arcadeum-stream-dev`.
+8. Prod: repeat steps 2 to 5 for prod paths, stop staging (see above), set
+   the repo variable `STREAM_ENABLED=true` (Settings, Variables, Actions) and
+   run "Deploy to OCI (Prod)" with component `stream`.
+
+Emergency stop without CI: `touch /var/lib/<unit>/KILL` (stops within about
+3 s) or `sudo systemctl stop <unit>`.
+
 ## Configuration (env)
 
 | Variable                                                                     | Default                         | Notes                                                                                        |
@@ -136,6 +226,11 @@ How it works:
   the BE env), otherwise the stream user's JWT (`STREAM_BOT_PASSWORD`). Admin
   JWTs are rejected on these endpoints. Without credentials (or with
   `--stub`) the control loop is off and env settings apply as before.
+- Startup: with admin control on, a (re)started director stays stopped until
+  the first successful config read says `enabled` (or a Start command
+  arrives), so a restart never starts a game the admin had stopped. With the
+  backend unreachable at boot it stays stopped. Without control credentials
+  (env-only mode) it starts right away as before. The kill switch always wins.
 - Remote values are validated with zod. An invalid payload is ignored and
   logged (`ignoring invalid remote config`); the last good config keeps
   running.

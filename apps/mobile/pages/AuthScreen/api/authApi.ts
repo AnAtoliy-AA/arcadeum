@@ -158,11 +158,12 @@ export async function registerLocal(
   email: string,
   password: string,
   username: string,
+  birth?: { birthYear: number; birthMonth: number },
 ): Promise<RegisterResponse> {
   const res = await fetch(`${apiBase()}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password, username }),
+    body: JSON.stringify({ email, password, username, ...birth }),
   });
   if (!res.ok) {
     const text = await res.text();

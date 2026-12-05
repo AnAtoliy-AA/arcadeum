@@ -75,7 +75,7 @@ export const fr = {
   tokenTitle: 'Notre Token',
   tokenSubtitle: "Alimentant l'écosystème Arcadeum sur Solana",
   tokenDescription:
-    'Gagnez des tokens en jouant ou en prix de tournois. Dépensez-les en boutique.',
+    'Utilisez ARC pour payer des cosmétiques dans la boutique. ARC est un jeton crypto : sa valeur peut tomber à zéro.',
   stepCreateTitle: 'Créez ou Rejoignez un Salon',
   stepCreateDescription:
     "Démarrez un nouveau salon de jeu ou entrez un code d'invitation pour rejoindre une session existante.",
@@ -228,6 +228,13 @@ export const fr = {
   footerPrivacyPolicy: 'Politique de confidentialité',
   footerTermsOfService: "Conditions d'utilisation",
   footerCookiePolicy: 'Politique relative aux cookies',
+  footerRefundPolicy: 'Politique de remboursement',
+  footerLegalNotice: 'Mentions légales',
+  footerAccessibility: 'Accessibilité',
+  footerLicenses: 'Licences open source',
+  footerAllLegal: 'Tous les documents juridiques',
+  footerDsaContact: 'Point de contact DSA',
+  footerReportContent: 'Signaler un contenu illicite',
   footerContactUs: 'Contactez-nous',
   footerStableRelease: 'VERSION STABLE',
   footerCraftedWithLove: 'Créé avec passion pour les joueurs du monde entier.',

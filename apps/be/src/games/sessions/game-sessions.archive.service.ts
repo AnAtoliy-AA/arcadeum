@@ -94,13 +94,18 @@ export class GameSessionsArchiveService {
         return null;
       }
 
-      // Create in OCI
+      // Create in OCI. A completed game coming back from the archive is never
+      // eligible for post-match rewards again (the Atlas copy does not carry
+      // the marker), so neither the live path nor the XP backfill re-pays it.
       const ociSession = await this.ociSessionModel.create({
         roomId: atlasSession.roomId,
         gameId: atlasSession.gameId,
         engine: atlasSession.engine,
         state: atlasSession.state,
         status: atlasSession.status,
+        ...(atlasSession.status === 'completed'
+          ? { postMatchProcessedAt: new Date() }
+          : {}),
         createdAt: atlasSession.createdAt,
         updatedAt: new Date(),
       });

@@ -13,8 +13,7 @@ const AuthBrandPanel = dynamic(
 );
 
 const InstallAppCta = dynamic(
-  () =>
-    import('@/widgets/install-app').then((m) => m.InstallAppCta),
+  () => import('@/widgets/install-app').then((m) => m.InstallAppCta),
   { ssr: false },
 );
 

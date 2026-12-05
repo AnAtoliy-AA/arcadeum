@@ -9,6 +9,8 @@ interface BuyItemWithArcProps {
   priceAmount: number;
   purchaseId: string;
   token?: string;
+  /** Shown on the review step. */
+  itemLabel: string;
   onPurchased?: () => void;
   onCancel?: () => void;
 }
@@ -18,6 +20,7 @@ export function BuyItemWithArc({
   priceAmount,
   purchaseId,
   token,
+  itemLabel,
   onPurchased,
   onCancel,
 }: BuyItemWithArcProps) {
@@ -37,6 +40,10 @@ export function BuyItemWithArc({
       amount={priceAmount}
       deliver={deliver}
       successKey="successItem"
+      itemLabel={itemLabel}
+      purpose="shop"
+      subjectId={itemId}
+      token={token}
       onPurchased={onPurchased}
       onCancel={onCancel}
     />

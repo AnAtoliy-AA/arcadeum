@@ -14,7 +14,7 @@ import {
   SubscriptionInterval,
 } from './dto/create-subscription.dto';
 import { PaymentSession } from './interfaces/payment-session.interface';
-import { PaypalGateway } from './lib/paypal.gateway';
+import { DEFAULT_PAYPAL_BRAND, PaypalGateway } from './lib/paypal.gateway';
 
 type PayPalPlanResponse = {
   id: string;
@@ -101,7 +101,10 @@ export class PaymentsService {
     const baseUrl = this.getRequiredEnv('PAYPAL_API_BASE_URL')
       .replace(/\/$/, '')
       .trim();
-    const brandName = this.getOptionalEnv('PAYPAL_BRAND_NAME') ?? 'AicoApp';
+    const brandName =
+      this.getOptionalEnv('PAYPAL_BRAND_NAME') ??
+      this.getOptionalEnv('APP_NAME') ??
+      DEFAULT_PAYPAL_BRAND;
 
     const token = await this.gateway.authToken();
 

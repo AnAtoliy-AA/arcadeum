@@ -30,8 +30,11 @@ export type SocialLink = {
 };
 
 export type FooterLinkItem = {
-  href: string;
+  /** Omit and pass `onClick` to render an action button instead of a link. */
+  href?: string;
   label: string;
+  onClick?: () => void;
+  testId?: string;
 };
 
 export type FooterSection = {
@@ -252,7 +255,12 @@ export const Footer = memo(function Footer({
             {footerSections.map((section) => (
               <CollapsibleColumn key={section.title} title={section.title}>
                 {section.links.map((link) => (
-                  <FooterLink key={link.href} href={link.href}>
+                  <FooterLink
+                    key={link.href ?? link.label}
+                    href={link.href}
+                    onClick={link.onClick}
+                    data-testid={link.testId}
+                  >
                     {link.label}
                   </FooterLink>
                 ))}

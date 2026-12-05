@@ -27,6 +27,8 @@ import { UserDataCollectorService } from './export/user-data-collector.service';
 import { DataExportService } from './data-export.service';
 import { DataExportController } from './data-export.controller';
 import { DataExportCron } from './data-export.cron';
+import { RetentionService } from './retention/retention.service';
+import { RetentionCron } from './retention/retention.cron';
 
 /** Data subject rights: account deletion (and later export / retention). */
 @Module({
@@ -58,6 +60,8 @@ import { DataExportCron } from './data-export.cron';
     UserDataCollectorService,
     DataExportService,
     DataExportCron,
+    RetentionService,
+    RetentionCron,
   ],
   exports: [AccountDeletionService, AccountErasureService],
 })

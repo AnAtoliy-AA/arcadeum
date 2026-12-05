@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.57] - 2026-12-05
+
+### Added
+
+- data export, marketing preferences and unsubscribe UI
+
+## [1.32.56] - 2026-12-05
+
+### Added
+
+- scheduled data retention job
+
 ## [1.32.55] - 2026-12-05
 
 ### Added

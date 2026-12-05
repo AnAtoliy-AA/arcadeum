@@ -22,32 +22,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.32.57] - 2026-12-05
 
 ### Added
-- data export, marketing preferences and unsubscribe UI
 
+- data export, marketing preferences and unsubscribe UI
 
 ## [1.32.56] - 2026-12-05
 
 ### Added
-- scheduled data retention job
 
+- scheduled data retention job
 
 ## [1.32.55] - 2026-12-05
 
 ### Added
-- erase and export terms acceptance history
 
+- erase and export terms acceptance history
 
 ## [1.32.54] - 2026-12-05
 
 ### Fixed
-- lift transitive zod 4.x to the patched 4.6.x
 
+- lift transitive zod 4.x to the patched 4.6.x
 
 ## [1.32.53] - 2026-12-05
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.52] - 2026-12-05
 

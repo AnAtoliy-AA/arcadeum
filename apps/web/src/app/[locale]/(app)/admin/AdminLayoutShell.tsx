@@ -70,6 +70,7 @@ export default async function AdminLayoutShell({
       blockedIps: navT?.blockedIps,
       geoBlock: navT?.geoBlock,
       moderation: moderationTitle,
+      accountDeletions: messages.privacy?.admin.navLabel,
     },
     comingSoon: navT?.comingSoon ?? 'Coming soon',
   };

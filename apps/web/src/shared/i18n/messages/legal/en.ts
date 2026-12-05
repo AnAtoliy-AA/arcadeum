@@ -32,6 +32,7 @@ export const en: LegalMessages = {
     legalNotice: 'Legal Notice',
     accessibility: 'Accessibility Statement',
     licenses: 'Open-source Licences',
+    accountDelete: 'Delete your account',
   },
   termsPrompt: {
     firstTitle: 'Please review our Terms',
@@ -55,79 +56,7 @@ export const en: LegalMessages = {
     notProvided: '[not yet provided]',
   },
   privacy: {
-    title: 'Privacy Policy',
-    lastUpdated: 'Last updated: August 16, 2026',
     sections: {
-      introduction: {
-        title: '1. Introduction',
-        content:
-          '{{appName}} ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and mobile applications.',
-      },
-      dataCollection: {
-        title: '2. Information We Collect',
-        intro: 'We may collect the following types of information:',
-        items: {
-          account:
-            'Account Information: Name, email address, username, and profile picture when you register',
-          payment:
-            'Payment Information: Payment method details processed securely by our payment providers',
-          usage:
-            'Usage Data: Game history, preferences, and interaction patterns',
-          device:
-            'Device Information: Device type, operating system, and unique identifiers',
-          communications:
-            'Communications: Messages sent through our in-game chat features',
-        },
-      },
-      dataUsage: {
-        title: '3. How We Use Your Information',
-        intro: 'We use the collected information for the following purposes:',
-        items: [
-          'Provide, maintain, and improve our gaming services',
-          'Process transactions and send related notifications',
-          'Personalize your gaming experience',
-          'Communicate with you about updates, promotions, and support',
-          'Detect and prevent fraud, abuse, and security issues',
-          'Comply with legal obligations',
-        ],
-      },
-      dataSharing: {
-        title: '4. Data Sharing and Disclosure',
-        intro:
-          'We do not sell your personal information. We may share your data with:',
-        items: {
-          serviceProviders:
-            'Service Providers: Third parties who assist in operating our platform (payment processors, hosting providers)',
-          legal:
-            'Legal Requirements: When required by law or to protect our rights',
-          businessTransfers:
-            'Business Transfers: In connection with a merger, acquisition, or sale of assets',
-        },
-      },
-      dataSecurity: {
-        title: '5. Data Security',
-        content:
-          'We implement appropriate technical and organizational measures to protect your personal information, including encryption, secure servers, and access controls. However, no method of transmission over the Internet is 100% secure.',
-      },
-      dataRetention: {
-        title: '6. Data Retention',
-        content:
-          'We retain your personal information for as long as necessary to provide our services and fulfill the purposes described in this policy. You may request deletion of your account and associated data at any time.',
-      },
-      userRights: {
-        title: '7. Your Rights',
-        intro: 'You have the following rights regarding your personal data:',
-        items: {
-          access: 'Access: Request a copy of your personal data',
-          correction: 'Correction: Request correction of inaccurate data',
-          deletion: 'Deletion: Request deletion of your data',
-          portability:
-            'Portability: Request transfer of your data to another service',
-          objection: 'Objection: Object to certain processing activities',
-        },
-        contact:
-          'To exercise these rights, please contact us through our support page.',
-      },
       cookies: {
         title: '8. Cookies and Tracking',
         content:
@@ -135,27 +64,18 @@ export const en: LegalMessages = {
         policyLink: 'Read the Cookie Policy',
         settingsButton: 'Cookie settings',
       },
-      children: {
-        title: "9. Children's Privacy",
-        content:
-          'Our services are intended for users aged 18 and older. We do not knowingly collect personal information from children under 18. If we learn that we have collected such data, we will delete it promptly.',
-      },
-      internationalTransfers: {
-        title: '10. International Data Transfers',
-        content:
-          'Your information may be transferred to and processed in countries outside your residence. We ensure appropriate safeguards are in place for such transfers.',
-      },
-      policyChanges: {
-        title: '11. Changes to This Policy',
-        content:
-          'We may update this Privacy Policy from time to time. We will notify you of significant changes by posting the new policy on this page and updating the "Last updated" date.',
-      },
-      contact: {
-        title: '12. Contact Us',
-        content:
-          'If you have questions or concerns about this Privacy Policy, please contact us through our support page or email us at {{email}}.',
-      },
     },
+  },
+  privacyChoices: {
+    title: 'Your privacy choices',
+    body: 'We do not sell your personal information or share it for cross-context behavioural advertising. You can still record your choice to opt out, which also covers any future marketing use.',
+    gpcOn:
+      'Your browser sends a Global Privacy Control signal. We treat it as an opt-out.',
+    optedOut:
+      'You have opted out of the sale and sharing of your personal information.',
+    notOptedOut:
+      'You have not opted out. Nothing is sold or shared either way.',
+    button: 'Do not sell or share my personal information',
   },
   contact: {
     title: 'Contact Us',
@@ -271,7 +191,7 @@ export const en: LegalMessages = {
         deleteAccount: {
           question: 'How can I delete my account?',
           answer:
-            'Email {{email}} from the address linked to your account and ask us to delete it. Deletion is permanent and removes your profile, stats, friends list, and game history, except records we must keep by law (for example, payment records).',
+            'Go to Settings, open Privacy, and choose Delete account, or use the account deletion page. Deletion is permanent and removes your profile, stats, friends list, and game history, except records we must keep by law (for example, payment records). If you cannot sign in, email {{email}} from the address linked to your account.',
         },
         multiplayerLag: {
           question: 'Why is my game laggy in multiplayer?',
@@ -281,7 +201,7 @@ export const en: LegalMessages = {
         reportPlayer: {
           question: 'How do I report another player?',
           answer:
-            "Email {{email}} with the player's username, what happened, and when. Screenshots help. You can also block a player and manage blocked players in Settings.",
+            "Use Report in the chat or message menu next to the player's name: pick a reason, add details if you like, and choose whether to also block them. A person on our team reviews every report. You can follow your reports and our decisions in Settings under Reports and decisions. You can also email {{email}}.",
         },
       },
     },

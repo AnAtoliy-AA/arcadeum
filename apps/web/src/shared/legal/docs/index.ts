@@ -14,6 +14,13 @@ const LOADERS: Record<
     es: async () => (await import('./terms/es')).termsEs,
     fr: async () => (await import('./terms/fr')).termsFr,
   },
+  privacy: {
+    en: async () => (await import('./privacy/en')).privacyEn,
+    ru: async () => (await import('./privacy/ru')).privacyRu,
+    by: async () => (await import('./privacy/by')).privacyBy,
+    es: async () => (await import('./privacy/es')).privacyEs,
+    fr: async () => (await import('./privacy/fr')).privacyFr,
+  },
   refunds: {
     en: async () => (await import('./refunds/en')).refundsEn,
     ru: async () => (await import('./refunds/ru')).refundsRu,

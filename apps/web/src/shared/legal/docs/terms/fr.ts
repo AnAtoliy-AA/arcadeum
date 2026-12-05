@@ -102,10 +102,10 @@ export const termsFr: LegalDocContent = {
       title: '7. Signalements, modération et recours',
       blocks: [
         {
-          p: 'Vous pouvez signaler un contenu ou un joueur qui enfreint ces Conditions ou la loi en écrivant à {{email}}. Indiquez ce qui s’est passé, où et quand.',
+          p: 'Vous pouvez signaler un contenu ou un joueur qui enfreint ces Conditions ou la loi avec l’option Signaler dans les chats et messages, ou en écrivant à {{email}}. Indiquez ce qui s’est passé, où et quand.',
         },
         {
-          p: 'Nous pouvons retirer du contenu, limiter des fonctions ou suspendre des comptes qui enfreignent ces Conditions ou la loi. Dans ce cas, nous vous dirons ce que nous avons fait et pourquoi, sauf si la loi ou la sécurité l’empêche. Vous pouvez demander un réexamen de la décision en répondant à ce message ou en écrivant à {{email}}.',
+          p: 'Nous pouvons retirer du contenu, limiter des fonctions ou suspendre des comptes qui enfreignent ces Conditions ou la loi. Dans ce cas, nous vous dirons ce que nous avons fait et pourquoi, sauf si la loi ou la sécurité l’empêche. Vous pouvez consulter nos décisions et demander un réexamen sur la page Signalements et décisions des Paramètres, ou en écrivant à {{email}}.',
         },
       ],
     },

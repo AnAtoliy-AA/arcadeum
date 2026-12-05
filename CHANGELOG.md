@@ -46,14 +46,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.32.52] - 2026-12-05
 
 ### Added
-- DSA contact point and public illegal content form
 
+- DSA contact point and public illegal content form
 
 ## [1.32.51] - 2026-12-05
 
 ### Added
-- age-policy gates on purchase and crypto endpoints
 
+- age-policy gates on purchase and crypto endpoints
 
 ## [1.32.50] - 2026-12-04
 

@@ -70,3 +70,14 @@ export function pickRooms(
   const live = visible.filter((r) => r.status === 'in_progress');
   return [...lobbies, ...live].slice(0, limit);
 }
+
+export type LiveStatus = 'loading' | 'error' | 'ready';
+
+/**
+ * Loading until the first response; an error only matters while nothing
+ * is known yet (a failed refresh keeps showing the last good numbers).
+ */
+export function liveStatus(known: boolean, fetchError: boolean): LiveStatus {
+  if (known) return 'ready';
+  return fetchError ? 'error' : 'loading';
+}

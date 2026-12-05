@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LiveRoomItem, LiveStatsData } from '@/features/live-stats';
-import { buildGameRows, pickRooms } from './livePulseData';
+import { buildGameRows, liveStatus, pickRooms } from './livePulseData';
 
 const EMPTY: LiveStatsData = {
   onlineUsers: 0,
@@ -90,5 +90,19 @@ describe('pickRooms', () => {
   it('caps the list', () => {
     const rooms = Array.from({ length: 9 }, (_, i) => room({ id: `r${i}` }));
     expect(pickRooms(rooms)).toHaveLength(4);
+  });
+});
+
+describe('liveStatus', () => {
+  it('is loading before the first response', () => {
+    expect(liveStatus(false, false)).toBe('loading');
+  });
+  it('is an error only while nothing is known yet', () => {
+    expect(liveStatus(false, true)).toBe('error');
+    // A failed refresh keeps the last good numbers.
+    expect(liveStatus(true, true)).toBe('ready');
+  });
+  it('is ready once known', () => {
+    expect(liveStatus(true, false)).toBe('ready');
   });
 });

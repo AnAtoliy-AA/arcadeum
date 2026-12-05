@@ -66,10 +66,10 @@ test.describe('Live Platform Info & Online Users', () => {
     await expect(popover).toBeHidden();
   });
 
-  test('should render home live pulse section with real-time stat counters', async ({
+  test('should render home activity section with real-time stat counters', async ({
     page,
   }) => {
-    const liveSection = page.getByTestId('home-live-pulse-section');
+    const liveSection = page.getByTestId('home-activity-section');
     await expect(liveSection).toBeVisible();
 
     for (const id of ['online', 'live', 'searching', 'today']) {
@@ -77,8 +77,8 @@ test.describe('Live Platform Info & Online Users', () => {
       await expect(value).toBeVisible();
       await expect(value).toContainText(/\d+/);
     }
-    await expect(page.getByTestId('live-rooms-panel')).toBeVisible();
-    await expect(page.getByTestId('live-games-panel')).toBeVisible();
+    await expect(page.getByTestId('activity-play-now')).toBeVisible();
+    await expect(page.getByTestId('activity-just-finished')).toBeVisible();
   });
 
   test('joins an open lobby straight from the home widget', async ({

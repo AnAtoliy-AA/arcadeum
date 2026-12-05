@@ -125,6 +125,8 @@ export const buildRoutes = (locale: Locale) => {
     shop: `/${locale}/${s('shop')}`,
     // Literal segment (no localized slug) — keeps the path stable across locales.
     battlePass: `/${locale}/battle-pass`,
+    // Full community activity feed (results, achievements, tournament wins).
+    activity: `/${locale}/activity`,
     shopInventory: `/${locale}/${s('shop')}/inventory`,
     leaderboards: `/${locale}/${s('leaderboards')}`,
     friends: `/${locale}/${s('friends')}`,

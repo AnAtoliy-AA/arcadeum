@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Button, EmptyState, ErrorState, LinkButton } from '@arcadeum/ui';
+import { Button, EmptyState, LinkButton } from '@arcadeum/ui';
+import { InlineRetryError } from '@/shared/ui/InlineRetryError';
 import type { ActivityFeedFilter } from '@/shared/api/activity';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes } from '@/shared/config/useRoutes';
@@ -47,10 +48,11 @@ export function ActivityFeed() {
     body = <ActivityFeedSkeleton />;
   } else if (feed.status === 'error') {
     body = (
-      <ErrorState
+      <InlineRetryError
         message={t('home.homeRecentActivityError')}
         onRetry={feed.retry}
         retryLabel={t('home.activityFeed.retry')}
+        data-testid="activity-feed-error"
       />
     );
   } else if (entries.length === 0) {

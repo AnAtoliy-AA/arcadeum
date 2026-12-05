@@ -119,29 +119,15 @@ export const es = {
   liveStatLive: 'partidas en curso',
   liveStatSearching: 'buscando partida',
   liveStatToday: 'partidas hoy',
-  liveRoomsTitle: 'Salas ahora',
-  liveRoomsSubtitle: 'Únete a una sala abierta o mira una partida en curso.',
   liveRoomWaiting: 'Esperando jugadores',
   liveRoomLive: 'En juego',
   liveRoomSeats: '{{current}}/{{max}} jugadores',
   liveRoomLocked: 'Con contraseña',
   liveRoomJoin: 'Unirse',
   liveRoomWatch: 'Ver',
-  liveRoomsMore: 'Ver todas las salas',
-  liveRoomsEmptyTitle: 'No hay salas abiertas ahora',
-  liveRoomsEmptyBody:
-    'Crea una para que otros se unan o calienta contra un bot.',
-  liveGamesTitle: 'Juegos ahora',
-  liveGamesSubtitle:
-    'Partidas en curso, jugadores buscando y partidas de las últimas 24 horas.',
   liveGameLive: '{{count}} en curso',
   liveGameSearching: '{{count}} buscando',
   liveGameToday: '{{count}} hoy',
-  liveGamePlay: 'Jugar',
-  liveGamesEmptyTitle: 'Ahora está tranquilo',
-  liveGamesEmptyBody:
-    'No hubo partidas en las últimas 24 horas. Empieza una y sé el primero.',
-  liveActionsLabel: 'Empezar a jugar',
   liveUnknownGame: 'Juego',
   liveViewAllGames: 'Explorar catálogo',
   liveOnlineSub: 'Jugadores activos en el sitio ahora mismo',
@@ -169,11 +155,44 @@ export const es = {
   activityBannerPlayers: 'jugadores en línea',
   liveStatsUnknown:
     'Los datos en vivo se están cargando o no están disponibles.',
-  homeRecentActivityTitle: 'Actividad reciente',
+  activityTitle: 'Actividad',
+  activityLiveBadge: 'En vivo',
+  activitySubtitle:
+    'A qué puedes jugar ahora mismo y qué acaban de terminar otros jugadores.',
+  activityPlayNowTitle: 'Jugar ahora',
+  activityPlayNowSubtitle:
+    'Únete a una sala que espera jugadores o mira una partida en curso.',
+  activityBusyGames: 'Juegos con actividad',
+  activityQuiet:
+    'Nadie está esperando ahora. Empieza una partida rápida y te buscaremos un rival o un bot.',
+  activityNoRooms:
+    'No hay salas abiertas ahora. Crea una y otros podrán unirse.',
+  activityViewAllRoomsCount: 'Ver todas las salas ({{count}})',
+  activityLiveError: 'No se pudieron cargar las salas y las cifras.',
+  activityJustFinishedTitle: 'Recién terminado',
+  activityJustFinishedSubtitle:
+    'Últimos resultados, logros y victorias en torneos.',
+  activitySeeAllResults: 'Ver todos los resultados',
+  activityStatUnavailable: 'no disponible',
+  activityHintOnline: 'Personas en Arcadeum ahora mismo',
+  activityHintLive: 'Partidas en curso que puedes mirar',
+  activityHintSearching: 'Jugadores esperando un rival',
+  activityHintToday: 'Partidas terminadas hoy',
+  activityPageTitle: 'Resultados recientes',
+  activityRow: {
+    beat: 'venció a {{names}} en {{game}}',
+    lostTo: 'perdió contra {{names}} en {{game}}',
+    drewWith: 'empató con {{names}} en {{game}}',
+    played: 'terminó una partida de {{game}}',
+    achievement: 'desbloqueó {{name}}',
+    level: 'alcanzó el nivel {{level}}',
+    streak: 'ganó {{count}} partidas seguidas',
+    tournament: 'ganó {{name}}',
+    tournamentUnnamed: 'ganó un torneo',
+  },
   homeRecentActivityEmpty:
     'Aún no hay actividad. Termina una partida y aparecerá aquí.',
-  homeRecentActivityError:
-    'No se pudo cargar la actividad. Inténtalo más tarde.',
+  homeRecentActivityError: 'No se pudo cargar la actividad.',
   homeRecentActivityMore: 'Cargar más',
   homeRecentActivityLoading: 'Cargando...',
   activityFeed: {

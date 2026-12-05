@@ -63,32 +63,35 @@ test.describe('Home page clarity (empty states and 360px)', () => {
     await page.routeWebSocket('**/socket.io/**', (ws) => ws.close());
   });
 
-  test('a quiet platform explains itself with distinct next steps', async ({
+  test('a quiet platform explains itself with one clear next step', async ({
     page,
   }) => {
     await navigateTo(page, '/en');
-    const section = page.getByTestId('home-live-pulse-section');
+    const section = page.getByTestId('home-activity-section');
     await expect(section).toBeVisible();
+    await expect(section.getByRole('tablist')).toHaveCount(0);
 
+    // Real zeros once loaded, each with a plain label.
     await expect(page.getByTestId('live-stat-online-value')).toHaveText('0');
-    await expect(page.getByTestId('live-rooms-empty')).toContainText(
-      'No open rooms right now',
+    await expect(page.getByTestId('live-stat-online')).toContainText(
+      'online now',
     );
+    await expect(page.getByTestId('play-now-quiet')).toContainText(
+      'Nobody is waiting right now',
+    );
+    // One Quick Match, no second button that does the same thing.
+    await expect(page.getByTestId('live-quick-match')).toHaveCount(1);
+    await expect(page.getByTestId('live-play-bot')).toHaveCount(0);
     await expect(page.getByTestId('live-create-room')).toHaveAttribute(
       'href',
       '/en/games/create',
-    );
-    await expect(page.getByTestId('live-play-bot')).toHaveText('Play vs bot');
-    await expect(page.getByTestId('live-games-empty')).toContainText(
-      'It is quiet right now',
-    );
-    await expect(page.getByTestId('live-quick-match')).toHaveText(
-      'Quick Match',
     );
     await expect(page.getByTestId('live-view-all-rooms')).toHaveAttribute(
       'href',
       '/en/rooms',
     );
+    // Results still show next to the quiet live panel.
+    await expect(page.getByTestId('activity-just-finished')).toBeVisible();
   });
 
   test('a busy platform lists rooms to join or watch and games to play', async ({
@@ -117,7 +120,7 @@ test.describe('Home page clarity (empty states and 360px)', () => {
   test('home page has no horizontal overflow at 360px', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await navigateTo(page, '/en');
-    await expect(page.getByTestId('home-live-pulse-section')).toBeVisible();
+    await expect(page.getByTestId('home-activity-section')).toBeVisible();
 
     const overflow = await page.evaluate(() => {
       const doc = document.documentElement;
@@ -125,7 +128,7 @@ test.describe('Home page clarity (empty states and 360px)', () => {
     });
     expect(overflow).toBeLessThanOrEqual(0);
 
-    const box = await page.getByTestId('live-rooms-panel').boundingBox();
+    const box = await page.getByTestId('activity-play-now').boundingBox();
     expect(box).not.toBeNull();
     expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(360);
   });

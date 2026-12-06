@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.70] - 2026-12-05
+
+### Added
+- combine live and recent activity into one Activity section
+- rework Live Platform Activity into rooms and games panels
+
+### Fixed
+- avoid extra header elements in Activity panels
+- keep Quick Match the only primary action in Play now
+
+
+## [1.32.69] - 2026-12-05
+
+### Fixed
+- run post-match on leave/abandon, bot XP rate, idempotent stats
+
+
+## [1.32.68] - 2026-12-05
+
+### Fixed
+- step through every recorded move for all games
+
+
+## [1.32.67] - 2026-12-05
+
+### Fixed
+- require sign-in before any purchase starts (ARC-000) (ARC-000)
+
+
 ## [1.32.66] - 2026-12-05
 
 ### Fixed

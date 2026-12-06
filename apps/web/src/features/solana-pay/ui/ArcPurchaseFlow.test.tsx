@@ -62,6 +62,7 @@ vi.mock('./SolanaPayQR', () => ({
 }));
 
 import { ArcPurchaseFlow } from './ArcPurchaseFlow';
+import { ApiError } from '@/shared/lib/api-client';
 
 const MINT = '7aRVHPcJnsGWBZMNe2igQsLQmQb4LCCtpuiJgxHjpump';
 
@@ -212,5 +213,27 @@ describe('ArcPurchaseFlow', () => {
     expect(
       (await screen.findByTestId('arc-purchase-error')).textContent,
     ).toContain(en.errorGeneric);
+  });
+
+  it('401 on the risk check: asks to sign in, never reaches the QR', async () => {
+    getArcRiskAck.mockRejectedValue(new ApiError('Unauthorized', 401));
+    setup(vi.fn());
+    expect(await screen.findByTestId('sign-in-required')).toBeTruthy();
+    expect(screen.queryByTestId('qr')).toBeNull();
+    expect(screen.queryByTestId('arc-check-failed')).toBeNull();
+  });
+
+  it('401 on delivery: asks to sign in instead of a payment error', async () => {
+    await toQr(vi.fn().mockRejectedValue(new ApiError('Unauthorized', 401)));
+    await act(async () => confirm?.('SIG'));
+    expect(await screen.findByTestId('sign-in-required')).toBeTruthy();
+    expect(screen.queryByTestId('arc-purchase-error')).toBeNull();
+  });
+
+  it('signed in: the risk acknowledgement still runs before consent', async () => {
+    getArcRiskAck.mockResolvedValue({ acknowledged: false });
+    setup(vi.fn());
+    fireEvent.click(await screen.findByTestId('mock-risk'));
+    expect(await screen.findByTestId('mock-consent')).toBeTruthy();
   });
 });

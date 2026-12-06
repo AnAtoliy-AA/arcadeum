@@ -254,7 +254,7 @@ export const OFFLINE_GAMES: Record<string, OfflineGameEntry> = {
     },
     actions: {
       play_card: { action: 'play_card', mapPayload: (p) => ({ ...p }) },
-      draw: { action: 'draw_card' },
+      draw: { action: 'draw' },
       name_color: {
         action: 'name_color',
         mapPayload: (p) => ({ color: p.color }),
@@ -277,7 +277,7 @@ export const OFFLINE_GAMES: Record<string, OfflineGameEntry> = {
           payload: { cardId: move.cardId, chosenColor: move.chosenColor },
         };
       }
-      return { action: 'draw_card' };
+      return { action: 'draw' };
     },
   },
 

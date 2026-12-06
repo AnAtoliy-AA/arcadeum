@@ -35,6 +35,18 @@ export class GameSession extends Document {
   @Prop({ type: SchemaTypes.Mixed })
   options?: Record<string, unknown>;
 
+  /** Replay v2: public snapshot of the state the game started from. */
+  @Prop({ type: SchemaTypes.Mixed })
+  replayStart?: Record<string, unknown> | null;
+
+  /**
+   * Replay v2: one public snapshot per executed action (never sent to
+   * clients). An array path so each push is written as an atomic `$push`;
+   * no default, so sessions created before recording stay without it.
+   */
+  @Prop({ type: [SchemaTypes.Mixed], default: undefined })
+  replayFrames?: Record<string, unknown>[];
+
   /** Set once post-match processing (XP, stats, rewards) has been claimed. */
   @Prop({ type: Date })
   postMatchProcessedAt?: Date;

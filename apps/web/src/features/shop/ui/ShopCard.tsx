@@ -22,6 +22,7 @@ import { syncEquippedToSession } from '../lib/syncEquippedToSession';
 import { ItemAsset } from './ItemAsset';
 import { ShopArcPaymentOverlay } from './ShopArcPaymentOverlay';
 import { useArcPricing } from '@/features/solana-pay/hooks/useArcPricing';
+import { resumeIntent, useRequireSession } from '@/features/auth-gate';
 import { CardFrame, ArtBox, Chip, ActionButton, uuid } from './shopCardStyles';
 import { buildRoutes } from '@/shared/config/routes';
 import { getLevelForBadge } from '@/shared/lib/level-rewards';
@@ -82,6 +83,8 @@ export interface ShopCardProps {
    */
   onSellRequest?: (row: InventoryItemView) => void;
   token?: string;
+  /** Server render's auth-cookie check; signed-out users get a sign-in prompt. */
+  isAuthenticated?: boolean;
 }
 
 type CardAction = 'buy' | 'equip' | 'unequip' | 'progression';
@@ -99,6 +102,7 @@ export function ShopCard({
   onPurchaseFallback,
   onSellRequest,
   token,
+  isAuthenticated,
 }: ShopCardProps) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -111,6 +115,7 @@ export function ShopCard({
   const [isPending, startTransition] = useTransition();
   const [showArcPayment, setShowArcPayment] = useState(false);
   const { pricing, calculateArcPrice } = useArcPricing();
+  const { requireSession } = useRequireSession(isAuthenticated);
 
   const name = String(
     t(`pages.shop.${item.nameKey}` as TranslationKey),
@@ -172,6 +177,7 @@ export function ShopCard({
       amount: item.priceAmount,
       source: 'card',
     });
+    if (!requireSession({ resume: resumeIntent('buy', item.id) })) return;
     if (!affordable) {
       onPurchaseFallback(item);
       return;
@@ -192,7 +198,7 @@ export function ShopCard({
       track('shop.purchase.failure', { itemId: item.id, reason: result.error });
       onPurchaseFallback(item);
     });
-  }, [item, affordable, onPurchaseFallback, router]);
+  }, [item, affordable, onPurchaseFallback, router, requireSession]);
 
   const runEquip = useCallback(() => {
     track('shop.equip', { itemId: item.id, source: 'card' });
@@ -353,12 +359,14 @@ export function ShopCard({
               intent="buy"
               affordable={true}
               pending={isPending}
-              role="button"
-              tabIndex={0}
-              onClick={() => setShowArcPayment(true)}
-              onKeyDown={
-                handleKey as unknown as React.KeyboardEventHandler<HTMLButtonElement>
-              }
+              data-testid={`shop-card-arc-${item.id}`}
+              onClick={() => {
+                // No payment request without a session: sign in first.
+                if (!requireSession({ resume: resumeIntent('arc', item.id) })) {
+                  return;
+                }
+                setShowArcPayment(true);
+              }}
               style={{
                 backgroundColor: 'rgba(34,197,94,0.12)',
                 borderColor: 'rgba(34,197,94,0.45)',

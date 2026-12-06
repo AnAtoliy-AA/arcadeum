@@ -12,6 +12,7 @@ import { User } from '../../auth/schemas/user.schema';
 import {
   collectUserIds,
   FEED_USER_PROJECTION,
+  toActor,
   type FeedUserRecord,
 } from './activity-feed.actors';
 import {
@@ -26,6 +27,7 @@ import {
   type MatchEventInput,
 } from './activity-feed.match';
 import type {
+  ActivityFeedActorDto,
   ActivityFeedFilter,
   ActivityFeedPageDto,
 } from './activity-feed.types';
@@ -165,6 +167,17 @@ export class ActivityFeedService {
       items: page.map((row) => toFeedItemDto(row, users)),
       hasMore,
     };
+  }
+
+  /**
+   * Public actor view (name, cosmetics, or a guest/bot/hidden kind) for the
+   * given participant ids, honoring the age policy like the feed does.
+   */
+  async resolveActors(
+    ids: string[],
+  ): Promise<Record<string, ActivityFeedActorDto>> {
+    const users = await this.loadUsers(ids);
+    return Object.fromEntries(ids.map((id) => [id, toActor(id, users)]));
   }
 
   private async loadUsers(ids: string[]): Promise<Map<string, FeedUserRecord>> {

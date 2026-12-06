@@ -1,7 +1,7 @@
 import {
   Controller,
   Delete,
-  ForbiddenException,
+  UnauthorizedException,
   Get,
   Headers,
   HttpCode,
@@ -162,7 +162,7 @@ export class PublicTournamentsController {
     @Req() req: RegisterRequest,
   ): Promise<{ ok: true; waitlist: boolean }> {
     if (!isAuthenticatedUser(req.user)) {
-      throw new ForbiddenException({ code: 'AUTHENTICATION_REQUIRED' });
+      throw new UnauthorizedException({ code: 'AUTHENTICATION_REQUIRED' });
     }
     return this.service.register(
       id,
@@ -180,7 +180,7 @@ export class PublicTournamentsController {
     @Req() req: RequestWithUser,
   ): Promise<void> {
     if (!isAuthenticatedUser(req.user)) {
-      throw new ForbiddenException({ code: 'AUTHENTICATION_REQUIRED' });
+      throw new UnauthorizedException({ code: 'AUTHENTICATION_REQUIRED' });
     }
     return this.service.unregister(id, req.user?.userId ?? '');
   }

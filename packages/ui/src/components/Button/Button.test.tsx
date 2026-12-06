@@ -58,6 +58,7 @@ describe('Button', () => {
       'glass',
       'outline',
       'victory',
+      'play',
     ] as const;
 
     const cases: Array<{

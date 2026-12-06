@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.73] - 2026-12-06
+
+### Changed
+- Internal improvements and maintenance
+
+
+## [1.32.72] - 2026-12-06
+
+### Fixed
+- compact room card actions, gold Join, View result for completed (ARC-000) (ARC-000)
+
+
+## [1.32.71] - 2026-12-06
+
+### Fixed
+- never-negative elapsed timer and shared gold play button (ARC-000) (ARC-000)
+
+
 ## [1.32.70] - 2026-12-05
 
 ### Added

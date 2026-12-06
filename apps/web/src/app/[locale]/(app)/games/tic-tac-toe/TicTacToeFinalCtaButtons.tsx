@@ -31,6 +31,7 @@ export function TicTacToeFinalCtaButtons({
         gameId={gameId}
         label={ctaQuickplayLabel}
         mode="ai"
+        buttonVariant="play"
         errorLabel={ctaQuickplayErrorLabel}
       />
       <Link

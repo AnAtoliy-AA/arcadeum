@@ -121,6 +121,7 @@ export const ru = {
   liveStatToday: 'матчей сегодня',
   liveRoomWaiting: 'Ждёт игроков',
   liveRoomLive: 'Идёт игра',
+  liveRoomPlayers: '{{count}} игроков',
   liveRoomSeats: '{{current}}/{{max}} игроков',
   liveRoomLocked: 'Защищена паролем',
   liveRoomJoin: 'Войти',

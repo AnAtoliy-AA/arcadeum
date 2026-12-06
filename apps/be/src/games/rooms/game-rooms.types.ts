@@ -24,6 +24,8 @@ export interface GameRoomSummary {
   visibility: GameRoom['visibility'];
   playerCount: number;
   maxPlayers: number | null;
+  /** Final roster size, set once the game starts (null in the lobby). */
+  startedWith: number | null;
   createdAt: string;
   status: GameRoomStatus;
   inviteCode?: string;

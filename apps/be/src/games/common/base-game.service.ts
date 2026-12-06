@@ -170,7 +170,11 @@ export abstract class BaseGameService<
       options: aiExtras ?? undefined,
     });
 
-    await this.roomsService.updateRoomStatus(roomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      roomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
     await this.realtimeService.emitGameStarted(
       updatedRoom,

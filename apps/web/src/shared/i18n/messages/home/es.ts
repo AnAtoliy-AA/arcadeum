@@ -121,6 +121,7 @@ export const es = {
   liveStatToday: 'partidas hoy',
   liveRoomWaiting: 'Esperando jugadores',
   liveRoomLive: 'En juego',
+  liveRoomPlayers: '{{count}} jugadores',
   liveRoomSeats: '{{current}}/{{max}} jugadores',
   liveRoomLocked: 'Con contraseña',
   liveRoomJoin: 'Unirse',

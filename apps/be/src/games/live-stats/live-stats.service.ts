@@ -233,21 +233,27 @@ export class LiveStatsService {
       return 'Player';
     };
 
-    const openRooms: LiveRoomItem[] = openRoomsDocs.map((r) => ({
-      id: String(r._id),
-      gameId: r.gameId,
-      name: r.name || `${r.gameId} Arena`,
-      hostId: String(r.hostId),
-      hostName: resolveDisplayName(r.hostId),
-      currentPlayers: Array.isArray(r.participants) ? r.participants.length : 1,
-      maxPlayers: r.maxPlayers || 2,
-      status: r.status === 'in_progress' ? 'in_progress' : 'lobby',
-      hasPassword: Boolean(r.password),
-      visibility: r.visibility,
-      createdAt: r.createdAt
-        ? new Date(r.createdAt).toISOString()
-        : new Date().toISOString(),
-    }));
+    const openRooms: LiveRoomItem[] = openRoomsDocs.map((r) => {
+      const joined = Array.isArray(r.participants) ? r.participants.length : 1;
+      const started = r.status === 'in_progress';
+      // Once started the lobby capacity is meaningless: report the real roster.
+      const roster = Math.max(joined, r.startedWith ?? 0);
+      return {
+        id: String(r._id),
+        gameId: r.gameId,
+        name: r.name || `${r.gameId} Arena`,
+        hostId: String(r.hostId),
+        hostName: resolveDisplayName(r.hostId),
+        currentPlayers: started ? roster : joined,
+        maxPlayers: started ? roster : r.maxPlayers || 2,
+        status: r.status === 'in_progress' ? 'in_progress' : 'lobby',
+        hasPassword: Boolean(r.password),
+        visibility: r.visibility,
+        createdAt: r.createdAt
+          ? new Date(r.createdAt).toISOString()
+          : new Date().toISOString(),
+      };
+    });
 
     const recentActivity: LiveActivityItem[] = recentRecords.map((rec) => ({
       id: String(rec._id),

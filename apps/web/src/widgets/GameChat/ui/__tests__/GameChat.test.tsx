@@ -56,7 +56,7 @@ vi.mock('@arcadeum/ui', async () => {
     Button: button,
     IconButton: button,
     GlassCard: passthrough('GlassCard'),
-    CloseIcon: () => React.createElement('span'),
+    CloseIconButton: button,
     Typography: ({ children }: { children?: React.ReactNode }) =>
       React.createElement('span', null, children),
     ChatInput: () =>

@@ -38,6 +38,8 @@ import {
   validateInviteCode,
   validatePassword,
   validateMaxPlayers,
+  validateCapacityWithinRules,
+  validateCapacityChange,
   validateHost,
   validateKick,
 } from './game-rooms.validation';
@@ -52,6 +54,7 @@ import {
   loadRoomEntity,
   mirrorRoomToAtlas,
   canViewRoom,
+  lockRosterOnStart,
 } from './game-rooms.helpers';
 import {
   OCI_CONNECTION,
@@ -83,11 +86,12 @@ export class GameRoomsService {
     userId: string,
     dto: CreateGameRoomDto,
   ): Promise<GameRoomSummary> {
-    const inviteCode = await generateUniqueInviteCode(this.ociRoomModel);
-
     validateGameOptions(this.engineRegistry, dto.gameId, dto.gameOptions);
 
-    const category = this.engineRegistry.getMetadata(dto.gameId).category;
+    const metadata = this.engineRegistry.getMetadata(dto.gameId);
+    validateCapacityWithinRules(dto.maxPlayers, metadata);
+    const inviteCode = await generateUniqueInviteCode(this.ociRoomModel);
+    const category = metadata.category;
 
     const hashedPassword = dto.password
       ? await bcrypt.hash(dto.password, BCRYPT_SALT_ROUNDS)
@@ -380,19 +384,44 @@ export class GameRoomsService {
   async updateRoomStatus(
     roomId: string,
     status: GameRoomStatus,
+    startedWith?: number,
   ): Promise<GameRoom> {
     const room = await loadRoomEntity(this.ociRoomModel, roomId);
-
     room.status = status;
+    const patch = { status, ...lockRosterOnStart(room, status, startedWith) };
     room.updatedAt = new Date();
     await room.save();
-
     await mirrorRoomToAtlas(this.atlasRoomModel, this.logger, roomId, {
-      status,
+      ...patch,
       updatedAt: room.updatedAt,
     });
-
     return room;
+  }
+
+  /** Host/admin resize of a lobby, within the game's min/max players. */
+  async updateRoomCapacity(
+    roomId: string,
+    userId: string,
+    maxPlayers: number,
+    isAdmin = false,
+  ): Promise<GameRoomSummary> {
+    const room = await loadRoomEntity(this.ociRoomModel, roomId);
+    validateCapacityChange(
+      room,
+      userId,
+      maxPlayers,
+      isAdmin,
+      this.engineRegistry.getMetadata(room.gameId),
+    );
+    room.maxPlayers = maxPlayers;
+    room.updatedAt = new Date();
+    await room.save();
+    const { updatedAt } = room;
+    await mirrorRoomToAtlas(this.atlasRoomModel, this.logger, roomId, {
+      maxPlayers,
+      updatedAt,
+    });
+    return this.gameRoomsMapper.prepareRoomSummary(room, userId);
   }
   async getRoomParticipants(roomId: string): Promise<string[]> {
     const room = await loadRoomEntity(this.ociRoomModel, roomId, {

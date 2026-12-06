@@ -121,6 +121,7 @@ export const by = {
   liveStatToday: 'матчаў сёння',
   liveRoomWaiting: 'Чакае гульцоў',
   liveRoomLive: 'Ідзе гульня',
+  liveRoomPlayers: '{{count}} гульцоў',
   liveRoomSeats: '{{current}}/{{max}} гульцоў',
   liveRoomLocked: 'Абаронены паролем',
   liveRoomJoin: 'Увайсці',

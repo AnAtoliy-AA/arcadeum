@@ -22,10 +22,6 @@ const ActivityBanner = dynamic(() =>
   import('@/features/activity/ui/ActivityBanner').then((m) => m.ActivityBanner),
 );
 
-const HomeRecentActivity = dynamic(() =>
-  import('./components/HomeRecentActivity').then((m) => m.HomeRecentActivity),
-);
-
 // Single concatenated bundle of hero + presentation + section styles.
 // The originals each became a separate render-blocking chunk under the
 // Lighthouse simulator's per-chunk model (~303ms penalty each). Bundling
@@ -33,8 +29,8 @@ const HomeRecentActivity = dynamic(() =>
 // See docs/superpowers/specs/2026-05-06-home-perf-phase-2-diagnostic-results.md
 import './components/styles/home-bundle.scss';
 
-const HomeLivePulse = dynamic(() =>
-  import('./components/HomeLivePulse').then((m) => m.HomeLivePulse),
+const HomeActivity = dynamic(() =>
+  import('./components/HomeActivity').then((m) => m.HomeActivity),
 );
 const HomeGames = dynamic(() => import('./components/HomeGames'));
 const HomeHowItWorks = dynamic(() => import('./components/HomeHowItWorks'));
@@ -59,9 +55,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <ActivityBanner className="mx-auto -mt-4 max-w-[600px]" />
       <EventBanner locale={locale} />
       <DailyRewardChip />
-      <HomeLivePulse />
+      <HomeActivity />
       <HomeGames />
-      <HomeRecentActivity />
       <HomeHowItWorks />
       <HomeFeatures />
       <HomePresentation />

@@ -20,12 +20,14 @@ import { EquipItemDto } from './dto/equip-item.dto';
 import { UnequipItemDto } from './dto/unequip-item.dto';
 import { GiftItemDto } from './dto/gift-item.dto';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
+import { GeoBlockGuard } from '../common/guards/geo-block.guard';
 import {
   isShopCategory,
   isShopRarity,
   type ShopCategory,
   type ShopRarity,
 } from './lib/shop-types';
+import { RequireAgeCapability } from '../age-policy';
 
 interface ListCatalogQuery {
   category?: string;
@@ -70,7 +72,9 @@ export class ShopController {
   }
 
   @Post('purchase-with-wallet')
-  @UseGuards(JwtAuthGuard)
+  // Above UseGuards: decorators apply bottom-up, so JWT runs first.
+  @RequireAgeCapability('crypto')
+  @UseGuards(JwtAuthGuard, GeoBlockGuard)
   async purchaseWithWallet(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: PurchaseItemWithWalletDto,

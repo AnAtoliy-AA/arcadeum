@@ -59,7 +59,7 @@ export function QuickJoinButton({ gameId }: QuickJoinButtonProps) {
   return (
     <div className="flex flex-col items-end gap-1">
       <Button
-        variant="primary"
+        variant="secondary"
         size="md"
         onClick={handleClick}
         disabled={state === 'busy'}

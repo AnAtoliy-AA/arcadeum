@@ -76,7 +76,12 @@ export const Modal = memo(function Modal({
       previouslyFocused instanceof HTMLElement &&
       !dialog.contains(previouslyFocused)
     ) {
-      dialog.focus();
+      // A control marked `data-autofocus` (e.g. a form's first field) gets
+      // focus; otherwise the dialog container itself, which draws no ring.
+      const preferred = dialog.querySelector<HTMLElement>(
+        '[data-autofocus]:not([disabled])',
+      );
+      (preferred ?? dialog).focus();
     }
     return () => {
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
@@ -132,15 +137,21 @@ export const Modal = memo(function Modal({
         if (e.target === e.currentTarget) onClose?.();
       }}
     >
+      {/* The container is only a programmatic focus target (tabIndex -1),
+          never reached by keyboard: it must not draw the browser's default
+          focus outline, which spans the full overlay width. */}
       <div
         ref={dialogRef}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose?.();
+        }}
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabelledBy ? undefined : ariaLabel}
         aria-labelledby={ariaLabelledBy}
         tabIndex={-1}
         data-state="open"
-        className="w-full flex items-center justify-center max-h-full"
+        className="w-full flex items-center justify-center max-h-full outline-none focus:outline-none focus-visible:outline-none"
       >
         {children}
       </div>

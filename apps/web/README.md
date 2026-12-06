@@ -8,7 +8,7 @@ The Next.js web application for the Arcadeum Games platform.
 
 ### Prerequisites
 
-- Node.js v24+ (see `../../.nvmrc`)
+- Node.js 26 LTS (see `../../.nvmrc`)
 - pnpm
 - Git
 

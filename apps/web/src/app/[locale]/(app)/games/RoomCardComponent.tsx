@@ -9,7 +9,7 @@ import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { useRoutes } from '@/shared/config/useRoutes';
 import { resolveGameDisplayInfo } from '@/features/games/lib/variantRegistry';
 import { cx } from '@arcadeum/ui/utils/cx';
-import { LinkButton } from '@arcadeum/ui';
+import { LinkButton, EyeIcon } from '@arcadeum/ui';
 import type { TranslationKey } from '@/shared/i18n/useTranslation';
 import styles from './RoomCardComponent.module.scss';
 import {
@@ -209,20 +209,20 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
         </div>
       </div>
 
-      <RoomActions className={isList ? 'min-w-[180px]' : undefined}>
+      <RoomActions className={isList ? 'min-w-[180px]' : 'w-full'}>
         {(cta === 'join' || cta === 'resume') && (
           <LinkButton
             href={routes.gameRoom(room.id)}
-            variant="primary"
-            size="md"
-            className="min-h-11 flex-1 whitespace-nowrap"
+            variant="play"
+            size="sm"
+            className="min-h-11 whitespace-nowrap px-5"
           >
             {ctaLabel}
           </LinkButton>
         )}
         {cta === 'full' && (
           <span
-            className="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-[var(--glassBorder)] px-3 text-sm font-semibold text-[var(--textSecondary)]"
+            className="flex min-h-11 items-center justify-center rounded-xl border border-[var(--glassBorder)] px-3 text-sm font-semibold text-[var(--textSecondary)]"
             data-testid="room-card-full"
           >
             {t('roomsBrowser.card.full')}
@@ -230,15 +230,16 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
         )}
         {canSpectate && (
           <LinkButton
-            href={watchHref}
-            variant="secondary"
-            size="md"
-            className={cx(
-              'min-h-11 whitespace-nowrap',
-              cta === 'none' && 'flex-1',
-            )}
+            href={isCompleted ? routes.gameRoom(room.id) : watchHref}
+            variant="outline"
+            size="sm"
+            icon={<EyeIcon size={16} />}
+            data-testid={isCompleted ? 'room-card-result' : 'room-card-watch'}
+            className="min-h-11 whitespace-nowrap px-4"
           >
-            {t('roomsBrowser.card.spectate')}
+            {isCompleted
+              ? t('roomsBrowser.card.viewResult')
+              : t('roomsBrowser.card.spectate')}
           </LinkButton>
         )}
       </RoomActions>

@@ -1,6 +1,6 @@
 {
   "name": "@arcadeum/ui",
-  "version": "1.31.41",
+  "version": "1.32.73",
   "private": true,
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -15,21 +15,21 @@
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "^5.5.1",
-    "@storybook/addon-a11y": "10.6.2",
-    "@storybook/addon-docs": "10.6.2",
-    "@storybook/addon-onboarding": "10.6.2",
-    "@storybook/nextjs-vite": "10.6.2",
+    "@chromatic-com/storybook": "^5.6.0",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/addon-onboarding": "10.6.9",
+    "@storybook/nextjs-vite": "10.6.9",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
+    "autoprefixer": "^10.7.1",
     "jsdom": "^27.4.0",
-    "next": "16.4.2",
-    "storybook": "10.6.2",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.12",
+    "next": "16.5.0",
+    "postcss": "^8.5.34",
+    "storybook": "10.6.9",
     "tailwindcss": "^3.4.19",
-    "autoprefixer": "^10.6.1",
-    "postcss": "^8.5.30"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   }
 }

@@ -27,6 +27,18 @@ import {
   PlayerStats,
   PlayerStatsSchema,
 } from '../games/schemas/player-stats.schema';
+import {
+  PlayerStatRecord,
+  PlayerStatRecordSchema,
+} from '../games/schemas/player-stat-record.schema';
+import {
+  GameSession,
+  GameSessionSchema,
+} from '../games/schemas/game-session.schema';
+import { GameRoom, GameRoomSchema } from '../games/schemas/game-room.schema';
+import { OCI_CONNECTION } from '../common/providers/mongo-connections.provider';
+import { GameEnginesModule } from '../games/engines/engines.module';
+import { SessionXpBackfillService } from './session-xp-backfill.service';
 
 @Module({
   imports: [
@@ -37,13 +49,24 @@ import {
       { name: XpSettings.name, schema: XpSettingsSchema },
       { name: UserInventoryItem.name, schema: UserInventoryItemSchema },
       { name: PlayerStats.name, schema: PlayerStatsSchema },
+      { name: PlayerStatRecord.name, schema: PlayerStatRecordSchema },
     ]),
+    // Live game sessions/rooms (read + claim marker) for the session backfill.
+    MongooseModule.forFeature(
+      [
+        { name: GameSession.name, schema: GameSessionSchema },
+        { name: GameRoom.name, schema: GameRoomSchema },
+      ],
+      OCI_CONNECTION,
+    ),
+    GameEnginesModule,
   ],
   providers: [
     XpSettingsService,
     PrestigeService,
     LevelRewardsService,
     BackfillXpService,
+    SessionXpBackfillService,
     RolesGuard,
   ],
   controllers: [

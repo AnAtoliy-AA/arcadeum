@@ -12,6 +12,14 @@ type AnalyticsConfig = {
   posthogKey?: string;
   posthogHost: string;
   enabled: boolean;
+  /**
+   * Whether cookieless analytics (Plausible, Vercel Web Analytics / Speed
+   * Insights, PostHog in memory-only mode) also wait for analytics consent.
+   * Default true: a "reject analytics" choice stops every analytics tool.
+   * Set NEXT_PUBLIC_COOKIELESS_ANALYTICS_REQUIRES_CONSENT=false to let them
+   * run without consent (cookie-based PostHog always needs consent).
+   */
+  cookielessRequiresConsent: boolean;
 };
 
 function trim(value: string | undefined): string | undefined {
@@ -34,8 +42,14 @@ function readAnalyticsConfig(): AnalyticsConfig {
     trim(process.env.NEXT_PUBLIC_PLAUSIBLE_API_HOST) ?? 'https://plausible.io';
 
   const posthogKey = trim(process.env.NEXT_PUBLIC_POSTHOG_KEY);
+  // EU instance by default so EU visitors' data stays in the EU.
   const posthogHost =
-    trim(process.env.NEXT_PUBLIC_POSTHOG_HOST) ?? 'https://us.i.posthog.com';
+    trim(process.env.NEXT_PUBLIC_POSTHOG_HOST) ?? 'https://eu.i.posthog.com';
+
+  const cookielessRequiresConsent =
+    trim(
+      process.env.NEXT_PUBLIC_COOKIELESS_ANALYTICS_REQUIRES_CONSENT,
+    )?.toLowerCase() !== 'false';
 
   const enabled =
     (provider === 'plausible' && !!plausibleDomain) ||
@@ -48,6 +62,7 @@ function readAnalyticsConfig(): AnalyticsConfig {
     posthogKey,
     posthogHost,
     enabled,
+    cookielessRequiresConsent,
   };
 }
 

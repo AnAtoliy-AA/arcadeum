@@ -1,3 +1,4 @@
+import { cookieConsentBy, cookiePolicyBy } from './cookie-consent/by';
 import { tournamentsBy } from './tournaments/by';
 import { helpBy } from './help/by';
 import { adminAnnouncementsBy } from './admin-announcements/by';
@@ -8,6 +9,7 @@ import { gemsBy } from './gems/by';
 import { adminGemPackagesBy } from './admin-gem-packages/by';
 import { adminEconomyBy } from './admin-economy/by';
 import { adminStreamBy } from './admin-stream/by';
+import { moderationBy } from './moderation/by';
 import { adminStatisticsBy } from './admin-statistics/by';
 import { dailyRewardsBy } from './daily-rewards/by';
 import { dailyChallengesBy } from './daily-challenges/by';
@@ -231,41 +233,8 @@ export const by = {
   tournaments: tournamentsBy,
   blog: blogBy,
   community: communityBy,
-  cookies: {
-    title: 'Палітыка выкарыстання файлаў cookie',
-    lastUpdated: 'Апошняе абнаўленне: 16 жніўня 2026 г.',
-    sections: {
-      whatAreCookies: {
-        title: 'Што такое файлы cookie?',
-        content:
-          'Файлы cookie - невялікія тэкставыя файлы, якія захоўваюцца на вашай прыладзе пры наведванні нашай платформы. Яны дапамагаюць запамінаць вашы налады.',
-      },
-      howWeUse: {
-        title: 'Як мы выкарыстоўваем файлы cookie',
-        intro: 'Мы выкарыстоўваем файлы cookie для наступных мэт:',
-        items: [
-          'Абавязковыя cookie - неабходныя для карэктнай працы платформы.',
-          'Файлы cookie налад - запамінаюць мову, тэму і параметры інтэрфейсу.',
-          'Аналітычныя cookie - дапамагаюць нам паляпшаць платформу.',
-        ],
-      },
-      thirdParty: {
-        title: 'Файлы cookie трэціх бакоў',
-        content:
-          'Мы не выкарыстоўваем файлы cookie для адсочвання на старонніх сайтах.',
-      },
-      managing: {
-        title: 'Кіраванне файламі cookie',
-        content:
-          'Вы можаце адключыць або выдаліць файлы cookie ў наладах браўзера ў любы час.',
-      },
-      contact: {
-        title: 'Пытанні?',
-        content:
-          'Калі ў вас ёсць пытанні аб выкарыстанні файлаў cookie, звяжыцеся з намі праз старонку падтрымкі.',
-      },
-    },
-  },
+  cookies: cookiePolicyBy,
+  cookieConsent: cookieConsentBy,
   developers: developersBy,
   help: helpBy,
   leaderboards: {
@@ -471,6 +440,7 @@ export const by = {
   adminGemPackages: adminGemPackagesBy,
   adminEconomy: adminEconomyBy,
   adminStream: adminStreamBy,
+  moderation: moderationBy,
   dailyRewards: dailyRewardsBy,
   dailyChallenges: dailyChallengesBy,
   achievements: achievementsBy,

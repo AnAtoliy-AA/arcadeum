@@ -19,10 +19,24 @@ import { OCI_CONNECTION } from '../../common/providers/mongo-connections.provide
 import { enforceStateSizeLimit } from './game-sessions.size-check';
 import { KeyedLock } from './session-lock';
 import {
+  appendChatLog,
+  popStateHistory,
+  removeChatLog,
+} from './game-sessions.doc-mutations';
+import {
+  appendReplayFrame,
+  initialReplayFields,
+} from './game-sessions.replay-frames';
+import {
   SessionCompletionHooks,
   claimPostMatchProcessing,
   type SessionCompletionListener,
 } from './session-completion.hooks';
+import {
+  applyDeparture,
+  applyNoHumansConclusion,
+  type DepartureOutcome,
+} from './session-conclusion';
 
 export interface GameSessionSummary {
   id: string;
@@ -95,6 +109,7 @@ export class GameSessionsService {
       engine: gameId, // Engine identifier
       state: initialState as unknown as Record<string, unknown>,
       options: sessionOptions,
+      ...initialReplayFields(gameId, initialState),
       status: 'active',
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -170,24 +185,9 @@ export class GameSessionsService {
     scope: string,
     senderName?: string,
   ): Promise<GameSessionSummary | null> {
-    const session = await this.ociSessionModel
-      .findOne({ roomId })
-      .sort({ createdAt: -1 })
-      .exec();
+    const session = await this.findLatestSessionDoc(roomId);
     if (!session) return null;
-    const state = session.state;
-    if (!Array.isArray(state.logs)) state.logs = [];
-    (state.logs as Array<Record<string, unknown>>).push({
-      id: globalThis.crypto.randomUUID().slice(0, 12),
-      type: 'message',
-      message,
-      createdAt: new Date().toISOString(),
-      scope,
-      senderId: userId,
-      senderName: senderName ?? null,
-    });
-    session.markModified('state');
-    session.updatedAt = new Date();
+    appendChatLog(session, userId, message, scope, senderName);
     await session.save();
     return this.toSessionSummary(session);
   }
@@ -197,24 +197,17 @@ export class GameSessionsService {
     callerId: string,
     messageId: string,
   ): Promise<GameSessionSummary | null> {
-    const session = await this.ociSessionModel
+    const session = await this.findLatestSessionDoc(roomId);
+    if (!session || !removeChatLog(session, callerId, messageId)) return null;
+    await session.save();
+    return this.toSessionSummary(session);
+  }
+
+  private findLatestSessionDoc(roomId: string) {
+    return this.ociSessionModel
       .findOne({ roomId })
       .sort({ createdAt: -1 })
       .exec();
-    if (!session) return null;
-    const state = session.state;
-    const logs = state.logs as Array<Record<string, unknown>> | undefined;
-    if (!Array.isArray(logs)) return null;
-    const target = logs.find((l) => l.id === messageId);
-    if (!target) return null;
-    const isHost =
-      Array.isArray(state.playerOrder) && state.playerOrder[0] === callerId;
-    if (!isHost && target.senderId !== callerId) return null;
-    state.logs = logs.filter((l) => l.id !== messageId);
-    session.markModified('state');
-    session.updatedAt = new Date();
-    await session.save();
-    return this.toSessionSummary(session);
   }
 
   /** Execute a player action; fires completion hooks when it ends the game. */
@@ -288,6 +281,7 @@ export class GameSessionsService {
       if (result.state) {
         session.state = result.state;
         session.markModified('state');
+        appendReplayFrame(session, action, userId, context.timestamp);
       }
 
       // Check if game is over
@@ -318,22 +312,12 @@ export class GameSessionsService {
     sessionId: string,
   ): Promise<GameSessionSummary | null> {
     const session = await this.ociSessionModel.findById(sessionId).exec();
-    if (!session) return null;
-    const state = session.state;
-    const history = state.stateHistory as unknown[] | undefined;
-    if (!history || history.length === 0) return null;
-    const previousState = history[history.length - 1];
-    state.stateHistory = history.slice(0, -1);
-    session.state = previousState as Record<string, unknown>;
-    session.markModified('state');
-    session.updatedAt = new Date();
+    if (!session || !popStateHistory(session)) return null;
     await session.save();
     return this.toSessionSummary(session);
   }
 
-  /**
-   * Get sanitized state for a specific player
-   */
+  /** Get sanitized state for a specific player */
   async getSanitizedStateForPlayer(
     sessionId: string,
     playerId: string,
@@ -372,9 +356,7 @@ export class GameSessionsService {
     );
   }
 
-  /**
-   * Get available actions for a player
-   */
+  /** Get available actions for a player */
   async getAvailableActions(
     sessionId: string,
     playerId: string,
@@ -397,9 +379,7 @@ export class GameSessionsService {
     );
   }
 
-  /**
-   * Check if game is over
-   */
+  /** Check if game is over */
   async isGameOver(sessionId: string): Promise<boolean> {
     const session = await this.ociSessionModel
       .findById(sessionId)
@@ -416,9 +396,7 @@ export class GameSessionsService {
     return engine.isGameOver(session.state as unknown as BaseGameState);
   }
 
-  /**
-   * Get winners if game is over
-   */
+  /** Get winners if game is over */
   async getWinners(sessionId: string): Promise<string[]> {
     const session = await this.ociSessionModel
       .findById(sessionId)
@@ -435,50 +413,65 @@ export class GameSessionsService {
     return engine.getWinners(session.state as unknown as BaseGameState);
   }
 
-  /**
-   * Remove a player from the session
-   */
-  async removePlayer(
+  /** Player left mid-game: remove/abort/forfeit, then completion hooks. */
+  async departPlayer(
     sessionId: string,
     playerId: string,
-  ): Promise<GameSessionSummary> {
-    const session = await this.ociSessionModel.findById(sessionId).exec();
-
-    if (!session) {
-      throw new NotFoundException(`Session not found: ${sessionId}`);
+    options: { allowForfeit: boolean },
+  ): Promise<GameSessionSummary | null> {
+    const release = await this.sessionLocks.acquire(sessionId);
+    let outcome: DepartureOutcome;
+    let summary: GameSessionSummary | null = null;
+    try {
+      const session = await this.ociSessionModel.findById(sessionId).exec();
+      if (!session) return null;
+      const engine = this.engineRegistry.getEngine(session.gameId);
+      outcome = applyDeparture(session, engine, playerId, options.allowForfeit);
+      if (outcome === 'updated') {
+        enforceStateSizeLimit(session, sessionId, this.logger);
+        await session.save();
+      }
+      summary = this.toSessionSummary(session);
+    } finally {
+      release();
     }
-
-    const engine = this.engineRegistry.getEngine(session.gameId);
-
-    if (!engine.removePlayer) {
-      throw new BadRequestException(
-        'This game does not support removing players',
-      );
+    if (outcome === 'forfeit') {
+      try {
+        return await this.executeAction({
+          sessionId,
+          userId: playerId,
+          action: 'forfeit',
+        });
+      } catch (err) {
+        this.logger.warn(
+          `Forfeit on leave failed for session ${sessionId} player ${playerId}: ${(err as Error).message}`,
+        );
+        return summary;
+      }
     }
-
-    const result = engine.removePlayer(
-      session.state as unknown as BaseGameState,
-      playerId,
-    );
-
-    if (!result.success) {
-      throw new BadRequestException(result.error || 'Failed to remove player');
+    if (outcome === 'updated' && summary.status === 'completed') {
+      await this.completionHooks.notify(summary, this.logger);
     }
+    return summary;
+  }
 
-    if (result.state) {
-      session.state = result.state;
-      session.markModified('state');
+  /** No human left playing: bots win, completion hooks record the rest. */
+  async concludeWithoutHumans(
+    sessionId: string,
+  ): Promise<GameSessionSummary | null> {
+    const release = await this.sessionLocks.acquire(sessionId);
+    let summary: GameSessionSummary | null = null;
+    try {
+      const session = await this.ociSessionModel.findById(sessionId).exec();
+      if (!session || session.status !== 'active') return null;
+      applyNoHumansConclusion(session);
+      await session.save();
+      summary = this.toSessionSummary(session);
+    } finally {
+      release();
     }
-    session.updatedAt = new Date();
-
-    // Check if game is over after player removal
-    if (engine.isGameOver(result.state as unknown as BaseGameState)) {
-      session.status = 'completed';
-    }
-
-    await session.save();
-
-    return this.toSessionSummary(session);
+    await this.completionHooks.notify(summary, this.logger);
+    return summary;
   }
 
   // ========== Private Helper Methods ==========

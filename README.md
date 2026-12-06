@@ -13,7 +13,7 @@ cp .env.example .env.local  # in each app directory
 pnpm dev              # starts web (:3000), backend (:4000), mobile (:8081)
 ```
 
-That's it. See [Prerequisites](#prerequisites) below for required tools (Node 24+, pnpm, MongoDB, Redis).
+That's it. See [Prerequisites](#prerequisites) below for required tools (Node 26 LTS, pnpm, MongoDB, Redis).
 
 ## Documentation
 
@@ -138,7 +138,7 @@ graph TD
 ## Prerequisites
 
 - **Node.js**: v24+ (see `.nvmrc`)
-- **pnpm**: v9.15.9+ (Corepack enabled or installed globally — see `packageManager` in `package.json`)
+- **pnpm**: v10.34.9 (Corepack enabled or installed globally - see `packageManager` in `package.json`)
 - **Git**: For version control
 - **MongoDB**: For backend development (local or cloud)
 - **Redis**: Required for backend caching and BullMQ job queues

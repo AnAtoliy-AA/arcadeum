@@ -1,4 +1,5 @@
 import { appConfig } from '../../../config/app-config';
+import { ageGateEn } from './age-gate';
 
 function withAppNamePlaceholder(value: string): string {
   const name = appConfig.appName;
@@ -103,7 +104,7 @@ export const en = {
     legal:
       "By continuing you agree to {{appName}}'s {{termsLink}} and {{privacyLink}}.",
     legalAgeAgreement:
-      "I confirm that I am at least 18 years old and agree to {{appName}}'s {{termsLink}} and {{privacyLink}}.",
+      "I agree to {{appName}}'s {{termsLink}} and {{privacyLink}}.",
     termsLink: 'Terms',
     privacyLink: 'Privacy Policy',
   },
@@ -183,4 +184,5 @@ export const en = {
     passwordMismatch: "Passwords don't match.",
     error: 'Could not update password. Please try again.',
   },
+  ageGate: ageGateEn,
 };

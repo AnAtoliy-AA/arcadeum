@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -6,14 +6,14 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY scripts/ scripts/
 COPY apps/tg-bot/package.json apps/tg-bot/
 
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install -g corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
 
 COPY apps/tg-bot/ apps/tg-bot/
 COPY packages/ packages/
 
 RUN pnpm --filter tg-bot build
 
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 

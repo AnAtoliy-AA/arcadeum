@@ -4,6 +4,8 @@
 > in plain language by engineers to close obvious gaps. A qualified lawyer must
 > review every document before you rely on it, in every market you target.
 
+Related docs: [payments compliance](payments-compliance.md), [account deletion](../privacy/account-deletion.md), [data export](../privacy/data-export.md), [data retention](../privacy/data-retention.md), [marketing consent](../privacy/marketing-consent.md), [environment variables](../ENVIRONMENT.md) (all `NEXT_PUBLIC_LEGAL_*`, `NEXT_PUBLIC_DSA_*`, age, sanctions and retention settings).
+
 This file lists:
 
 1. **Owner decisions**: business or legal choices the code makes configurable,

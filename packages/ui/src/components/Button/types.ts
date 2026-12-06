@@ -10,6 +10,8 @@ export type ButtonVariant =
   | 'listItem'
   | 'glass'
   | 'outline'
+  | 'play'
+  /** @deprecated use `play` */
   | 'victory';
 
 export type GameVariant =

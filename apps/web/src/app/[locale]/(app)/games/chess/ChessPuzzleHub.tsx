@@ -71,7 +71,7 @@ export function ChessPuzzleHub({
             </Button>
           </Link>
           <Link href={puzzleRushHref} className="box-border inline-flex">
-            <Button variant="victory" size="md">
+            <Button variant="play" size="md">
               Puzzle Rush ➔
             </Button>
           </Link>

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.75] - 2026-12-06
+
+### Fixed
+- show real roster for started rooms and lock capacity at start (ARC-000) (ARC-000)
+
+
 ## [1.32.74] - 2026-12-06
 
 ### Fixed

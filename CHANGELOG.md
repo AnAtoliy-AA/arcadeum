@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.77] - 2026-12-06
+
+### Documentation
+- refresh README, add docs index and environment reference, fix contributor docs (ARC-000) (ARC-000)
+
+
 ## [1.32.76] - 2026-12-06
 
 ### Fixed

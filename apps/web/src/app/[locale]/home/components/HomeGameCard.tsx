@@ -164,7 +164,7 @@ export function HomeGameCard({
               'featured-card-cta-main flex-1 text-[14px] tracking-[0.01em] [&>span]:font-extrabold'
             }
             href={getPlayHref(game, routes, locale, comingSoon)}
-            variant="victory"
+            variant="play"
             size="sm"
             disabled={isDisabled}
             data-testid="game-play-button"

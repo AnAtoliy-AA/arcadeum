@@ -21,7 +21,7 @@ interface Props {
 export function LivePulsePickerButton({
   label,
   testId,
-  variant = 'primary',
+  variant = 'play',
   fullWidth,
 }: Props) {
   const [open, setOpen] = useState(false);

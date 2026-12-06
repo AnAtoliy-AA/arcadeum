@@ -1,5 +1,7 @@
 # Node.js upgrade runbook (OCI VMs: 22 -> 26 LTS)
 
+> **Status (December 2026):** the repository moved to Node.js 26 LTS in PR #1724 (`.nvmrc` 26.13.1, `engines.node` `26.x`, CI, Docker, EAS pins). Whether each OCI VM already runs Node 26 cannot be verified from the repo: confirm with `node -v` and `pm2 list` on the worker VM and the main VM, then record the result here. Until then treat the text below as the plan, not as done.
+
 Target: **Node.js 26 LTS** ("Lithium", Active LTS since 2026-10-28, supported
 until 2029-04-30). The repo pins it in `.nvmrc` and `engines.node` (`26.x`).
 The VMs currently run Node 22 from NodeSource (`setup_22.x`, see

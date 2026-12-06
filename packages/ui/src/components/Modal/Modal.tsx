@@ -3,8 +3,7 @@
 import { memo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
-import { CloseIcon } from '../Icons';
-import { Button } from '../Button/Button';
+import { CloseIconButton } from '../Button/CloseIconButton';
 import { cx } from '../../utils/cx';
 
 interface BaseModalProps {
@@ -200,16 +199,12 @@ export const ModalHeader = memo(function ModalHeader({
     >
       {children}
       {onClose && (
-        <Button
-          variant="icon"
-          size="sm"
+        <CloseIconButton
           onClick={onClose}
           aria-label={closeLabel}
           data-testid="modal-close-button"
           className="text-[var(--color)] hover:text-[var(--primary)] hover:bg-[var(--backgroundHover)]"
-        >
-          <CloseIcon size={20} />
-        </Button>
+        />
       )}
     </div>
   );

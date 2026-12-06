@@ -191,9 +191,14 @@ test.describe('ArcadePet Virtual Pet Simulation', () => {
     const homeBtn = page.getByTestId('arcade-pet-home-toggle-btn');
     await expect(homeBtn).toBeVisible();
 
+    await expect(homeBtn).toContainText('Rest at home');
+    await expect(homeBtn).toHaveAttribute('aria-pressed', 'false');
     await homeBtn.click();
     await expect(page.getByTestId('arcade-pet-inside-house')).toBeVisible();
     await expect(page.getByTestId('arcade-pet-sleeping-bubble')).toBeVisible();
+    await expect(homeBtn).toContainText('Resting at home');
+    await expect(homeBtn).toContainText('Wake up');
+    await expect(homeBtn).toHaveAttribute('aria-pressed', 'true');
 
     await homeBtn.click();
     await expect(page.getByTestId('arcade-pet-inside-house')).toBeHidden();

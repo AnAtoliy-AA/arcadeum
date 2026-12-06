@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.74] - 2026-12-06
+
+### Fixed
+- clearer home toggle, away report and stat bars, rotating close icon
+
+
 ## [1.32.73] - 2026-12-06
 
 ### Changed

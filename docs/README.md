@@ -1,31 +1,62 @@
-# 📚 Arcadeum Documentation
+# Arcadeum documentation
 
-Welcome to the official documentation hub for Arcadeum. This directory contains guides, architecture overviews, and team processes.
+Index of the docs in this repository. Start with the root [README](../README.md) for the project overview and quick start.
 
----
+## Get started
 
-## 📖 Core Documentation
+- [Root README](../README.md): overview, stack, quick start, scripts, deploy summary
+- [Environment variables](ENVIRONMENT.md): every variable by app, with defaults and which are required
+- [Contributing](../CONTRIBUTING.md): branches, commits, PR titles, hooks, merge policy
+- [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md): rules for AI coding agents (same rules as contributors)
+- [Translation type safety](TRANSLATION_TYPE_SAFETY.md)
 
-- [Backend Architecture](BACKEND_ARCHITECTURE.md)
-- [Frontend Architecture](FRONTEND_ARCHITECTURE.md)
-- [Translation Type Safety](TRANSLATION_TYPE_SAFETY.md)
-- [TBC Integration Guide](tbc_integration_guide.md)
+## Product
 
----
+- [Features](FEATURES.md): what is implemented today
+- [Roadmap](ROADMAP.md): current state, done items and what is next
+- [Improvements backlog](IMPROVEMENTS.md)
 
-## 🚀 Release Process
+## Architecture
 
-- [Release Checklist](releases/RELEASE_CHECKLIST.md)  
-  _Follow this checklist before cutting any new release._
+- [Backend architecture](BACKEND_ARCHITECTURE.md)
+- [Frontend architecture](FRONTEND_ARCHITECTURE.md)
+- [Socket architecture](SOCKET_ARCHITECTURE.md)
+- [Task bot flow](TASK-BOT-FLOW.md)
+- Per-app notes: [web](../apps/web/README.md), [backend](../apps/be/README.md), [mobile](../apps/mobile/README.md), [stream director](../apps/stream-director/README.md)
 
----
+## Payments
 
-## 📦 Releases
+- [ARC token payments](ARC_PAYMENTS.md)
+- [TBC integration guide](tbc_integration_guide.md)
+- [Payments compliance](legal/payments-compliance.md)
 
-- [Release Notes](releases/) — View historical release notes and changelogs
+## Legal, privacy and compliance
 
----
+- [Legal documents: review notes for the owner](legal/REVIEW_NOTES.md)
+- [Account deletion](privacy/account-deletion.md)
+- [Data export](privacy/data-export.md)
+- [Data retention](privacy/data-retention.md)
+- [Marketing consent](privacy/marketing-consent.md)
 
-## ✅ Contributing
+## Operations
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for how to contribute code, docs, or translations.
+- [Admin guide](ADMIN_GUIDE.md): what each admin page does
+- [Wiki pages](wiki/README.md): sources of the GitHub wiki (short guides that point back here)
+
+## Deploy and operations
+
+- [Web releases on the OCI VMs](deploy/web-releases.md)
+- [Node.js 26 upgrade runbook](deploy/node-upgrade.md)
+- [OCI migration plan](oci-migration-plan.md)
+- [Release checklist](releases/RELEASE_CHECKLIST.md) and [release notes](releases/README.md)
+- [Security audit playbooks](security-skills/README.md)
+
+## Design plans and specs
+
+Dated design documents live in [plans](plans/2026-09-06-chess-feature-expansion.md), [specs](specs/2026-04-02-sea-battle-ui-redesign-design.md) and [handoffs](handoffs/performance_optimisations.md). They record decisions at the time they were written and are not kept up to date.
+
+## Keeping docs correct
+
+- Update docs in the same PR as the behaviour change.
+- `CHANGELOG.md` is generated: do not edit it.
+- Run `pnpm docs:check` to validate Markdown links.

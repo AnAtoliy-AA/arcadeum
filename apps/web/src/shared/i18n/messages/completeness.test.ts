@@ -44,33 +44,40 @@ function getAt(obj: unknown, path: string): unknown {
   return cur;
 }
 
+// Loads every locale bundle; the 5s default times out on loaded CI/dev machines.
+const LOAD_ALL_LOCALES_TIMEOUT_MS = 20_000;
+
 describe('i18n completeness', () => {
-  it('every non-EN locale matches the keys present in EN (modulo baseline)', async () => {
-    const en = await loadMessages('en');
-    // Only require non-empty EN keys. EN values that are deliberately empty
-    // (e.g. a stub message intended to render nothing) don't need a
-    // translation in other locales.
-    const requiredKeys = walkKeys(en).filter((k) => {
-      const v = getAt(en, k);
-      return typeof v === 'string' && v !== '';
-    });
+  it(
+    'every non-EN locale matches the keys present in EN (modulo baseline)',
+    async () => {
+      const en = await loadMessages('en');
+      // Only require non-empty EN keys. EN values that are deliberately empty
+      // (e.g. a stub message intended to render nothing) don't need a
+      // translation in other locales.
+      const requiredKeys = walkKeys(en).filter((k) => {
+        const v = getAt(en, k);
+        return typeof v === 'string' && v !== '';
+      });
 
-    const report: Record<string, string[]> = {};
-    for (const locale of SUPPORTED_LOCALES) {
-      if (locale === 'en') continue;
-      const bundle = await loadMessages(locale as Locale);
-      const missing: string[] = [];
-      for (const key of requiredKeys) {
-        const v = getAt(bundle, key);
-        if (v === undefined || v === '') missing.push(key);
+      const report: Record<string, string[]> = {};
+      for (const locale of SUPPORTED_LOCALES) {
+        if (locale === 'en') continue;
+        const bundle = await loadMessages(locale as Locale);
+        const missing: string[] = [];
+        for (const key of requiredKeys) {
+          const v = getAt(bundle, key);
+          if (v === undefined || v === '') missing.push(key);
+        }
+        report[locale] = missing.sort();
       }
-      report[locale] = missing.sort();
-    }
 
-    // Snapshot-style assertion: the set of missing keys per locale must
-    // match the baseline. Adding an English-only key fails this test
-    // until the baseline is regenerated (`-u`) - making the gap a
-    // deliberate, reviewed decision rather than silent drift.
-    expect(report).toMatchSnapshot();
-  });
+      // Snapshot-style assertion: the set of missing keys per locale must
+      // match the baseline. Adding an English-only key fails this test
+      // until the baseline is regenerated (`-u`) - making the gap a
+      // deliberate, reviewed decision rather than silent drift.
+      expect(report).toMatchSnapshot();
+    },
+    LOAD_ALL_LOCALES_TIMEOUT_MS,
+  );
 });

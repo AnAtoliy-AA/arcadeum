@@ -26,6 +26,7 @@ import { useTranslation } from '@/lib/i18n';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { getDownloadLinks } from '@/lib/downloadLinks';
 import { platform } from '@/constants/platform';
+import { PrivacySection } from './PrivacySection';
 
 export default function SettingsScreen() {
   const styles = useThemedStyles(createStyles);
@@ -223,6 +224,8 @@ export default function SettingsScreen() {
             </View>
           </View>
         ) : null}
+
+        <PrivacySection isAuthenticated={isAuthenticated} />
 
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>

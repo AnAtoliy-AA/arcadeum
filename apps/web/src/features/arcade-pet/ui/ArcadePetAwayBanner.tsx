@@ -1,7 +1,7 @@
 import React from 'react';
 import { Notice } from '@arcadeum/ui';
 import {
-  formatAwayDuration,
+  buildAwayMessageParts,
   type AwaySummary,
 } from '../lib/arcade-pet-away-summary';
 import { stageTranslationKey } from '../lib/arcade-pet-stage-key';
@@ -26,12 +26,9 @@ export const ArcadePetAwayBanner: React.FC<ArcadePetAwayBannerProps> = ({
       dismissLabel={t('arcadePetCompanion.awayDismiss')}
       className="text-center"
     >
-      {t('arcadePetCompanion.awaySummary', {
-        duration: formatAwayDuration(summary.awayMs),
-        name: summary.petName,
-        hunger: summary.hungerDrop,
-        hours: summary.growthHoursGained,
-      })}
+      {buildAwayMessageParts(summary)
+        .map((part) => t(`arcadePetCompanion.${part.key}`, part.params))
+        .join(' ')}
       {summary.stageBefore !== summary.stageAfter
         ? ` ${t('arcadePetCompanion.awayEvolved', { stage: t(stageTranslationKey(summary.stageAfter)) })}`
         : ''}

@@ -1,74 +1,149 @@
 'use client';
 
-import { useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { CheckoutConsentPanel } from '@/features/checkout-consent';
 import { buyGemsAction } from '../server/gems.actions';
+import {
+  resumeIntent,
+  useRequireSession,
+  useResumeIntent,
+} from '@/features/auth-gate';
 
 interface BuyGemsButtonProps {
   packageId: string;
+  /** Shown on the review step, e.g. "Starter (550 gems)". */
+  itemLabel: string;
+  /** Final price formatted for the locale, e.g. "$4.99". */
+  totalLabel: string;
   label?: string;
   isAuthenticated?: boolean;
 }
 
+type ErrorKey =
+  | 'regionBlocked'
+  | 'cryptoRestricted'
+  | 'vpnBlocked'
+  | 'unverified'
+  | 'ageRestricted'
+  | 'ageUndeclared'
+  | 'riskAckRequired'
+  | 'notFound'
+  | 'inactive'
+  | 'unavailable'
+  | 'generic';
+
+const ACTION_ERROR_TO_KEY: Record<string, ErrorKey> = {
+  not_found: 'notFound',
+  inactive: 'inactive',
+  unavailable: 'unavailable',
+  generic: 'generic',
+};
+
+/**
+ * PayPal gem checkout. The first click opens the review step (total, tax
+ * line, virtual-currency notice, withdrawal-waiver checkbox); the order is
+ * only created after the buyer confirms it.
+ */
 export function BuyGemsButton({
   packageId,
-  label = 'Buy with PayPal',
+  itemLabel,
+  totalLabel,
+  label,
   isAuthenticated = true,
 }: BuyGemsButtonProps) {
+  const { t } = useTranslation();
   const [isPending, startTransition] = useTransition();
-  const router = useRouter();
+  const [reviewing, setReviewing] = useState(false);
+  const [errorKey, setErrorKey] = useState<ErrorKey | null>(null);
+  const resume = resumeIntent('gems-paypal', packageId);
+  const { isSignedIn, requireSession, promptSignIn } =
+    useRequireSession(isAuthenticated);
 
-  const handleClick = () => {
-    if (!isAuthenticated) {
-      router.push('/auth');
-      return;
-    }
+  // Back from sign-in: reopen the review step for this package.
+  useResumeIntent(
+    isSignedIn,
+    () => setReviewing(true),
+    (intent) => intent.kind === 'gems-paypal' && intent.subjectId === packageId,
+  );
 
+  const startCheckout = () => {
+    // No PayPal order without a session: sign in first.
+    if (!requireSession({ resume })) return;
+    setErrorKey(null);
+    setReviewing(true);
+  };
+
+  const confirm = () => {
     startTransition(async () => {
-      const result = await buyGemsAction({ packageId });
+      const result = await buyGemsAction({
+        packageId,
+        acceptImmediateDelivery: true,
+        acknowledgeVirtualCurrency: true,
+      });
 
       if (result.ok) {
         window.location.href = result.approveUrl;
         return;
       }
-
       if (result.error === 'unauthorized') {
-        router.push('/auth');
+        setReviewing(false);
+        promptSignIn({ resume });
         return;
       }
-
-      // Show a brief inline message for now — no toast library dependency
-      const messages: Record<string, string> = {
-        not_found: 'Package not found.',
-        inactive: 'This package is no longer available.',
-        unavailable: 'PayPal is unavailable. Please try again later.',
-        generic: 'Something went wrong. Please try again.',
-      };
-      const msg = messages[result.error] ?? messages.generic;
-      alert(msg); // noqa: no-alert intentional for now; replace with toast later
+      setErrorKey(
+        result.error === 'blocked'
+          ? result.blockKey
+          : (ACTION_ERROR_TO_KEY[result.error] ?? 'generic'),
+      );
     });
   };
 
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      disabled={isPending}
-      data-testid={`buy-gems-btn-${packageId}`}
-      style={{
-        width: '100%',
-        padding: '10px 16px',
-        borderRadius: '8px',
-        border: 'none',
-        background: isPending ? '#3f3f46' : '#0070ba',
-        color: '#fff',
-        cursor: isPending ? 'not-allowed' : 'pointer',
-        fontSize: '14px',
-        fontWeight: 600,
-        transition: 'background 0.15s',
-      }}
+  const errorMessage = errorKey ? (
+    <p
+      role="alert"
+      data-testid={`buy-gems-error-${packageId}`}
+      className="m-0 text-sm text-[var(--error)]"
     >
-      {isPending ? 'Redirecting…' : label}
-    </button>
+      {t(`wallet.checkoutConsent.errors.${errorKey}`)}
+    </p>
+  ) : null;
+
+  if (reviewing) {
+    return (
+      <div className="flex flex-col gap-3">
+        <CheckoutConsentPanel
+          itemLabel={itemLabel}
+          totalLabel={totalLabel}
+          currency="USD"
+          busy={isPending}
+          confirmLabel={
+            isPending
+              ? t('wallet.checkoutConsent.paypal.redirecting')
+              : t('wallet.checkoutConsent.paypal.buy')
+          }
+          onConfirm={confirm}
+          onCancel={() => {
+            setReviewing(false);
+            setErrorKey(null);
+          }}
+        />
+        {errorMessage}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={startCheckout}
+        data-testid={`buy-gems-btn-${packageId}`}
+        className="w-full cursor-pointer rounded-lg border-none bg-[#0070ba] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+      >
+        {label ?? t('wallet.checkoutConsent.paypal.buy')}
+      </button>
+      {errorMessage}
+    </div>
   );
 }

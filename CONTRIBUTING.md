@@ -17,12 +17,14 @@ Arcadeum Games is a monorepo containing several applications and services. For s
 
 We use Jira-ticket-based branch naming. All branches should follow this format:
 
-`ARC-XXX-<short-description>`
+`ARC-XXX/<type>/<short-description>` (preferred) or `ARC-XXX-<short-description>`
 
-Where `ARC-XXX` is the Jira ticket number (e.g., `ARC-123`).
+Where `ARC-XXX` is the Jira ticket number (e.g., `ARC-123`). Use `ARC-000` when there is no ticket.
 
 ### Examples
 
+- `ARC-000/docs/readme-refresh`
+- `ARC-123/feat/add-leaderboard`
 - `ARC-123-add-leaderboard`
 - `ARC-456-fix-crash-on-join`
 - `ARC-789-update-contributing-guide`
@@ -55,7 +57,7 @@ Use the application name or component as the scope (e.g., `web`, `mobile`, `be`,
 
 - `feat(web): add support for dark mode`
 - `fix(mobile): resolve layout issue on tablets`
-- `chore(root): update pnpm to v9`
+- `chore(root): update pnpm to v10`
 - `docs(web): fix typo in README`
 
 ---
@@ -160,8 +162,10 @@ Add screenshots or screen recordings to demonstrate UI changes.
     ```
 
 5.  **Set up pre-commit hooks** (automatically installed during `pnpm install`):
-    - Linting and formatting will run automatically before each commit
-    - If you need to bypass for testing: `git commit --no-verify`
+    - `commit-msg`: commitlint checks the Conventional Commits format
+    - `pre-commit`: file-length check (max 500 lines per source file), translation check, lint-staged, ESLint on staged TypeScript
+    - `pre-push`: blocks pushes from `main`, `staging` and `develop`, runs the build, backend and web unit tests and the translation check
+    - Do not bypass hooks (`--no-verify`, `HUSKY=0`): CI runs the same checks and fixing the cause is faster
 
 ### Working on Features
 
@@ -177,7 +181,7 @@ Add screenshots or screen recordings to demonstrate UI changes.
 
     - Use `pnpm --filter web dev` for web development
     - Use `pnpm --filter mobile dev` for mobile development
-    - Use `pnpm --filter be start:dev` for backend development
+    - Use `pnpm --filter be dev` for backend development
 
 3.  **Run tests frequently**:
 
@@ -191,7 +195,7 @@ Add screenshots or screen recordings to demonstrate UI changes.
     pnpm --filter mobile test
 
     # Run E2E tests (web)
-    pnpm --filter web e2e
+    pnpm --filter web test:e2e
     ```
 
 4.  **Format your code** before committing:
@@ -259,7 +263,8 @@ Add screenshots or screen recordings to demonstrate UI changes.
 
 - Write unit tests for all business logic
 - Write E2E tests for critical user flows
-- Use Jest for unit tests and Playwright for E2E tests
+- Use Vitest for web and `packages/ui`, Jest for backend, mobile, stream-director and tg-bot, and Playwright for web E2E tests
+- No timeouts or delays in tests: use `waitFor`, `expect.poll()` or fake timers (ESLint enforces this)
 - Aim for >80% test coverage for new features
 
 ### Documentation
@@ -277,6 +282,7 @@ Add screenshots or screen recordings to demonstrate UI changes.
 - `apps/web`: Next.js web application
 - `apps/be`: NestJS API server
 - `apps/tg-bot`: Telegram bot
+- `apps/stream-director`: 24/7 live stream director
 - `packages/games-core`: Framework-agnostic game engines and bot cores
 - `packages/ui`: Shared UI component library (`@arcadeum/ui`)
 - `docs`: General project documentation
@@ -289,9 +295,12 @@ Add screenshots or screen recordings to demonstrate UI changes.
 ## CI/CD Workflow
 
 - **All PRs** trigger automated tests and linting via GitHub Actions
-- **Merge to `develop`** triggers deployment to staging environment
-- **Merge to `main`** triggers production deployment
-- **E2E tests** run against staging environment before merge
+- **Merge to `develop`** is the integration branch (no deploy by itself)
+- **PR `develop` -> `staging`** (title `demo: ...`) deploys the staging environment
+- **PR `staging` -> `main`** (title `release: ...`) deploys production
+- **All checks must pass** (lint, type-check, unit tests, e2e, branch guard, Vercel preview) before a PR is merged. No admin bypass
+- **Merge policy**: use a merge commit. Never squash or rebase merge, never force-push, never amend a pushed commit; add a new commit instead
+- **Generated files**: `CHANGELOG.md` is generated (`pnpm changelog`), do not edit it by hand
 
 ---
 

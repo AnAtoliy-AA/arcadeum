@@ -60,7 +60,7 @@ export function GamesHeader({
         </ViewToggle>
         <QuickJoinButton gameId={createRoomGameId} />
         <Button
-          variant="secondary"
+          variant="outline"
           size="md"
           onClick={() => setIsInviteModalOpen(true)}
         >

@@ -5,6 +5,7 @@ import { serverAuthFetch } from '@/shared/lib/server-auth-fetch';
 import type {
   StreamAuditView,
   StreamCommandType,
+  StreamCommandView,
   StreamSettings,
   StreamSettingsView,
   StreamStatusView,
@@ -54,13 +55,21 @@ export async function saveStreamSettingsAction(input: {
 export async function sendStreamCommandAction(input: {
   type: StreamCommandType;
   graceful?: boolean;
-}): Promise<StreamActionResult<{ id: string }>> {
+}): Promise<StreamActionResult<StreamCommandView>> {
   const res = await serverAuthFetch('/admin/stream/command', {
     method: 'POST',
     body: JSON.stringify(input),
   });
   if (!res.ok) return failure(res);
-  return { ok: true, data: (await res.json()) as { id: string } };
+  return { ok: true, data: (await res.json()) as StreamCommandView };
+}
+
+export async function loadStreamCommandsAction(): Promise<
+  StreamActionResult<StreamCommandView[]>
+> {
+  const res = await serverAuthFetch('/admin/stream/commands?limit=10');
+  if (!res.ok) return failure(res);
+  return { ok: true, data: (await res.json()) as StreamCommandView[] };
 }
 
 export async function loadStreamStatusAction(): Promise<

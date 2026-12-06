@@ -44,6 +44,65 @@ test.describe('Rooms browser', () => {
     ).toHaveCount(2);
   });
 
+  test('completed rooms offer View result, not Watch', async ({ page }) => {
+    await page.route('**/games/rooms*', async (route) => {
+      await handleRoute(route, {
+        rooms: [room({ id: 'done-1', status: 'completed', playerCount: 2 })],
+        total: 1,
+      });
+    });
+    await navigateTo(page, routes.rooms);
+
+    const card = page.getByTestId('room-card').first();
+    await expect(card.getByTestId('room-card-result')).toBeVisible();
+    await expect(card.getByTestId('room-card-watch')).toHaveCount(0);
+  });
+
+  test('lobby shows open seats; started and finished rooms show only the roster', async ({
+    page,
+  }) => {
+    const member = (id: string) => ({ id, displayName: id, isHost: false });
+    const members = [member('a'), member('b')];
+    await page.route('**/games/rooms*', async (route) => {
+      await handleRoute(route, {
+        rooms: [
+          room({ id: 'l', playerCount: 2, maxPlayers: 5, members }),
+          room({
+            id: 'p',
+            status: 'in_progress',
+            playerCount: 2,
+            maxPlayers: 5,
+            startedWith: 2,
+            members,
+          }),
+          room({
+            id: 'c',
+            status: 'completed',
+            playerCount: 2,
+            maxPlayers: 5,
+            startedWith: 2,
+            members,
+          }),
+        ],
+        total: 3,
+      });
+    });
+    await navigateTo(page, routes.rooms);
+
+    const cards = page.getByTestId('room-card');
+    await expect(cards).toHaveCount(3);
+    const [lobby, live, done] = [cards.nth(0), cards.nth(1), cards.nth(2)];
+    await expect(lobby.getByTestId('room-card-seats')).toContainText('2/5');
+    await expect(lobby.getByTestId('room-card-empty-slot')).toHaveCount(3);
+    for (const card of [live, done]) {
+      await expect(card.getByTestId('room-card-seats')).toHaveText(/^2\s*\S+/);
+      await expect(card.getByTestId('room-card-seats')).not.toContainText('/');
+      await expect(card.getByTestId('room-card-empty-slot')).toHaveCount(0);
+    }
+    await expect(live.getByTestId('room-card-watch')).toBeVisible();
+    await expect(done.getByTestId('room-card-result')).toBeVisible();
+  });
+
   test('applies the open seats filter to the request', async ({ page }) => {
     const urls: string[] = [];
     await page.route('**/games/rooms*', async (route) => {

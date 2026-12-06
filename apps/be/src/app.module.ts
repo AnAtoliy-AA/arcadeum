@@ -11,6 +11,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { PaymentsModule } from './payments/payments.module';
+import { ReceiptsModule } from './payments/receipts';
 import { ReferralModule } from './referrals/referral.module';
 import { LeaderboardsModule } from './leaderboards/leaderboards.module';
 import { RankingModule } from './ranking/ranking.module';
@@ -27,10 +28,12 @@ import { AchievementsModule } from './achievements/achievements.module';
 import { ShopModule } from './shop/shop.module';
 import { BattlePassModule } from './battle-pass/battle-pass.module';
 import { SupportModule } from './support/support.module';
+import { LegalModule } from './legal/legal.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { BulkRewardsModule } from './bulk-rewards/bulk-rewards.module';
 import { ActivityFeedModule } from './games/activity-feed/activity-feed.module';
 import { FriendsModule } from './friends/friends.module';
+import { ModerationModule } from './moderation/moderation.module';
 import { ClansModule } from './clans/clans.module';
 import { EventsModule } from './events/events.module';
 import { SeasonsModule } from './seasons/seasons.module';
@@ -40,6 +43,7 @@ import { AsyncMatchModule } from './games/async-match/async-match.module';
 import { XpModule } from './xp/xp.module';
 import { LeaguesModule } from './leagues/leagues.module';
 import { ArcadePetModule } from './arcade-pet/arcade-pet.module';
+import { PrivacyModule } from './privacy/privacy.module';
 import { CleanupModule } from './cleanup/cleanup.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -68,6 +72,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     ChatModule,
     GamesModule,
     PaymentsModule,
+    ReceiptsModule,
     ReferralModule,
     LeaderboardsModule,
     RankingModule,
@@ -94,8 +99,10 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
       { name: 'strict', ttl: 3_600_000, limit: 5, blockDuration: 60_000 },
     ]),
     SupportModule,
+    LegalModule,
     BulkRewardsModule,
     FriendsModule,
+    ModerationModule,
     ClansModule,
     EventsModule,
     SeasonsModule,
@@ -106,6 +113,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     XpModule,
     ArcadePetModule,
     CleanupModule,
+    PrivacyModule,
     MongooseModule.forRoot(resolveMongoUri(), {
       ...resolveMongoOptions(),
       connectionName: OCI_CONNECTION,

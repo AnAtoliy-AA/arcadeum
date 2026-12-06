@@ -38,6 +38,31 @@ test.describe('Matchmaking Queue', () => {
     await expect(modal).not.toBeVisible();
   });
 
+  test('timer starts at 0:00 and counts up; Play vs AI is gold', async ({
+    page,
+  }) => {
+    await navigateTo(page, routes.seaBattleLanding);
+    const humanBtn = page.getByTestId('quickplay-human-button').first();
+    await expect(humanBtn).toBeVisible();
+    const modal = page.getByTestId('matchmaking-modal');
+    await expect(async () => {
+      await humanBtn.click({ force: true });
+      await expect(modal).toBeVisible();
+    }).toPass();
+
+    const timer = page.getByTestId('matchmaking-timer');
+    await expect(timer).toHaveText(/^\d+:\d{2}$/);
+    await expect(timer).not.toHaveText(/-/);
+    await expect(timer).toHaveText(/^0:0[0-2]$/);
+    await expect(timer).toHaveText(/^0:0[1-9]$/, { timeout: 5_000 });
+
+    const ai = page.getByTestId('matchmaking-play-ai');
+    const bg = await ai.evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(bg).toContain('rgb(255, 232, 102)');
+    const color = await ai.evaluate((el) => getComputedStyle(el).color);
+    expect(color).toBe('rgb(26, 26, 26)');
+  });
+
   test('should support minimizing to floating bar and expanding back', async ({
     page,
   }) => {

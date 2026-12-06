@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import dotenv from 'dotenv';
+import { consentCookie } from './e2e/fixtures/utils/consent';
 
 /**
  * Robust port resolver to match the development scripts
@@ -53,6 +54,7 @@ const CROSS_BROWSER_SPECS = [
   'chess-lobby-time-control',
   'chess-puzzle-duel-analytics',
   'contrast-hardened',
+  'cookie-consent',
   'critical-combo-modal',
   'csp',
   'discord-link',
@@ -86,6 +88,7 @@ const CROSS_BROWSER_SPECS = [
   'responsive',
   'sea-battle-tablet',
   'settings',
+  'shop-purchase-auth',
   'shorts-factory-anti-white-screen',
   'signin',
   'single-player-games',
@@ -130,6 +133,9 @@ export default defineConfig({
 
   use: {
     baseURL: BASE_URL,
+    // Every spec starts with a stored cookie choice so the consent banner
+    // does not cover the UI under test; cookie-consent.spec.ts opts out.
+    storageState: { cookies: [consentCookie(BASE_URL)], origins: [] },
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     actionTimeout: 10000,

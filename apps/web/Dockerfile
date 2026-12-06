@@ -1,4 +1,4 @@
-FROM node:22-alpine3.20 AS base
+FROM node:26-alpine AS base
 
 FROM base AS deps
 WORKDIR /app
@@ -6,7 +6,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY scripts/ scripts/
 COPY apps/web/package.json ./apps/web/
 COPY packages/ui/package.json ./packages/ui/
-RUN corepack enable && --mount=type=cache,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile --ignore-scripts
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store npm install -g corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile --ignore-scripts
 
 FROM base AS builder
 WORKDIR /app
@@ -14,7 +14,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
 COPY --from=deps /app/packages/ui/node_modules ./packages/ui/node_modules
 COPY . .
-RUN corepack enable && pnpm --filter @arcadeum/games-core build && pnpm --filter web build
+RUN npm install -g corepack@0.36.0 && corepack enable && pnpm --filter @arcadeum/games-core build && pnpm --filter web build
 
 FROM base AS runner
 WORKDIR /app

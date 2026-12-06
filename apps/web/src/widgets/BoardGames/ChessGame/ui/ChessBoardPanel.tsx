@@ -9,12 +9,16 @@ import { ChessBoard } from './ChessBoard';
 import { EvalBar } from './EvalBar';
 import { ChessPlayerHud } from './ChessPlayerHud';
 import { ChessGameConsole } from './ChessGameConsole';
+import { LowTimeAlert } from './LowTimeAlert';
 import { useChessPieceStylePreference } from '../lib/piece-style';
 import {
   useBoardThemePreference,
   getBoardThemeCssVars,
 } from '../lib/board-theme';
 import type { UseChessCoachResult } from '../hooks/useChessCoach';
+import { useMoveHistoryView } from '../hooks/useMoveHistoryView';
+import { useHistoryHotkeys } from '../hooks/useHistoryHotkeys';
+import { HistoryViewBanner } from './HistoryViewBanner';
 import './styles/chess-arena.scss';
 import type { ChessClientState, BoardPosition, File, Rank } from '../types';
 import type { TranslationKey } from '@/shared/i18n/useTranslation';
@@ -50,9 +54,13 @@ interface ChessBoardPanelProps {
   onOfferDraw: () => void;
   onResign: () => void;
   onAcceptDraw: () => void;
+  onDeclineDraw?: () => void;
+  onAbort?: () => void;
   onOfferTakeback: () => void;
   onAcceptTakeback: () => void;
   onDeclineTakeback: () => void;
+  /** Fair-play gate: when false, every engine aid is hidden. */
+  engineAids?: boolean;
   liveEval?: {
     cp: number | null;
     mate: number | null;
@@ -88,6 +96,8 @@ interface ChessBoardPanelProps {
   chatHighlightCells?: { row: number; col: number }[];
 }
 
+const NO_MOVES: BoardPosition[] = [];
+
 function ChessBoardPanelImpl({
   snapshot,
   myColor,
@@ -109,9 +119,12 @@ function ChessBoardPanelImpl({
   onOfferDraw,
   onResign,
   onAcceptDraw,
+  onDeclineDraw,
+  onAbort,
   onOfferTakeback,
   onAcceptTakeback,
   onDeclineTakeback,
+  engineAids = true,
   liveEval,
   liveEvalAnalyzing,
   onFlipBoard,
@@ -137,6 +150,8 @@ function ChessBoardPanelImpl({
   const { activeBoardTheme } = useBoardThemePreference();
   const isFullscreen = useWidgetFullscreen();
   const createdAt = snapshot?.gameCreatedAt ?? 0;
+  const history = useMoveHistoryView(snapshot);
+  useHistoryHotkeys(history.step, (snapshot?.moveHistory.length ?? 0) > 0);
 
   const { snapshot: sessionSnapshot } = useSessionTokens();
   const isAdmin = sessionSnapshot.role === 'admin';
@@ -152,8 +167,15 @@ function ChessBoardPanelImpl({
         to: snapshot.moveHistory[hoveredMoveIdx].to,
       };
     }
+    if (history.isViewingHistory) return history.viewedLastMove;
     return lastMove;
-  }, [hoveredMoveIdx, snapshot?.moveHistory, lastMove]);
+  }, [
+    hoveredMoveIdx,
+    snapshot?.moveHistory,
+    lastMove,
+    history.isViewingHistory,
+    history.viewedLastMove,
+  ]);
 
   const hintMove = useMemo(() => {
     if (coach.hint) return { from: coach.hint.from, to: coach.hint.to };
@@ -253,71 +275,101 @@ function ChessBoardPanelImpl({
       >
         <div className="chess-hud-row">{topPlayerHud}</div>
 
-        <div className="chess-eval-horizontal">
-          <EvalBar
-            evalScore={liveEval?.cp ?? null}
-            mateScore={liveEval?.mate ?? null}
-            isFlipped={isFlipped}
-            orientation="horizontal"
-          />
-        </div>
+        {engineAids && (
+          <div className="chess-eval-horizontal">
+            <EvalBar
+              evalScore={liveEval?.cp ?? null}
+              mateScore={liveEval?.mate ?? null}
+              isFlipped={isFlipped}
+              orientation="horizontal"
+            />
+          </div>
+        )}
 
         <div className="chess-board-stage-wrapper">
           <div className="chess-board-stage">
-            <div className="chess-eval-container">
-              <EvalBar
-                evalScore={liveEval?.cp ?? null}
-                mateScore={liveEval?.mate ?? null}
-                isFlipped={isFlipped}
-                orientation="vertical"
-              />
-            </div>
+            {engineAids && (
+              <div className="chess-eval-container">
+                <EvalBar
+                  evalScore={liveEval?.cp ?? null}
+                  mateScore={liveEval?.mate ?? null}
+                  isFlipped={isFlipped}
+                  orientation="vertical"
+                />
+              </div>
+            )}
 
             <div className="chess-board-grid-wrapper relative">
               {spectatorCount > 0 && (
-                <div className="absolute top-2 right-2 z-30 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-white/70 text-[10px] font-semibold select-none pointer-events-none">
-                  <span>👁</span>
-                  <span>{spectatorCount}</span>
+                <div
+                  role="img"
+                  aria-label={t('games.chess_v1.board.spectators', {
+                    count: spectatorCount,
+                  })}
+                  title={t('games.chess_v1.board.spectators', {
+                    count: spectatorCount,
+                  })}
+                  className="absolute top-2 right-2 z-30 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-white/80 text-[10px] font-semibold select-none"
+                >
+                  <span aria-hidden="true">👁</span>
+                  <span aria-hidden="true">{spectatorCount}</span>
                 </div>
               )}
               {premoveQueue.length > 0 && (
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 backdrop-blur-md shadow-lg text-amber-300 text-xs font-semibold select-none pointer-events-auto">
                   <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>Premove ({premoveQueue.length} queued)</span>
+                  <span>
+                    {t('games.chess_v1.board.premoveQueued', {
+                      count: premoveQueue.length,
+                    })}
+                  </span>
                   {onCancelPremoves && (
                     <button
                       type="button"
                       onClick={onCancelPremoves}
                       className="ml-1 text-[11px] text-amber-200 hover:text-white underline cursor-pointer"
                     >
-                      Cancel
+                      {t('games.chess_v1.board.cancelPremoves')}
                     </button>
                   )}
                 </div>
               )}
+              {history.isViewingHistory && (
+                <HistoryViewBanner
+                  viewIndex={history.viewIndex}
+                  sanAt={
+                    snapshot.moveHistory[history.viewIndex ?? -1]?.notation
+                  }
+                  onGoLive={history.goLive}
+                  t={t}
+                />
+              )}
               <ChessBoard
                 board={
-                  premoveQueue.length > 0 && virtualBoard
+                  history.viewedBoard ??
+                  (premoveQueue.length > 0 && virtualBoard
                     ? virtualBoard
-                    : snapshot.board
+                    : snapshot.board)
                 }
                 myColor={myColor}
                 isFlipped={isFlipped}
-                disabled={isGameOver || isSpectator}
-                selectedSquare={selectedSquare}
-                legalMoves={legalMoves}
+                disabled={isGameOver || isSpectator || history.isViewingHistory}
+                selectedSquare={
+                  history.isViewingHistory ? null : selectedSquare
+                }
+                legalMoves={history.isViewingHistory ? NO_MOVES : legalMoves}
                 lastMove={highlightMove}
                 hintMove={hintMove}
                 pendingMove={pendingMove}
-                isCheck={snapshot.isCheck}
+                isCheck={!history.isViewingHistory && snapshot.isCheck}
                 kingPosition={kingPosition}
                 pieceStyle={pieceStyle}
                 premoveQueue={premoveQueue}
                 onCancelPremoves={onCancelPremoves}
                 bestMoveArrow={bestMoveArrow}
                 threatArrows={threatArrows}
-                showBestMove={showBestMove}
-                showThreats={showThreats}
+                showBestMove={engineAids && showBestMove}
+                showThreats={engineAids && showThreats}
                 ariaLabel={t('games.chess_v1.status.boardLabel', {
                   color:
                     snapshot.currentTurnColor === 'white'
@@ -333,6 +385,16 @@ function ChessBoardPanelImpl({
         </div>
 
         <div className="chess-hud-row">{bottomPlayerHud}</div>
+        {!isSpectator && (
+          <LowTimeAlert
+            myColor={myColor}
+            clocks={snapshot.clocks}
+            currentTurnColor={snapshot.currentTurnColor}
+            isGameOver={isGameOver}
+            gameCreatedAt={createdAt}
+            t={t}
+          />
+        )}
       </div>
 
       <div className="chess-console-column">
@@ -349,15 +411,21 @@ function ChessBoardPanelImpl({
           coach={coach}
           pieceStyle={pieceStyle}
           onSelectPieceStyle={setPieceStyle}
-          liveEval={liveEval}
+          engineAids={engineAids}
+          liveEval={engineAids ? liveEval : null}
           liveEvalAnalyzing={liveEvalAnalyzing}
-          moveCandidates={moveCandidates}
+          moveCandidates={engineAids ? moveCandidates : null}
           confirmMoves={confirmMoves}
           t={t}
           onMoveHover={handleMoveHover}
+          historyIndex={history.viewIndex}
+          onSelectMove={history.select}
+          onHistoryStep={history.step}
           onOfferDraw={onOfferDraw}
           onResign={onResign}
           onAcceptDraw={onAcceptDraw}
+          onDeclineDraw={onDeclineDraw}
+          onAbort={onAbort}
           onOfferTakeback={onOfferTakeback}
           onAcceptTakeback={onAcceptTakeback}
           onDeclineTakeback={onDeclineTakeback}

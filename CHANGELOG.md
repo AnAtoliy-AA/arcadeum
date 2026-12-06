@@ -7,15 +7,536 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.79] - 2026-12-06
+
+### Documentation
+- add admin guide and wiki pages (ARC-000) (ARC-000)
+
+
+## [1.32.78] - 2026-12-06
+
+### Documentation
+- update architecture, payments, deploy status, features and roadmap (ARC-000) (ARC-000)
+
+
+## [1.32.77] - 2026-12-06
+
+### Documentation
+- refresh README, add docs index and environment reference, fix contributor docs (ARC-000) (ARC-000)
+
+
+## [1.32.76] - 2026-12-06
+
+### Fixed
+- accept usedUndo in sync DTO, stop retry loop on permanent 4xx, add install banner
+
+
+## [1.32.75] - 2026-12-06
+
+### Fixed
+- show real roster for started rooms and lock capacity at start (ARC-000) (ARC-000)
+
+
+## [1.32.74] - 2026-12-06
+
+### Fixed
+- clearer home toggle, away report and stat bars, rotating close icon
+
+
+## [1.32.73] - 2026-12-06
+
+### Changed
+- Internal improvements and maintenance
+
+
+## [1.32.72] - 2026-12-06
+
+### Fixed
+- compact room card actions, gold Join, View result for completed (ARC-000) (ARC-000)
+
+
+## [1.32.71] - 2026-12-06
+
+### Fixed
+- never-negative elapsed timer and shared gold play button (ARC-000) (ARC-000)
+
+
+## [1.32.70] - 2026-12-05
+
+### Added
+- combine live and recent activity into one Activity section
+- rework Live Platform Activity into rooms and games panels
+
+### Fixed
+- avoid extra header elements in Activity panels
+- keep Quick Match the only primary action in Play now
+
+
+## [1.32.69] - 2026-12-05
+
+### Fixed
+- run post-match on leave/abandon, bot XP rate, idempotent stats
+
+
+## [1.32.68] - 2026-12-05
+
+### Fixed
+- step through every recorded move for all games
+
+
+## [1.32.67] - 2026-12-05
+
+### Fixed
+- require sign-in before any purchase starts (ARC-000) (ARC-000)
+
+
+## [1.32.66] - 2026-12-05
+
+### Fixed
+- friendlier age and terms prompts, wider activity feed
+
+
+## [1.32.65] - 2026-12-05
+
+### Added
+- credit unrewarded live games in the admin XP backfill
+
+
+## [1.32.64] - 2026-12-05
+
+### Added
+
+- neutral age gate on sign-up and one-time age prompt
+
+## [1.32.63] - 2026-12-05
+
+### Added
+
+- link the DSA contact point and illegal-content reporting from the footer
+
+## [1.32.62] - 2026-12-05
+
+### Fixed
+
+- load older items from rendered state
+- optimistic marketing opt-in checkboxes
+
+## [1.32.61] - 2026-12-05
+
+### Fixed
+
+- stay stopped after a restart until admin config says enabled
+
+## [1.32.60] - 2026-12-05
+
+### Added
+
+- account deletion requests page
+
+## [1.32.59] - 2026-12-05
+
+### Added
+
+- rewrite the Privacy Policy with legal bases, recipients and regional notices
+
+## [1.32.58] - 2026-12-05
+
+### Added
+
+- marketing email and promotional push consent
+
+## [1.32.57] - 2026-12-05
+
+### Added
+
+- data export, marketing preferences and unsubscribe UI
+
+## [1.32.56] - 2026-12-05
+
+### Added
+
+- scheduled data retention job
+
+## [1.32.55] - 2026-12-05
+
+### Added
+
+- erase and export terms acceptance history
+
+## [1.32.54] - 2026-12-05
+
+### Fixed
+
+- lift transitive zod 4.x to the patched 4.6.x
+
+## [1.32.53] - 2026-12-05
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.52] - 2026-12-05
+
+### Added
+
+- DSA contact point and public illegal content form
+
+## [1.32.51] - 2026-12-05
+
+### Added
+
+- age-policy gates on purchase and crypto endpoints
+
+## [1.32.50] - 2026-12-04
+
+### Added
+
+- enforce age rules in chat, profile, activity feed and prize tournaments
+
+## [1.32.49] - 2026-12-04
+
+### Added
+
+- neutral age gate on sign-up, one-time prompt, guest chat gate
+
+### Fixed
+
+- load the age policy without React Query
+
+## [1.32.48] - 2026-12-03
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.47] - 2026-12-03
+
+### Added
+
+- privacy section with in-app account deletion entry
+
+## [1.32.46] - 2026-12-03
+
+### Added
+
+- account deletion UI and public deletion page
+
+### Fixed
+
+- exclude noindex data-rights pages from Lighthouse
+
+## [1.32.45] - 2026-12-03
+
+### Added
+
+- footer legal links, legal documents hub and open-source licences page
+
+## [1.32.44] - 2026-11-30
+
+### Fixed
+
+- close stray modal dialogs in the checkout e2e
+
+## [1.32.43] - 2026-11-30
+
+### Added
+
+- admin moderation queue, appeals and chat filter UI
+
+## [1.32.42] - 2026-11-30
+
+### Added
+
+- record accepted Terms version and prompt for updated Terms
+
+## [1.32.41] - 2026-11-30
+
+### Added
+
+- include receipts and age data in erasure and export
+- personal data export backend
+
+## [1.32.40] - 2026-11-30
+
+### Added
+
+- report and block UI, reports and decisions page
+
+### Fixed
+
+- keep the noindex moderation page out of Lighthouse
+
+## [1.32.39] - 2026-11-30
+
+### Added
+
+- checkout consent, ARC risk acknowledgement and purchase receipts
+
+### Fixed
+
+- read compliance codes from the filtered error body
+
+## [1.32.38] - 2026-11-30
+
+### Added
+
+- add cookie consent manager and gate analytics on consent
+
+### Fixed
+
+- server-render the cookie banner and fix mobile e2e
+
+## [1.32.37] - 2026-11-30
+
+### Added
+
+- add refund policy, legal notice and accessibility statement
+
+## [1.32.36] - 2026-11-30
+
+### Added
+
+- add configurable AgePolicy service and age gate API
+
+## [1.32.35] - 2026-11-29
+
+### Added
+
+- hide real-money purchases in native builds
+
+## [1.32.34] - 2026-11-29
+
+### Added
+
+- self-service account deletion backend
+
+### Fixed
+
+- use $eq for admin deletion status filter
+
+## [1.32.33] - 2026-11-29
+
+### Added
+
+- rewrite Terms of Service as a versioned, server-rendered document
+
+### Fixed
+
+- describe recurring payments as PayPal sponsorships in the Terms
+
+## [1.32.32] - 2026-11-29
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.31] - 2026-11-29
+
+### Added
+
+- accessible Checkbox component
+
+## [1.32.30] - 2026-11-29
+
+### Fixed
+
+- explicit String type on literal-union schema props for swc
+
+## [1.32.29] - 2026-11-29
+
+### Added
+
+- sanctions geo-block for all payments and compliance switches
+
+## [1.32.28] - 2026-11-29
+
+### Fixed
+
+- remove unverifiable support claims and fix FAQ answers
+
+## [1.32.27] - 2026-11-29
+
+### Fixed
+
+- stop opponent pets lingering after game over or leaving the room
+
+## [1.32.26] - 2026-11-29
+
+### Fixed
+
+- point hermesCommand at hermes-compiler and pin EAS node/pnpm
+
+## [1.32.25] - 2026-11-29
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.24] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.23] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.22] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.21] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.20] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.19] - 2026-11-28
+
+### Added
+
+- explain offline stream server and show queued commands
+
+## [1.32.18] - 2026-11-28
+
+### Fixed
+
+- patch known vulnerabilities (next 16.4.6, transitive overrides)
+
+## [1.32.17] - 2026-11-28
+
+### Added
+
+- navigate move history on the board with keyboard support (ARC-000) (ARC-000)
+
+## [1.32.16] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.15] - 2026-11-28
+
+### Added
+
+- show real players, results and links in home activity feed
+
+### Fixed
+
+- use a div for the feed heading block
+
+## [1.32.14] - 2026-11-28
+
+### Added
+
+- localized square labels, settings switches and coordinates toggle (ARC-000) (ARC-000)
+
+## [1.32.13] - 2026-11-28
+
+### Added
+
+- use authoritative clock milliseconds and show tenths when low (ARC-000) (ARC-000)
+
+## [1.32.12] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.32.11] - 2026-11-28
+
+### Fixed
+
+- validate puzzle solutions server side and lock down import endpoints
+
+## [1.32.10] - 2026-11-28
+
+### Improved
+
+- run bot search in worker threads with natural pacing
+
+## [1.32.9] - 2026-11-28
+
+### Fixed
+
+- low-time clock alert and correct analysis board FEN (ARC-000) (ARC-000)
+
+## [1.32.8] - 2026-11-28
+
+### Fixed
+
+- server-authoritative clocks with flag timers and ms precision
+
+## [1.32.7] - 2026-11-28
+
+### Fixed
+
+- build web into immutable releases instead of the live tree
+
+## [1.32.6] - 2026-11-28
+
+### Added
+
+- confirm resign, decline draws, abort early games (ARC-000) (ARC-000)
+
+## [1.32.5] - 2026-11-28
+
+### Fixed
+
+- touch-friendly drag, capture-promotion picker and single move sound (ARC-000) (ARC-000)
+
+## [1.32.4] - 2026-11-28
+
+### Fixed
+
+- show the real game-over reason instead of always checkmate (ARC-000) (ARC-000)
+
+## [1.32.3] - 2026-11-28
+
+### Fixed
+
+- enforce validateAction rules on the executeAction path
+- enforce FIDE rules for draws, castling, SAN, takebacks and timeouts
+
+## [1.32.2] - 2026-11-28
+
+### Fixed
+
+- hide engine aids from seated players during live games (ARC-000) (ARC-000)
+
+## [1.32.1] - 2026-11-28
+
+### Fixed
+
+- share staging auth cookies with the staging web host
+
+## [1.32.0] - 2026-11-28
+
+### Changed
+
+- Internal improvements and maintenance
+
 ## [1.31.41] - 2026-11-28
 
 ### Added
+
 - admin Live stream page, director polling and overlay options (ARC-000) (ARC-000)
 - admin stream settings, status and command queue API (ARC-000) (ARC-000)
 
 ### Fixed
-- build the command lookup from an allow-listed literal (ARC-000) (ARC-000)
 
+- build the command lookup from an allow-listed literal (ARC-000) (ARC-000)
 
 ## [1.31.40] - 2026-11-28
 

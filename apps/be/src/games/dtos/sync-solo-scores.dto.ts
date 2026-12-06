@@ -2,9 +2,12 @@ import {
   ArrayMaxSize,
   ArrayNotEmpty,
   IsArray,
+  IsBoolean,
   IsIn,
   IsNumber,
+  IsOptional,
   IsString,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -14,9 +17,11 @@ type SoloResultValue = (typeof SOLO_RESULT_VALUES)[number];
 
 export class SyncSoloScoreRecordDto {
   @IsString()
+  @MaxLength(128)
   gameId!: string;
 
   @IsString()
+  @MaxLength(128)
   difficulty!: string;
 
   @IsNumber()
@@ -32,10 +37,21 @@ export class SyncSoloScoreRecordDto {
   result!: SoloResultValue;
 
   @IsString()
+  @MaxLength(256)
   sessionId!: string;
 
   @IsNumber()
   timestamp!: number;
+
+  /**
+   * The web client attaches this to every record (see SoloScoreRecord).
+   * It must be declared: the global ValidationPipe uses
+   * forbidNonWhitelisted, so an undeclared property rejected the whole
+   * batch with HTTP 400 and no solo score or XP ever synced.
+   */
+  @IsOptional()
+  @IsBoolean()
+  usedUndo?: boolean;
 }
 
 export class SyncSoloScoresDto {

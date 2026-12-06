@@ -1,5 +1,19 @@
+import { frBoard, frSettings } from './board-fr';
+import { frClock } from './clock-fr';
+import { frControls } from './controls-fr';
+import { frEndReasons } from './end-reasons-fr';
+import { frMoveList } from './move-list-fr';
+import { frPlay } from './play-fr';
+
 export const frMessages = {
   chess_v1: {
+    moveList: frMoveList,
+    board: frBoard,
+    settings: frSettings,
+    clock: frClock,
+    controls: frControls,
+    endReason: frEndReasons,
+    play: frPlay,
     name: 'Échecs',
     description:
       'Le classique jeu de plateau de stratégie avec des règles complètes incluant le roque, la prise en passant et la promotion',

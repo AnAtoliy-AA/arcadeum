@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { cx } from '@arcadeum/ui/utils/cx';
 import type { ReplaySummary } from '@/features/replay/lib/types';
 import type { TranslationKey } from '@/shared/i18n/useTranslation';
+import { useActorLabel } from '@/features/activity/ui/ActivityActor';
+import { getActivityGameMeta } from '@/features/activity/lib/activityGameMeta';
+import { replayActor } from '@/features/replay/lib/replayPlayers';
 
 interface ReplayCardProps {
   replay: ReplaySummary;
@@ -28,8 +31,17 @@ const GAME_ICONS: Record<string, string> = {
 };
 
 export function ReplayCard({ replay, t }: ReplayCardProps) {
+  const actorLabel = useActorLabel();
   const icon = GAME_ICONS[replay.gameId] ?? '🎮';
-  const playerNames = replay.players.map((p) => p.displayName).join(' vs ');
+  const nameOf = (id: string) => {
+    const player = replay.players.find((p) => p.id === id);
+    return player ? actorLabel(replayActor(player)) : '';
+  };
+  const playerNames = replay.players
+    .map((p) => nameOf(p.id))
+    .join(` ${t('games.replay.viewer.vs')} `);
+  const nameKey = getActivityGameMeta(replay.gameId)?.nameKey;
+  const gameName = nameKey ? t(nameKey) : t('games.replay.viewer.unknownGame');
   const durationMin = Math.floor(replay.durationMs / 60_000);
   const dateStr = new Date(replay.createdAt).toLocaleDateString(undefined, {
     month: 'short',
@@ -40,9 +52,10 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
     ? t('games.replay.card.draw')
     : replay.result?.winnerIds.length
       ? t('games.replay.card.won', {
-          name:
+          name: nameOf(
             replay.players.find((p) => replay.result?.winnerIds.includes(p.id))
-              ?.displayName ?? '',
+              ?.id ?? '',
+          ),
         })
       : '';
 
@@ -59,7 +72,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
         <span className="text-[24px]">{icon}</span>
         <div className="flex flex-col">
           <span className="text-[14px] font-semibold text-[rgba(255,255,255,0.9)]">
-            {replay.gameId.replace(/_v\d+$/, '').replace(/_/g, ' ')}
+            {gameName}
           </span>
           <span className="text-[12px] text-[rgba(255,255,255,0.4)]">
             {dateStr}

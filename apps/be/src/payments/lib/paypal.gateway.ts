@@ -10,6 +10,9 @@ import { AxiosError } from 'axios';
 import { paypalHttp } from '../../common/utils/paypal-http.util';
 import { randomUUID } from 'crypto';
 
+/** Shown on the PayPal checkout when neither PAYPAL_BRAND_NAME nor APP_NAME is set. */
+export const DEFAULT_PAYPAL_BRAND = 'Arcadeum';
+
 const PAYPAL_ORDER_ID_REGEX = /^[A-Z0-9]{17,}$/i;
 const PAYPAL_ORDER_PATH_REGEX =
   /^\/v2\/checkout\/orders\/[A-Za-z0-9]{5,40}(\/capture)?$/;
@@ -118,7 +121,10 @@ export class PaypalGateway {
     const token = await this.authToken();
     const baseUrl = this.requiredEnv('PAYPAL_API_BASE_URL').replace(/\/$/, '');
     const brand =
-      input.brandName ?? this.optionalEnv('PAYPAL_BRAND_NAME') ?? 'AicoApp';
+      input.brandName ??
+      this.optionalEnv('PAYPAL_BRAND_NAME') ??
+      this.optionalEnv('APP_NAME') ??
+      DEFAULT_PAYPAL_BRAND;
 
     const valueUsd = (input.amountUsd / 100).toFixed(2);
     try {

@@ -10,17 +10,17 @@ This architecture follows **modular, feature-driven organization** with clear se
 
 ## Core Architecture Principles
 
-| Principle                    | Description                                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **App Router (Next.js 16+)** | Uses modern React Server Components (RSC) and Client Components strategically for performance and SEO     |
-| **Feature-First Structure**  | Each feature (auth, chat, games) lives in its own folder with all related files grouped together          |
-| **State Management**         | Uses Zustand for global client state, React Context for scoped state, React Query for server state        |
-| **Type Safety**              | Full TypeScript coverage with interfaces and generated types from backend DTOs                            |
-| **Real-Time Communication**  | WebSocket connection managed centrally via `shared/lib/socket` with AES-GCM encryption                   |
-| **i18n & Localization**      | Type-safe translations using custom i18n system with hierarchical keys and fallbacks                      |
-| **PWA & Offline Support**    | Service worker, manifest, and idle detection for offline play and reconnect                               |
-| **Accessibility First**      | Semantic HTML, ARIA labels, keyboard navigation, and contrast compliance (WCAG 2.1)                       |
-| **Testing Strategy**         | Playwright for E2E, Vitest for unit, and Storybook for component isolation                                |
+| Principle                    | Description                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **App Router (Next.js 16+)** | Uses modern React Server Components (RSC) and Client Components strategically for performance and SEO |
+| **Feature-First Structure**  | Each feature (auth, chat, games) lives in its own folder with all related files grouped together      |
+| **State Management**         | Uses Zustand for global client state, React Context for scoped state, React Query for server state    |
+| **Type Safety**              | Full TypeScript coverage with interfaces and generated types from backend DTOs                        |
+| **Real-Time Communication**  | WebSocket connection managed centrally via `shared/lib/socket` with AES-GCM encryption                |
+| **i18n & Localization**      | Type-safe translations using custom i18n system with hierarchical keys and fallbacks                  |
+| **PWA & Offline Support**    | Service worker, manifest, and idle detection for offline play and reconnect                           |
+| **Accessibility First**      | Semantic HTML, ARIA labels, keyboard navigation, and contrast compliance (WCAG 2.1)                   |
+| **Testing Strategy**         | Playwright for E2E, Vitest for unit, and Storybook for component isolation                            |
 
 ---
 
@@ -180,6 +180,26 @@ This architecture follows **modular, feature-driven organization** with clear se
 - Theme Adapter Pattern maps shared themes to game-specific tokens
 
 ---
+
+### 8a. **Compliance and privacy UI**
+
+- **Legal documents** (`src/shared/legal`, `src/widgets/legal-document`): Terms, Refund Policy, Legal Notice, Accessibility Statement and Privacy Policy are versioned, server-rendered documents in five locales. Company facts come from `NEXT_PUBLIC_LEGAL_*` and `NEXT_PUBLIC_DSA_*` ([ENVIRONMENT.md](ENVIRONMENT.md)). The footer links a legal hub, the DSA contact point, the illegal-content form and the open-source licences page.
+- **Terms acceptance** (`src/features/terms-acceptance`): prompts again when the Terms version changes.
+- **Cookie consent** (`src/features/consent`): analytics providers load only after consent.
+- **Age gate** (`src/features/age-gate`): neutral age question at sign-up, a one-time prompt for existing accounts, guest chat confirmation. Rules come from `GET /age/policy`.
+- **Checkout consent** (`src/features/checkout-consent`): withdrawal-waiver and ARC risk acknowledgement shown before payment; purchases require sign-in.
+- **Privacy** (`src/features/privacy`): account deletion, data export, marketing preferences and the public unsubscribe and deletion pages.
+- **Moderation** (`src/features/moderation`): report and block, decisions and appeals.
+
+### 8b. **Home Activity, replays and stream**
+
+- **Activity** (`src/features/activity`): one home section combining live rooms and recent results.
+- **Replay** (`src/features/replay`): steps through every recorded move for all games.
+- **Stream scenes** (`src/app/[locale]/stream`, `src/features/stream`): chrome-less pages the stream director opens in Chromium (`/{locale}/stream/{roomId}` and an idle scene between games).
+
+### 8c. **Admin area**
+
+Admin pages live under `src/app/[locale]/(app)/admin` with one feature module each (`src/features/admin-*`). The sidebar is `admin/_components/sidebarItems.ts`. See the Admin guide in `docs/` (added separately).
 
 ## Data Flow
 

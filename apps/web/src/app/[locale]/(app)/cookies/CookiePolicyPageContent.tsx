@@ -2,9 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { appConfig } from '@/shared/config/app-config';
 import { useRoutes } from '@/shared/config/useRoutes';
 import { useLanguage } from '@/shared/i18n';
+import type { CookiePolicyI18n } from '@/shared/i18n/messages/pages/cookie-consent/en';
+import type { DeepPartial } from '@/shared/i18n/base-types';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { CookieInventoryTable } from '@/features/consent/ui/CookieInventoryTable';
+import { CookieSettingsButton } from '@/features/consent/ui/CookieSettingsButton';
 import {
   PageLayout,
   Container,
@@ -28,31 +32,32 @@ interface CookieSection {
 }
 
 export interface CookiePolicyPageContentProps {
-  t?: {
-    title?: string;
-    lastUpdated?: string;
-    sections?: Record<string, CookieSection>;
-  };
+  t?: DeepPartial<CookiePolicyI18n>;
 }
 
-const APP_NAME = appConfig.appName;
+const INVENTORY_SECTION = 'inventory';
 
 export default function CookiePolicyPageContent({
   t: initialT,
 }: CookiePolicyPageContentProps) {
   const { messages } = useLanguage();
+  const { t: translate } = useTranslation();
   const routes = useRoutes();
   const t = messages.pages?.cookies || initialT;
   const sections = t?.sections as Record<string, CookieSection> | undefined;
   const [activeSection, setActiveSection] = useState<string>('whatAreCookies');
+  const inventoryTitle = translate('pages.cookieConsent.table.caption');
 
   const navItems = useMemo(() => {
     if (!sections) return [];
-    return Object.entries(sections).map(([key, sec]) => ({
-      id: key,
-      title: sec.title || key,
-    }));
-  }, [sections]);
+    return [
+      ...Object.entries(sections).map(([key, sec]) => ({
+        id: key,
+        title: sec.title || key,
+      })),
+      { id: INVENTORY_SECTION, title: inventoryTitle },
+    ];
+  }, [sections, inventoryTitle]);
 
   const scrollToSection = (id: string) => {
     setActiveSection(id);
@@ -72,10 +77,7 @@ export default function CookiePolicyPageContent({
           {/* Hero Header */}
           <GlassCard className="items-center text-center p-9 border border-[var(--glassBorder)] bg-[var(--glassBg)]">
             <div className="flex flex-col gap-3 items-center max-w-[720px]">
-              <Badge accent="#38BDF8">
-                {(t as { badge?: string } | undefined)?.badge ||
-                  'Trust & Transparency'}
-              </Badge>
+              <Badge accent="#38BDF8">{t?.badge}</Badge>
 
               <Typography
                 variant="heading"
@@ -84,7 +86,7 @@ export default function CookiePolicyPageContent({
                 gradient="primary"
                 className="m-0 text-4xl font-extrabold tracking-tight"
               >
-                {t?.title ?? 'Cookie Policy'}
+                {t?.title}
               </Typography>
 
               {t?.lastUpdated && (
@@ -103,9 +105,7 @@ export default function CookiePolicyPageContent({
                 alpha="high"
                 className="mt-2 text-[var(--textSecondary)]"
               >
-                Learn how {APP_NAME} uses cookies and web storage to enhance
-                your gaming experience, remember settings, and protect user
-                data.
+                {t?.intro}
               </Typography>
 
               {/* Quick links to sister legal pages */}
@@ -115,21 +115,21 @@ export default function CookiePolicyPageContent({
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--backgroundHover)] border border-[var(--glassBorder)] hover:border-[var(--glassBorderStrong)] text-xs font-semibold text-[var(--color)] transition-all no-underline"
                 >
                   <FileTextIcon size={14} />
-                  Terms of Service
+                  {t?.links?.terms}
                 </Link>
                 <Link
                   href={routes.privacy}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--backgroundHover)] border border-[var(--glassBorder)] hover:border-[var(--glassBorderStrong)] text-xs font-semibold text-[var(--color)] transition-all no-underline"
                 >
                   <ShieldIcon size={14} />
-                  Privacy Policy
+                  {t?.links?.privacy}
                 </Link>
                 <Link
                   href={routes.contact}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--backgroundHover)] border border-[var(--glassBorder)] hover:border-[var(--glassBorderStrong)] text-xs font-semibold text-[var(--color)] transition-all no-underline"
                 >
                   <MailIcon size={14} />
-                  Contact Support
+                  {t?.links?.contact}
                 </Link>
               </div>
             </div>
@@ -145,12 +145,12 @@ export default function CookiePolicyPageContent({
                 onSelect={scrollToSection}
                 icon={<LockIcon size={16} />}
                 accentColor="sky"
-                title="Cookie Navigation"
+                title={t?.tocTitle}
               />
             </aside>
 
             {/* Cookie Policy Content Cards */}
-            <main className="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
+            <div className="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
               {sections &&
                 Object.entries(sections).map(([key, sec]) => (
                   <GlassCard
@@ -204,7 +204,19 @@ export default function CookiePolicyPageContent({
                     )}
                   </GlassCard>
                 ))}
-            </main>
+
+              <GlassCard
+                id={`section-${INVENTORY_SECTION}`}
+                className="p-7 bg-[var(--glassBg)] border-[var(--glassBorder)] rounded-2xl flex flex-col gap-6"
+              >
+                <CookieInventoryTable />
+                <div>
+                  <CookieSettingsButton
+                    label={translate('pages.cookieConsent.table.manage')}
+                  />
+                </div>
+              </GlassCard>
+            </div>
           </div>
         </div>
       </Container>

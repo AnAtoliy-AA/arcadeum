@@ -2,6 +2,18 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const ageGateState = vi.hoisted(() => ({
+  state: 'allowed' as 'allowed' | 'loading' | 'needs_confirmation' | 'blocked',
+}));
+vi.mock('@/features/age-gate/model/useChatAgeGate', () => ({
+  useChatAgeGate: () => ({
+    state: ageGateState.state,
+    submitting: false,
+    submitFailed: false,
+    confirm: vi.fn(),
+  }),
+}));
+
 import { GameChat } from '../GameChat';
 import { useGameChatStore } from '../../store/gameChatStore';
 import type { ChatLogEntry } from '../../store/gameChatStore';
@@ -44,7 +56,7 @@ vi.mock('@arcadeum/ui', async () => {
     Button: button,
     IconButton: button,
     GlassCard: passthrough('GlassCard'),
-    CloseIcon: () => React.createElement('span'),
+    CloseIconButton: button,
     Typography: ({ children }: { children?: React.ReactNode }) =>
       React.createElement('span', null, children),
     ChatInput: () =>
@@ -246,5 +258,21 @@ describe('GameChat', () => {
 
     expect(sendMock).toHaveBeenCalledWith('Good luck everyone!', 'all');
     expect(input.value).toBe('');
+  });
+
+  it('asks a guest to confirm their age before chatting', () => {
+    ageGateState.state = 'needs_confirmation';
+    renderChat(<GameChat currentUserId="me" isPlayer />);
+    expect(screen.getByTestId('chat-age-gate')).toBeTruthy();
+    expect(screen.getByTestId('chat-input')).toBeDisabled();
+    ageGateState.state = 'allowed';
+  });
+
+  it('disables chat when the age policy blocks it', () => {
+    ageGateState.state = 'blocked';
+    renderChat(<GameChat currentUserId="me" isAuthenticated />);
+    expect(screen.getByTestId('chat-age-blocked')).toBeTruthy();
+    expect(screen.getByTestId('chat-input')).toBeDisabled();
+    ageGateState.state = 'allowed';
   });
 });

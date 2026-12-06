@@ -1,6 +1,7 @@
 import React from 'react';
 import { Notice, ProgressBar } from '@arcadeum/ui';
 import { getGrowthSpeedPercent, type PetState } from '@arcadeum/games-core';
+import { statBarColor, STAT_LOW_THRESHOLD } from '../lib/arcade-pet-stat-tone';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface ArcadePetStatusPanelProps {
@@ -46,7 +47,7 @@ export const ArcadePetStatusPanel: React.FC<ArcadePetStatusPanelProps> = ({
         <ProgressBar
           value={pet.stats.hunger}
           height={6}
-          color="var(--warning)"
+          color={statBarColor(pet.stats.hunger)}
           ariaLabel={t('arcadePetCompanion.hunger')}
         />
 
@@ -59,7 +60,7 @@ export const ArcadePetStatusPanel: React.FC<ArcadePetStatusPanelProps> = ({
         <ProgressBar
           value={pet.stats.happiness}
           height={6}
-          color="var(--danger)"
+          color={statBarColor(pet.stats.happiness)}
           ariaLabel={t('arcadePetCompanion.happiness')}
         />
 
@@ -78,11 +79,19 @@ export const ArcadePetStatusPanel: React.FC<ArcadePetStatusPanelProps> = ({
             {isAtHome
               ? t('arcadePetCompanion.pausedAtHome')
               : `${growthPercent}%`}
-            {!isAtHome && pet.stats.hunger < 25
+            {!isAtHome && pet.stats.hunger < STAT_LOW_THRESHOLD
               ? t('arcadePetCompanion.hungryWarning')
               : ''}
           </span>
         </div>
+        {!isAtHome && (
+          <p
+            data-testid="pet-growth-hint"
+            className="text-xs leading-snug text-[var(--textSecondary)]"
+          >
+            {t('arcadePetCompanion.growthSpeedHint')}
+          </p>
+        )}
       </div>
     </>
   );

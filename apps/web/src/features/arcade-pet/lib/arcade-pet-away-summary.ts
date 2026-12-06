@@ -61,3 +61,52 @@ export function formatAwayDuration(awayMs: number): string {
   if (hours > 0) return `${hours}h ${minutes}m`;
   return `${minutes}m`;
 }
+
+/**
+ * Growth gained while away as a readable duration ("1h 30m"), formatted like
+ * the away duration. Null when it rounds to under a minute so the UI can
+ * hide the growth sentence instead of printing "0h".
+ */
+export function formatGrowthGained(growthHours: number): string | null {
+  if (!Number.isFinite(growthHours)) return null;
+  const ms = growthHours * 3_600_000;
+  if (Math.floor(ms / 60_000) < 1) return null;
+  return formatAwayDuration(ms);
+}
+
+export type AwayMessagePart =
+  | { key: 'awayHeader'; params: { duration: string } }
+  | { key: 'awayHunger'; params: { name: string; hunger: number } }
+  | { key: 'awayGrowth'; params: { growth: string } }
+  | { key: 'awayCalm'; params: { name: string } };
+
+/**
+ * Splits the away report into independent plain-language sentences. Hunger
+ * and growth sentences only appear when something actually changed; when
+ * neither did (e.g. only a stage change) a calm line keeps the text natural.
+ */
+export function buildAwayMessageParts(summary: AwaySummary): AwayMessagePart[] {
+  const parts: AwayMessagePart[] = [
+    {
+      key: 'awayHeader',
+      params: { duration: formatAwayDuration(summary.awayMs) },
+    },
+  ];
+  const growth = formatGrowthGained(summary.growthHoursGained);
+  if (summary.hungerDrop > 0) {
+    parts.push({
+      key: 'awayHunger',
+      params: { name: summary.petName, hunger: summary.hungerDrop },
+    });
+  }
+  if (growth) {
+    parts.push({
+      key: 'awayGrowth',
+      params: { growth },
+    });
+  }
+  if (parts.length === 1) {
+    parts.push({ key: 'awayCalm', params: { name: summary.petName } });
+  }
+  return parts;
+}

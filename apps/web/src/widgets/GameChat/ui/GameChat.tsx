@@ -7,7 +7,7 @@ import {
   useMemo,
   type KeyboardEvent,
 } from 'react';
-import { IconButton, CloseIcon, Typography } from '@arcadeum/ui';
+import { IconButton, CloseIconButton, Typography } from '@arcadeum/ui';
 import {
   useTranslation,
   type TranslationKey,
@@ -262,15 +262,12 @@ export function GameChat({
             <span className="text-[14px]">−</span>
           </IconButton>
           {onClose ? (
-            <IconButton
-              className="p-1"
-              size="sm"
+            <CloseIconButton
+              iconSize={14}
               onClick={onClose}
               title={tc('close')}
               aria-label={tc('close')}
-            >
-              <CloseIcon size={14} />
-            </IconButton>
+            />
           ) : null}
         </HeadRow>
 

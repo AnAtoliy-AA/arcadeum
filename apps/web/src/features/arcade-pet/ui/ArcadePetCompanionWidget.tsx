@@ -17,6 +17,7 @@ import { SPECIES_PALETTE } from '../lib/arcade-pet-palette';
 import { ArcadePetRegisterPrompt } from './ArcadePetRegisterPrompt';
 import { getPetAttention } from '../lib/arcade-pet-attention';
 import { ArcadePetCompanionHeader } from './ArcadePetCompanionHeader';
+import { ArcadePetHomeToggle } from './ArcadePetHomeToggle';
 import { ArcadePetStatusPanel } from './ArcadePetStatusPanel';
 import { ArcadePetMilestoneToast } from './ArcadePetMilestoneToast';
 import { ArcadePetDailyBonus } from './ArcadePetDailyBonus';
@@ -416,19 +417,10 @@ export const ArcadePetCompanionWidget: React.FC<
                   </Button>
                 </div>
 
-                <Button
-                  variant="glass"
-                  size="sm"
-                  fullWidth
-                  data-testid="arcade-pet-home-toggle-btn"
-                  onClick={toggleHome}
-                  className="text-xs font-semibold"
-                >
-                  <span aria-hidden="true">🏠</span>{' '}
-                  {isAtHome
-                    ? t('arcadePetCompanion.callOutside')
-                    : t('arcadePetCompanion.sendHome')}
-                </Button>
+                <ArcadePetHomeToggle
+                  isAtHome={isAtHome}
+                  onToggle={toggleHome}
+                />
 
                 <Link
                   href={petGameHref}

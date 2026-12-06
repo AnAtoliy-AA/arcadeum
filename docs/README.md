@@ -38,6 +38,11 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 - [Data retention](privacy/data-retention.md)
 - [Marketing consent](privacy/marketing-consent.md)
 
+## Operations
+
+- [Admin guide](ADMIN_GUIDE.md): what each admin page does
+- [Wiki pages](wiki/README.md): sources of the GitHub wiki (short guides that point back here)
+
 ## Deploy and operations
 
 - [Web releases on the OCI VMs](deploy/web-releases.md)

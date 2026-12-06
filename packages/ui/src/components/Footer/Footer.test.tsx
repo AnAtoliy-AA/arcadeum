@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { Footer } from './Footer';
 
 describe('Footer', () => {
@@ -49,5 +49,32 @@ describe('Footer', () => {
     expect(screen.getByText('All Games')).toBeInTheDocument();
     expect(screen.getByText('Rewards')).toBeInTheDocument();
     expect(screen.getByText('API Docs')).toBeInTheDocument();
+  });
+
+  it('renders an action item without href as a button that fires onClick', () => {
+    const onClick = vi.fn();
+    render(
+      <Footer
+        sections={[
+          {
+            title: 'Legal',
+            links: [
+              { href: '/privacy', label: 'Privacy' },
+              { label: 'Cookie settings', onClick, testId: 'cookie-settings' },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const action = screen.getByTestId('cookie-settings');
+    expect(action.tagName).toBe('BUTTON');
+    expect(action).toHaveAttribute('type', 'button');
+    fireEvent.click(action);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Privacy').closest('a')).toHaveAttribute(
+      'href',
+      '/privacy',
+    );
   });
 });

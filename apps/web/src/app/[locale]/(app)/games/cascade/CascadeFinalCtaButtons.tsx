@@ -33,6 +33,7 @@ export function CascadeFinalCtaButtons({
         gameId={gameId}
         label={ctaQuickplayLabel}
         mode="ai"
+        buttonVariant="play"
         errorLabel={ctaQuickplayErrorLabel}
       />
       <Link

@@ -3,6 +3,7 @@ import { getModelToken } from '@nestjs/mongoose';
 import { GameReplayService } from './game-replay.service';
 import { GameReplay } from '../schemas/game-replay.schema';
 import { User } from '../../auth/schemas/user.schema';
+import { GameSession } from '../schemas/game-session.schema';
 import {
   OCI_CONNECTION,
   ATLAS_CONNECTION,
@@ -15,6 +16,13 @@ const mockReplayModel = {
   findOne: jest.fn(),
   find: jest.fn(),
   countDocuments: jest.fn(),
+};
+
+/** Sessions without recorded frames: replays stay in the legacy format. */
+const mockSessionModel = {
+  findById: jest.fn(() => ({
+    select: () => ({ lean: () => ({ exec: () => Promise.resolve(null) }) }),
+  })),
 };
 
 const mockUserModel = {
@@ -99,6 +107,10 @@ describe('GameReplayService', () => {
         {
           provide: getModelToken(GameReplay.name, OCI_CONNECTION),
           useValue: mockReplayModel,
+        },
+        {
+          provide: getModelToken(GameSession.name, OCI_CONNECTION),
+          useValue: mockSessionModel,
         },
         {
           provide: getModelToken(User.name, ATLAS_CONNECTION),

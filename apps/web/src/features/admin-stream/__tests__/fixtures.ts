@@ -2,6 +2,7 @@ import {
   STREAM_GAME_IDS,
   STREAM_THEMES,
   type StreamGameId,
+  type StreamCommandView,
   type StreamSettings,
   type StreamSettingsView,
   type StreamStatusView,
@@ -71,5 +72,20 @@ export const makeStatus = (
   appliedConfigVersion: 3,
   currentConfigVersion: 3,
   pendingCommands: 0,
+  ...over,
+});
+
+export const makeCommand = (
+  over: Partial<StreamCommandView> = {},
+): StreamCommandView => ({
+  id: 'cmd1',
+  type: 'start',
+  graceful: false,
+  status: 'pending',
+  createdAt: '2026-11-29T10:00:00.000Z',
+  expiresAt: '2026-11-29T10:02:00.000Z',
+  pickedUpAt: null,
+  ackedAt: null,
+  message: null,
   ...over,
 });

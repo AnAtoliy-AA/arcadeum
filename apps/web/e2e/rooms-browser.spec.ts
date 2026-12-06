@@ -44,6 +44,20 @@ test.describe('Rooms browser', () => {
     ).toHaveCount(2);
   });
 
+  test('completed rooms offer View result, not Watch', async ({ page }) => {
+    await page.route('**/games/rooms*', async (route) => {
+      await handleRoute(route, {
+        rooms: [room({ id: 'done-1', status: 'completed', playerCount: 2 })],
+        total: 1,
+      });
+    });
+    await navigateTo(page, routes.rooms);
+
+    const card = page.getByTestId('room-card').first();
+    await expect(card.getByTestId('room-card-result')).toBeVisible();
+    await expect(card.getByTestId('room-card-watch')).toHaveCount(0);
+  });
+
   test('applies the open seats filter to the request', async ({ page }) => {
     const urls: string[] = [];
     await page.route('**/games/rooms*', async (route) => {

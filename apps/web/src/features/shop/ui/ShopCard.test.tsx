@@ -174,6 +174,7 @@ describe('ShopCard', () => {
           balance={{ coins: 0, gems: 5, arcadeum: 0 }}
           labels={labels}
           onPurchaseFallback={fallback}
+          isAuthenticated
         />
       </Wrapper>,
     );

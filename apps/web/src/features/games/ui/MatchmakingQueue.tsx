@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
+import { Button } from '@arcadeum/ui';
+import { useElapsedSeconds, formatElapsed } from '@/shared/lib/elapsed';
 import { Spinner } from '@/shared/ui/CSSSpinner';
 import { gameSocket, emitEncrypted, useSocket } from '@/shared/lib/socket';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
@@ -142,7 +144,6 @@ export function MatchmakingQueueModal() {
     startTime,
   } = useMatchmaking();
   const ratings = useRankingStore((s) => s.ratings);
-  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -155,13 +156,7 @@ export function MatchmakingQueueModal() {
     };
   }, [joinQueue]);
 
-  useEffect(() => {
-    if (!isQueued || !startTime) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [isQueued, startTime]);
-
-  const elapsed = startTime ? Math.floor((now - startTime) / 1000) : 0;
+  const elapsed = useElapsedSeconds(isQueued ? startTime : null);
 
   useSocket('games.matchmaking.success', (data: unknown) => {
     const payload = data as { roomId?: string };
@@ -197,14 +192,6 @@ export function MatchmakingQueueModal() {
 
   if (!isQueued) return null;
 
-  const formatTime = (secs: number) => {
-    const m = Math.floor(secs / 60)
-      .toString()
-      .padStart(2, '0');
-    const s = (secs % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
-  };
-
   const gameLabel = gameId ? gameId.replace('_v1', '').replace(/_/g, ' ') : '';
 
   const otherGames = Object.entries(activeQueues).filter(
@@ -218,7 +205,7 @@ export function MatchmakingQueueModal() {
     return createPortal(
       <MatchmakingFloatingBar
         gameLabel={gameLabel}
-        elapsedTime={formatTime(elapsed)}
+        elapsedTime={formatElapsed(elapsed)}
         onExpand={() => setMinimized(false)}
         onLeave={leaveQueue}
       />,
@@ -277,7 +264,7 @@ export function MatchmakingQueueModal() {
             data-testid="matchmaking-timer"
             className="m-0 text-4xl font-mono font-bold text-[var(--primary)] tracking-wider"
           >
-            {formatTime(elapsed)}
+            {formatElapsed(elapsed)}
           </p>
 
           {friendsInThisGame.length > 0 && (
@@ -359,14 +346,15 @@ export function MatchmakingQueueModal() {
           )}
 
           <div className="w-full flex flex-col gap-2.5 pt-1">
-            <button
-              type="button"
+            <Button
+              variant="play"
+              size="md"
+              fullWidth
               onClick={playVsAiNow}
               data-testid="matchmaking-play-ai"
-              className="w-full rounded-xl bg-[var(--primary)] px-4 py-3 text-center text-sm font-semibold text-[var(--primaryText)] transition-all hover:opacity-90 active:scale-[0.98]"
             >
               {t('games.matchmaking.playAiNow')}
-            </button>
+            </Button>
             <button
               type="button"
               onClick={leaveQueue}

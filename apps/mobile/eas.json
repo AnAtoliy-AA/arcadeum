@@ -4,13 +4,25 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "node": "26.13.1",
+      "pnpm": "10.34.9",
+      "android": {
+        "image": "sdk-57"
+      },
+      "ios": {
+        "image": "sdk-57"
+      }
+    },
     "preview": {
+      "extends": "base",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
       }
     },
     "production": {
+      "extends": "base",
       "distribution": "store"
     }
   },

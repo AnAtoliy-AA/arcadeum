@@ -1,5 +1,19 @@
+import { esBoard, esSettings } from './board-es';
+import { esClock } from './clock-es';
+import { esControls } from './controls-es';
+import { esEndReasons } from './end-reasons-es';
+import { esMoveList } from './move-list-es';
+import { esPlay } from './play-es';
+
 export const esMessages = {
   chess_v1: {
+    moveList: esMoveList,
+    board: esBoard,
+    settings: esSettings,
+    clock: esClock,
+    controls: esControls,
+    endReason: esEndReasons,
+    play: esPlay,
     name: 'Ajedrez',
     description:
       'El clásico juego de tablero de estrategia con reglas completas incluyendo enroque, captura al paso y promoción',

@@ -60,7 +60,7 @@ describe('GamesService', () => {
       executeAction: jest.fn(),
       getSanitizedStateForPlayer: jest.fn(),
       getAvailableActions: jest.fn(),
-      removePlayer: jest.fn(),
+      departPlayer: jest.fn(),
       getWinners: jest.fn(),
     };
 

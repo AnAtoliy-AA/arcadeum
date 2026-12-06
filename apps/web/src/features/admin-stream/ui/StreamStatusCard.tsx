@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, GlassCard, Notice, Typography } from '@arcadeum/ui';
+import { Button, GlassCard, Typography } from '@arcadeum/ui';
 import { gameMetadata } from '@/features/games/registry';
 import type { StreamStatusView } from '../server/stream.types';
 import { formatUptime } from '../lib/streamSettings';
@@ -117,16 +117,6 @@ export function StreamStatusCard({ status, refreshing, onRefresh, t }: Props) {
           {t('status.refresh')}
         </Button>
       </div>
-
-      {!status?.lastReportAt ? (
-        <Notice
-          tone="warning"
-          role="status"
-          data-testid="stream-never-reported"
-        >
-          {t('status.neverReported')}
-        </Notice>
-      ) : null}
 
       <dl className="m-0 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
         <Stat

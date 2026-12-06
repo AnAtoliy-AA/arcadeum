@@ -71,6 +71,7 @@ export function GameFinalCta({
         </div>
         <GameBotPlay
           gameId={gameId}
+          buttonVariant="secondary"
           theme={theme}
           label={ctaQuickplayLabel}
           errorLabel={ctaQuickplayErrorLabel}

@@ -74,6 +74,7 @@ export function ChessHero({
             gameId={gameId}
             label={ctaQuickplayLabel}
             mode="ai"
+            buttonVariant="play"
             errorLabel={ctaQuickplayErrorLabel}
           />
           <Link

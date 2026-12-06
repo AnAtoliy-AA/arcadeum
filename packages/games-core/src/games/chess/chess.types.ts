@@ -27,6 +27,26 @@ export interface CastlingRights {
   blackQueenSide: boolean;
 }
 
+/** Original back-rank files of the castling rooks (0 = a-file, 7 = h-file). */
+export interface CastlingRookFiles {
+  white: { kingSide: number; queenSide: number };
+  black: { kingSide: number; queenSide: number };
+}
+
+/** Why a finished game ended. Optional for backward compatibility. */
+export type ChessEndReason =
+  | 'checkmate'
+  | 'stalemate'
+  | 'resignation'
+  | 'timeout'
+  | 'timeout_vs_insufficient'
+  | 'repetition'
+  | 'fifty_move'
+  | 'insufficient_material'
+  | 'agreement'
+  | 'aborted'
+  | 'variant_win';
+
 export interface ChessMove {
   from: BoardPosition;
   to: BoardPosition;
@@ -51,7 +71,8 @@ export interface ChessOptions {
   botPersonality?: string;
 }
 
-export type TimeControlType = 'bullet' | 'blitz' | 'rapid' | 'classical' | 'daily';
+export type TimeControlType =
+  'bullet' | 'blitz' | 'rapid' | 'classical' | 'daily';
 export type TimeIncrement = 0 | 1 | 2 | 3 | 5 | 10 | 15 | 30;
 
 export interface TimeControl {
@@ -62,8 +83,13 @@ export interface TimeControl {
 }
 
 export interface PlayerClock {
+  /** Whole seconds left (rounded up), kept for display compatibility. */
   remainingSeconds: number;
   lastMoveTimestamp: number;
+  /** Authoritative time left in milliseconds (server clock). */
+  remainingMs?: number;
+  /** Remaining lag-compensation allowance in milliseconds. */
+  lagQuotaMs?: number;
 }
 
 export interface LegalMove {
@@ -101,6 +127,14 @@ export interface ChessState extends BaseGameState {
   positionHistory: string[];
   legalMovesForCurrentPlayer: LegalMove[];
   checkCount?: { white: number; black: number };
+  /** Original castling rook files (needed for Chess960). */
+  castlingRookFiles?: CastlingRookFiles;
+  /** Set when the game ends; absent on in-progress and legacy games. */
+  endReason?: ChessEndReason;
+  /** Flag fell but the opponent had no mating material (FIDE 6.9). */
+  isDrawByTimeout?: boolean;
+  /** Game aborted before both sides moved: no result, no rating change. */
+  isAborted?: boolean;
   capturedPieces?: { white: PieceType[]; black: PieceType[] };
 }
 

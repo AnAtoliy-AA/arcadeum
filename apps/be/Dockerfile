@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -7,16 +7,16 @@ COPY scripts/ scripts/
 COPY apps/be/package.json apps/be/
 COPY packages/games-core/ packages/games-core/
 
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store corepack enable && pnpm install --frozen-lockfile
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store npm install -g corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
 
 COPY apps/be/ apps/be/
 
 RUN pnpm --filter @arcadeum/games-core build && pnpm --filter be build
 # Pruned, self-contained production tree: only the BE's runtime dependencies
 # (incl. the workspace games-core package) — no devDeps, no other workspaces.
-RUN corepack enable && pnpm --filter be deploy --prod --out /out
+RUN pnpm --filter be deploy --prod --out /out
 
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 

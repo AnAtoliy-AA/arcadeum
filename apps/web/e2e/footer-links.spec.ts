@@ -62,6 +62,18 @@ test.describe('Footer Links', () => {
     }).toPass({ timeout: 20000 });
     await expect(footer.locator(`a[href="${routes.terms}"]`)).toBeVisible();
     await expect(footer.locator(`a[href="${routes.contact}"]`)).toBeVisible();
+    for (const href of [
+      routes.cookies,
+      routes.refunds,
+      routes.legalNotice,
+      routes.accessibility,
+      routes.licenses,
+      routes.legal,
+      routes.dsaContact,
+      routes.reportContent,
+    ]) {
+      await expect(footer.locator(`a[href="${href}"]`)).toBeVisible();
+    }
 
     // Check header does not contain legal links (desktop)
     const header = page.locator('header');

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useAuthForm } from '../hooks/useAuthForm';
 import { useAuthLabels } from '../hooks/useAuthLabels';
+import { useAuthReturnRedirect } from '../hooks/useAuthReturnRedirect';
 import { AuthFormPanel } from './AuthFormPanel';
 import { AuthPageBackground } from './AuthPageBackground';
 import './auth.scss';
@@ -13,14 +14,14 @@ const AuthBrandPanel = dynamic(
 );
 
 const InstallAppCta = dynamic(
-  () =>
-    import('@/widgets/install-app').then((m) => m.InstallAppCta),
+  () => import('@/widgets/install-app').then((m) => m.InstallAppCta),
   { ssr: false },
 );
 
 export default function AuthPageContent() {
   const auth = useAuthForm();
   const labels = useAuthLabels(auth.isRegisterMode);
+  useAuthReturnRedirect(auth.hasSession);
 
   return (
     <div

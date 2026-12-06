@@ -6,6 +6,7 @@ import {
   runXpBackfillAction,
   type XpBackfillResult,
 } from '@/features/admin-xp-backfill/server/admin-xp-backfill.actions';
+import { XpBackfillSessionsSummary } from '@/features/admin-xp-backfill/ui/XpBackfillSessionsSummary';
 import type { adminXpBackfillEn } from '@/shared/i18n/messages/pages/admin-xp-backfill/en';
 
 type Labels = typeof adminXpBackfillEn;
@@ -16,6 +17,7 @@ interface Props {
 
 export function AdminXpBackfillView({ labels }: Props) {
   const [dryRun, setDryRun] = useState(true);
+  const [ranDryRun, setRanDryRun] = useState(true);
   const [result, setResult] = useState<XpBackfillResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -34,6 +36,7 @@ export function AdminXpBackfillView({ labels }: Props) {
       const response = await runXpBackfillAction(dryRun);
 
       if (response.ok) {
+        setRanDryRun(dryRun);
         setResult(response.data);
       } else {
         setError(
@@ -80,6 +83,13 @@ export function AdminXpBackfillView({ labels }: Props) {
         </Button>
       </div>
 
+      {result?.sessions && (
+        <XpBackfillSessionsSummary
+          summary={result.sessions}
+          labels={labels.sessions}
+        />
+      )}
+
       {result && (
         <GlassCard
           className={`p-4 border ${
@@ -89,9 +99,12 @@ export function AdminXpBackfillView({ labels }: Props) {
           }`}
         >
           <span className="font-semibold -mb-2">
-            {dryRun ? labels.result.dryRun : labels.result.success}
+            {ranDryRun ? labels.result.dryRun : labels.result.success}
           </span>
           <div className="flex flex-col items-stretch gap-1">
+            <span className="text-sm text-[var(--textSecondary)]">
+              {labels.sessions.statsTitle}
+            </span>
             <span>
               {labels.result.affected}: {result.affected}
             </span>

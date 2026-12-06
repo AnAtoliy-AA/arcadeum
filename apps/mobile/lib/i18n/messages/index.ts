@@ -14,6 +14,7 @@ import { tournamentsMessages } from './tournaments';
 import { walletMessages } from './wallet';
 import { welcomeMessages } from './welcome';
 import { gemsMessages } from './gems';
+import { ageGateMessages } from './ageGate';
 
 export const translations = {
   en: {
@@ -33,6 +34,7 @@ export const translations = {
     tournaments: tournamentsMessages.en,
     wallet: walletMessages.en,
     gems: gemsMessages.en,
+    ageGate: ageGateMessages.en,
   },
   es: {
     api: apiMessages.es,
@@ -51,6 +53,7 @@ export const translations = {
     tournaments: tournamentsMessages.es,
     wallet: walletMessages.es,
     gems: gemsMessages.es,
+    ageGate: ageGateMessages.es,
   },
   fr: {
     api: apiMessages.fr,
@@ -69,6 +72,7 @@ export const translations = {
     tournaments: tournamentsMessages.fr,
     wallet: walletMessages.fr,
     gems: gemsMessages.fr,
+    ageGate: ageGateMessages.fr,
   },
 } as const satisfies TranslationMap;
 

@@ -1,39 +1,42 @@
 export const revalidate = 300;
 export const dynamic = 'force-static';
 
-import { buildPageMetadata } from '@/shared/seo/buildPageMetadata';
-import { PageBreadcrumb } from '@/shared/seo/PageBreadcrumb';
-import { isLocale } from '@/shared/i18n';
-import type { Metadata } from 'next';
-import { getTranslations } from '@/shared/i18n/server';
-import { appConfig } from '@/shared/config/app-config';
-import PrivacyClient from './PrivacyClient';
+import {
+  LegalDocumentPage,
+  legalDocumentMetadata,
+} from '@/widgets/legal-document/LegalDocumentPage';
+import { PrivacyCookiesSection } from './PrivacyCookiesSection';
+import { PrivacyChoices } from './PrivacyChoices';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return isLocale(locale) ? buildPageMetadata({ locale, page: 'privacy' }) : {};
+type Props = { params: Promise<{ locale: string }> };
+
+export function generateMetadata({ params }: Props) {
+  return legalDocumentMetadata(params, 'privacy');
 }
 
-export default async function PrivacyPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const messages = await getTranslations();
-
+export default function PrivacyPage({ params }: Props) {
   return (
-    <>
-      <PageBreadcrumb locale={locale} page="privacy" />
-      <PrivacyClient
-        t={messages.legal?.privacy}
-        contactT={messages.legal?.contact}
-        PRIVACY_EMAIL={appConfig.privacyEmail}
-      />
-    </>
+    <LegalDocumentPage
+      params={params}
+      id="privacy"
+      slots={(messages) => {
+        const cookies = messages.legal?.privacy?.sections?.cookies;
+        const choices = messages.legal?.privacyChoices;
+        return [
+          {
+            afterId: 'rights',
+            id: 'cookies',
+            title: cookies?.title ?? '8. Cookies',
+            node: <PrivacyCookiesSection s={cookies} />,
+          },
+          {
+            afterId: 'california',
+            id: 'privacy-choices',
+            title: choices?.title ?? 'Your privacy choices',
+            node: <PrivacyChoices t={choices} />,
+          },
+        ];
+      }}
+    />
   );
 }

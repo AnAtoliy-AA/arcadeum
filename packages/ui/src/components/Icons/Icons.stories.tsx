@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { MaximizeIcon, MinimizeIcon } from './index';
+import { CheckIcon, MaximizeIcon, MinimizeIcon, ShareIcon } from './index';
 import React from 'react';
 
 // Define the args we want to use in Storybook, including custom controls (color)
@@ -109,6 +109,15 @@ export const Minimize: Story = {
   render: (args) => (
     <div style={{ color: args.color }}>
       <MinimizeIcon size={args.size} />
+    </div>
+  ),
+};
+
+export const ShareAndCheck: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', gap: '2rem', padding: '2rem', color: args.color }}>
+      <ShareIcon size={args.size} />
+      <CheckIcon size={args.size} />
     </div>
   ),
 };

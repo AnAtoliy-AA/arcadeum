@@ -91,10 +91,52 @@ describe('TokenClient resilience', () => {
 
   it('passes the backend pool address to the chart', () => {
     render(
-      <TokenClient mintAddress="M" poolAddress="POOL" initialMetadata={GOOD} />,
+      <TokenClient
+        mintAddress="M"
+        poolAddress="POOL"
+        initialMetadata={GOOD}
+        showMarketData
+      />,
     );
     expect(screen.getByTestId('sparkline').getAttribute('data-pool')).toBe(
       'POOL',
     );
+  });
+});
+
+describe('TokenClient compliance', () => {
+  const WITH_MARKET = { ...GOOD, pumpfunUrl: 'https://pump.fun/coin/x' };
+
+  it('always shows the crypto risk warning and not-advice notice', () => {
+    render(<TokenClient mintAddress="M" initialMetadata={GOOD} />);
+    const warning = screen.getByTestId('token-risk-warning');
+    expect(warning.textContent).toContain(en.tokenPage.riskWarning.title);
+    expect(warning.textContent).toContain(en.tokenPage.riskWarning.notAdvice);
+  });
+
+  it('hides market cap, price chart and trading link by default', () => {
+    render(<TokenClient mintAddress="M" initialMetadata={WITH_MARKET} />);
+    expect(screen.queryByTestId('sparkline')).toBeNull();
+    expect(screen.queryByText(en.tokenPage.marketCap)).toBeNull();
+    expect(screen.queryByText(/pump\.fun/)).toBeNull();
+  });
+
+  it('shows market data only when the owner enables it', () => {
+    render(
+      <TokenClient
+        mintAddress="M"
+        initialMetadata={WITH_MARKET}
+        showMarketData
+      />,
+    );
+    expect(screen.getByTestId('sparkline')).toBeTruthy();
+    expect(screen.getByText(/pump\.fun/)).toBeTruthy();
+  });
+
+  it('makes no earning or prize promises', () => {
+    const { container } = render(
+      <TokenClient mintAddress="M" initialMetadata={GOOD} />,
+    );
+    expect(container.textContent).not.toMatch(/how to earn|win arc|prize/i);
   });
 });

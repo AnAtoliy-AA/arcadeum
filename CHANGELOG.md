@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.76] - 2026-12-06
+
+### Fixed
+- accept usedUndo in sync DTO, stop retry loop on permanent 4xx, add install banner
+
+
 ## [1.32.75] - 2026-12-06
 
 ### Fixed

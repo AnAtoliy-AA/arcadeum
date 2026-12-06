@@ -24,6 +24,19 @@ pay for gem packs and gem-priced shop items with ARC through Solana Pay.
    and claims the signature in `arc_redeemed_signatures` (unique), so one
    deposit can never pay twice (same user, other user, gems and shop).
 
+## Who can pay and what they must accept
+
+- **Sign-in is required** for every purchase, ARC included. Guests cannot start a checkout (the shop and gem endpoints are behind `JwtAuthGuard`).
+- **18+**: ARC endpoints carry `@RequireAgeCapability('crypto')`. The minimum is `AGE_CRYPTO_MIN_AGE` (default 18) and an account that has not declared its age is restricted by default (`AGE_UNDECLARED_POLICY=restricted`).
+- **Risk acknowledgement**: before the first ARC payment the user ticks three statements (`GET`/`POST /payments/arc-risk-ack`). It is stored with a wording version (`ARC_RISK_VERSION`) and must be given again after a version bump.
+- **Checkout consent**: immediate-delivery and withdrawal-waiver wording is stored with the order (`CHECKOUT_TERMS_VERSION`) and repeated on the receipt.
+- **Sanctions and geo blocking**: `/solana/pay/*`, `POST /payments/gems/orders/arc`, `POST /shop/purchase-with-wallet` and `POST /solana/verify-transaction` run `GeoBlockGuard`: sanctioned countries and regions (`SANCTIONED_COUNTRIES`, `SANCTIONED_REGIONS`) are always blocked while `sanctions_block_enabled` is on; an admin country list and VPN checks are optional. Details and error codes: [legal/payments-compliance.md](legal/payments-compliance.md).
+- **Native apps**: real-money purchases are hidden in the iOS and Android builds (`EXPO_PUBLIC_NATIVE_PURCHASES_ENABLED`, default off) until store in-app purchases exist.
+
+## Receipts
+
+Every confirmed purchase (PayPal or ARC) creates a receipt, listed at `GET /payments/receipts` (API only: no web or mobile screen reads it yet). A receipt holds the seller identity, lines, amount and currency (USD cents or whole ARC tokens), whether tax is included, the waiver and virtual-currency notice timestamps and the Terms version the buyer accepted. Receipts are kept for `RECEIPT_RETENTION_YEARS` (default 10), pseudonymised when the account is deleted, and purged by a daily job. Seller identity comes from the `LEGAL_ENTITY_*` variables ([ENVIRONMENT.md](ENVIRONMENT.md)).
+
 ## Price sources
 
 CoinGecko, then pump.fun, then GeckoTerminal (works for tokens still on the

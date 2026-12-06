@@ -207,6 +207,57 @@ The games module is the most complex part of the backend (97 files), featuring a
 - Solana blockchain integration
 - Token operations and wallet connection
 
+### 29. Age Policy Module (`src/age-policy/`)
+
+- Configurable `AgePolicyService` (`AGE_*` settings, see [ENVIRONMENT.md](ENVIRONMENT.md)): `adults_only` (18+, default) or `teen_mode` (13+, restricted below the local digital consent age)
+- Public API: `GET /age/policy`, `GET /age/status`, `POST /age/declaration`, `GET`/`POST /age/guest` (guest confirmation)
+- `@RequireAgeCapability('purchase' | 'crypto' | ...)` guard (`AgeCapabilityGuard`) on payment, ARC, shop wallet and paid tournament endpoints; `ChatAgePolicyService` limits chat for minors
+- Admin: `GET`/`DELETE /admin/users/:id/age` to inspect or reset a user's age declaration
+
+### 30. Legal Module (`src/legal/`)
+
+- Records the accepted Terms of Service version per user (`GET`/`POST /legal/terms-acceptance`); the web prompts again after a new version
+- The legal texts themselves are server-rendered in `apps/web/src/shared/legal` (see [legal/REVIEW_NOTES.md](legal/REVIEW_NOTES.md))
+
+### 31. Moderation Module (`src/moderation/`)
+
+- DSA-oriented notice and action flow: user reports (`POST /moderation/reports`), sanctions (mute, ban) with a statement of reasons (`GET /moderation/decisions`), appeals (`POST /moderation/decisions/:id/appeal`)
+- Public illegal-content notice form and status lookup (`POST /moderation/notices`, `GET /moderation/notices/:reference`), rate limited per IP; the DSA contact point is configured with `NEXT_PUBLIC_DSA_*`
+- Chat word filter (`ChatPolicyService`, modes `mask`, `reject`, `off`) with admin settings
+- Admin queue under `/admin/moderation`: reports, actions, notes, appeal resolution, lifting sanctions, audit log, settings
+
+### 32. Privacy Module (`src/privacy/`)
+
+- **Account deletion**: `POST`/`DELETE /privacy/account-deletion`, grace period, hourly `AccountDeletionCron`, declarative erasure plan; admin endpoints under `/admin/account-deletions` ([privacy/account-deletion.md](privacy/account-deletion.md))
+- **Data export**: `/privacy/data-export` with a hashed download token and a fallback cron every 5 minutes ([privacy/data-export.md](privacy/data-export.md))
+- **Retention**: `RetentionCron` daily at 04:00, per-rule periods from economy settings ([privacy/data-retention.md](privacy/data-retention.md))
+- **Marketing consent**: `/privacy/marketing` plus unsubscribe and RFC 8058 one-click endpoints, consent history as proof ([privacy/marketing-consent.md](privacy/marketing-consent.md))
+
+### 33. Receipts and Checkout Consent (`src/payments/receipts/`)
+
+- Purchase receipts (`GET /payments/receipts`) with seller identity, tax-inclusive flag, withdrawal-waiver and virtual-currency notice timestamps and the accepted Terms version
+- Checkout consent and ARC risk acknowledgement (`GET`/`POST /payments/arc-risk-ack`, 18+ capability required); the acknowledgement must be repeated after a wording version bump
+- Receipts are kept for `RECEIPT_RETENTION_YEARS` (default 10), pseudonymised after account deletion, and purged by a daily 04:00 cron
+
+### 34. XP Module (`src/xp/`)
+
+- XP settings, level rewards and prestige endpoints
+- **Backfill**: `POST /admin/xp-backfill` (dry run unless `dryRun=false`). Phase 1 credits finished live sessions that the post-match step never processed (idempotent via a session marker); phase 2 tops up each user's XP to what their stats are worth
+
+### 35. Stream Module (`src/stream/`)
+
+- Admin control of the 24/7 stream: settings, status, audit and a command queue (`/admin/stream/*`)
+- Service endpoints for the stream director (`/stream/*`), authenticated by `STREAM_SERVICE_TOKEN` or the stream user's JWT. The RTMP URL and key never reach the backend
+
+## Post-match pipeline (`src/games/game-post-match.service.ts`)
+
+`processCompletedSession` is the single entry point for a finished live game (win, draw, leave or abandon). It first claims the session atomically (`claimPostMatchProcessing`), so retries, reconnects and duplicate completion signals never double-award. Then it:
+
+1. For an aborted game (for example chess before both sides moved): closes the room, syncs the leaderboard and archives. No rating, rewards or stats.
+2. Otherwise: records the ranked result (rooms that are ranked), closes the room, syncs leaderboards, resolves winners and pays the win reward, archives the session to Atlas, creates the replay, then runs the per-player completion step (stats, XP, daily challenges, achievements, activity feed, clan wars, pet treats).
+
+Bots never receive rewards and solo-vs-bot matches pay no coins. Sessions the step missed are repaired by the XP backfill above.
+
 ## Common Infrastructure (`src/common/`)
 
 - **Adapters**: `CompressedIoAdapter` — compressed WebSocket adapter

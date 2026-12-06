@@ -316,8 +316,13 @@ Dedicated rules for each AI crawler, allowing public content:
 
 ## 17. Admin Dashboard
 
-- User management (list, search, ban, unban)
+- User management (list, search, ban, unban, age declaration)
+- Moderation queue: reports, decisions, appeals, chat word filter, audit log
+- Account deletion requests
+- XP backfill (dry run, then apply)
+- 24/7 stream control
 - Game visibility and configuration
+- Game rules
 - Economy settings and wallet management
 - Gem package management
 - Shop item management
@@ -346,9 +351,12 @@ Dedicated rules for each AI crawler, allowing public content:
 
 ## 19. Legal & Platform Pages
 
-- Terms of Service
-- Privacy Policy
-- Cookie Policy
+- Terms of Service (versioned, with re-acceptance prompt)
+- Privacy Policy (legal bases, recipients, regional notices)
+- Refund and Withdrawal Policy, Legal Notice, Accessibility Statement
+- Legal documents hub, open-source licences page
+- DSA contact point and illegal-content report form
+- Cookie Policy and cookie consent manager
 - Contact page with FAQ
 - Help Center
 - Support page
@@ -407,4 +415,25 @@ Dedicated rules for each AI crawler, allowing public content:
 
 ---
 
-_Last updated: August 2026_
+---
+
+## 23. Recent additions (November to December 2026)
+
+- **Chess**: server-authoritative clocks with millisecond precision, FIDE-correct draws, castling, SAN, takebacks and timeouts, resign confirmation, draw decline, early abort, real game-over reason, history navigation with keyboard, engine aids hidden from seated players, bot search in worker threads, server-validated puzzles, localized square labels and coordinate toggle
+- **Pachisi**: 2v2 team play, 4th player fix, hints, accessibility and animation polish
+- **Arcade Pet**: backend hardening, home booth, away report, accessible modals
+- **Home Activity section**: live and recent activity in one feed
+- **Rooms**: reworked rooms browser and create-room flow, real roster for started rooms, capacity locked at start
+- **Replays**: every recorded move can be stepped through for all games
+- **Post-match**: runs on leave and abandon too, idempotent stats, admin XP backfill for unrewarded live games
+- **Economy and payments**: purchases require sign-in, checkout consent, ARC risk acknowledgement, purchase receipts, sanctions geo-block ([ARC_PAYMENTS.md](ARC_PAYMENTS.md))
+- **Age policy**: configurable 18+ or teen mode, neutral age gate, restrictions on chat, profile, activity feed and prize tournaments
+- **Privacy**: account deletion, personal data export, retention job, marketing consent ([privacy](privacy/account-deletion.md))
+- **Moderation**: reports, blocks, sanctions with statements of reasons, appeals, DSA contact point
+- **24/7 stream**: stream director, broadcast scenes and admin control
+- **Mobile**: neutral age gate, in-app account deletion entry, real-money purchases hidden in native builds
+- **Platform**: Node.js 26 LTS, pnpm 10, Next.js 16.5, immutable web releases with rollback ([deploy/web-releases.md](deploy/web-releases.md))
+
+---
+
+_Last updated: December 2026_

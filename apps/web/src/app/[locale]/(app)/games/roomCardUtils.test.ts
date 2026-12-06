@@ -4,6 +4,7 @@ import {
   isBotRoom,
   memberLabel,
   resolveRoomCta,
+  resolveRoomSeats,
   seatsLeft,
 } from './roomCardUtils';
 
@@ -70,5 +71,59 @@ describe('roomCardUtils', () => {
     expect(memberLabel({ id: 'anon_abcdef' }, labels)).toBe('Gabcd');
     expect(memberLabel({ id: 'bot-1' }, labels)).toBe('Bot');
     expect(memberLabel({ id: 'u', displayName: 'Ann' }, labels)).toBe('Ann');
+  });
+
+  it('has no seats left once the game started or finished', () => {
+    const open = { playerCount: 2, maxPlayers: 5 };
+    expect(seatsLeft(room({ ...open, status: 'in_progress' }))).toBeNull();
+    expect(seatsLeft(room({ ...open, status: 'completed' }))).toBeNull();
+  });
+
+  describe('resolveRoomSeats', () => {
+    it('keeps joined/capacity for lobbies', () => {
+      expect(resolveRoomSeats(room({ playerCount: 2, maxPlayers: 5 }))).toEqual(
+        { kind: 'lobby', filled: 2, capacity: 5 },
+      );
+      expect(
+        resolveRoomSeats(room({ playerCount: 1, maxPlayers: null })),
+      ).toEqual({ kind: 'lobby', filled: 1, capacity: null });
+    });
+
+    it.each(['in_progress', 'completed'] as const)(
+      'shows only the roster for %s rooms, ignoring lobby capacity',
+      (status) => {
+        expect(
+          resolveRoomSeats(
+            room({ status, playerCount: 2, maxPlayers: 5, startedWith: 2 }),
+          ),
+        ).toEqual({ kind: 'roster', players: 2 });
+      },
+    );
+
+    it('prefers the roster recorded at start (bots added at start)', () => {
+      expect(
+        resolveRoomSeats(
+          room({
+            status: 'completed',
+            playerCount: 1,
+            maxPlayers: 5,
+            startedWith: 2,
+          }),
+        ),
+      ).toEqual({ kind: 'roster', players: 2 });
+    });
+
+    it('falls back to participants for legacy rooms, never below 2', () => {
+      expect(
+        resolveRoomSeats(
+          room({ status: 'in_progress', playerCount: 4, maxPlayers: 8 }),
+        ),
+      ).toEqual({ kind: 'roster', players: 4 });
+      expect(
+        resolveRoomSeats(
+          room({ status: 'completed', playerCount: 1, maxPlayers: 5 }),
+        ),
+      ).toEqual({ kind: 'roster', players: 2 });
+    });
   });
 });

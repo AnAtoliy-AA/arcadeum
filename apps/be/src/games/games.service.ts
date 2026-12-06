@@ -53,6 +53,21 @@ export class GamesService {
     this.realtimeService.emitRoomCreated(room);
     return room;
   }
+  async updateRoomCapacity(
+    roomId: string,
+    userId: string,
+    maxPlayers: number,
+    isAdmin: boolean,
+  ) {
+    const updated = await this.roomsService.updateRoomCapacity(
+      roomId,
+      userId,
+      maxPlayers,
+      isAdmin,
+    );
+    this.realtimeService.emitRoomUpdated(updated);
+    return updated;
+  }
   async countHostRooms(userId: string) {
     return this.roomsService.countHostRooms(userId);
   }
@@ -229,7 +244,11 @@ export class GamesService {
       config: { engine: dto.engine, ...room.gameOptions },
     });
 
-    await this.roomsService.updateRoomStatus(roomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      roomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
 
     await this.leaderboardSync.syncInMatch(playerIds, true);

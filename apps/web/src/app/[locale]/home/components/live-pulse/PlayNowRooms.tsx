@@ -62,10 +62,12 @@ function RoomRow({ room }: { room: LiveRoomItem }) {
             ·
           </span>
           <span className="whitespace-nowrap tabular-nums">
-            {t('home.liveRoomSeats', {
-              current: room.currentPlayers,
-              max: room.maxPlayers,
-            })}
+            {live
+              ? t('home.liveRoomPlayers', { count: room.currentPlayers })
+              : t('home.liveRoomSeats', {
+                  current: room.currentPlayers,
+                  max: room.maxPlayers,
+                })}
           </span>
         </span>
       </div>

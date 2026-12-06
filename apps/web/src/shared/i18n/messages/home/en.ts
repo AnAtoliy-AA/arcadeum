@@ -117,6 +117,7 @@ export const en = {
   liveStatToday: 'matches today',
   liveRoomWaiting: 'Waiting for players',
   liveRoomLive: 'Live',
+  liveRoomPlayers: '{{count}} players',
   liveRoomSeats: '{{current}}/{{max}} players',
   liveRoomLocked: 'Password protected',
   liveRoomJoin: 'Join',

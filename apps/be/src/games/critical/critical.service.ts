@@ -211,7 +211,11 @@ export class CriticalService extends BaseGameService<Record<string, unknown>> {
       options: extractAiVsAiExtras(startExtras) ?? undefined,
     });
 
-    await this.roomsService.updateRoomStatus(effectiveRoomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      effectiveRoomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
     await this.realtimeService.emitGameStarted(
       updatedRoom,

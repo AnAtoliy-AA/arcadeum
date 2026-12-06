@@ -66,6 +66,10 @@ export class GameRoom extends Document {
   @Prop({ type: Number, min: 2 })
   maxPlayers?: number;
 
+  /** Roster size locked in when the game started (humans + bots). */
+  @Prop({ type: Number, min: 1 })
+  startedWith?: number;
+
   @Prop({ trim: true })
   notes?: string;
 

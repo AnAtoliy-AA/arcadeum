@@ -28,6 +28,7 @@ import {
   isBotRoom,
   memberLabel,
   resolveRoomCta,
+  resolveRoomSeats,
   seatsLeft,
 } from './roomCardUtils';
 
@@ -85,12 +86,15 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
   const watchHref = `${routes.gameRoom(room.id)}?mode=watch`;
   const createdAgo = formatRelative(room.createdAt, locale || 'en');
 
-  const seatsText =
-    room.maxPlayers != null
-      ? `${room.playerCount}/${room.maxPlayers}`
-      : `${room.playerCount}`;
+  const seats = resolveRoomSeats(room);
+  const isLobby = seats.kind === 'lobby';
+  const seatsText = isLobby
+    ? seats.capacity != null
+      ? `${seats.filled}/${seats.capacity}`
+      : `${seats.filled}`
+    : `${seats.players}`;
   const seatsHint =
-    room.status === GAME_ROOM_STATUS.LOBBY && left != null && left > 0
+    isLobby && left != null && left > 0
       ? left === 1
         ? t('roomsBrowser.card.seatsLeftOne')
         : t('roomsBrowser.card.seatsLeft', { count: left })
@@ -170,7 +174,7 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
             <RoomCardAvatars
               members={members}
               labelFor={labelFor}
-              maxPlayers={room.maxPlayers}
+              maxPlayers={isLobby ? room.maxPlayers : null}
               emptySlotLabel={
                 room.status === GAME_ROOM_STATUS.LOBBY
                   ? t('roomsBrowser.card.openSeat')
@@ -183,7 +187,7 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
               className="text-sm font-semibold text-[var(--color)]"
               data-testid="room-card-seats"
               aria-label={
-                room.maxPlayers != null
+                isLobby && room.maxPlayers != null
                   ? t('roomsBrowser.card.seatsAria', {
                       filled: room.playerCount,
                       max: room.maxPlayers,

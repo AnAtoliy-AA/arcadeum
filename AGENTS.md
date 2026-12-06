@@ -17,6 +17,7 @@
 
 ### TypeScript
 
+- **TypeScript only** — all source is `.ts`/`.tsx`; do not add new `.js` source files (config and script files that already are JavaScript stay as they are).
 - **Never use `any`** — use `unknown`, a specific type, or a generic instead. Cast with `as` only as a last resort and add a comment explaining why.
 - **Define types for all API payloads and responses** — never rely on inferred `any` from fetch/axios calls.
 
@@ -83,7 +84,7 @@ Conventional Commits are enforced via commitlint:
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
 
-Branch naming: `ARC-XXX` (Jira tickets). Footer: `(ARC-XXX)` for issue tracking.
+Branch naming: `ARC-XXX/<type>/<short-name>` (or `ARC-XXX-<short-name>`; `ARC-000` when there is no ticket). Footer: `(ARC-XXX)` for issue tracking.
 
 ### PR title rules
 
@@ -99,7 +100,13 @@ PR titles are validated by CI (`branch-guard.yml`). The title must match the tar
 - **Never push directly to `main`, `staging`, or `develop`** — always create a feature branch and open a PR targeting `develop`. These are protected branches; direct pushes bypass review.
 - **Pull `develop` before opening a PR** — run `git fetch origin && git merge origin/develop` on your branch to catch merge conflicts early and keep the PR diff minimal.
 - **Never use `git push --force`** — CI blocks force pushes on branches with open PRs. If you need to rebase, push to a new branch and open a new PR instead.
+- **Never bypass hooks** — no `--no-verify`, no `HUSKY=0`. Husky runs commitlint (`commit-msg`), the file-length and translation checks plus lint-staged (`pre-commit`), and build plus unit tests (`pre-push`).
+- **Merge PRs with a merge commit** (no squash, no rebase merge) and only when every CI check has passed. `CHANGELOG.md` is generated: never edit it by hand.
 - **Always create new commits** — never `git commit --amend`. Amend rewrites history and causes the same CI failure as force push. If the last commit needs updating, create a new commit on top.
+
+## Docs
+
+Documentation index: `docs/README.md`. Environment variables: `docs/ENVIRONMENT.md`. Update the relevant doc in the same PR when behaviour, env variables or admin pages change; `pnpm docs:check` validates Markdown links.
 
 ## Skills
 

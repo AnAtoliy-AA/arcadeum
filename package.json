@@ -62,7 +62,7 @@
     "jimp": "^0.22.12",
     "lint-staged": "^15.5.2",
     "markdown-it": "^14.3.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "standard-version": "^9.5.0",
     "turbo": "^2.11.13"
   }

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.4] - 2026-12-13
+
+### Added
+- add tower defense game, landing page and wiring
+- add tower defense engine, backend service, bot and gateway
+
+
 ## [1.33.3] - 2026-12-13
 
 ### Fixed

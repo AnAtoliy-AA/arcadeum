@@ -1,3 +1,4 @@
+import { replayViewerFr } from './replay-viewer-fr';
 import { themesFr } from './themes';
 import { tableFr } from './table-fr';
 import { createFr } from './create-fr';
@@ -564,6 +565,7 @@ export const frMessages = {
     soloHint: 'Gratuit, sans inscription',
   },
   replay: {
+    viewer: replayViewerFr,
     loading: 'Chargement du replay…',
     error: 'Replay introuvable',
     controls: {

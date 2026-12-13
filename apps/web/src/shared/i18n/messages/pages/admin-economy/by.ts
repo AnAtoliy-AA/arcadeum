@@ -96,6 +96,25 @@ export const adminEconomyBy = {
       name: 'Выяўленне VPN',
       description: 'Уключыць выяўленне і блакіроўку VPN-злучэнняў.',
     },
+    sanctions_block_enabled: {
+      name: 'Санкцыйная блакіроўка',
+      description:
+        'Блакаваць плацяжы і ARC-плацяжы з юрысдыкцый пад усеабдымнымі санкцыямі (спіс задаецца праз SANCTIONED_COUNTRIES / SANCTIONED_REGIONS).',
+    },
+    geo_block_fail_closed: {
+      name: 'Строгі рэжым геаблакіроўкі',
+      description:
+        'Адхіляць плацяжы, калі месцазнаходжанне не ўдалося вызначыць. Калі выключана, плацяжы дазволены пры збоі праверкі.',
+    },
+    gem_to_coin_conversion_enabled: {
+      name: 'Абмен гемаў на манеты',
+      description: 'Дазволіць гульцам абменьваць набытыя гемы на манеты.',
+    },
+    paid_tournament_entry_enabled: {
+      name: 'Платны ўваход у турніры',
+      description:
+        'Дазволіць турніры з уступным узносам. Блакіроўка па рэгіёнах задаецца праз PAID_TOURNAMENT_BLOCKED_COUNTRIES.',
+    },
     signup_reward_coins: {
       name: 'Узнагарода за рэгістрацыю: манеты',
       description:

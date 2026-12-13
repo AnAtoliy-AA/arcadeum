@@ -16,6 +16,8 @@ import { EconomySettingsService } from '../economy/economy-settings.service';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
 import { VerifyTransactionDto } from './dto/verify-transaction.dto';
 import { ArcHealthService } from './lib/arc-health.service';
+import { GeoBlockGuard } from '../common/guards/geo-block.guard';
+import { RequireAgeCapability } from '../age-policy';
 
 @Controller('solana')
 export class SolanaController {
@@ -94,7 +96,8 @@ export class SolanaController {
   }
 
   @Post('verify-transaction')
-  @UseGuards(JwtAuthGuard)
+  @RequireAgeCapability('crypto')
+  @UseGuards(JwtAuthGuard, GeoBlockGuard)
   async verifyTransaction(
     @Req() req: { user: AuthenticatedUser },
     @Body() dto: VerifyTransactionDto,

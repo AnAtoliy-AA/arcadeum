@@ -1,10 +1,15 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { ArcadePetSocialStage } from './ArcadePetSocialStage';
 import { useArcadePetStore } from '../store/useArcadePetStore';
 import { useGameStore } from '@/features/games/store/gameStore';
 import { mockUseTranslation } from '../test/mock-translation';
+
+let mockPathname = '/en/rooms/room-1';
+vi.mock('next/navigation', () => ({
+  usePathname: () => mockPathname,
+}));
 
 vi.mock('@/shared/i18n/useTranslation', () => ({
   useTranslation: () => mockUseTranslation(),
@@ -15,6 +20,7 @@ describe('ArcadePetSocialStage', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockPathname = '/en/rooms/room-1';
     useArcadePetStore.setState({
       pet: {
         id: 'test-pet-1',
@@ -185,5 +191,132 @@ describe('ArcadePetSocialStage', () => {
     expect(
       screen.getByTestId('arcade-pet-local-screen-pet'),
     ).toBeInTheDocument();
+  });
+
+  describe('visiting opponent pet lifecycle', () => {
+    const activeRoom = (status: 'in_progress' | 'completed') => ({
+      id: 'room-1',
+      gameId: 'chess_v1',
+      name: 'Duel',
+      hostId: 'opponent-id',
+      visibility: 'public' as const,
+      playerCount: 2,
+      maxPlayers: 2,
+      createdAt: new Date().toISOString(),
+      status,
+      members: [
+        { id: 'opponent-id', displayName: 'Rival', isHost: true },
+        { id: 'me', displayName: 'Me', isHost: false },
+      ],
+    });
+
+    it('removes the opponent pet when the game is over', () => {
+      useGameStore.setState({ room: activeRoom('in_progress') });
+      render(
+        <ArcadePetSocialStage currentUserId="me" onOpenCare={onOpenCare} />,
+      );
+      expect(
+        screen.getByTestId('arcade-pet-remote-screen-pet'),
+      ).toBeInTheDocument();
+
+      act(() => {
+        useGameStore.setState({ room: activeRoom('completed') });
+      });
+
+      expect(
+        screen.queryByTestId('arcade-pet-remote-screen-pet'),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByTestId('arcade-pet-local-screen-pet'),
+      ).toBeInTheDocument();
+    });
+
+    it('removes the opponent pet when the opponent leaves the room', () => {
+      useGameStore.setState({ room: activeRoom('in_progress') });
+      render(
+        <ArcadePetSocialStage currentUserId="me" onOpenCare={onOpenCare} />,
+      );
+      act(() => {
+        const room = activeRoom('in_progress');
+        useGameStore.setState({
+          room: { ...room, members: room.members.slice(1) },
+        });
+      });
+      expect(
+        screen.queryByTestId('arcade-pet-remote-screen-pet'),
+      ).not.toBeInTheDocument();
+    });
+
+    it('does not carry the opponent pet onto other pages (stale room in store)', () => {
+      // The game store keeps the last room after the room socket disconnects.
+      useGameStore.setState({ room: activeRoom('in_progress') });
+      mockPathname = '/en/games';
+      render(
+        <ArcadePetSocialStage currentUserId="me" onOpenCare={onOpenCare} />,
+      );
+      expect(
+        screen.queryByTestId('arcade-pet-remote-screen-pet'),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByTestId('arcade-pet-local-screen-pet'),
+      ).toBeInTheDocument();
+    });
+
+    it('shows spectators the same rule (a player pet only while active)', () => {
+      useGameStore.setState({ room: activeRoom('in_progress') });
+      const { rerender } = render(
+        <ArcadePetSocialStage
+          currentUserId="spectator"
+          onOpenCare={onOpenCare}
+        />,
+      );
+      expect(
+        screen.getByTestId('arcade-pet-remote-screen-pet'),
+      ).toBeInTheDocument();
+      act(() => {
+        useGameStore.setState({ room: activeRoom('completed') });
+      });
+      rerender(
+        <ArcadePetSocialStage
+          currentUserId="spectator"
+          onOpenCare={onOpenCare}
+        />,
+      );
+      expect(
+        screen.queryByTestId('arcade-pet-remote-screen-pet'),
+      ).not.toBeInTheDocument();
+    });
+
+    it('leaves no timers behind after unmount', () => {
+      vi.useFakeTimers();
+      try {
+        useGameStore.setState({ room: activeRoom('in_progress') });
+        const { unmount } = render(
+          <ArcadePetSocialStage currentUserId="me" onOpenCare={onOpenCare} />,
+        );
+        expect(vi.getTimerCount()).toBeGreaterThan(0);
+        unmount();
+        expect(vi.getTimerCount()).toBe(0);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('stops the opponent walk timer once the game is over', () => {
+      vi.useFakeTimers();
+      try {
+        useGameStore.setState({ room: activeRoom('in_progress') });
+        render(
+          <ArcadePetSocialStage currentUserId="me" onOpenCare={onOpenCare} />,
+        );
+        const withOpponent = vi.getTimerCount();
+        act(() => {
+          useGameStore.setState({ room: activeRoom('completed') });
+        });
+        expect(vi.getTimerCount()).toBe(withOpponent - 1);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
   });
 });

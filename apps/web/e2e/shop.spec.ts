@@ -156,24 +156,13 @@ test.describe('Shop redesign · Showcase Locker', () => {
         page.getByTestId('shop-action-panel').first(),
       ).toHaveAttribute('data-mode', 'preview');
 
-      // Verify purchase confirmation dialog opens when clicking the action button
+      // Signed out: Buy asks to sign in first (no purchase call), and the
+      // prompt can be dismissed.
       await action.evaluate((el: HTMLElement) => el.click());
-      const dialog = page.getByTestId('purchase-confirm-dialog');
-      await expect(dialog).toBeVisible();
-
-      // Dismiss by clicking the overlay (DialogShell closes when
-      // e.target === e.currentTarget on the overlay div)
-      await dialog.evaluate((el: HTMLElement) => {
-        const rect = el.getBoundingClientRect();
-        el.dispatchEvent(
-          new MouseEvent('click', {
-            bubbles: true,
-            clientX: rect.left + 4,
-            clientY: rect.top + 4,
-          }),
-        );
-      });
-      await expect(dialog).not.toBeVisible();
+      const prompt = page.getByTestId('sign-in-prompt-dialog');
+      await expect(prompt).toBeVisible();
+      await page.getByTestId('sign-in-required-cancel').click();
+      await expect(prompt).not.toBeVisible();
     }
   });
 });

@@ -3,6 +3,8 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { GameRoom } from '../schemas/game-room.schema';
 import { OCI_CONNECTION } from '../../common/providers/mongo-connections.provider';
+import { WsException } from '@nestjs/websockets';
+import { ChatPolicyService } from '../../moderation/services/chat-policy.service';
 
 @Injectable()
 export class GameRoomsChatService {
@@ -14,6 +16,7 @@ export class GameRoomsChatService {
   constructor(
     @InjectModel(GameRoom.name, OCI_CONNECTION)
     private readonly ociRoomModel: Model<GameRoom>,
+    private readonly chatPolicy: ChatPolicyService,
   ) {}
 
   async postRoomChat(
@@ -40,12 +43,21 @@ export class GameRoomsChatService {
       room.participants.some((p) => p.userId === userId);
     if (!isParticipant) return null;
 
+    // Moderation gate: mutes and the word filter. Blocked senders are hidden
+    // client-side because room chat is a broadcast.
+    const text = await this.chatPolicy.enforce(
+      userId,
+      message,
+      [],
+      (p) => new WsException(p),
+    );
+
     const entry = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       type: 'message' as const,
       senderId: userId,
       senderName,
-      message: message.slice(0, 240),
+      message: text.slice(0, 240),
       scope,
       createdAt: new Date().toISOString(),
     };

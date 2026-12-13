@@ -219,6 +219,26 @@ export const fr: DeepPartial<SeoMessages> = {
     title: `Politique de cookies · ${APP}`,
     description: `Comment ${APP} utilise les cookies et technologies similaires, et comment vous pouvez les contrôler.`,
   },
+  refunds: {
+    title: `Politique de remboursement · ${APP}`,
+    description: `Comment fonctionnent les remboursements et le droit de rétractation de 14 jours pour les achats sur ${APP}.`,
+  },
+  legalNotice: {
+    title: `Mentions légales · ${APP}`,
+    description: `Qui exploite ${APP} : informations sur la société, contact et mentions juridiques.`,
+  },
+  accessibility: {
+    title: `Déclaration d’accessibilité · ${APP}`,
+    description: `Le niveau d’accessibilité de ${APP}, les limites connues et comment signaler un problème d’accessibilité.`,
+  },
+  licenses: {
+    title: `Licences open source · ${APP}`,
+    description: `Logiciels open source utilisés par ${APP} et leurs licences.`,
+  },
+  legal: {
+    title: `Documents juridiques · ${APP}`,
+    description: `Tous les documents juridiques de ${APP} avec leur version actuelle et leur dernière mise à jour.`,
+  },
   blog: {
     title: `Blog · ${APP}`,
     description: `Actualités, coulisses et analyses des fonctionnalités par l'équipe ${APP}.`,

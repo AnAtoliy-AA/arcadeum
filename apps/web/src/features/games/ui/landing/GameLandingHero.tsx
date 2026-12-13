@@ -183,6 +183,7 @@ export function GameLandingHero({
 
             <GameBotPlay
               gameId={gameId}
+              buttonVariant="secondary"
               theme={theme}
               label={ctaQuickplayLabel}
               errorLabel={ctaQuickplayErrorLabel}
@@ -239,7 +240,7 @@ export function GameLandingHero({
                 <AIvsAIViewer
                   gameId={gameId}
                   theme={theme}
-                  buttonVariant="victory"
+                  buttonVariant="play"
                 />
               </div>
             ) : null}

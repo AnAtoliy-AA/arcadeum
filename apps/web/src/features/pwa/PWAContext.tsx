@@ -7,6 +7,7 @@ import {
   PWAContext,
 } from './context';
 import { InstallPWAModal } from './InstallPWA';
+import { InstallPWABanner } from './InstallPWABanner';
 import { OfflineGamesPrompt } from '@/features/offline-download/ui/OfflineGamesPrompt';
 
 interface PWAProviderProps {
@@ -70,10 +71,9 @@ export function PWAProvider({ children }: PWAProviderProps) {
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
 
-    if (outcome === 'accepted') {
-      setDeferredPrompt(null);
-      setIsModalOpen(false);
-    }
+    // A deferred event can only be prompted once, accepted or not.
+    setDeferredPrompt(null);
+    if (outcome === 'accepted') setIsModalOpen(false);
   }, [deferredPrompt]);
 
   // Memoized so a prompt/modal flip doesn't re-render every consumer of the
@@ -95,6 +95,7 @@ export function PWAProvider({ children }: PWAProviderProps) {
     <PWAContext.Provider value={value}>
       {children}
       <InstallPWAModal />
+      <InstallPWABanner />
       <OfflineGamesPrompt />
     </PWAContext.Provider>
   );

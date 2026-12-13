@@ -278,7 +278,7 @@ export const CloseButton = ({
   <button
     type="button"
     className={cx(
-      'flex items-center justify-center w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/10 hover:rotate-90 hover:scale-110 active:scale-95 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
+      'flex items-center justify-center w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/10 motion-safe:hover:rotate-90 motion-safe:focus-visible:rotate-90 motion-safe:active:rotate-180 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
       className,
     )}
     data-testid={dataTestId}

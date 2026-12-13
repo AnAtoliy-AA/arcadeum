@@ -42,6 +42,8 @@ test.describe('Auth Referral Code Registration', () => {
     const ageTermsCheckbox = page.getByTestId('auth-age-terms-checkbox');
     await expect(ageTermsCheckbox).toBeVisible();
     await ageTermsCheckbox.click();
+    await page.getByTestId('auth-age-month').selectOption('1');
+    await page.getByTestId('auth-age-year').selectOption('1990');
 
     // 4. Intercept the register POST and assert the referral was forwarded
     //    from the URL, even though no UI input exposes it.

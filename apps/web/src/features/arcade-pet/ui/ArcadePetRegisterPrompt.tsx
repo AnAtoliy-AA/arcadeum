@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@arcadeum/ui';
+import { CloseIconButton } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface ArcadePetRegisterPromptProps {
@@ -22,14 +22,11 @@ export const ArcadePetRegisterPrompt: React.FC<
           <span>🔒</span>
           <span>{t('arcadePetCompanion.registerTitle')}</span>
         </div>
-        <Button
-          variant="icon"
-          size="sm"
+        <CloseIconButton
+          iconSize={16}
           onClick={onClose}
           aria-label={t('arcadePetCompanion.closePrompt')}
-        >
-          <span aria-hidden="true">✕</span>
-        </Button>
+        />
       </div>
       <p className="text-xs text-[var(--textSecondary)] leading-relaxed">
         {t('arcadePetCompanion.registerBody')}

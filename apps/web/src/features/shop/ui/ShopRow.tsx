@@ -47,6 +47,8 @@ export interface ShopRowProps {
   labels: ShopRowLabels;
   cardLabels: ShopCardLabels;
   onPurchaseFallback: (item: EffectiveShopItem) => void;
+  /** Server auth-cookie check, forwarded to each card's purchase guard. */
+  isAuthenticated?: boolean;
   onSellRequest?: (row: InventoryItemView) => void;
 }
 
@@ -111,6 +113,7 @@ export function ShopRow({
   labels,
   cardLabels,
   onPurchaseFallback,
+  isAuthenticated,
   onSellRequest,
 }: ShopRowProps) {
   const activeSlot = useShopPreviewStore((s) => s.activeSlot);
@@ -224,6 +227,7 @@ export function ShopRow({
               }
               labels={cardLabels}
               onPurchaseFallback={onPurchaseFallback}
+              isAuthenticated={isAuthenticated}
               onSellRequest={onSellRequest}
             />
           ))}

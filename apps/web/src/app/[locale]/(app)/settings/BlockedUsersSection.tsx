@@ -9,6 +9,7 @@ import { useLanguage } from '@/shared/i18n';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
 import { getMessages, DEFAULT_LOCALE } from '@/shared/i18n';
 import { authApi } from '@/features/auth/api';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
 import { Section } from '@arcadeum/ui/components/Section/Section';
 import {
   OptionList,
@@ -47,7 +48,9 @@ export function BlockedUsersSection() {
         token: snapshot.accessToken || undefined,
       });
     },
-    onSuccess: () => {
+    onSuccess: (_data, userId) => {
+      // Keep chat hiding in sync without a reload.
+      useModerationStore.getState().removeBlocked(userId);
       triggerRefresh(['auth', 'blocked']);
     },
   });

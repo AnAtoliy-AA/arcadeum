@@ -120,7 +120,10 @@ export function RoomActions({
 }) {
   return (
     <div
-      className={cx('flex flex-row items-stretch gap-2 shrink-0', className)}
+      className={cx(
+        'flex flex-row items-stretch justify-end gap-2 shrink-0',
+        className,
+      )}
     >
       {children}
     </div>

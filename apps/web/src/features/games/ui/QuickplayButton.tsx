@@ -55,7 +55,7 @@ export function QuickplayButton({
 
   const resolvedVariant: ButtonProps['variant'] = errored
     ? 'danger'
-    : (buttonVariant ?? (mode === 'human' ? 'primary' : 'secondary'));
+    : (buttonVariant ?? (mode === 'human' ? 'play' : 'secondary'));
 
   const handleClick = async () => {
     if (disabled) return;

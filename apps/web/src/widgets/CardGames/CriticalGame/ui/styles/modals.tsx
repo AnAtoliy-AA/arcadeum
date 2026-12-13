@@ -231,7 +231,7 @@ export const CloseButton = ({
   'data-testid'?: string;
 }) => (
   <Button
-    className="text-white/80 hover:rotate-[90deg] hover:text-white hover:bg-white/10"
+    className="text-white/80 motion-safe:hover:rotate-90 motion-safe:focus-visible:rotate-90 motion-safe:active:rotate-180 duration-200 hover:text-white hover:bg-white/10"
     variant="icon"
     size="sm"
     gameVariant={variant as GameVariant}

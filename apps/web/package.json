@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.32.26",
+  "version": "1.33.0",
   "private": true,
   "browserslist": [
     "chrome >= 100",
@@ -14,7 +14,7 @@
     "dev": "pnpm --filter @arcadeum/games-core build && rm -rf .next && node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next dev",
     "dev:next": "rm -rf .next && node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next dev",
     "start": "node ../../scripts/run-with-port.js .env.local WEB_PORT 3000 -- next start",
-    "prebuild": "node scripts/generate-roadmap.mjs",
+    "prebuild": "node scripts/generate-roadmap.mjs && node scripts/generate-third-party-licenses.mjs",
     "build": "next build",
     "postbuild": "node scripts/fix-standalone-swc.mjs && node scripts/generate-build-id.mjs && node scripts/generate-game-sizes.mjs",
     "lint": "eslint",
@@ -32,7 +32,8 @@
     "test:coverage": "vitest run --coverage",
     "i18n:audit": "vitest run src/shared/i18n/messages/completeness.test.ts",
     "i18n:audit:update": "vitest run src/shared/i18n/messages/completeness.test.ts -u",
-    "seo:hreflang:audit": "vitest run src/shared/seo/__tests__/hreflang.test.ts"
+    "seo:hreflang:audit": "vitest run src/shared/seo/__tests__/hreflang.test.ts",
+    "licenses:generate": "node scripts/generate-third-party-licenses.mjs"
   },
   "dependencies": {
     "@arcadeum/games-core": "workspace:*",
@@ -43,7 +44,7 @@
     "@ducanh2912/next-pwa": "^10.2.9",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "pixi-filters": "^6.1.5",
     "pixi.js": "^8.23.0",
     "posthog-js": "^1.455.4",
@@ -58,7 +59,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@chromatic-com/storybook": "^5.6.0",
     "@lhci/cli": "^0.15.1",
-    "@next/bundle-analyzer": "^16.4.6",
+    "@next/bundle-analyzer": "^16.5.0",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
@@ -75,7 +76,7 @@
     "axe-core": "^4.14.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.0",
     "eslint-plugin-storybook": "^10.6.9",
     "jsdom": "^27.4.0",
     "playwright": "^1.65.1",

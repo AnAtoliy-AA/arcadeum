@@ -24,7 +24,7 @@ This document provides comprehensive guidelines for developers who want to contr
 
 ### Prerequisites
 
-- Node.js v24+ (use [nvm](https://github.com/nvm-sh/nvm) for version management, see `../../.nvmrc`)
+- Node.js 26 LTS (use [nvm](https://github.com/nvm-sh/nvm) for version management, see `../../.nvmrc`)
 - pnpm (`npm install -g pnpm`)
 - Android Studio (for Android development)
 - Xcode (for iOS development, macOS only)

@@ -15,6 +15,7 @@ import { useThemedStyles, type Palette } from '@/hooks/useThemedStyles';
 import { useTranslation } from '@/lib/i18n';
 import { resolveApiUrl } from '@/lib/apiBase';
 import { fetchWithRefresh } from '@/lib/fetchWithRefresh';
+import { arePurchasesAvailable } from '@/lib/purchasePolicy';
 
 type PaymentStatus = 'idle' | 'pending' | 'success' | 'cancelled';
 
@@ -26,6 +27,28 @@ interface PaymentSessionResponse {
 }
 
 export default function PaymentScreen() {
+  return arePurchasesAvailable() ? <PaymentForm /> : <PaymentUnavailable />;
+}
+
+/** Shown in native builds where store rules forbid external payments. */
+function PaymentUnavailable() {
+  const styles = useThemedStyles(createStyles);
+  const { t } = useTranslation();
+  return (
+    <ThemedView style={styles.container} testID="payment-unavailable">
+      <ScrollView contentContainerStyle={styles.content}>
+        <ThemedText type="title" style={styles.title}>
+          {t('payments.unavailableInApp.title')}
+        </ThemedText>
+        <ThemedText style={styles.subtitle}>
+          {t('payments.unavailableInApp.body')}
+        </ThemedText>
+      </ScrollView>
+    </ThemedView>
+  );
+}
+
+function PaymentForm() {
   const styles = useThemedStyles(createStyles);
   const { t } = useTranslation();
 

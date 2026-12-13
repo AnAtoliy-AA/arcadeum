@@ -125,6 +125,7 @@ export class GameRoomsMapper {
       visibility: room.visibility,
       playerCount: members.length, // Use unique count
       maxPlayers: room.maxPlayers ?? null,
+      startedWith: room.startedWith ?? null,
       createdAt: room.createdAt.toISOString(),
       status: room.status,
       inviteCode: room.inviteCode,

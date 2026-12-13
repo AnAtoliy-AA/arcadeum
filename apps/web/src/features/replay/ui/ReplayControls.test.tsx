@@ -2,27 +2,22 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ReplayControls } from './ReplayControls';
 import { useReplayStore } from '../store/replayStore';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { ReplayDetail } from '../lib/types';
+import {
+  fixtureToReplay,
+  type ReplayFixture,
+} from '../lib/__fixtures__/fixture.types';
 
-const mockReplay: ReplayDetail = {
-  replayId: 'rep-1',
-  roomId: 'room-1',
-  sessionId: 'sess-1',
-  gameId: 'chess_v1',
-  playerIds: ['p1', 'p2'],
-  players: [
-    { id: 'p1', displayName: 'Player 1' },
-    { id: 'p2', displayName: 'Player 2' },
-  ],
-  initialState: {},
-  actions: [
-    { action: 'move', userId: 'p1', timestamp: '2026-01-01T00:00:00Z' },
-    { action: 'move', userId: 'p2', timestamp: '2026-01-01T00:01:00Z' },
-  ],
-  totalMoves: 2,
-  durationMs: 60000,
-  createdAt: '2026-01-01T00:00:00Z',
-};
+const fixture = JSON.parse(
+  readFileSync(
+    join(__dirname, '../lib/__fixtures__/tic_tac_toe_v1.json'),
+    'utf8',
+  ),
+) as ReplayFixture;
+const mockReplay: ReplayDetail = fixtureToReplay(fixture);
+const TOTAL = fixture.frames.length;
 
 describe('ReplayControls', () => {
   const mockT = vi.fn(
@@ -44,7 +39,7 @@ describe('ReplayControls', () => {
     render(<ReplayControls t={mockT} />);
 
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
-    expect(screen.getByText(/Move 0 \/ 2/i)).toBeInTheDocument();
+    expect(screen.getByText(`Move 0 / ${TOTAL}`)).toBeInTheDocument();
   });
 
   it('navigates forward and backward', () => {
@@ -59,6 +54,26 @@ describe('ReplayControls', () => {
     fireEvent.click(prevBtn);
 
     expect(useReplayStore.getState().currentStep).toBe(0);
+  });
+
+  it('jumps to the last move and disables forward controls there', () => {
+    render(<ReplayControls t={mockT} />);
+
+    fireEvent.click(screen.getByLabelText('games.replay.controls.last'));
+
+    expect(useReplayStore.getState().currentStep).toBe(TOTAL);
+    expect(screen.getByLabelText('games.replay.controls.next')).toBeDisabled();
+    expect(screen.getByLabelText('games.replay.controls.prev')).toBeEnabled();
+  });
+
+  it('disables playback when the replay has no steps', () => {
+    useReplayStore
+      .getState()
+      .loadReplay({ ...mockReplay, frames: [], initialState: {} });
+    render(<ReplayControls t={mockT} />);
+
+    expect(screen.getByLabelText('games.replay.controls.play')).toBeDisabled();
+    expect(screen.getByText('Move 0 / 0')).toBeInTheDocument();
   });
 
   it('changes playback speed on click', () => {

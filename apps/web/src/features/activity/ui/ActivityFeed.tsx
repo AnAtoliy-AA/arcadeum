@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Button, EmptyState, ErrorState, LinkButton } from '@arcadeum/ui';
+import { Button, EmptyState, LinkButton } from '@arcadeum/ui';
+import { InlineRetryError } from '@/shared/ui/InlineRetryError';
 import type { ActivityFeedFilter } from '@/shared/api/activity';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes } from '@/shared/config/useRoutes';
@@ -11,6 +12,8 @@ import { ActivityCard } from './ActivityCard';
 import { ActivityGroupCard } from './ActivityGroupCard';
 import { ActivityFeedFilters } from './ActivityFeedFilters';
 import { ActivityFeedSkeleton } from './ActivityFeedSkeleton';
+import { ActivityFeedCtaTile } from './ActivityFeedCtaTile';
+import { CTA_SPAN, FEED_GRID } from './feedLayout';
 
 export function ActivityFeed() {
   const { t } = useTranslation();
@@ -21,6 +24,8 @@ export function ActivityFeed() {
   const listRef = useRef<HTMLUListElement>(null);
   const entries = useMemo(() => groupActivity(feed.items), [feed.items]);
   const isFiltered = filter !== 'all' || gameId !== '';
+  // Short, complete lists get a CTA tile so the row is not half empty.
+  const ctaSpan = feed.hasMore ? undefined : CTA_SPAN[entries.length];
 
   const revealPending = () => {
     feed.showPending();
@@ -43,10 +48,11 @@ export function ActivityFeed() {
     body = <ActivityFeedSkeleton />;
   } else if (feed.status === 'error') {
     body = (
-      <ErrorState
+      <InlineRetryError
         message={t('home.homeRecentActivityError')}
         onRetry={feed.retry}
         retryLabel={t('home.activityFeed.retry')}
+        data-testid="activity-feed-error"
       />
     );
   } else if (entries.length === 0) {
@@ -72,7 +78,7 @@ export function ActivityFeed() {
           tabIndex={-1}
           aria-label={t('home.activityFeed.listLabel')}
           data-testid="activity-feed-list"
-          className="m-0 grid grid-cols-1 gap-2.5 p-0 outline-none lg:grid-cols-2"
+          className={`${FEED_GRID} outline-none`}
         >
           {entries.map((entry) =>
             entry.kind === 'group' ? (
@@ -81,14 +87,16 @@ export function ActivityFeed() {
               <ActivityCard key={entry.key} item={entry.item} />
             ),
           )}
+          {ctaSpan && <ActivityFeedCtaTile className={ctaSpan} />}
         </ul>
-        {feed.hasMore && (
+        {feed.hasMore ? (
           <div className="flex justify-center">
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               loading={feed.loadingMore}
               onClick={() => void feed.loadMore()}
+              className="w-full sm:w-auto sm:min-w-[220px]"
               data-testid="activity-feed-more"
             >
               {feed.loadingMore
@@ -96,6 +104,15 @@ export function ActivityFeed() {
                 : t('home.activityFeed.showMore')}
             </Button>
           </div>
+        ) : (
+          !ctaSpan && (
+            <p
+              className="m-0 text-center text-[12px] text-[var(--textSecondary)]"
+              data-testid="activity-feed-end"
+            >
+              {t('home.activityFeed.endOfFeed')}
+            </p>
+          )
         )}
       </>
     );

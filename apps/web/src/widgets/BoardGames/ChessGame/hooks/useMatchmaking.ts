@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { gameSocket } from '@/shared/lib/socket';
+import { elapsedSeconds } from '@/shared/lib/elapsed';
 
 interface MatchmakingState {
   queued: boolean;
@@ -14,7 +15,11 @@ interface UseMatchmakingOptions {
   userId: string | null;
   rating: number;
   timeControlType: string;
-  onMatched: (data: { roomId: string; color: string; opponent: string }) => void;
+  onMatched: (data: {
+    roomId: string;
+    color: string;
+    opponent: string;
+  }) => void;
 }
 
 export function useMatchmaking({
@@ -47,20 +52,28 @@ export function useMatchmaking({
   const startTimer = useCallback(() => {
     startTimeRef.current = Date.now();
     timerRef.current = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000);
+      const elapsed = elapsedSeconds(Date.now(), startTimeRef.current);
       setState((prev) => ({ ...prev, waitTime: elapsed }));
     }, 1000);
   }, []);
 
   useEffect(() => {
-    const handleMatched = (data: { roomId: string; color: string; opponent: string }) => {
+    const handleMatched = (data: {
+      roomId: string;
+      color: string;
+      opponent: string;
+    }) => {
       stopTimer();
       setState((prev) => ({ ...prev, queued: false }));
       onMatchedRef.current(data);
     };
 
     const handleJoined = (data: { queued: boolean; position: number }) => {
-      setState((prev) => ({ ...prev, queued: data.queued, position: data.position }));
+      setState((prev) => ({
+        ...prev,
+        queued: data.queued,
+        position: data.position,
+      }));
     };
 
     const handleStatus = (data: { position: number; queueSize: number }) => {

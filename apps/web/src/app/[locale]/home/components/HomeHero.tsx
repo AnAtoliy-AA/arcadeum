@@ -73,7 +73,7 @@ export default async function HomeHero({ locale }: { locale: Locale }) {
 
           <div>
             <div className="mt-2 flex flex-wrap justify-start gap-4">
-              <LinkButton href={routes.games} variant="victory" size="lg">
+              <LinkButton href={routes.games} variant="play" size="lg">
                 {primaryLabel}
               </LinkButton>
               <HeroPlayVsAiButton label={playWithBotsLabel} />

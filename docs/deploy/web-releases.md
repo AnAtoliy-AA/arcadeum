@@ -1,5 +1,7 @@
 # Web deploys on the OCI VMs: release directories
 
+> **Status:** shipped in PR #1698. Staging web also deploys to OCI without Vercel (`deploy-oci-dev.yml`). The "Owner manual steps" below were one-time steps for the first deploy with this layout; the rollback section stays current.
+
 Prod (`/opt/arcadeum`, pm2 `arcadeum-web`, port 3000) and staging
 (`/opt/arcadeum-dev`, pm2 `arcadeum-web-dev`, port 3001) both deploy the
 Next.js standalone app through [`scripts/deploy-web-release.sh`](../../scripts/deploy-web-release.sh),

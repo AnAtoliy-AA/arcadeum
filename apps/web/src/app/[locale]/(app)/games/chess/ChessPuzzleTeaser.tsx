@@ -212,7 +212,7 @@ export function ChessPuzzleTeaser({
             </Link>
 
             <Link href={puzzleRushHref} className="inline-flex">
-              <Button variant="victory" size="sm">
+              <Button variant="play" size="sm">
                 Puzzle Rush ➔
               </Button>
             </Link>

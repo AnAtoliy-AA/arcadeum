@@ -20,6 +20,10 @@ export type EconomyKey =
   | 'arcadeum_discount_percent'
   | 'geo_block_enabled'
   | 'vpn_detection_enabled'
+  | 'sanctions_block_enabled'
+  | 'geo_block_fail_closed'
+  | 'gem_to_coin_conversion_enabled'
+  | 'paid_tournament_entry_enabled'
   | 'signup_reward_coins'
   | 'signup_reward_gems'
   | 'social_reward_gems';
@@ -30,6 +34,10 @@ export const BOOLEAN_ECONOMY_KEYS: ReadonlySet<EconomyKey> = new Set([
   'gems_allow_arcadeum',
   'geo_block_enabled',
   'vpn_detection_enabled',
+  'sanctions_block_enabled',
+  'geo_block_fail_closed',
+  'gem_to_coin_conversion_enabled',
+  'paid_tournament_entry_enabled',
 ]);
 
 export interface EconomySettingView {

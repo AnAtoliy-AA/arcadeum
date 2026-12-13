@@ -1,6 +1,14 @@
 'use client';
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, type ReactNode } from 'react';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
+} from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { useReplayStore } from '../store/replayStore';
 import type { PlaybackSpeed } from '../lib/types';
@@ -12,20 +20,17 @@ interface ReplayControlsProps {
 }
 
 export function ReplayControls({ t }: ReplayControlsProps) {
-  const replay = useReplayStore((s) => s.replay);
+  const totalSteps = useReplayStore((s) => s.totalSteps);
   const currentStep = useReplayStore((s) => s.currentStep);
   const isPlaying = useReplayStore((s) => s.isPlaying);
   const playbackSpeed = useReplayStore((s) => s.playbackSpeed);
-  const play = useReplayStore((s) => s.play);
-  const pause = useReplayStore((s) => s.pause);
+  const togglePlay = useReplayStore((s) => s.togglePlay);
   const stepForward = useReplayStore((s) => s.stepForward);
   const stepBackward = useReplayStore((s) => s.stepBackward);
   const goToStep = useReplayStore((s) => s.goToStep);
   const setSpeed = useReplayStore((s) => s.setSpeed);
 
   const progressRef = useRef<HTMLDivElement>(null);
-
-  const totalSteps = replay?.actions.length ?? 0;
 
   const handleProgressClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -41,9 +46,11 @@ export function ReplayControls({ t }: ReplayControlsProps) {
   );
 
   const progressPercent = totalSteps > 0 ? (currentStep / totalSteps) * 100 : 0;
+  const atStart = currentStep === 0;
+  const atEnd = currentStep >= totalSteps;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-testid="replay-controls">
       <div
         ref={progressRef}
         role="progressbar"
@@ -51,70 +58,72 @@ export function ReplayControls({ t }: ReplayControlsProps) {
         aria-valuemin={0}
         aria-valuemax={totalSteps}
         aria-label={t('games.replay.controls.progress')}
-        className="relative h-2 w-full cursor-pointer rounded-full bg-[rgba(255,255,255,0.08)]"
+        className="group relative flex h-5 w-full cursor-pointer items-center"
         onClick={handleProgressClick}
       >
-        <div
-          className="absolute left-0 top-0 h-full rounded-full bg-[var(--primary)] transition-[width] duration-200"
-          style={{ width: `${progressPercent}%` }}
-        />
+        <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--glassBorder)]">
+          <div
+            className="absolute inset-y-0 left-0 rounded-full bg-[var(--primary)] transition-[width] duration-200 motion-reduce:transition-none"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <ControlButton
             onClick={() => goToStep(0)}
-            disabled={currentStep === 0}
-            aria-label={t('games.replay.controls.first')}
+            disabled={atStart}
+            label={t('games.replay.controls.first')}
           >
-            ⏮
+            <SkipBackIcon size={16} />
           </ControlButton>
-
           <ControlButton
             onClick={stepBackward}
-            disabled={currentStep === 0}
-            aria-label={t('games.replay.controls.prev')}
+            disabled={atStart}
+            label={t('games.replay.controls.prev')}
           >
-            ◀
+            <ArrowLeftIcon size={16} />
           </ControlButton>
-
           <ControlButton
-            onClick={isPlaying ? pause : play}
-            aria-label={
+            onClick={togglePlay}
+            disabled={totalSteps === 0}
+            label={
               isPlaying
                 ? t('games.replay.controls.pause')
                 : t('games.replay.controls.play')
             }
-            className="h-10 w-10 text-lg"
+            primary
           >
-            {isPlaying ? '⏸' : '▶'}
+            {isPlaying ? <PauseIcon size={18} /> : <PlayIcon size={18} />}
           </ControlButton>
-
           <ControlButton
             onClick={stepForward}
-            disabled={currentStep >= totalSteps}
-            aria-label={t('games.replay.controls.next')}
+            disabled={atEnd}
+            label={t('games.replay.controls.next')}
           >
-            ▶
+            <ArrowRightIcon size={16} />
           </ControlButton>
-
           <ControlButton
             onClick={() => goToStep(totalSteps)}
-            disabled={currentStep >= totalSteps}
-            aria-label={t('games.replay.controls.last')}
+            disabled={atEnd}
+            label={t('games.replay.controls.last')}
           >
-            ⏭
+            <SkipForwardIcon size={16} />
           </ControlButton>
         </div>
 
-        <span className="text-[13px] font-medium text-[rgba(255,255,255,0.6)]">
+        <span
+          data-testid="replay-step-counter"
+          className="order-last w-full text-center text-[13px] font-medium tabular-nums text-[var(--textSecondary)] sm:order-none sm:w-auto"
+        >
           {t('games.replay.controls.stepCounter', {
             current: currentStep,
             total: totalSteps,
           })}
         </span>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1" role="group">
           {PLAYBACK_SPEEDS.map((speed) => (
             <SpeedButton
               key={speed}
@@ -132,31 +141,32 @@ export function ReplayControls({ t }: ReplayControlsProps) {
 interface ControlButtonProps {
   onClick: () => void;
   disabled?: boolean;
-  className?: string;
-  children: React.ReactNode;
-  'aria-label': string;
+  primary?: boolean;
+  label: string;
+  children: ReactNode;
 }
 
 function ControlButton({
   onClick,
   disabled,
-  className,
+  primary,
+  label,
   children,
-  'aria-label': ariaLabel,
 }: ControlButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={ariaLabel}
+      aria-label={label}
+      title={label}
       className={cx(
-        'flex h-8 w-8 items-center justify-center rounded-lg',
-        'bg-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.8)]',
-        'transition-colors duration-150',
-        'hover:bg-[rgba(255,255,255,0.12)] hover:text-white',
-        'disabled:cursor-not-allowed disabled:opacity-30',
-        className,
+        'flex items-center justify-center rounded-xl transition-colors duration-150 motion-reduce:transition-none',
+        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
+        'disabled:cursor-not-allowed disabled:opacity-35',
+        primary
+          ? 'h-10 w-10 bg-[var(--primary)] text-[var(--primaryText,#ffffff)] hover:brightness-110 sm:h-11 sm:w-11'
+          : 'h-9 w-9 bg-[var(--backgroundHover)] text-[var(--color)] hover:bg-[var(--glassBgHover)] sm:h-10 sm:w-10',
       )}
     >
       {children}
@@ -175,11 +185,13 @@ function SpeedButton({ speed, active, onClick }: SpeedButtonProps) {
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cx(
-        'rounded-md px-2 py-1 text-[12px] font-semibold transition-colors duration-150',
+        'h-9 min-w-9 rounded-lg px-1.5 text-[12px] sm:min-w-10 sm:px-2 font-semibold transition-colors duration-150 motion-reduce:transition-none',
+        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
         active
-          ? 'bg-[var(--primary)] text-white'
-          : 'bg-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.5)] hover:bg-[rgba(255,255,255,0.12)]',
+          ? 'bg-[color-mix(in_srgb,var(--primary)_22%,transparent)] text-[var(--color)] ring-1 ring-inset ring-[var(--primary)]'
+          : 'bg-[var(--backgroundHover)] text-[var(--textSecondary)] hover:text-[var(--color)]',
       )}
     >
       {speed}x

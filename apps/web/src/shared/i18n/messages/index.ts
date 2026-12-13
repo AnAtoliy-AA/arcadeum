@@ -23,6 +23,7 @@ import type { en as walletEn } from './wallet';
 import type { en as arcadePetCompanionEn } from './arcade-pet-companion';
 import type { CreateRoomMessages } from './create-room/en';
 import type { en as roomsBrowserEn } from './roomsBrowser';
+import type { en as privacyEn } from './privacy';
 import type { chatMessages, chatListMessages } from './chat';
 
 /** English translation type - used only for type inference, no runtime cost */
@@ -51,6 +52,7 @@ export type EnglishTranslations = {
   arcadePetCompanion: typeof arcadePetCompanionEn;
   createRoom: CreateRoomMessages;
   roomsBrowser: typeof roomsBrowserEn;
+  privacy: typeof privacyEn;
 };
 
 /**
@@ -80,6 +82,7 @@ export async function loadMessages(locale: Locale): Promise<TranslationBundle> {
     wallet,
     arcadePetCompanion,
     roomsBrowser,
+    privacy,
   ] = await Promise.all([
     import('./auth'),
     import('./pages'),
@@ -102,6 +105,7 @@ export async function loadMessages(locale: Locale): Promise<TranslationBundle> {
     import('./wallet'),
     import('./arcade-pet-companion'),
     import('./roomsBrowser'),
+    import('./privacy'),
   ]);
 
   const [gamesModule, authData, legalData, seoData, homeData] =
@@ -143,5 +147,6 @@ export async function loadMessages(locale: Locale): Promise<TranslationBundle> {
     arcadePetCompanion: arcadePetCompanion[locale],
     createRoom,
     roomsBrowser: roomsBrowser[locale],
+    privacy: privacy[locale],
   };
 }

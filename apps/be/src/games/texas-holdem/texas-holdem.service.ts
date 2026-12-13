@@ -118,7 +118,11 @@ export class TexasHoldemService {
       config: { engine },
     });
 
-    await this.roomsService.updateRoomStatus(effectiveRoomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      effectiveRoomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
     await this.realtimeService.emitGameStarted(
       updatedRoom,

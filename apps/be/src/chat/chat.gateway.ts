@@ -1,4 +1,6 @@
-import { Logger } from '@nestjs/common';
+import { Logger, Optional } from '@nestjs/common';
+import { ChatAgePolicyService } from '../age-policy/chat-age-policy.service';
+import { wsAgeCheck } from '../age-policy/age-restricted.exception';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { ChatService } from './chat.service';
@@ -64,6 +66,7 @@ export class ChatGateway {
     private chatService: ChatService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    @Optional() private readonly chatAge?: ChatAgePolicyService,
   ) {}
 
   private readonly logger = new Logger(ChatGateway.name);
@@ -125,6 +128,16 @@ export class ChatGateway {
 
     const raw = maybeDecrypt<unknown>(payload);
     const messageDTO = await parseWsDto(MessageDTO, raw);
+    // Age policy: minors / undeclared accounts chat with friends only.
+    if (this.chatAge) {
+      await wsAgeCheck(
+        this.chatAge.assertCanMessageInChat(
+          authUserId,
+          messageDTO.chatId,
+          messageDTO.receiverIds ?? [],
+        ),
+      );
+    }
 
     if (
       typeof messageDTO.senderId === 'string' &&

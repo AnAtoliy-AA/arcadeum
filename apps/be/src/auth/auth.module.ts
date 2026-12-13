@@ -43,6 +43,7 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
 import { MailerModule } from '../support/mailer.module';
 import { RateStateModule } from '../common/rate-state';
 import { GeoModule } from '../common/geo/geo.module';
+import { AgePolicyModule } from '../age-policy/age-policy.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { GeoModule } from '../common/geo/geo.module';
     MailerModule,
     RateStateModule,
     GeoModule,
+    AgePolicyModule,
     // Self-register ThrottlerModule so AuthThrottlerGuard's deps resolve
     // even when AuthModule is loaded outside the full app.module graph
     // (e.g. integration tests that wire AuthModule directly into a

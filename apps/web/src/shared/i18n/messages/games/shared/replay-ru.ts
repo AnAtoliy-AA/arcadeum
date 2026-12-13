@@ -1,4 +1,7 @@
+import { replayViewerRu } from './replay-viewer-ru';
+
 export const replayRu = {
+  viewer: replayViewerRu,
   loading: 'Загрузка повтора…',
   error: 'Повтор не найден',
   controls: {

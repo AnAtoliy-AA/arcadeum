@@ -1,193 +1,120 @@
 'use client';
 
-import { useMemo } from 'react';
+import type { ReplaySnapshot } from '@arcadeum/games-core/replay/index';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { ReplayDetail } from '../lib/types';
-import { useReplayStore } from '../store/replayStore';
+import { useReplayPlayerLabel } from './useReplayPlayerLabel';
+import { TicTacToeReplayBoard } from './boards/TicTacToeReplayBoard';
+import {
+  CheckersReplayBoard,
+  ChessReplayBoard,
+} from './boards/ChessReplayBoard';
+import { GoReplayBoard } from './boards/GoReplayBoard';
+import { SeaBattleReplayBoard } from './boards/SeaBattleReplayBoard';
+import { BackgammonReplayBoard } from './boards/BackgammonReplayBoard';
+import { RaceReplayBoard } from './boards/RaceReplayBoard';
+import { TableReplayBoard } from './boards/TableReplayBoard';
 
 interface ReplayBoardProps {
   replay: ReplayDetail;
+  snapshot: ReplaySnapshot | null;
+  previous: ReplaySnapshot | null;
 }
 
-export function ReplayBoard({ replay }: ReplayBoardProps) {
-  const currentStep = useReplayStore((s) => s.currentStep);
-
-  const stateAtStep = useMemo(() => {
-    if (currentStep === 0) {
-      return replay.initialState;
-    }
-
-    return replay.initialState;
-  }, [replay.initialState, currentStep]);
-
-  return (
-    <div className="flex w-full items-center justify-center">
-      <GameBoardRenderer gameId={replay.gameId} state={stateAtStep} />
-    </div>
-  );
+function same<K extends ReplaySnapshot['kind']>(
+  kind: K,
+  s: ReplaySnapshot | null,
+): Extract<ReplaySnapshot, { kind: K }> | null {
+  return s && s.kind === kind
+    ? (s as Extract<ReplaySnapshot, { kind: K }>)
+    : null;
 }
 
-interface GameBoardRendererProps {
-  gameId: string;
-  state: Record<string, unknown>;
-}
+/** Renders one recorded position with the renderer for its game family. */
+export function ReplayBoard({ replay, snapshot, previous }: ReplayBoardProps) {
+  const { t } = useTranslation();
+  const playerLabel = useReplayPlayerLabel(replay);
 
-function GameBoardRenderer({ gameId, state }: GameBoardRendererProps) {
-  switch (gameId) {
-    case 'chess_v1':
-      return <ChessReplayBoard state={state} />;
-    case 'checkers_v1':
-      return <CheckersReplayBoard state={state} />;
-    case 'tic_tac_toe_v1':
-      return <TicTacToeReplayBoard state={state} />;
-    default:
-      return <GenericReplayBoard gameId={gameId} state={state} />;
-  }
-}
-
-function ChessReplayBoard({ state }: { state: Record<string, unknown> }) {
-  const board = state.board as (unknown | null)[][] | undefined;
-
-  if (!board || !Array.isArray(board)) {
-    return <BoardPlaceholder label="Chess" />;
+  if (!snapshot) {
+    return (
+      <p
+        data-testid="replay-board-empty"
+        className="py-16 text-center text-[14px] text-[var(--textSecondary)]"
+      >
+        {t('games.replay.viewer.startPosition')}
+      </p>
+    );
   }
 
-  return (
-    <div className="grid grid-cols-8 gap-0 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.1)]">
-      {board.map((row, r) =>
-        row.map((cell, c) => {
-          const isLight = (r + c) % 2 === 0;
-          const piece = cell as { type: string; color: string } | null;
-          return (
-            <div
-              key={`${r}-${c}`}
-              className={`flex h-10 w-10 items-center justify-center text-[20px] sm:h-12 sm:w-12 ${
-                isLight
-                  ? 'bg-[rgba(255,255,255,0.12)]'
-                  : 'bg-[rgba(255,255,255,0.04)]'
-              }`}
-            >
-              {piece ? getPieceEmoji(piece.type, piece.color) : ''}
-            </div>
-          );
-        }),
-      )}
-    </div>
-  );
-}
-
-function getPieceEmoji(type: string, color: string): string {
-  const white: Record<string, string> = {
-    king: '♔',
-    queen: '♕',
-    rook: '♖',
-    bishop: '♗',
-    knight: '♘',
-    pawn: '♙',
-  };
-  const black: Record<string, string> = {
-    king: '♚',
-    queen: '♛',
-    rook: '♜',
-    bishop: '♝',
-    knight: '♞',
-    pawn: '♟',
-  };
-  return color === 'white' ? (white[type] ?? '') : (black[type] ?? '');
-}
-
-function CheckersReplayBoard({ state }: { state: Record<string, unknown> }) {
-  const board = state.board as (unknown | null)[][] | undefined;
-
-  if (!board || !Array.isArray(board)) {
-    return <BoardPlaceholder label="Checkers" />;
+  switch (snapshot.kind) {
+    case 'tic_tac_toe':
+      return (
+        <TicTacToeReplayBoard
+          snapshot={snapshot}
+          previous={same('tic_tac_toe', previous)}
+        />
+      );
+    case 'chess':
+      return <ChessReplayBoard snapshot={snapshot} />;
+    case 'checkers':
+      return (
+        <CheckersReplayBoard
+          snapshot={snapshot}
+          previous={same('checkers', previous)}
+        />
+      );
+    case 'go':
+      return (
+        <GoReplayBoard
+          snapshot={snapshot}
+          capturesLabel={t('games.replay.viewer.go.captures', {
+            black: snapshot.captures.black,
+            white: snapshot.captures.white,
+          })}
+        />
+      );
+    case 'sea_battle':
+      return (
+        <SeaBattleReplayBoard
+          snapshot={snapshot}
+          fleetLabel={(id) =>
+            t('games.replay.viewer.fleetOf', { name: playerLabel(id) })
+          }
+        />
+      );
+    case 'backgammon':
+      return (
+        <BackgammonReplayBoard
+          snapshot={snapshot}
+          labels={{
+            bar: t('games.replay.viewer.backgammon.bar'),
+            off: t('games.replay.viewer.backgammon.off'),
+            player: playerLabel,
+          }}
+        />
+      );
+    case 'race':
+      return (
+        <RaceReplayBoard
+          snapshot={snapshot}
+          labels={{
+            player: playerLabel,
+            finish: t('games.replay.viewer.race.finish'),
+            yard: t('games.replay.viewer.race.yard'),
+            home: t('games.replay.viewer.race.home'),
+            die: (value) => t('games.replay.viewer.race.die', { value }),
+          }}
+        />
+      );
+    case 'table':
+      return (
+        <TableReplayBoard
+          snapshot={snapshot}
+          labels={{
+            player: playerLabel,
+            stat: (k) => t(`games.replay.viewer.table.${k}`),
+          }}
+        />
+      );
   }
-
-  return (
-    <div className="grid grid-cols-8 gap-0 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.1)]">
-      {board.map((row, r) =>
-        row.map((cell, c) => {
-          const isLight = (r + c) % 2 === 0;
-          const piece = cell as {
-            color: string;
-            isKing?: boolean;
-          } | null;
-          return (
-            <div
-              key={`${r}-${c}`}
-              className={`flex h-10 w-10 items-center justify-center text-[18px] sm:h-12 sm:w-12 ${
-                isLight
-                  ? 'bg-[rgba(255,255,255,0.12)]'
-                  : 'bg-[rgba(255,255,255,0.04)]'
-              }`}
-            >
-              {piece
-                ? piece.color === 'red'
-                  ? piece.isKing
-                    ? '🔴👑'
-                    : '🔴'
-                  : piece.isKing
-                    ? '⚫👑'
-                    : '⚫'
-                : ''}
-            </div>
-          );
-        }),
-      )}
-    </div>
-  );
-}
-
-function TicTacToeReplayBoard({ state }: { state: Record<string, unknown> }) {
-  const board = state.board as (string | null)[][] | undefined;
-
-  if (!board || !Array.isArray(board)) {
-    return <BoardPlaceholder label="Tic-Tac-Toe" />;
-  }
-
-  return (
-    <div className="grid grid-cols-3 gap-1 overflow-hidden rounded-lg">
-      {board.map((row, r) =>
-        row.map((cell, c) => (
-          <div
-            key={`${r}-${c}`}
-            className="flex h-20 w-20 items-center justify-center rounded-lg bg-[rgba(255,255,255,0.06)] text-[32px] font-bold text-white sm:h-24 sm:w-24"
-          >
-            {cell === 'X' ? '✕' : cell === 'O' ? '○' : ''}
-          </div>
-        )),
-      )}
-    </div>
-  );
-}
-
-function GenericReplayBoard({
-  gameId,
-  state,
-}: {
-  gameId: string;
-  state: Record<string, unknown>;
-}) {
-  const playerOrder = state.playerOrder as string[] | undefined;
-
-  return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border border-[var(--glassBorder)] bg-[var(--glassBg)] px-8 py-12">
-      <span className="text-[48px]">🎮</span>
-      <p className="text-[16px] font-semibold text-[var(--color)]">{gameId}</p>
-      {playerOrder && (
-        <p className="text-[13px] text-[var(--textSecondary)]">
-          {playerOrder.length} players
-        </p>
-      )}
-    </div>
-  );
-}
-
-function BoardPlaceholder({ label }: { label: string }) {
-  return (
-    <div className="flex h-64 w-64 items-center justify-center rounded-xl border border-[var(--glassBorder)] bg-[var(--glassBg)]">
-      <span className="text-[14px] text-[var(--textSecondary)]">
-        {label} Board
-      </span>
-    </div>
-  );
 }

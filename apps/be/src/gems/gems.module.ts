@@ -6,6 +6,7 @@ import { PaymentsModule } from '../payments/payments.module';
 import { WalletModule } from '../wallet/wallet.module';
 import { EconomyModule } from '../economy/economy.module';
 import { SolanaModule } from '../solana/solana.module';
+import { ReceiptsModule } from '../payments/receipts';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { User, UserSchema } from '../auth/schemas/user.schema';
 import { GemPackage, GemPackageSchema } from './schemas/gem-package.schema';
@@ -33,6 +34,7 @@ import { GemsBootstrap } from './lib/gems-bootstrap';
     ConfigModule,
     EconomyModule,
     SolanaModule,
+    ReceiptsModule,
     MongooseModule.forFeature([
       { name: User.name, schema: UserSchema },
       { name: GemPackage.name, schema: GemPackageSchema },

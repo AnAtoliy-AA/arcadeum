@@ -98,4 +98,24 @@ export const fr: DeepPartial<typeof en> = {
     title: 'Cadeau de {{senderName}}',
     body: '{{itemName}}: {{message}}',
   },
+  moderation_report_actioned: {
+    title: 'Signalement {{reference}} examiné',
+    body: 'Merci. Nous avons examiné votre signalement et pris des mesures conformément à nos règles.',
+  },
+  moderation_report_dismissed: {
+    title: 'Signalement {{reference}} examiné',
+    body: "Nous avons examiné votre signalement et n'avons constaté aucune infraction à nos règles.",
+  },
+  moderation_decision: {
+    title: 'Décision de modération concernant votre compte',
+    body: 'Un modérateur a restreint votre compte ou votre contenu. Ouvrez pour lire les motifs et comment faire appel.',
+  },
+  moderation_appeal_upheld: {
+    title: 'Recours examiné',
+    body: 'Nous avons examiné votre recours et maintenu la décision initiale.',
+  },
+  moderation_appeal_reversed: {
+    title: 'Recours accepté',
+    body: 'Nous avons examiné votre recours et annulé la décision.',
+  },
 };

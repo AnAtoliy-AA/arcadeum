@@ -53,6 +53,21 @@ export class GamesService {
     this.realtimeService.emitRoomCreated(room);
     return room;
   }
+  async updateRoomCapacity(
+    roomId: string,
+    userId: string,
+    maxPlayers: number,
+    isAdmin: boolean,
+  ) {
+    const updated = await this.roomsService.updateRoomCapacity(
+      roomId,
+      userId,
+      maxPlayers,
+      isAdmin,
+    );
+    this.realtimeService.emitRoomUpdated(updated);
+    return updated;
+  }
   async countHostRooms(userId: string) {
     return this.roomsService.countHostRooms(userId);
   }
@@ -151,28 +166,15 @@ export class GamesService {
   }
 
   async leaveRoom(dto: LeaveGameRoomDto, userId: string) {
+    const kicked = Boolean(dto.kickedBy);
+    // A player leaving on their own concludes their part of the match while
+    // the room still lists them, so post-match sees the full roster. Kicks
+    // are validated by the room service first and never forfeit for the
+    // target (a host must not win by kicking the opponent).
+    if (!kicked) await this.concludeDeparture(dto.roomId, userId, true);
     const result = await this.roomsService.leaveRoom(dto, userId);
+    if (kicked) await this.concludeDeparture(dto.roomId, userId, false);
 
-    if (!result.deleted) {
-      const session = await this.sessionsService.findSessionByRoom(dto.roomId);
-      if (session) {
-        const updatedSession = await this.sessionsService.removePlayer(
-          session.id,
-          userId,
-        );
-        if (updatedSession.status === 'completed') {
-          await this.roomsService.updateRoomStatus(dto.roomId, 'completed');
-          const remaining = await this.roomsService.getRoomParticipants(
-            dto.roomId,
-          );
-          await this.leaderboardSync.syncInMatch(remaining, false);
-          await this.archiveService.archiveSessionToAtlas(updatedSession);
-        } else if (updatedSession.status === 'active') {
-          await this.archiveService.archiveSessionToAtlas(updatedSession);
-          await this.archiveService.deleteSessionFromOci(updatedSession.id);
-        }
-      }
-    }
     await this.leaderboardSync.syncInMatch([userId], false);
 
     this.realtimeService.emitPlayerLeft(
@@ -186,9 +188,40 @@ export class GamesService {
   }
 
   async deleteRoom(dto: DeleteGameRoomDto, userId: string) {
+    // Host closing the room mid-game counts as the host leaving.
+    const room = await this.roomsService.getRoomRaw(dto.roomId);
+    if (room?.hostId === userId) {
+      await this.concludeDeparture(dto.roomId, userId, true);
+    }
     const result = await this.roomsService.deleteRoom(dto, userId);
     this.realtimeService.emitRoomDeleted(dto.roomId);
     return result;
+  }
+
+  /**
+   * Route a mid-game departure through the session's completion pipeline
+   * (forfeit / abort / removePlayer). A session the departure did not end
+   * is archived and dropped from OCI as before.
+   */
+  private async concludeDeparture(
+    roomId: string,
+    userId: string,
+    allowForfeit: boolean,
+  ): Promise<void> {
+    const session = await this.sessionsService.findSessionByRoom(roomId);
+    if (!session || session.status !== 'active') return;
+    const updated = await this.sessionsService.departPlayer(
+      session.id,
+      userId,
+      { allowForfeit },
+    );
+    if (
+      updated?.status === 'active' &&
+      updated.updatedAt !== session.updatedAt
+    ) {
+      await this.archiveService.archiveSessionToAtlas(updated);
+      await this.archiveService.deleteSessionFromOci(updated.id);
+    }
   }
 
   async startGameSession(
@@ -211,7 +244,11 @@ export class GamesService {
       config: { engine: dto.engine, ...room.gameOptions },
     });
 
-    await this.roomsService.updateRoomStatus(roomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      roomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
 
     await this.leaderboardSync.syncInMatch(playerIds, true);

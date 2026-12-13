@@ -1,4 +1,6 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { WsException } from '@nestjs/websockets';
+import { ChatPolicyService } from '../moderation/services/chat-policy.service';
 import { ChatScope } from './engines/base/game-engine.interface';
 import { GameHistoryService } from './history/game-history.service';
 import { GameSessionsService } from './sessions/game-sessions.service';
@@ -21,6 +23,7 @@ export class GamesHistoryFacade {
     private readonly realtimeService: GamesRealtimeService,
     private readonly rematchService: GamesRematchService,
     private readonly playerStats: PlayerStatsService,
+    private readonly chatPolicy: ChatPolicyService,
   ) {}
 
   async listHistoryForUser(
@@ -141,6 +144,15 @@ export class GamesHistoryFacade {
     ) => GameSessionSummary,
     isAuthenticated = false,
   ) {
+    // Moderation gate (mutes, word filter) before any write, so Atlas and
+    // OCI both store the same filtered text.
+    message = await this.chatPolicy.enforce(
+      userId,
+      message,
+      [],
+      (p) => new WsException(p),
+    );
+
     // Best-effort: try to write to Atlas history and validate anonymous
     // participation. Quick-play rooms may only exist in OCI, so a
     // NotFoundException here is non-fatal — the OCI path below is authoritative.

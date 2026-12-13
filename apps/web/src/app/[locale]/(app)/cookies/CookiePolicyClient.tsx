@@ -1,5 +1,6 @@
 'use client';
-import type { PageTranslations } from '@/shared/i18n/page-translations';
+import type { CookiePolicyI18n } from '@/shared/i18n/messages/pages/cookie-consent/en';
+import type { DeepPartial } from '@/shared/i18n/base-types';
 
 import dynamic from 'next/dynamic';
 import { PageLoading } from '@arcadeum/ui/components/LoadingState/PageLoading';
@@ -12,7 +13,7 @@ const CookiePolicyPageDynamic = dynamic(
   },
 );
 
-const CookiePolicyClient = ({ t }: { t?: PageTranslations }) => {
+const CookiePolicyClient = ({ t }: { t?: DeepPartial<CookiePolicyI18n> }) => {
   return <CookiePolicyPageDynamic t={t} />;
 };
 

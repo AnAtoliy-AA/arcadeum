@@ -13,6 +13,7 @@ import {
   ActivityAvatarWithGame,
   ActivityCardAction,
   ActivityCardShell,
+  ActivityGameLabel,
   ActivityTime,
   MetaLine,
   RatingDelta,
@@ -41,6 +42,7 @@ export function ActivityGroupCard({ items }: { items: ActivityFeedItem[] }) {
   const { t } = useTranslation();
   const { locale } = useLanguage();
   const titleId = useId();
+  const summaryId = useId();
   const nameList = useNameList();
   const first = items[0];
   const game = getActivityGameMeta(first.gameId);
@@ -67,30 +69,46 @@ export function ActivityGroupCard({ items }: { items: ActivityFeedItem[] }) {
   return (
     <ActivityCardShell
       accent={game?.accent ?? null}
-      labelledBy={titleId}
+      labelledBy={`${titleId} ${summaryId}`}
       testId="activity-group"
-    >
-      <ActivityAvatarWithGame actor={first.actor} game={game} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p
-          id={titleId}
-          className="m-0 text-[13px] leading-5 text-[var(--textSecondary)]"
-        >
-          <ActivityActorName actor={first.actor} />{' '}
-          <span className="mx-0.5" aria-hidden>
-            {'·'}
-          </span>{' '}
-          {gameHref ? (
-            <Link
-              href={gameHref}
-              className="font-medium text-[var(--color)] hover:underline"
-            >
-              {gameName}
-            </Link>
-          ) : (
-            gameName
-          )}
+      avatar={<ActivityAvatarWithGame actor={first.actor} game={game} />}
+      title={
+        <p id={titleId} className="m-0 truncate text-[14px] leading-5">
+          <ActivityActorName actor={first.actor} />
         </p>
+      }
+      time={<ActivityTime timestamp={first.timestamp} />}
+      indicator={
+        <span className="inline-flex items-center gap-1">
+          {first.result && <ActivityResultChip result={first.result} />}
+          <span
+            className="rounded-full bg-[color:color-mix(in_srgb,var(--feed-accent)_16%,transparent)] px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-[var(--color)]"
+            aria-hidden
+          >
+            {`×${count}`}
+          </span>
+        </span>
+      }
+      summary={
+        <p
+          id={summaryId}
+          className="m-0 text-[13px] leading-5 text-[var(--color)]"
+        >
+          <ActivityGameLabel game={game}>
+            {gameHref ? (
+              <Link
+                href={gameHref}
+                className="text-[var(--color)] hover:underline"
+              >
+                {gameName}
+              </Link>
+            ) : (
+              gameName
+            )}
+          </ActivityGameLabel>
+        </p>
+      }
+      meta={
         <MetaLine
           parts={[
             <span key="sum" className="font-medium text-[var(--color)]">
@@ -109,27 +127,17 @@ export function ActivityGroupCard({ items }: { items: ActivityFeedItem[] }) {
             ),
           ]}
         />
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1.5">
-        <span className="inline-flex items-center gap-1">
-          {first.result && <ActivityResultChip result={first.result} />}
-          <span
-            className="rounded-full bg-[color:color-mix(in_srgb,var(--feed-accent)_16%,transparent)] px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-[var(--color)]"
-            aria-hidden
-          >
-            {`×${count}`}
-          </span>
-        </span>
-        <ActivityTime timestamp={first.timestamp} />
-        {gameHref && (
+      }
+      action={
+        gameHref ? (
           <ActivityCardAction
             kind="game"
             href={gameHref}
             label={t('home.activityFeed.play')}
             ariaLabel={t('home.activityFeed.playAria', { game: gameName })}
           />
-        )}
-      </div>
-    </ActivityCardShell>
+        ) : null
+      }
+    />
   );
 }

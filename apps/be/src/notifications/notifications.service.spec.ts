@@ -107,6 +107,7 @@ describe('NotificationsService', () => {
         friend_accepted: false,
         game_invitation: false,
         gift_received: false,
+        moderation_decision: false,
       });
     });
 
@@ -150,6 +151,7 @@ describe('NotificationsService', () => {
         friend_accepted: false,
         game_invitation: false,
         gift_received: false,
+        moderation_decision: false,
       });
     });
 

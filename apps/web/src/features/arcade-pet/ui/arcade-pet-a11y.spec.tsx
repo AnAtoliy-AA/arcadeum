@@ -101,7 +101,7 @@ describe('ArcadePetStatusPanel accessibility', () => {
     const pet = createInitialPet({ id: 'a', name: 'A' });
     render(<ArcadePetStatusPanel pet={pet} isAtHome={false} />);
     expect(
-      screen.getByRole('progressbar', { name: 'Hunger' }),
+      screen.getByRole('progressbar', { name: 'Fullness' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('progressbar', { name: 'Happiness' }),

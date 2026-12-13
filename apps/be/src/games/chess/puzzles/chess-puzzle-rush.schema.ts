@@ -14,7 +14,12 @@ export class ChessPuzzleRush {
   @Prop({ required: false, default: '' })
   avatar?: string;
 
-  @Prop({ required: true, enum: ['survival', 'timed'], index: true })
+  @Prop({
+    type: String,
+    required: true,
+    enum: ['survival', 'timed'],
+    index: true,
+  })
   mode!: 'survival' | 'timed';
 
   @Prop({ required: true, index: true })

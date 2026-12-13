@@ -1,169 +1,75 @@
-export type TermsMessages = {
+export type LicensesPageMessages = {
+  badge?: string;
   title?: string;
+  intro?: string;
+  fullText?: string;
+  summaryTitle?: string;
+  listTitle?: string;
+  empty?: string;
+  colPackage?: string;
+  colVersion?: string;
+  colLicense?: string;
+};
+
+export type LegalHubMessages = {
+  title?: string;
+  intro?: string;
+  updated?: string;
+  version?: string;
+  terms?: string;
+  privacy?: string;
+  cookies?: string;
+  refunds?: string;
+  legalNotice?: string;
+  accessibility?: string;
+  licenses?: string;
+  accountDelete?: string;
+  dsaContact?: string;
+  reportContent?: string;
+};
+
+export type TermsPromptMessages = {
+  firstTitle?: string;
+  updatedTitle?: string;
+  body?: string;
+  termsLink?: string;
+  privacyLink?: string;
+  checkbox?: string;
+  error?: string;
+  declineHint?: string;
+  signOut?: string;
+  saving?: string;
+  accept?: string;
+  acceptHint?: string;
+};
+
+export type LegalDocsUiMessages = {
+  badge?: string;
   lastUpdated?: string;
+  version?: string;
+  onThisPage?: string;
+  notProvided?: string;
+};
+
+export type PrivacyMessages = {
   sections?: {
-    agreement?: {
+    /** Section 8, owned by the consent workstream. */
+    cookies?: {
       title?: string;
       content?: string;
-    };
-    companyInfo?: {
-      title?: string;
-      companyName?: string;
-      legalName?: string;
-      idCode?: string;
-      contactEmail?: string;
-      workingHours?: string;
-    };
-    services?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    accounts?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    delivery?: {
-      title?: string;
-      content?: string;
-    };
-    payment?: {
-      title?: string;
-      content?: string;
-    };
-    refund?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        virtualCurrency?: string;
-        subscriptions?: string;
-        technicalIssues?: string;
-        processingTime?: string;
-      };
-      contact?: string;
-    };
-    acceptableUse?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    intellectualProperty?: {
-      title?: string;
-      content?: string;
-    };
-    liability?: {
-      title?: string;
-      content?: string;
-    };
-    governingLaw?: {
-      title?: string;
-      content?: string;
-    };
-    contact?: {
-      title?: string;
-      content?: string;
-    };
-    crypto?: {
-      title?: string;
-      content?: string;
-    };
-    arcPayments?: {
-      title?: string;
-      content?: string;
-      items?: string[];
-    };
-    noCashout?: {
-      title?: string;
-      content?: string;
-    };
-    notSecurity?: {
-      title?: string;
-      content?: string;
-    };
-    taxes?: {
-      title?: string;
-      content?: string;
-      items?: string[];
-      important?: string;
+      policyLink?: string;
+      settingsButton?: string;
     };
   };
 };
 
-export type PrivacyMessages = {
+export type PrivacyChoicesMessages = {
   title?: string;
-  lastUpdated?: string;
-  sections?: {
-    introduction?: {
-      title?: string;
-      content?: string;
-    };
-    dataCollection?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        account?: string;
-        payment?: string;
-        usage?: string;
-        device?: string;
-        communications?: string;
-      };
-    };
-    dataUsage?: {
-      title?: string;
-      intro?: string;
-      items?: string[];
-    };
-    dataSharing?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        serviceProviders?: string;
-        legal?: string;
-        businessTransfers?: string;
-      };
-    };
-    dataSecurity?: {
-      title?: string;
-      content?: string;
-    };
-    dataRetention?: {
-      title?: string;
-      content?: string;
-    };
-    userRights?: {
-      title?: string;
-      intro?: string;
-      items?: {
-        access?: string;
-        correction?: string;
-        deletion?: string;
-        portability?: string;
-        objection?: string;
-      };
-      contact?: string;
-    };
-    cookies?: {
-      title?: string;
-      content?: string;
-    };
-    children?: {
-      title?: string;
-      content?: string;
-    };
-    internationalTransfers?: {
-      title?: string;
-      content?: string;
-    };
-    policyChanges?: {
-      title?: string;
-      content?: string;
-    };
-    contact?: {
-      title?: string;
-      content?: string;
-    };
-  };
+  body?: string;
+  gpcOn?: string;
+  optedOut?: string;
+  notOptedOut?: string;
+  button?: string;
 };
 
 export type FaqEntry = { question?: string; answer?: string };
@@ -183,20 +89,12 @@ export type ContactMessages = {
       eyebrow?: string;
       title?: string;
       tagline?: string;
-      statusOk?: string;
-      medianReply?: string;
-      humansOnline?: string;
       languages?: string;
     };
     stats?: {
-      ticketsResolved?: string;
-      avgRating?: string;
+      matchesPlayed?: string;
       languagesSupported?: string;
-      slaHit?: string;
-      ticketsResolvedValue?: string;
-      avgRatingValue?: string;
       languagesSupportedValue?: string;
-      slaHitValue?: string;
     };
     channels?: {
       discord?: { title?: string; sub?: string; memberCount?: string };
@@ -235,25 +133,15 @@ export type ContactMessages = {
       success?: string;
     };
     side?: {
-      onCall?: string;
-      onCallTeam?: string;
-      onCallRegion?: string;
-      medianFirstReply?: string;
-      medianFirstReplyValue?: string;
+      responseTime?: string;
+      responseTimeValue?: string;
       workingHours?: string;
-      coverage?: string;
-      coverageValue?: string;
       devsTitle?: string;
       devsBody?: string;
       devsLabel?: string;
       openIssue?: string;
       press?: string;
-      pressEmail?: string;
       pressBody?: string;
-      statusLabel?: string;
-      statusTitle?: string;
-      statusBody?: string;
-      statusLinkLabel?: string;
     };
     common?: {
       questionsLabel?: string;
@@ -268,9 +156,6 @@ export type ContactMessages = {
       urgent?: string;
       language?: string;
       footer?: string;
-    };
-    ticker?: {
-      label?: string;
     };
     faq?: {
       title?: string;
@@ -290,7 +175,11 @@ export type LegalMessages = {
     privacy?: string;
     contact?: string;
   };
-  terms?: TermsMessages;
+  docsUi?: LegalDocsUiMessages;
+  licensesPage?: LicensesPageMessages;
+  hub?: LegalHubMessages;
+  termsPrompt?: TermsPromptMessages;
   privacy?: PrivacyMessages;
+  privacyChoices?: PrivacyChoicesMessages;
   contact?: ContactMessages;
 };

@@ -16,8 +16,8 @@ vi.mock('@/shared/i18n/useTranslation', () => ({
     t: (key: string) => {
       const path = key.replace('wallet.arcCheckout.', '').split('.');
       let v: unknown = en;
-      for (const p of path) v = (v as Record<string, unknown>)[p];
-      return String(v);
+      for (const p of path) v = (v as Record<string, unknown>)?.[p];
+      return typeof v === 'string' ? v : key;
     },
   }),
 }));
@@ -30,6 +30,7 @@ vi.mock('next/image', () => ({
 }));
 
 import { SolanaPayQR } from './SolanaPayQR';
+import { ApiError } from '@/shared/lib/api-client';
 
 const REQ = {
   sessionId: 's1',
@@ -49,7 +50,15 @@ beforeEach(() => {
 describe('SolanaPayQR states', () => {
   it('pending: shows the QR, amount and the waiting message', async () => {
     status.mockResolvedValue({ status: 'pending' });
-    render(<SolanaPayQR amount={25} tokenAddress="M" onConfirmed={vi.fn()} />);
+    render(
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
+        onConfirmed={vi.fn()}
+      />,
+    );
     expect(await screen.findByTestId('solana-pay-pending')).toBeTruthy();
     expect(screen.getByText('25 ARC')).toBeTruthy();
     expect(screen.getByText(en.statusPending)).toBeTruthy();
@@ -59,7 +68,13 @@ describe('SolanaPayQR states', () => {
     status.mockResolvedValue({ status: 'confirmed', signature: 'SIG' });
     const onConfirmed = vi.fn();
     render(
-      <SolanaPayQR amount={25} tokenAddress="M" onConfirmed={onConfirmed} />,
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
+        onConfirmed={onConfirmed}
+      />,
     );
     await waitFor(() => expect(onConfirmed).toHaveBeenCalledWith('SIG'));
   });
@@ -71,6 +86,8 @@ describe('SolanaPayQR states', () => {
       <SolanaPayQR
         amount={25}
         tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
         onConfirmed={vi.fn()}
         onError={onError}
       />,
@@ -87,17 +104,76 @@ describe('SolanaPayQR states', () => {
 
   it('expired: shows the expiry copy', async () => {
     status.mockResolvedValue({ status: 'expired' });
-    render(<SolanaPayQR amount={25} tokenAddress="M" onConfirmed={vi.fn()} />);
+    render(
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
+        onConfirmed={vi.fn()}
+      />,
+    );
     const box = await screen.findByTestId('solana-pay-expired');
     expect(box.textContent).toContain(en.statusExpired);
   });
 
   it('request creation error shows a translated message with retry', async () => {
     create.mockRejectedValueOnce(new Error('x'));
-    render(<SolanaPayQR amount={25} tokenAddress="M" onConfirmed={vi.fn()} />);
+    render(
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
+        onConfirmed={vi.fn()}
+      />,
+    );
     expect(await screen.findByText(en.errorCreate)).toBeTruthy();
     status.mockResolvedValue({ status: 'pending' });
     await act(async () => fireEvent.click(screen.getByText(en.retry)));
     expect(await screen.findByTestId('solana-pay-pending')).toBeTruthy();
+  });
+});
+
+describe('SolanaPayQR compliance', () => {
+  it('creates the request with the checkout purpose and item', async () => {
+    status.mockResolvedValue({ status: 'pending' });
+    render(
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="shop"
+        subjectId="item-9"
+        onConfirmed={vi.fn()}
+      />,
+    );
+    await screen.findByTestId('solana-pay-pending');
+    expect(create).toHaveBeenCalledWith(
+      25,
+      'M',
+      { purpose: 'shop', subjectId: 'item-9' },
+      undefined,
+    );
+  });
+
+  it('a compliance block shows the reason and offers no retry', async () => {
+    create.mockRejectedValue(
+      new ApiError('blocked', 403, { code: 'GEO_CRYPTO_RESTRICTED' }),
+    );
+    render(
+      <SolanaPayQR
+        amount={25}
+        tokenAddress="M"
+        purpose="gems"
+        subjectId="pkg-1"
+        onConfirmed={vi.fn()}
+        onCancel={vi.fn()}
+      />,
+    );
+    const blocked = await screen.findByTestId('arc-checkout-blocked');
+    expect(blocked.textContent).toContain(
+      'wallet.checkoutConsent.errors.cryptoRestricted',
+    );
+    expect(screen.queryByText(en.retry)).toBeNull();
   });
 });

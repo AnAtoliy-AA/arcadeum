@@ -1,13 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
+import { EmptyState, Spinner } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useReplayStore } from '@/features/replay/store/replayStore';
 import { replayApi } from '@/features/replay/api';
-import { ReplayHeader } from '@/features/replay/ui/ReplayHeader';
-import { ReplayBoard } from '@/features/replay/ui/ReplayBoard';
-import { ReplayControls } from '@/features/replay/ui/ReplayControls';
-import { ReplayShareButton } from '@/features/replay/ui/ReplayShareButton';
+import { ReplayView } from '@/features/replay/ui/ReplayView';
 import type { ReplayDetail } from '@/features/replay/lib/types';
 
 interface ReplayClientProps {
@@ -29,16 +27,14 @@ export default function ReplayClient({
   useEffect(() => {
     if (initialReplay) {
       loadReplay(initialReplay);
-      return;
+      return () => reset();
     }
 
     let cancelled = false;
     const fetchReplay = async () => {
       try {
         const data = await replayApi.getReplay(replayId);
-        if (!cancelled) {
-          loadReplay(data);
-        }
+        if (!cancelled) loadReplay(data);
       } catch {
         if (!cancelled) {
           useReplayStore.setState({
@@ -50,7 +46,7 @@ export default function ReplayClient({
     };
 
     useReplayStore.setState({ loading: true });
-    fetchReplay();
+    void fetchReplay();
 
     return () => {
       cancelled = true;
@@ -64,8 +60,8 @@ export default function ReplayClient({
         data-testid="replay-loading"
         className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 p-4 py-16"
       >
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--primary)] border-t-transparent" />
-        <p className="text-[14px] text-[rgba(255,255,255,0.5)]">
+        <Spinner />
+        <p className="text-[14px] text-[var(--textSecondary)]">
           {t('games.replay.loading')}
         </p>
       </div>
@@ -76,30 +72,12 @@ export default function ReplayClient({
     return (
       <div
         data-testid="replay-error"
-        className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 p-4 py-16"
+        className="mx-auto flex w-full max-w-3xl flex-col items-center p-4 py-16"
       >
-        <span className="text-[48px]">🎬</span>
-        <p className="text-center text-[14px] text-[rgba(255,255,255,0.5)]">
-          {error || t('games.replay.error')}
-        </p>
+        <EmptyState icon="🎬" message={error || t('games.replay.error')} />
       </div>
     );
   }
 
-  return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <ReplayHeader replay={replay} t={t} />
-        <ReplayShareButton replayId={replay.replayId} t={t} />
-      </div>
-
-      <div className="flex justify-center rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] p-6">
-        <ReplayBoard replay={replay} />
-      </div>
-
-      <div className="rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] p-4">
-        <ReplayControls t={t} />
-      </div>
-    </div>
-  );
+  return <ReplayView replay={replay} />;
 }

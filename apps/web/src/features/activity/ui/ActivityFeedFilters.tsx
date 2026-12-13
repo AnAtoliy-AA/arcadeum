@@ -36,11 +36,14 @@ export function ActivityFeedFilters({
     .sort((a, b) => a.label.localeCompare(b.label));
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      data-testid="activity-feed-toolbar"
+      className="flex flex-col gap-2 rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-2 sm:flex-row sm:items-center sm:gap-3"
+    >
       <div
         role="group"
         aria-label={t('home.activityFeed.filtersLabel')}
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0"
+        className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]"
       >
         {FILTERS.map((f) => (
           <FilterChip
@@ -53,7 +56,7 @@ export function ActivityFeedFilters({
           </FilterChip>
         ))}
       </div>
-      <div className="w-full sm:w-56">
+      <div className="w-full shrink-0 sm:w-52">
         <Select
           size="sm"
           fullWidth

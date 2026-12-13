@@ -19,6 +19,7 @@ import { recordRankedResultForSession } from './games.ranked-result';
 import { GameReplayService } from './replays/game-replay.service';
 import { ClanWarsAutomationService } from '../clans/clan-wars-automation.service';
 import { levelFromXp } from '../xp/lib/xp-level';
+import { extractStatePlayerIds, isBotId } from '../xp/lib/session-backfill';
 import {
   recordUnlockedAchievements,
   recordWinStreaks,
@@ -74,7 +75,7 @@ export class GamePostMatchService implements OnModuleInit {
       return;
     }
 
-    const players = await this.roomsService.getRoomParticipants(session.roomId);
+    const players = await this.matchRoster(session);
 
     // An aborted game (e.g. chess before both sides moved) has no result:
     // no rating change, no rewards, no stats. Only close and archive it.
@@ -109,7 +110,8 @@ export class GamePostMatchService implements OnModuleInit {
       );
     }
 
-    await this.payoutGameWin(session, players);
+    const winners = await this.resolveWinners(session);
+    await this.payoutGameWin(session, players, winners);
     await this.archiveService.archiveSessionToAtlas(session);
 
     let replayId: string | null = null;
@@ -125,7 +127,6 @@ export class GamePostMatchService implements OnModuleInit {
       );
     }
 
-    const winners = await this.sessionsService.getWinners(session.id);
     await this.onGameCompleted(
       players,
       session.gameId,
@@ -134,6 +135,41 @@ export class GamePostMatchService implements OnModuleInit {
       session.id,
       { state: session.state, replayId },
     );
+  }
+
+  /**
+   * Everyone who played: room participants plus the players in the engine
+   * state. Critical / Sea Battle bots live only in the state, and a player
+   * who left mid-game is already gone from the room but must still get
+   * their loss. The room may be gone too (last human left).
+   */
+  private async matchRoster(session: GameSessionSummary): Promise<string[]> {
+    let roomIds: string[] = [];
+    try {
+      roomIds = await this.roomsService.getRoomParticipants(session.roomId);
+    } catch (err) {
+      this.logger.debug(
+        `Room ${session.roomId} unavailable for post-match roster: ${(err as Error).message}`,
+      );
+    }
+    return [
+      ...new Set([...roomIds, ...extractStatePlayerIds(session.state ?? {})]),
+    ];
+  }
+
+  /**
+   * Winners recorded on `state.gameResult` (engine game over, forfeit on
+   * leave, or no-humans conclusion); otherwise ask the engine.
+   */
+  private async resolveWinners(session: GameSessionSummary): Promise<string[]> {
+    const stored = session.state?.gameResult as
+      { winnerIds?: unknown } | undefined;
+    if (Array.isArray(stored?.winnerIds)) {
+      return stored.winnerIds.filter(
+        (id): id is string => typeof id === 'string',
+      );
+    }
+    return this.sessionsService.getWinners(session.id);
   }
 
   async onGameCompleted(
@@ -158,7 +194,7 @@ export class GamePostMatchService implements OnModuleInit {
     }
 
     try {
-      const humanPlayerIds = playerIds.filter((id) => !id.startsWith('bot-'));
+      const humanPlayerIds = playerIds.filter((id) => !isBotId(id));
       if (humanPlayerIds.length > 0) {
         const definitions = await this.achievements.getDefinitions();
         const unlocked = await Promise.allSettled(
@@ -181,7 +217,7 @@ export class GamePostMatchService implements OnModuleInit {
     }
 
     try {
-      const hasBots = playerIds.some((id) => id.startsWith('bot-'));
+      const hasBots = playerIds.some((id) => isBotId(id));
       await this.playerStats.recordGameResult(
         playerIds,
         gameId,
@@ -192,7 +228,7 @@ export class GamePostMatchService implements OnModuleInit {
       await recordWinStreaks(
         this.activityFeed,
         this.playerStats,
-        winners.filter((id) => !id.startsWith('bot-')),
+        winners.filter((id) => !isBotId(id)),
         gameId,
       );
     } catch (err) {
@@ -244,8 +280,8 @@ export class GamePostMatchService implements OnModuleInit {
         winners.length === 1 &&
         winnerId &&
         opponentId &&
-        !winnerId.startsWith('bot-') &&
-        !opponentId.startsWith('bot-')
+        !isBotId(winnerId) &&
+        !isBotId(opponentId)
       ) {
         let dispatched = false;
         if (this.clanWarsQueue) {
@@ -272,7 +308,7 @@ export class GamePostMatchService implements OnModuleInit {
     playerIds: string[],
     winners: string[],
   ): Promise<void> {
-    const humanPlayers = playerIds.filter((id) => !id.startsWith('bot-'));
+    const humanPlayers = playerIds.filter((id) => !isBotId(id));
     if (humanPlayers.length < 2) return;
 
     const profiles = await Promise.all(
@@ -350,10 +386,10 @@ export class GamePostMatchService implements OnModuleInit {
     winners: string[],
     gameId: string,
   ): Promise<void> {
-    const humanIds = playerIds.filter((id) => !id.startsWith('bot-'));
+    const humanIds = playerIds.filter((id) => !isBotId(id));
     if (humanIds.length === 0) return;
 
-    const hasBots = playerIds.some((id) => id.startsWith('bot-'));
+    const hasBots = playerIds.some((id) => isBotId(id));
 
     for (const userId of humanIds) {
       try {
@@ -390,18 +426,18 @@ export class GamePostMatchService implements OnModuleInit {
   async payoutGameWin(
     session: GameSessionSummary,
     playerIds: string[] = [],
+    knownWinners?: string[],
   ): Promise<void> {
     try {
       const sessionId = session.id;
-      const winners = await this.sessionsService.getWinners(sessionId);
+      const winners =
+        knownWinners ?? (await this.sessionsService.getWinners(sessionId));
       // Bots never receive rewards, and solo-vs-bot matches pay nothing —
       // otherwise grinding an easy bot is an unbounded coin faucet. PvP
       // (2+ humans) pays as before.
-      const humanPlayers = playerIds.filter((id) => !id.startsWith('bot-'));
+      const humanPlayers = playerIds.filter((id) => !isBotId(id));
       const payableWinners =
-        humanPlayers.length >= 2
-          ? winners.filter((id) => !id.startsWith('bot-'))
-          : [];
+        humanPlayers.length >= 2 ? winners.filter((id) => !isBotId(id)) : [];
       if (payableWinners.length === 0) return;
       const reward = await this.economy.getNumber('game_win_coin_reward');
       if (reward <= 0) return;

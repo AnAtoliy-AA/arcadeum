@@ -96,10 +96,15 @@ export function useLocalAuth() {
   );
 
   const register = useCallback(
-    async (email: string, password: string, username: string) => {
+    async (
+      email: string,
+      password: string,
+      username: string,
+      birth?: { birthYear: number; birthMonth: number },
+    ) => {
       setState((s) => ({ ...s, loading: true, error: null }));
       try {
-        await registerLocal(email.trim(), password, username.trim());
+        await registerLocal(email.trim(), password, username.trim(), birth);
         // Auto-switch to login mode after success
         setState((s) => ({ ...s, mode: 'login', loading: false }));
       } catch (e) {

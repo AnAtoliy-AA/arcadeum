@@ -160,4 +160,41 @@ describe('Modal accessibility', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalled();
   });
+  it('moves focus to a [data-autofocus] control on open', () => {
+    render(
+      <Modal open={true} ariaLabel="Auto">
+        <ModalContent>
+          <button>other</button>
+          <select data-autofocus aria-label="month" />
+        </ModalContent>
+      </Modal>,
+    );
+    expect(document.activeElement).toBe(screen.getByLabelText('month'));
+  });
+
+  it('focuses the dialog itself without a visible outline otherwise', () => {
+    render(
+      <Modal open={true} ariaLabel="Plain">
+        <ModalContent>
+          <button>only</button>
+        </ModalContent>
+      </Modal>,
+    );
+    const dialog = screen.getByRole('dialog', { name: 'Plain' });
+    expect(document.activeElement).toBe(dialog);
+    expect(dialog.className).toContain('outline-none');
+  });
+
+  it('closes when clicking the empty area beside the panel', () => {
+    const onClose = vi.fn();
+    render(
+      <Modal open={true} onClose={onClose} ariaLabel="Side">
+        <ModalContent data-testid="modal-content">x</ModalContent>
+      </Modal>,
+    );
+    fireEvent.click(screen.getByRole('dialog', { name: 'Side' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId('modal-content'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

@@ -24,7 +24,7 @@ This document provides comprehensive guidelines for developers who want to contr
 
 ### Prerequisites
 
-- Node.js v24+ (see `../../.nvmrc`)
+- Node.js 26 LTS (see `../../.nvmrc`)
 - pnpm
 
 ### First-Time Setup
@@ -51,7 +51,7 @@ cp .env.example .env.local
 
 | Layer            | Technology                                     |
 | ---------------- | ---------------------------------------------- |
-| Framework        | Next.js 16.3 (App Router, React Compiler) |
+| Framework        | Next.js 16.3 (App Router, React Compiler)      |
 | Language         | TypeScript                                     |
 | Styling          | Tailwind CSS + CSS Variables                   |
 | State Management | Zustand + React Context                        |

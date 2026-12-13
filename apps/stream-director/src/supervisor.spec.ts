@@ -19,7 +19,7 @@ function fakePipeline() {
   return p as unknown as Pipeline & typeof p;
 }
 
-function setup(killedRef = { v: false }) {
+function setup(killedRef = { v: false }, startEnabled?: boolean) {
   const pipelines: ReturnType<typeof fakePipeline>[] = [];
   const health = { update: jest.fn() };
   const alert = jest.fn(() => Promise.resolve(true));
@@ -44,6 +44,7 @@ function setup(killedRef = { v: false }) {
       return p;
     },
     killed: () => killedRef.v,
+    startEnabled,
   });
   return { sup, pipelines, health, alert, killedRef };
 }
@@ -142,5 +143,52 @@ describe('Supervisor', () => {
     expect(await sup.restartBrowser()).toBe(false);
     await sup.tick();
     expect(await sup.restartBrowser()).toBe(true);
+  });
+
+  describe('after a (re)start with admin control (startEnabled: false)', () => {
+    it('stays stopped until the first config read says enabled', async () => {
+      const { sup, pipelines, health } = setup({ v: false }, false);
+      await sup.tick();
+      await sup.tick();
+      expect(pipelines).toHaveLength(0);
+      expect(health.update).toHaveBeenCalledWith({
+        state: 'stopped',
+        currentGame: null,
+      });
+
+      sup.setRemote(true, false);
+      await sup.tick();
+      expect(pipelines).toHaveLength(1);
+      expect(pipelines[0].start).toHaveBeenCalled();
+    });
+
+    it('never starts when the admin had pressed Stop', async () => {
+      const { sup, pipelines } = setup({ v: false }, false);
+      await sup.tick();
+      sup.setRemote(false, false);
+      await sup.tick();
+      expect(pipelines).toHaveLength(0);
+    });
+
+    it('the kill switch still wins over an enabled config', async () => {
+      const killedRef = { v: true };
+      const { sup, pipelines, health } = setup(killedRef, false);
+      sup.setRemote(true, false);
+      await sup.tick();
+      expect(pipelines).toHaveLength(0);
+      expect(health.update).toHaveBeenCalledWith(
+        expect.objectContaining({ state: 'killed', killed: true }),
+      );
+      killedRef.v = false;
+      await sup.tick();
+      expect(pipelines).toHaveLength(1);
+    });
+  });
+
+  it('env-only mode (no control credentials) starts right away', async () => {
+    const { sup, pipelines } = setup({ v: false }, true);
+    expect(sup.remoteEnabled).toBe(true);
+    await sup.tick();
+    expect(pipelines).toHaveLength(1);
   });
 });

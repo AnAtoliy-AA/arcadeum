@@ -1,2 +1,2 @@
-export { useAuthLabels } from "./useAuthLabels";
-export { useAuthForm } from "./useAuthForm";
+export { useAuthLabels } from './useAuthLabels';
+export { useAuthForm } from './useAuthForm';

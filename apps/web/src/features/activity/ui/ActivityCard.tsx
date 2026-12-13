@@ -13,6 +13,7 @@ import {
   ActivityAvatarWithGame,
   ActivityCardAction,
   ActivityCardShell,
+  ActivityGameLabel,
   ActivityTime,
   EventIcon,
   MetaLine,
@@ -52,6 +53,7 @@ export function ActivityCard({ item }: { item: ActivityFeedItem }) {
   const { t } = useTranslation();
   const { locale } = useLanguage();
   const titleId = useId();
+  const summaryId = useId();
   const nameList = useNameList();
   const game = getActivityGameMeta(item.gameId);
   const gameName = useGameName(item.gameId);
@@ -62,17 +64,17 @@ export function ActivityCard({ item }: { item: ActivityFeedItem }) {
   let indicator: ReactNode = null;
 
   if (item.type === 'game_completed') {
-    summary =
-      gameHref && gameName ? (
-        <Link
-          href={gameHref}
-          className="font-medium text-[var(--color)] hover:underline"
-        >
-          {gameName}
-        </Link>
-      ) : (
-        <span>{gameName ?? t('home.activityFeed.someGame')}</span>
-      );
+    summary = (
+      <ActivityGameLabel game={game}>
+        {gameHref && gameName ? (
+          <Link href={gameHref} className="text-[var(--color)] hover:underline">
+            {gameName}
+          </Link>
+        ) : (
+          (gameName ?? t('home.activityFeed.someGame'))
+        )}
+      </ActivityGameLabel>
+    );
     meta = [
       item.opponents.length > 0 &&
         t('home.activityFeed.versus', { names: nameList(item.opponents) }),
@@ -135,28 +137,26 @@ export function ActivityCard({ item }: { item: ActivityFeedItem }) {
   return (
     <ActivityCardShell
       accent={game?.accent ?? null}
-      labelledBy={titleId}
+      labelledBy={`${titleId} ${summaryId}`}
       testId="activity-card"
-    >
-      <ActivityAvatarWithGame actor={item.actor} game={game} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      avatar={<ActivityAvatarWithGame actor={item.actor} game={game} />}
+      title={
+        <p id={titleId} className="m-0 truncate text-[14px] leading-5">
+          <ActivityActorName actor={item.actor} />
+        </p>
+      }
+      time={<ActivityTime timestamp={item.timestamp} />}
+      indicator={indicator}
+      summary={
         <p
-          id={titleId}
-          className="m-0 text-[13px] leading-5 text-[var(--textSecondary)]"
+          id={summaryId}
+          className="m-0 text-[13px] leading-5 text-[var(--color)]"
         >
-          <ActivityActorName actor={item.actor} />{' '}
-          <span className="mx-0.5" aria-hidden>
-            {'·'}
-          </span>{' '}
           {summary}
         </p>
-        <MetaLine parts={meta} />
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1.5">
-        {indicator}
-        <ActivityTime timestamp={item.timestamp} />
-        {action}
-      </div>
-    </ActivityCardShell>
+      }
+      meta={<MetaLine parts={meta} />}
+      action={action}
+    />
   );
 }

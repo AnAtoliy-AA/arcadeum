@@ -7,14 +7,11 @@ import { PageLayout } from '@arcadeum/ui/components/PageLayout/PageLayout';
 import { Container } from '@arcadeum/ui/components/Container/Container';
 import { Typography } from '@arcadeum/ui/components/Typography/Typography';
 import { appConfig } from '@/shared/config/app-config';
-import { ActivityTicker } from '@arcadeum/ui/components/ActivityTicker';
 import { ChannelTile } from '@arcadeum/ui/components/ChannelTile';
 import { StatTile } from '@arcadeum/ui/components/StatTile';
-import { cx } from '@arcadeum/ui/utils/cx';
 import { formatMessage } from '@/shared/i18n';
 import type { ContactMessages } from '@/shared/i18n/messages/legal/types';
 import {
-  ClockIcon,
   DiscordIcon,
   GithubIcon,
   GlobeIcon,
@@ -23,7 +20,6 @@ import {
 } from './ContactView.icons';
 import { ContactSidePanel } from './ContactSidePanel';
 import { ContactFaq, getFaqItems } from './ContactFaq';
-import { ContactAvatars } from './ContactAvatars';
 import { ContactForm } from './ContactForm';
 import { ContactTips } from './ContactTips';
 
@@ -48,44 +44,6 @@ function HeroPill({
   );
 }
 
-const tickerItems = [
-  {
-    tag: 'support',
-    who: 'Maria',
-    what: 'answered a ticket',
-    when: '12s ago',
-    color: '#22d3ee',
-  },
-  {
-    tag: 'release',
-    who: 'v2.41',
-    what: 'shipped to production',
-    when: '4m ago',
-    color: '#a78bfa',
-  },
-  {
-    tag: 'bug',
-    who: 'Anatoliy',
-    what: 'fixed lobby latency on EU-West',
-    when: '11m ago',
-    color: '#f472b6',
-  },
-  {
-    tag: 'support',
-    who: 'Sergey',
-    what: 'joined Discord office hours',
-    when: '23m ago',
-    color: '#22d3ee',
-  },
-  {
-    tag: 'status',
-    who: 'All systems',
-    what: 'operational · 99.98% uptime',
-    when: '-',
-    color: '#34d399',
-  },
-];
-
 export default function ContactView({
   t: initialT,
   SUPPORT_EMAIL,
@@ -105,7 +63,6 @@ export default function ContactView({
   const channels = sections?.channels;
   const form = sections?.form;
   const side = sections?.side;
-  const ticker = sections?.ticker;
   const faq = sections?.faq;
 
   const titleParts = (hero?.title ?? '').trim().split(/\s+/);
@@ -194,61 +151,27 @@ export default function ContactView({
                 {hero?.tagline ?? t?.tagline}
               </p>
               <div className="flex flex-row items-stretch flex-wrap gap-3 -mt-3">
-                <HeroPill>
-                  <span
-                    aria-hidden="true"
-                    className={cx(
-                      'h-[7px] w-[7px] rounded-full bg-[#34d399] shadow-[0_0_8px_#34d399]',
-                    )}
-                  />
-                  {hero?.statusOk ?? 'All systems operational'}
-                </HeroPill>
-                <HeroPill icon={<ClockIcon />}>
-                  {formatMessage(hero?.medianReply, { hours: '4' }) ??
-                    '~ 4 hr median reply'}
-                </HeroPill>
-                <HeroPill icon={<ContactAvatars count={3} size={20} />}>
-                  {formatMessage(hero?.humansOnline, { count: '3' }) ??
-                    '3 humans online'}
-                </HeroPill>
                 <HeroPill icon={<GlobeIcon />}>
                   {formatMessage(hero?.languages, { count: '5' }) ??
                     '5 languages'}
                 </HeroPill>
               </div>
-              <div className="flex flex-col items-stretch -mt-4">
-                <ActivityTicker items={tickerItems} label={ticker?.label} />
-              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-px bg-[var(--glassBorder)] border border-[var(--glassBorder)] rounded-[16px] overflow-hidden">
-            <div className="bg-[var(--background)]">
-              <StatTile
-                value={
-                  liveStats.totalMatches > 0
-                    ? liveStats.totalMatches.toLocaleString()
-                    : (stats?.ticketsResolvedValue ?? '0')
-                }
-                label={stats?.ticketsResolved ?? 'Tickets resolved this month'}
-              />
-            </div>
-            <div className="bg-[var(--background)]">
-              <StatTile
-                value={stats?.avgRatingValue ?? '4.9 ★'}
-                label={stats?.avgRating ?? 'Avg. support rating'}
-              />
-            </div>
+            {liveStats.totalMatches > 0 ? (
+              <div className="bg-[var(--background)]">
+                <StatTile
+                  value={liveStats.totalMatches.toLocaleString()}
+                  label={stats?.matchesPlayed ?? 'Matches played'}
+                />
+              </div>
+            ) : null}
             <div className="bg-[var(--background)]">
               <StatTile
                 value={stats?.languagesSupportedValue ?? '5'}
                 label={stats?.languagesSupported ?? 'Languages supported'}
-              />
-            </div>
-            <div className="bg-[var(--background)]">
-              <StatTile
-                value={stats?.slaHitValue ?? '98%'}
-                label={stats?.slaHit ?? 'SLA hit rate'}
               />
             </div>
           </div>

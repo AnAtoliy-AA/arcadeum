@@ -8,6 +8,8 @@ import {
 } from '../common/utils/socket-encryption.util';
 import type { GamesService } from './games.service';
 import type { GamesRealtimeService } from './games.realtime.service';
+import type { ChatAgePolicyService } from '../age-policy/chat-age-policy.service';
+import { chatRestrictionFrom } from '../moderation/services/chat-policy.service';
 
 function validateUserId(
   logger: Logger,
@@ -47,6 +49,7 @@ export async function handleRoomChat(
   realtime: GamesRealtimeService,
   gamesService: GamesService,
   payload: Record<string, unknown>,
+  chatAge?: ChatAgePolicyService,
 ): Promise<void> {
   const decrypted = maybeDecrypt<{
     roomId?: string;
@@ -71,6 +74,20 @@ export async function handleRoomChat(
   const channel = realtime.roomChannel(roomId);
   if (!client.rooms.has(channel)) return;
 
+  if (chatAge && !(await chatAge.canPostPublic(userId))) {
+    // Same event as moderation refusals, so clients handle one channel.
+    client.emit(
+      'games.room.chat.rejected',
+      maybeEncrypt({
+        roomId,
+        message: 'age_restricted',
+        reason: 'age_restricted',
+        mutedUntil: null,
+      }),
+    );
+    return;
+  }
+
   let senderName = '';
   try {
     const room = await gamesService.getRoom(roomId);
@@ -79,13 +96,25 @@ export async function handleRoomChat(
     // ignore — senderName stays empty
   }
 
-  const entry = await gamesService.postRoomChat(
-    roomId,
-    userId,
-    senderName,
-    message,
-    scope,
-  );
+  let entry: Awaited<ReturnType<GamesService['postRoomChat']>>;
+  try {
+    entry = await gamesService.postRoomChat(
+      roomId,
+      userId,
+      senderName,
+      message,
+      scope,
+    );
+  } catch (err) {
+    // Moderation refusal (mute or word filter): tell only the sender.
+    const restriction = chatRestrictionFrom(err);
+    if (!restriction) throw err;
+    client.emit(
+      'games.room.chat.rejected',
+      maybeEncrypt({ roomId, ...restriction }),
+    );
+    return;
+  }
 
   if (entry) {
     server.to(channel).emit('games.room.chat', maybeEncrypt(entry));

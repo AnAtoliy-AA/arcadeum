@@ -102,7 +102,7 @@ export class SolanaPayService implements OnModuleInit, OnModuleDestroy {
       'spl-token': cfg.mint,
       reference: referenceKey,
       label: 'Arcadeum Games',
-      message: `Buy ${amount} ARC`,
+      message: `Arcadeum purchase: ${amount} ARC`,
     });
 
     this.sessions.set(sessionId, {

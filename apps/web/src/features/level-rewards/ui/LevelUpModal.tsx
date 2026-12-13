@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from 'react';
 import {
   Button,
-  CloseIcon,
+  CloseIconButton,
   CosmeticSprite,
   Modal,
   ModalContent,
@@ -64,15 +64,13 @@ export function LevelUpModal() {
         <div className="relative p-6 sm:p-8 flex flex-col items-center text-center overflow-hidden">
           <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full bg-amber-500/20 blur-3xl" />
 
-          <button
-            type="button"
+          <CloseIconButton
             onClick={closeModal}
             data-testid="level-up-close-btn"
             aria-label="Close"
-            className="absolute top-4 right-4 rounded-full p-2 text-[var(--textSecondary)] hover:bg-[var(--backgroundHover)] hover:text-[var(--color)] transition-colors cursor-pointer"
-          >
-            <CloseIcon size={18} />
-          </button>
+            iconSize={18}
+            className="absolute top-4 right-4"
+          />
 
           <div className="mb-2 flex h-20 w-20 items-center justify-center rounded-2xl border border-amber-400/50 bg-gradient-to-br from-amber-500/20 to-violet-500/20 shadow-[0_0_30px_rgba(245,158,11,0.3)]">
             <span className="text-4xl select-none">🏆</span>

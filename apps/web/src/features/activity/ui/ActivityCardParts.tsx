@@ -17,18 +17,40 @@ import {
 } from '../lib/formatActivityTime';
 import { ActivityActorAvatar } from './ActivityActor';
 
-/** Card shell: game-tinted left accent, compact padding, calm hover. */
+interface ActivityCardShellProps {
+  accent: string | null;
+  /** Ids of the elements that name the card (actor line + summary). */
+  labelledBy: string;
+  testId: string;
+  /** Avatar (with game badge) shown at the top-left. */
+  avatar: ReactNode;
+  /** Actor name line; carries the id referenced by `labelledBy`. */
+  title: ReactNode;
+  time: ReactNode;
+  /** Result chip or event icon, top-right. */
+  indicator?: ReactNode;
+  /** What happened: game name or event text. */
+  summary: ReactNode;
+  meta?: ReactNode;
+  action?: ReactNode;
+}
+
+/**
+ * Card: who and when on top, what happened below, the action bottom-right.
+ * A game-tinted accent runs down the left edge.
+ */
 export function ActivityCardShell({
   accent,
   labelledBy,
   testId,
-  children,
-}: {
-  accent: string | null;
-  labelledBy: string;
-  testId: string;
-  children: ReactNode;
-}) {
+  avatar,
+  title,
+  time,
+  indicator,
+  summary,
+  meta,
+  action,
+}: ActivityCardShellProps) {
   const style = {
     '--feed-accent': accent ?? FALLBACK_GAME_ACCENT,
   } as CSSProperties;
@@ -38,13 +60,27 @@ export function ActivityCardShell({
         aria-labelledby={labelledBy}
         style={style}
         className={cx(
-          'relative flex h-full items-start gap-3 overflow-hidden rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-3 pl-4',
+          'relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-4 pl-5',
           'transition-[border-color,background-color] duration-200 motion-reduce:transition-none',
           'hover:border-[var(--glassBorderHover)]',
-          "before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full before:bg-[var(--feed-accent)] before:content-['']",
+          "before:absolute before:inset-y-4 before:left-0 before:w-[3px] before:rounded-r-full before:bg-[var(--feed-accent)] before:content-['']",
         )}
       >
-        {children}
+        <div className="flex items-start gap-3">
+          {avatar}
+          <div className="flex min-w-0 flex-1 flex-col">
+            {title}
+            {time}
+          </div>
+          {indicator && <div className="shrink-0">{indicator}</div>}
+        </div>
+        <div className="mt-auto flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-0.5">
+            {summary}
+            {meta}
+          </div>
+          {action && <div className="shrink-0">{action}</div>}
+        </div>
       </article>
     </li>
   );
@@ -69,6 +105,26 @@ export function ActivityAvatarWithGame({
           <GameSymbol gameId={game.id} className="h-3 w-3" />
         </span>
       )}
+    </span>
+  );
+}
+
+/** Game name with its symbol in the game's accent color. */
+export function ActivityGameLabel({
+  game,
+  children,
+}: {
+  game: ActivityGameMeta | null;
+  children: ReactNode;
+}) {
+  return (
+    <span className="inline-flex items-center gap-1.5 font-semibold">
+      {game && (
+        <span aria-hidden className="text-[var(--feed-accent)]">
+          <GameSymbol gameId={game.id} className="h-4 w-4" />
+        </span>
+      )}
+      {children}
     </span>
   );
 }

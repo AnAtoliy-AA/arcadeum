@@ -42,7 +42,7 @@ export type {
   ReferralsMessages,
   SeoMessages,
   NotificationsMessages,
-  TermsMessages,
+  LegalDocsUiMessages,
   PrivacyMessages,
   ContactMessages,
   LegalMessages,

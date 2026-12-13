@@ -11,12 +11,19 @@ import {
   UserInventoryItem,
   type UserInventoryItemDocument,
 } from '../shop/schemas/user-inventory-item.schema';
+import {
+  SessionXpBackfillService,
+  type SessionBackfillSummary,
+} from './session-xp-backfill.service';
 
 interface AggregatedStats {
   _id: { userId: string; gameId: string };
   totalWins: number;
   totalLosses: number;
   totalDraws: number;
+  botWins?: number;
+  botLosses?: number;
+  botDraws?: number;
 }
 
 export interface BackfillResult {
@@ -39,13 +46,25 @@ export class BackfillXpService {
     @InjectModel(UserInventoryItem.name)
     private readonly inventoryModel: Model<UserInventoryItemDocument>,
     private readonly xpSettings: XpSettingsService,
+    private readonly sessionBackfill: SessionXpBackfillService,
   ) {}
 
-  async backfill(dryRun = false): Promise<{
+  /**
+   * Two phases, dry run unless `dryRun` is false:
+   * 1. Credit finished live sessions the post-match step never processed
+   *    (per-session XP + PlayerStats, idempotent via the session marker).
+   * 2. Top up each user's XP to what their PlayerStats are worth (covers
+   *    games only the web client synced, including ones whose session
+   *    documents were already deleted).
+   * Phase 1 adds to XP and PlayerStats equally, so phase 2 never re-pays it.
+   */
+  async backfill(dryRun = true): Promise<{
     affected: number;
     skipped: number;
     details: BackfillResult[];
+    sessions: SessionBackfillSummary;
   }> {
+    const sessions = await this.sessionBackfill.backfill(dryRun);
     const stats = await this.playerStatsModel
       .aggregate<AggregatedStats>([
         {
@@ -54,6 +73,9 @@ export class BackfillXpService {
             totalWins: { $sum: '$wins' },
             totalLosses: { $sum: '$losses' },
             totalDraws: { $sum: '$draws' },
+            botWins: { $sum: '$botWins' },
+            botLosses: { $sum: '$botLosses' },
+            botDraws: { $sum: '$botDraws' },
           },
         },
       ])
@@ -63,7 +85,8 @@ export class BackfillXpService {
     let affected = 0;
     let skipped = 0;
 
-    // Sum per user using the admin-configured rewards of each game (PvP rate).
+    // Sum per user using the admin-configured rewards of each game: PvP rate,
+    // bot coefficient for the games PlayerStats records as played vs bots.
     const perUser = new Map<string, number>();
     const settingsByGame = new Map<string, XpSettingsValues>();
     for (const s of stats) {
@@ -74,9 +97,9 @@ export class BackfillXpService {
         settingsByGame.set(gameId, settings);
       }
       const xp =
-        s.totalWins * xpForResult('won', settings, false, false) +
-        s.totalLosses * xpForResult('lost', settings, false, false) +
-        s.totalDraws * xpForResult('draw', settings, false, false);
+        xpForCounts(s.totalWins, s.botWins, 'won', settings) +
+        xpForCounts(s.totalLosses, s.botLosses, 'lost', settings) +
+        xpForCounts(s.totalDraws, s.botDraws, 'draw', settings);
       perUser.set(userId, (perUser.get(userId) ?? 0) + xp);
     }
 
@@ -135,6 +158,19 @@ export class BackfillXpService {
       `Backfill complete: ${affected} updated, ${skipped} skipped`,
     );
 
-    return { affected, skipped, details: results };
+    return { affected, skipped, details: results, sessions };
   }
+}
+
+function xpForCounts(
+  total: number,
+  bot: number | undefined,
+  result: 'won' | 'lost' | 'draw',
+  settings: XpSettingsValues,
+): number {
+  const botCount = Math.min(Math.max(bot ?? 0, 0), total);
+  return (
+    (total - botCount) * xpForResult(result, settings, false, false) +
+    botCount * xpForResult(result, settings, false, true)
+  );
 }

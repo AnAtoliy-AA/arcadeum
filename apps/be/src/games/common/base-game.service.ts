@@ -170,7 +170,11 @@ export abstract class BaseGameService<
       options: aiExtras ?? undefined,
     });
 
-    await this.roomsService.updateRoomStatus(roomId, 'in_progress');
+    await this.roomsService.updateRoomStatus(
+      roomId,
+      'in_progress',
+      playerIds.length,
+    );
     const updatedRoom = { ...room, status: 'in_progress' as const };
     await this.realtimeService.emitGameStarted(
       updatedRoom,
@@ -192,13 +196,20 @@ export abstract class BaseGameService<
     return this.runAction(userId, roomId, 'forfeit', {});
   }
 
+  /**
+   * No human is left playing (bot services call this). Keeps the state and
+   * runs post-match so the humans who dropped out get their loss.
+   */
   async completeSession(sessionId: string, roomId: string): Promise<void> {
-    await this.sessionsService.updateSessionState({
-      sessionId,
-      state: {},
-      status: 'completed',
-    });
-    await this.roomsService.updateRoomStatus(roomId, 'completed');
+    await this.sessionsService.concludeWithoutHumans(sessionId);
+    try {
+      await this.roomsService.updateRoomStatus(roomId, 'completed');
+    } catch (err) {
+      // The last human may have left and deleted the room already.
+      this.logger.debug(
+        `Room ${roomId} not updated on completion: ${(err as Error).message}`,
+      );
+    }
   }
 
   protected async afterSessionStep(

@@ -47,7 +47,7 @@ Arcadeum Games' backend follows a **modular, scalable game engine architecture**
 | Real-time      | Socket.IO 4.8 + compressed WebSocket adapter |
 | Rate Limiting  | `@nestjs/throttler` (3 tiers)                |
 | Observability  | OpenTelemetry + Prometheus + Grafana         |
-| Node.js        | v24+ (see `../../.nvmrc`)                    |
+| Node.js        | 26 LTS (see `../../.nvmrc`)                  |
 
 ### Core Components
 
@@ -211,7 +211,7 @@ PORT=4000
 
 ```bash
 # development - watch mode (recommended for development)
-$ pnpm --filter be start:dev
+$ pnpm --filter be dev
 
 # development - without watch mode
 $ pnpm --filter be start

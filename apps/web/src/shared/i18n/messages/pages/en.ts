@@ -1,3 +1,4 @@
+import { cookieConsentEn, cookiePolicyEn } from './cookie-consent/en';
 import { tournamentsEn } from './tournaments/en';
 import { helpEn } from './help/en';
 import { adminAnnouncementsEn } from './admin-announcements/en';
@@ -8,6 +9,7 @@ import { gemsEn } from './gems/en';
 import { adminGemPackagesEn } from './admin-gem-packages/en';
 import { adminEconomyEn } from './admin-economy/en';
 import { adminStreamEn } from './admin-stream/en';
+import { moderationEn } from './moderation/en';
 import { adminStatisticsEn } from './admin-statistics/en';
 import { dailyRewardsEn } from './daily-rewards/en';
 import { dailyChallengesEn } from './daily-challenges/en';
@@ -238,41 +240,8 @@ export const en = {
   tournaments: tournamentsEn,
   blog: blogEn,
   community: communityEn,
-  cookies: {
-    title: 'Cookie Policy',
-    lastUpdated: 'Last updated: August 16, 2026',
-    sections: {
-      whatAreCookies: {
-        title: 'What Are Cookies?',
-        content:
-          'Cookies are small text files stored on your device when you visit our platform. They help us deliver a better experience by remembering your preferences and keeping you signed in.',
-      },
-      howWeUse: {
-        title: 'How We Use Cookies',
-        intro: 'We use cookies for the following purposes:',
-        items: [
-          'Essential cookies - required for the platform to function correctly (e.g., session management, authentication).',
-          'Preference cookies - remember your language, theme, and layout settings.',
-          'Analytics cookies - help us understand how players use the platform so we can improve it.',
-        ],
-      },
-      thirdParty: {
-        title: 'Third-Party Cookies',
-        content:
-          'We do not use cookies for tracking across third-party sites. Any analytics tools we use are configured to respect your privacy.',
-      },
-      managing: {
-        title: 'Managing Cookies',
-        content:
-          'You can disable or delete cookies through your browser settings at any time. Please note that disabling essential cookies may affect the functionality of the platform.',
-      },
-      contact: {
-        title: 'Questions?',
-        content:
-          'If you have any questions about our use of cookies, please reach out through our support page.',
-      },
-    },
-  },
+  cookies: cookiePolicyEn,
+  cookieConsent: cookieConsentEn,
   developers: developersEn,
   help: helpEn,
   leaderboards: {
@@ -477,6 +446,7 @@ export const en = {
   adminGemPackages: adminGemPackagesEn,
   adminEconomy: adminEconomyEn,
   adminStream: adminStreamEn,
+  moderation: moderationEn,
   dailyRewards: dailyRewardsEn,
   dailyChallenges: dailyChallengesEn,
   achievements: achievementsEn,

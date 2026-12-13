@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module';
 import { WalletModule } from '../wallet/wallet.module';
+import { EconomyModule } from '../economy/economy.module';
+import { GeoBlockModule } from '../common/geo/geo-block.module';
+import { TournamentEntryPolicy } from './lib/tournament-entry-policy';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { User, UserSchema } from '../auth/schemas/user.schema';
 import { Tournament, TournamentSchema } from './schemas/tournament.schema';
@@ -24,6 +27,8 @@ import { WeeklyCupsCron } from './weekly-cups/weekly-cups.cron';
   imports: [
     AuthModule,
     WalletModule,
+    EconomyModule,
+    GeoBlockModule,
     MongooseModule.forFeature([
       { name: Tournament.name, schema: TournamentSchema },
       { name: User.name, schema: UserSchema },
@@ -34,6 +39,7 @@ import { WeeklyCupsCron } from './weekly-cups/weekly-cups.cron';
   controllers: [AdminTournamentsController, PublicTournamentsController],
   providers: [
     TournamentsService,
+    TournamentEntryPolicy,
     TournamentsBracketsService,
     RolesGuard,
     TournamentsBootstrap,

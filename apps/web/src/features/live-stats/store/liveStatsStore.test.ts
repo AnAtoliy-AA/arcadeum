@@ -21,6 +21,7 @@ describe('liveStatsStore', () => {
       isLoading: false,
       isPopoverOpen: false,
       lastFetchedAt: null,
+      fetchError: false,
     });
   });
 
@@ -94,5 +95,26 @@ describe('liveStatsStore', () => {
     expect(isLoading).toBe(false);
     expect(stats.onlineUsers).toBe(250);
     expect(stats.activeGames).toBe(30);
+  });
+
+  it('flags a failed fetch and clears the flag on the next success', async () => {
+    global.fetch = vi.fn().mockRejectedValueOnce(new Error('offline'));
+    await useLiveStatsStore.getState().fetchLiveStats(true);
+    expect(useLiveStatsStore.getState().fetchError).toBe(true);
+    expect(useLiveStatsStore.getState().lastFetchedAt).toBeNull();
+
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, json: async () => ({}) });
+    await useLiveStatsStore.getState().fetchLiveStats(true);
+    expect(useLiveStatsStore.getState().fetchError).toBe(true);
+
+    global.fetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ onlineUsers: 3 }),
+    });
+    await useLiveStatsStore.getState().fetchLiveStats(true);
+    expect(useLiveStatsStore.getState().fetchError).toBe(false);
+    expect(useLiveStatsStore.getState().stats.onlineUsers).toBe(3);
   });
 });

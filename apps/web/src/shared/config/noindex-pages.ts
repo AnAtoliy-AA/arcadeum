@@ -44,11 +44,13 @@ export const NOINDEX_SLUGS: ReadonlySet<SlugKey> = new Set<SlugKey>([
 export const NOINDEX_DIRS: ReadonlySet<string> = new Set([
   'replays',
   'battle-pass',
+  // Data-rights pages: reachable by link (app stores, emails), never indexed.
+  'account',
+  'unsubscribe',
+  'moderation',
 ]);
 
 /**
  * Game sub-paths that are private even though /games is public.
  */
-export const PRIVATE_GAME_SUBPATHS: ReadonlySet<string> = new Set([
-  'create',
-]);
+export const PRIVATE_GAME_SUBPATHS: ReadonlySet<string> = new Set(['create']);

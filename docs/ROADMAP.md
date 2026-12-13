@@ -1,5 +1,20 @@
 # Arcadeum Games Platform Expansion Plan
 
+## Status and next up (December 2026)
+
+**Shipped since September 2026** (see [FEATURES.md](FEATURES.md) section 23): chess rules and clock overhaul, Pachisi 2v2 teams, Arcade Pet hardening, home Activity section, replay stepping for all games, ARC payment hardening and receipts, age policy and age gate, legal documents rewrite, DSA moderation, account deletion, data export, retention and marketing consent, 24/7 stream director with admin control, immutable web releases, Node.js 26 LTS.
+
+**Next (open items):**
+
+- **Stream launch**: provide licensed music, point the director at a platform ingest, enable `STREAM_ENABLED` for production and run the first public broadcast ([apps/stream-director/README.md](../apps/stream-director/README.md))
+- **Mobile in-app purchases**: store IAP so real-money purchases can return to the native apps (hidden today, `EXPO_PUBLIC_NATIVE_PURCHASES_ENABLED`)
+- **Chess follow-ups**: Chess and Checkers are still `experimental` in the games registry; remaining work is promoting them after soak time, more puzzle content and the premium feature plans in [plans/2026-09-05-chess-premium-features-roadmap.md](plans/2026-09-05-chess-premium-features-roadmap.md) and [plans/2026-09-06-chess-feature-expansion.md](plans/2026-09-06-chess-feature-expansion.md)
+- **Owner inputs for compliance**: company facts, lawyer review of the legal texts, and the open owner decisions in [legal/REVIEW_NOTES.md](legal/REVIEW_NOTES.md)
+- **Receipts UI**: receipts are available from the API only; add a screen in web and mobile
+- **Node 26 on the VMs**: confirm and finish the upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
+
+The tiered plan below is the long-term backlog. Items that are implemented are described in FEATURES.md; the tier sections were written earlier and are not re-audited line by line.
+
 ## Current State Summary (Updated September 2026)
 
 **First-time visitor audit result: 8.8/10** - strong core proposition, clear path to 9+/10.

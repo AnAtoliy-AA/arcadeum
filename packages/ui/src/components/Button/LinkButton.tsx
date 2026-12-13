@@ -4,7 +4,7 @@ import React, { Children, forwardRef, useMemo } from 'react';
 import Link from 'next/link';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { resolveButtonClasses } from './buttonClasses';
-import { Shimmer } from './Button';
+import { Shimmer, isPlayVariant } from './Button';
 import type {
   ButtonShape,
   ButtonSize,
@@ -139,7 +139,9 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
         ) : (
           children
         )}
-        {showShimmer && !isDisabled ? <Shimmer /> : null}
+        {(showShimmer || isPlayVariant(variant)) && !isDisabled ? (
+          <Shimmer />
+        ) : null}
       </Link>
     );
   },

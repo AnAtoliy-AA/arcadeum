@@ -5,6 +5,8 @@ import { useGameChatStore } from '../store/gameChatStore';
 import { GameChatRow } from './GameChatRow';
 import { GameChatSystemRow, GameChatEmoteRow } from './GameChatSystemRow';
 import type { EquippedResolver } from './types';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
+import { ReportMessageButton } from '@/features/moderation/ui/ReportMessageButton';
 import {
   inferSysKind,
   parseEmoteMessage,
@@ -76,6 +78,9 @@ export function ChatLogItem({
   isHost,
   onDeleteMessage,
 }: ChatLogItemProps) {
+  const senderBlocked = useModerationStore(
+    (st) => !!log.senderId && st.blockedIds.includes(log.senderId),
+  );
   if (log.type === 'system' || log.type === 'action') {
     const parsedMove = parseMoveCell(log.message);
     if (parsedMove) {
@@ -145,6 +150,21 @@ export function ChatLogItem({
   const isOwn = !!currentUserId && log.senderId === currentUserId;
   const emote = parseEmoteMessage(log.message);
   const canDelete = isHost || log.senderId === currentUserId;
+  // Messages from users you blocked are hidden entirely.
+  if (senderBlocked) return null;
+  const reportButton =
+    !isOwn && log.senderId && log.type === 'message' ? (
+      <ReportMessageButton
+        className="absolute bottom-1 right-1"
+        target={{
+          targetType: 'room_message',
+          targetId: log.id,
+          subjectName: senderName,
+          preview: log.message,
+          blockUserId: log.senderId,
+        }}
+      />
+    ) : null;
 
   if (emote) {
     return (
@@ -176,6 +196,7 @@ export function ChatLogItem({
         isOwn={isOwn}
         resolveEquipped={resolveEquipped}
       />
+      {reportButton}
       {canDelete &&
         onDeleteMessage &&
         (log.type === 'message' || log.type === 'action') && (

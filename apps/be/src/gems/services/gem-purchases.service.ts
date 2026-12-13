@@ -4,6 +4,7 @@ import {
   InternalServerErrorException,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
@@ -18,6 +19,8 @@ import { WalletService } from '../../wallet/wallet.service';
 import { SolanaService } from '../../solana/solana.service';
 import { ArcPaymentService } from '../../solana/lib/arc-payment.service';
 import { EconomySettingsService } from '../../economy/economy-settings.service';
+import { ReceiptsService } from '../../payments/receipts/receipts.service';
+import { CheckoutConsentService } from '../../payments/receipts/consent/checkout-consent.service';
 import type { GemPurchaseView } from '../interfaces/gem-purchase.interface';
 import type { WalletBalance } from '../../wallet/interfaces/wallet-balance.interface';
 
@@ -57,6 +60,8 @@ export class GemPurchasesService {
     private readonly solana: SolanaService,
     private readonly arcPayment: ArcPaymentService,
     private readonly economy: EconomySettingsService,
+    @Optional() private readonly receipts?: ReceiptsService,
+    @Optional() private readonly consent?: CheckoutConsentService,
   ) {}
 
   async createOrder(
@@ -190,6 +195,16 @@ export class GemPurchasesService {
     purchase.finalizedAt = new Date();
     await purchase.save();
 
+    await this.receipts?.issue({
+      userId,
+      kind: 'gems_paypal',
+      reference: paypalOrderId,
+      lines: [{ description: `Gems (${purchase.gems})`, quantity: 1 }],
+      amount: purchase.amountUsd,
+      currency: 'USD',
+      consent: await this.consent?.forReference(paypalOrderId),
+    });
+
     this.logger.log(
       `Finalized gem order ${paypalOrderId} for user ${userId}: +${purchase.gems} gems`,
     );
@@ -309,6 +324,17 @@ export class GemPurchasesService {
     this.logger.log(
       `ARC gem purchase for user ${userId}: +${totalGems} gems via ${signature.slice(0, 8)}...`,
     );
+
+    await this.receipts?.issue({
+      userId,
+      kind: 'gems_arc',
+      reference: signature,
+      lines: [{ description: `${pkg.name} (${totalGems} gems)`, quantity: 1 }],
+      amount: expectedArc,
+      currency: 'ARC',
+      amountUsdCents: Math.round(discountedUsd * 100),
+      consent: await this.consent?.latestArcConsent(userId, 'gems', packageId),
+    });
 
     return {
       success: true,

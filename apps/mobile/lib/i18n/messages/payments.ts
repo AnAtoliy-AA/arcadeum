@@ -2,6 +2,10 @@ import type { TranslationMap } from '../types';
 
 export const paymentsMessages = {
   en: {
+    unavailableInApp: {
+      title: 'Not available in the app',
+      body: 'Purchases and contributions are not available in this version of the app.',
+    },
     title: 'Secure card payment',
     intro:
       "Enter an amount and complete your contribution in PayPal's secure checkout.",
@@ -24,6 +28,10 @@ export const paymentsMessages = {
     },
   },
   es: {
+    unavailableInApp: {
+      title: 'No disponible en la aplicación',
+      body: 'Las compras y contribuciones no están disponibles en esta versión de la aplicación.',
+    },
     title: 'Pago seguro con tarjeta',
     intro:
       'Ingresa un monto y completa tu contribución en el checkout seguro de PayPal.',
@@ -48,6 +56,10 @@ export const paymentsMessages = {
     },
   },
   fr: {
+    unavailableInApp: {
+      title: "Indisponible dans l'application",
+      body: "Les achats et contributions ne sont pas disponibles dans cette version de l'application.",
+    },
     title: 'Paiement sécurisé par carte',
     intro:
       'Indique un montant et finalise ta contribution dans le checkout sécurisé de PayPal.',

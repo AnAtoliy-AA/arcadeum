@@ -19,6 +19,7 @@ import { PaymentSession } from './interfaces/payment-session.interface';
 import type { Request } from 'express';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
+import { PaymentsGeoGuard } from '../common/guards/geo-block.guard';
 
 // These endpoints are intentionally public (anonymous donations) but each
 // PayPal order creation burns third-party API quota, so they get a tight
@@ -34,6 +35,7 @@ export class PaymentsController {
 
   @Post('session')
   @Throttle(PAYMENT_CREATE_THROTTLE)
+  @UseGuards(PaymentsGeoGuard)
   @HttpCode(HttpStatus.CREATED)
   createSession(@Body() dto: CreatePaymentDto): Promise<PaymentSession> {
     return this.paymentsService.createSession(dto);
@@ -41,6 +43,7 @@ export class PaymentsController {
 
   @Post('subscription')
   @Throttle(PAYMENT_CREATE_THROTTLE)
+  @UseGuards(PaymentsGeoGuard)
   @HttpCode(HttpStatus.CREATED)
   createSubscription(
     @Body() dto: CreateSubscriptionDto,

@@ -23,6 +23,7 @@ import { PendingRequestNotice } from '@/components/ui/PendingRequestNotice';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useIsTV } from '@/hooks/useTVFocus';
 import { useRematchDeepLink } from '@/hooks/useRematchDeepLink';
+import { AgePromptHost } from '@/features/age-gate/ui/AgePromptHost';
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -161,6 +162,7 @@ function NavigationRoot() {
         </Stack>
         <StatusBar style={isDarkLike ? 'light' : 'dark'} />
         <PendingRequestNotice />
+        <AgePromptHost />
       </>
     </ThemeProvider>
   );

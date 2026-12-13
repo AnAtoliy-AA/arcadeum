@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { consumeReturnTo } from '@/shared/lib/auth-return';
 import { useMutation } from '@/shared/hooks/useMutation';
 
 import {
@@ -282,11 +283,7 @@ export function useOAuth(session: SessionTokensValue): UseOAuthResult {
           idToken: tokenResponse.idToken,
         });
 
-        await applySessionResponse(
-          session,
-          sessionResponse,
-          'oauth',
-        );
+        await applySessionResponse(session, sessionResponse, 'oauth');
 
         setState((current) => ({
           ...current,
@@ -302,7 +299,8 @@ export function useOAuth(session: SessionTokensValue): UseOAuthResult {
         // cookies if Zustand tokens aren't available yet.
         clearOAuthSessionState();
         navigatedAway = true;
-        router.replace('/');
+        // Back to where a sign-in prompt started (shop item, wallet, ...).
+        router.replace(consumeReturnTo() ?? '/');
         router.refresh();
         return;
       } catch (callbackError) {

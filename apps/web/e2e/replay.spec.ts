@@ -68,7 +68,7 @@ test.describe('Game Replays', () => {
     ).toBeVisible();
   });
 
-  test('replay viewer page renders board for valid replay', async ({
+  test('replay viewer shows the final position of an old replay without moves', async ({
     page,
   }) => {
     await page.route('**/games/replays/test-replay', (route) => {
@@ -108,12 +108,8 @@ test.describe('Game Replays', () => {
 
     await navigateTo(page, '/replay/test-replay');
 
-    const playButton = page.getByRole('button', {
-      name: /play|воспроизвести|reproducir|lire|прайграць/i,
-    });
-    await expect(playButton).toBeVisible();
-
-    const progressBar = page.getByRole('progressbar');
-    await expect(progressBar).toBeVisible();
+    await expect(page.getByTestId('replay-final-only')).toBeVisible();
+    await expect(page.getByTestId('replay-board-chess')).toBeVisible();
+    await expect(page.getByRole('progressbar')).toHaveCount(0);
   });
 });

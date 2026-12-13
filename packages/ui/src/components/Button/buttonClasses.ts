@@ -299,7 +299,13 @@ export const buttonVariants: Record<string, string> = {
     'hover:shadow-none',
   ].join(' '),
 
-  victory: [
+  /**
+   * Primary "play" action (Play now, Quick Match, Play vs bot, Join, Start).
+   * Shining gold gradient with near-black text (contrast >= 9:1 on the gold
+   * stops in both themes). The shine overlay is rendered by Button/LinkButton
+   * and hidden under prefers-reduced-motion. One per view.
+   */
+  play: [
     'border-0',
     'border-t-[rgba(255,255,255,0.35)]',
     'bg-[#FFD700]',
@@ -314,6 +320,9 @@ export const buttonVariants: Record<string, string> = {
     'active:shadow-[0_1px_4px_rgba(255,165,0,0.8)]',
   ].join(' '),
 };
+
+/** `victory` is the legacy name of `play`; both share one gold style. */
+buttonVariants.victory = buttonVariants.play;
 
 export const buttonFlags = {
   fullWidth: 'w-full',

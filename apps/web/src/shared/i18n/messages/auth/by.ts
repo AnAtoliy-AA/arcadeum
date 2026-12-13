@@ -1,4 +1,5 @@
 import { appConfig } from '../../../config/app-config';
+import { ageGateBy } from './age-gate';
 
 export const by = {
   badge: 'Ранні доступ',
@@ -95,8 +96,7 @@ export const by = {
     passwordMismatch: 'Паролі не супадаюць.',
     legal:
       'Працягваючы, вы пагаджаецеся з {{termsLink}} і {{privacyLink}} {{appName}}.',
-    legalAgeAgreement:
-      'Я пацвярджаю, што мне споўнілася 18 гадоў, і прымаю {{termsLink}} і {{privacyLink}} {{appName}}.',
+    legalAgeAgreement: 'Я прымаю {{termsLink}} і {{privacyLink}} {{appName}}.',
     termsLink: 'Умовамі',
     privacyLink: 'Палітыкай прыватнасці',
   },
@@ -176,4 +176,5 @@ export const by = {
     passwordMismatch: 'Паролі не супадаюць.',
     error: 'Не атрымалася абнавіць пароль. Паспрабуйце яшчэ раз.',
   },
+  ageGate: ageGateBy,
 };

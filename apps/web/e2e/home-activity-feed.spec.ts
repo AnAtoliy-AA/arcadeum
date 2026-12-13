@@ -11,6 +11,7 @@ const ALICE = {
 };
 const BOT = { ...ALICE, kind: 'bot', name: null, profileId: null };
 const GUEST = { ...ALICE, kind: 'guest', name: null, profileId: null };
+const HIDDEN = { ...ALICE, kind: 'hidden', name: null, profileId: null };
 
 const minutesAgo = (m: number) =>
   new Date(Date.now() - m * 60_000).toISOString();
@@ -76,14 +77,55 @@ async function mockFeed(page: Page, body: unknown) {
 }
 
 async function openFeed(page: Page) {
-  await navigateTo(page, '/en');
-  const section = page.getByTestId('home-recent-activity');
-  await section.scrollIntoViewIfNeeded();
+  await navigateTo(page, '/en/activity');
+  const section = page.getByTestId('activity-page');
   await expect(section).toBeVisible();
   return section;
 }
 
-test.describe('Home recent activity feed', () => {
+test.describe('Home "Just finished" panel', () => {
+  test('shows the latest results as sentences and links to all results', async ({
+    page,
+  }) => {
+    await mockFeed(page, FEED);
+    await navigateTo(page, '/en');
+    const panel = page.getByTestId('activity-just-finished');
+    await panel.scrollIntoViewIfNeeded();
+    const rows = panel.getByTestId('activity-compact-row');
+    await expect(rows).toHaveCount(5);
+    await expect(rows.first()).toContainText('Alice Feed beat Bot at');
+    await expect(
+      rows.nth(4).getByTestId('activity-action-replay'),
+    ).toHaveAttribute('href', '/en/replay/rp-e2e');
+
+    const seeAll = panel.getByTestId('activity-see-all-results');
+    await expect(seeAll).toHaveAttribute('href', '/en/activity');
+    await expect(async () => {
+      await seeAll.click();
+      await expect(page).toHaveURL(/\/en\/activity$/);
+    }).toPass();
+    await expect(page.getByTestId('activity-feed-toolbar')).toBeVisible();
+  });
+
+  test('a failed load shows a compact error with Retry', async ({ page }) => {
+    let fail = true;
+    await page.route('**/activity/feed**', (route) =>
+      fail
+        ? route.fulfill({ status: 500, json: {} })
+        : route.fulfill({ json: FEED }),
+    );
+    await navigateTo(page, '/en');
+    const panel = page.getByTestId('activity-just-finished');
+    await panel.scrollIntoViewIfNeeded();
+    const retry = panel.getByTestId('just-finished-error-retry');
+    await expect(retry).toBeVisible();
+    fail = false;
+    await retry.click();
+    await expect(panel.getByTestId('activity-compact-row')).toHaveCount(5);
+  });
+});
+
+test.describe('Recent results page (full feed)', () => {
   test('shows real names, grouped wins, result chips and links', async ({
     page,
   }) => {
@@ -148,5 +190,37 @@ test.describe('Home recent activity feed', () => {
         document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+  test('a single item fills the row with a call to action', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await mockFeed(page, {
+      items: [item('solo', { actor: HIDDEN, result: 'draw' })],
+      hasMore: false,
+    });
+    const section = await openFeed(page);
+    const card = section.getByTestId('activity-card');
+    await expect(card).toContainText('Private player');
+    await expect(card.getByTestId('activity-avatar-hidden')).toBeVisible();
+    const cta = section.getByTestId('activity-feed-cta');
+    await expect(cta).toBeVisible();
+    const [cardBox, ctaBox] = await Promise.all([
+      card.boundingBox(),
+      cta.boundingBox(),
+    ]);
+    // Same row, and together they span the list width.
+    expect(Math.abs((cardBox?.y ?? 0) - (ctaBox?.y ?? 1))).toBeLessThan(2);
+    expect(ctaBox?.width ?? 0).toBeGreaterThan(cardBox?.width ?? 0);
+  });
+
+  test('filters and the game select share one toolbar', async ({ page }) => {
+    await mockFeed(page, FEED);
+    const section = await openFeed(page);
+    const toolbar = section.getByTestId('activity-feed-toolbar');
+    await expect(toolbar.getByTestId('activity-filter-all')).toBeVisible();
+    await expect(
+      toolbar.getByRole('button', { name: 'Filter by game' }),
+    ).toBeVisible();
   });
 });

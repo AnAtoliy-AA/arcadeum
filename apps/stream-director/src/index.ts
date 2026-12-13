@@ -74,6 +74,9 @@ async function main(): Promise<void> {
     alert,
     createPipeline: () => createPipeline({ config, log: rlog, health, alert }),
     onFinished: () => void shutdown('dry run finished'),
+    // With admin control, stay stopped until the first config read says
+    // enabled; env-only mode starts immediately as before.
+    startEnabled: !config.control.enabled,
   });
   let control: ControlLoop | null = null;
 

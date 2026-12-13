@@ -25,6 +25,7 @@ import {
 } from './games.types';
 import { SyncStatsDto } from './dtos/sync-stats.dto';
 import { CreateGameRoomDto } from './dtos/create-game-room.dto';
+import { UpdateRoomCapacityDto } from './dtos/update-room-capacity.dto';
 import { JoinGameRoomDto } from './dtos/join-game-room.dto';
 import { StartGameDto } from './dtos/start-game.dto';
 import { LeaveGameRoomDto } from './dtos/leave-game-room.dto';
@@ -384,6 +385,31 @@ export class GamesController {
     const result = await this.gamesService.deleteRoom(dto, user.userId);
     return result;
   }
+  /** Host (or admin) may resize a lobby within the game's min/max players. */
+  @UseGuards(JwtOptionalAuthGuard)
+  @HttpCode(200)
+  @Post('rooms/:roomId/capacity')
+  async updateRoomCapacity(
+    @Req() req: Request,
+    @Param('roomId') roomId: string,
+    @Body() dto: UpdateRoomCapacityDto,
+  ): Promise<{
+    room: Awaited<ReturnType<GamesService['updateRoomCapacity']>>;
+  }> {
+    const user = req.user as AuthenticatedUser | undefined;
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+    const role = await this.catalogService.resolveRole(user.userId);
+    const room = await this.gamesService.updateRoomCapacity(
+      roomId,
+      user.userId,
+      dto.maxPlayers,
+      role === 'admin',
+    );
+    return { room };
+  }
+
   @UseGuards(JwtOptionalAuthGuard)
   @Post('rooms/:roomId/options') // Using POST/PATCH interchangeably preference
   async updateRoomOptions(

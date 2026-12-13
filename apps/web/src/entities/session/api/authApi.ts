@@ -72,6 +72,8 @@ export async function registerLocal(params: {
   password: string;
   username: string;
   referralCode?: string;
+  birthYear?: number;
+  birthMonth?: number;
 }): Promise<AuthUserProfile> {
   const res = await fetch(api('/auth/register'), {
     method: 'POST',

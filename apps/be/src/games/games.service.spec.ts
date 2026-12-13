@@ -60,7 +60,7 @@ describe('GamesService', () => {
       executeAction: jest.fn(),
       getSanitizedStateForPlayer: jest.fn(),
       getAvailableActions: jest.fn(),
-      removePlayer: jest.fn(),
+      departPlayer: jest.fn(),
       getWinners: jest.fn(),
     };
 
@@ -310,6 +310,7 @@ describe('GamesService', () => {
       expect(roomsService.updateRoomStatus).toHaveBeenCalledWith(
         roomId,
         'in_progress',
+        playerIds.length,
       );
       expect(realtimeService.emitGameStarted).toHaveBeenCalledWith(
         { ...room, status: 'in_progress' },

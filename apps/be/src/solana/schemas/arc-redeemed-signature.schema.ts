@@ -19,7 +19,7 @@ export class ArcRedeemedSignature {
   @Prop({ type: Types.ObjectId, required: true, index: true })
   userId!: Types.ObjectId;
 
-  @Prop({ required: true, enum: ['gems', 'shop'] })
+  @Prop({ type: String, required: true, enum: ['gems', 'shop'] })
   kind!: ArcRedemptionKind;
 
   /** What the payment bought (package id or item id). */

@@ -35,6 +35,9 @@ export default defineConfig({
     globals: true,
     reporters: process.env.CI ? 'verbose' : 'default',
     pool: 'forks',
+    // Several agents share one dev machine (load avg 50+), and heavy tests
+    // (all-locale loads, large tables) exceed the 5s default there.
+    testTimeout: 20_000,
     // Node 25+ ships a global Web Storage `localStorage` that is undefined
     // without --localstorage-file and shadows jsdom's storage. Disable it so
     // tests get jsdom's localStorage/sessionStorage (flag is valid on 22+).

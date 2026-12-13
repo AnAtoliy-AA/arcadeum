@@ -7,7 +7,7 @@ import {
   useMemo,
   type KeyboardEvent,
 } from 'react';
-import { IconButton, CloseIcon, Typography } from '@arcadeum/ui';
+import { IconButton, CloseIconButton, Typography } from '@arcadeum/ui';
 import {
   useTranslation,
   type TranslationKey,
@@ -20,6 +20,8 @@ import { useChatCollapsed } from '../hooks/useChatCollapsed';
 import type { EquippedResolver } from './types';
 import type { EmoteId } from './EmotePicker';
 import { ChatQuickBar } from './ChatQuickBar';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
+import { ChatRestrictionNotice } from '@/features/moderation/ui/ChatRestrictionNotice';
 import { ChatLogItem } from './ChatLogItem';
 import { logBelongsToScope, lastMessagePreview } from './chatHelpers';
 import {
@@ -50,6 +52,8 @@ import {
 
 export type { ResolvedEquipped, EquippedResolver } from './types';
 
+import { useChatAgeGate } from '@/features/age-gate/model/useChatAgeGate';
+import { ChatAgeGateNotice } from '@/features/age-gate/ui/ChatAgeGateNotice';
 interface GameChatProps {
   resolveDisplayName?: (id?: string, fallback?: string) => string | undefined;
   resolveEquipped?: EquippedResolver;
@@ -124,6 +128,7 @@ export function GameChat({
   const tc = (k: string, o?: Record<string, string | number>) =>
     t(`games.chatPanel.${k}` as TranslationKey, o);
   const logs = useGameChatStore((s) => s.logs);
+  const chatRestriction = useModerationStore((s) => s.chatRestriction);
   const sendMessage = useGameChatStore((s) => s.sendMessage);
   const resolveActorColor = useGameChatStore((s) => s.resolveActorColor);
   const inputColor = 'var(--color)';
@@ -191,10 +196,12 @@ export function GameChat({
     [logs, scope],
   );
 
-  const canSend = isPlayer || isAuthenticated;
+  const ageGate = useChatAgeGate(Boolean(isAuthenticated));
+  const canSend = (isPlayer || isAuthenticated) && ageGate.state === 'allowed';
   const send = () => {
     const trimmed = draft.trim();
     if (!trimmed || !sendMessage || !canSend) return;
+    useModerationStore.getState().setChatRestriction(null);
     sendMessage(trimmed, scope);
     setDraft('');
   };
@@ -255,15 +262,12 @@ export function GameChat({
             <span className="text-[14px]">−</span>
           </IconButton>
           {onClose ? (
-            <IconButton
-              className="p-1"
-              size="sm"
+            <CloseIconButton
+              iconSize={14}
               onClick={onClose}
               title={tc('close')}
               aria-label={tc('close')}
-            >
-              <CloseIcon size={14} />
-            </IconButton>
+            />
           ) : null}
         </HeadRow>
 
@@ -368,6 +372,13 @@ export function GameChat({
       </Body>
 
       <Foot>
+        {(isPlayer || isAuthenticated) && <ChatAgeGateNotice gate={ageGate} />}
+        <ChatRestrictionNotice
+          restriction={chatRestriction}
+          onDismiss={() =>
+            useModerationStore.getState().setChatRestriction(null)
+          }
+        />
         <ChatQuickBar
           onEmote={onEmote}
           onQuickPhrase={(p) => setDraft((d) => (d ? `${d} ${p}` : p))}

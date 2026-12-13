@@ -8,6 +8,12 @@ import type { GemPackagePublic } from '../server/gems.types';
 import { BuyGemsButton } from './BuyGemsButton';
 import { BuyGemsWithArc } from './BuyGemsWithArc';
 import { useArcPricing } from '@/features/solana-pay/hooks/useArcPricing';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import {
+  resumeIntent,
+  useRequireSession,
+  useResumeIntent,
+} from '@/features/auth-gate';
 
 interface GemPackageCardProps {
   pkg: GemPackagePublic;
@@ -22,18 +28,38 @@ export function GemPackageCard({
   isAuthenticated = true,
   token,
 }: GemPackageCardProps) {
+  const { t } = useTranslation();
   const [showArcPayment, setShowArcPayment] = useState(false);
+  // Set when the user comes back from sign-in to finish an ARC purchase;
+  // the checkout opens once live ARC pricing is known.
+  const [resumeArc, setResumeArc] = useState(false);
   const { pricing, calculateArcPrice } = useArcPricing();
+  const { isSignedIn, requireSession } = useRequireSession(isAuthenticated);
+  useResumeIntent(
+    isSignedIn,
+    () => setResumeArc(true),
+    (intent) => intent.kind === 'gems-arc' && intent.subjectId === pkg.id,
+  );
 
   const priceUsd = pkg.priceUsdCents / 100;
   const priceDisplay = formatCurrency(priceUsd, locale, 'USD');
   const totalGems = pkg['gems'] + pkg['bonusGems'];
   const fmt = (n: number) => formatNumber(n, locale);
+  const itemLabel = `${pkg.name} (${t('wallet.checkoutConsent.card.totalGems', { count: fmt(totalGems) })})`;
   const arcPrice = calculateArcPrice(priceUsd);
   const arcUsdEquivalent =
     priceUsd * (1 - (pricing?.discountPercent ?? 0) / 100);
 
-  if (showArcPayment) {
+  const closeArc = () => {
+    setShowArcPayment(false);
+    setResumeArc(false);
+  };
+
+  const arcOpen =
+    showArcPayment ||
+    (resumeArc && arcPrice > 0 && pricing?.gemsAllowArc !== false);
+
+  if (arcOpen) {
     return createPortal(
       <div
         style={{
@@ -69,10 +95,11 @@ export function GemPackageCard({
         >
           <BuyGemsWithArc
             packageId={pkg.id}
+            itemLabel={itemLabel}
             amount={arcPrice}
             token={token}
-            onPurchased={() => setShowArcPayment(false)}
-            onCancel={() => setShowArcPayment(false)}
+            onPurchased={closeArc}
+            onCancel={closeArc}
           />
         </div>
       </div>,
@@ -108,7 +135,9 @@ export function GemPackageCard({
         <span style={{ fontSize: '28px', fontWeight: 700, color: '#a78bfa' }}>
           {fmt(pkg['gems'])}
         </span>
-        <span style={{ fontSize: '13px', color: '#71717a' }}>gems</span>
+        <span style={{ fontSize: '13px', color: '#71717a' }}>
+          {t('wallet.checkoutConsent.card.gems')}
+        </span>
 
         {/* Bonus badge */}
         {pkg.bonusGems > 0 && (
@@ -123,7 +152,9 @@ export function GemPackageCard({
               fontWeight: 600,
             }}
           >
-            +{fmt(pkg.bonusGems)} bonus
+            {t('wallet.checkoutConsent.card.bonus', {
+              count: fmt(pkg.bonusGems),
+            })}
           </span>
         )}
       </div>
@@ -131,7 +162,9 @@ export function GemPackageCard({
       {/* Total (if bonus) */}
       {pkg.bonusGems > 0 && (
         <div style={{ fontSize: '12px', color: '#71717a' }}>
-          Total: {fmt(totalGems)} gems
+          {t('wallet.checkoutConsent.card.totalGems', {
+            count: fmt(totalGems),
+          })}
         </div>
       )}
 
@@ -148,7 +181,10 @@ export function GemPackageCard({
           data-testid="package-price"
           style={{ fontSize: '20px', fontWeight: 700, color: '#e4e4e7' }}
         >
-          {priceDisplay}
+          {priceDisplay}{' '}
+          <span style={{ fontSize: '12px', fontWeight: 500, color: '#a1a1aa' }}>
+            USD
+          </span>
         </div>
 
         {arcPrice > 0 && pricing?.gemsAllowArc !== false && (
@@ -162,7 +198,11 @@ export function GemPackageCard({
               gap: '2px',
             }}
           >
-            <span>or {fmt(arcPrice)} ARC</span>
+            <span>
+              {t('wallet.checkoutConsent.card.orArc', {
+                amount: fmt(arcPrice),
+              })}
+            </span>
             {arcUsdEquivalent < priceUsd && (
               <span style={{ fontSize: '11px', color: '#71717a' }}>
                 ~{arcUsdEquivalent.toFixed(2)} USDC
@@ -171,13 +211,26 @@ export function GemPackageCard({
           </div>
         )}
 
-        <BuyGemsButton packageId={pkg.id} isAuthenticated={isAuthenticated} />
+        <BuyGemsButton
+          packageId={pkg.id}
+          itemLabel={itemLabel}
+          totalLabel={priceDisplay}
+          isAuthenticated={isAuthenticated}
+        />
 
         {arcPrice > 0 && pricing?.gemsAllowArc !== false && (
           <button
             type="button"
-            onClick={() => setShowArcPayment(true)}
-            disabled={!isAuthenticated}
+            data-testid={`gem-package-arc-${pkg.id}`}
+            onClick={() => {
+              // No payment request without a session: sign in first.
+              if (
+                !requireSession({ resume: resumeIntent('gems-arc', pkg.id) })
+              ) {
+                return;
+              }
+              setShowArcPayment(true);
+            }}
             style={{
               width: '100%',
               padding: '10px 16px',
@@ -185,13 +238,12 @@ export function GemPackageCard({
               border: 'none',
               background: '#22c55e',
               color: '#fff',
-              cursor: isAuthenticated ? 'pointer' : 'not-allowed',
+              cursor: 'pointer',
               fontSize: '14px',
               fontWeight: 600,
-              opacity: isAuthenticated ? 1 : 0.5,
             }}
           >
-            Pay with ARC
+            {t('wallet.checkoutConsent.card.payWithArc')}
           </button>
         )}
       </div>

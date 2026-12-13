@@ -28,6 +28,11 @@ type RouteKey =
   | 'blog'
   | 'community'
   | 'cookies'
+  | 'refunds'
+  | 'legalNotice'
+  | 'accessibility'
+  | 'licenses'
+  | 'legal'
   | 'developers'
   | 'help'
   | 'leaderboards'
@@ -78,6 +83,11 @@ const PAGE_LAST_MODIFIED: Record<RouteKey, string> = {
   blog: '2026-09-06',
   community: '2026-09-06',
   cookies: '2026-09-06',
+  refunds: '2026-12-01',
+  legalNotice: '2026-12-01',
+  accessibility: '2026-12-01',
+  licenses: '2026-12-01',
+  legal: '2026-12-01',
   developers: '2026-09-06',
   help: '2026-09-06',
   leaderboards: '2026-09-06',
@@ -204,6 +214,11 @@ const PAGE_CHANGE_FREQ: Partial<
   terms: 'yearly',
   privacy: 'yearly',
   cookies: 'yearly',
+  refunds: 'yearly',
+  legalNotice: 'yearly',
+  accessibility: 'yearly',
+  licenses: 'monthly',
+  legal: 'yearly',
   contact: 'monthly',
   help: 'monthly',
   developers: 'monthly',
@@ -226,7 +241,8 @@ const PAGE_CHANGE_FREQ: Partial<
  *  - 0.9 : flagship landings + structurally important pages
  *  - 0.7 : public marketing / content surfaces
  *  - 0.5 : info pages (support, help, contact, developer portal)
- *  - 0.3 : legal pages (terms, privacy, cookies)
+ *  - 0.3 : legal pages (terms, privacy, cookies, refunds, legal notice,
+ *          accessibility)
  */
 const PAGE_PRIORITY: Record<RouteKey, number> = {
   home: 1,
@@ -262,6 +278,11 @@ const PAGE_PRIORITY: Record<RouteKey, number> = {
   terms: 0.3,
   privacy: 0.3,
   cookies: 0.3,
+  refunds: 0.3,
+  legalNotice: 0.3,
+  accessibility: 0.3,
+  licenses: 0.3,
+  legal: 0.3,
   auth: 0.3,
   chat: 0.3,
   chats: 0.3,

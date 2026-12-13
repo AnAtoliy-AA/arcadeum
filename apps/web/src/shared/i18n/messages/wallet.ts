@@ -1,6 +1,8 @@
 import type { DeepPartial } from '../base-types';
 import * as tokenPage from './tokenPage';
 import * as arcCheckout from './arcCheckout';
+import * as checkoutConsent from './checkoutConsent';
+import * as signInGate from './signInGate';
 
 export interface WalletMessages {
   balance: {
@@ -21,6 +23,8 @@ export interface WalletMessages {
   };
   tokenPage: tokenPage.TokenPageMessages;
   arcCheckout: arcCheckout.ArcCheckoutMessages;
+  checkoutConsent: checkoutConsent.CheckoutConsentMessages;
+  signInGate: signInGate.SignInGateMessages;
   history: {
     filterAll: string;
     filterCoins: string;
@@ -74,13 +78,15 @@ export const en: WalletMessages = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) is a token on the Solana blockchain. Earn tokens through gameplay or tournament prizes.',
+      '{{name}} ({{ticker}}) is a token on the Solana blockchain that you can use to pay for items in Arcadeum.',
     mint: 'Mint',
     copy: 'Copy',
     copied: 'Copied!',
   },
   tokenPage: tokenPage.en,
   arcCheckout: arcCheckout.en,
+  checkoutConsent: checkoutConsent.en,
+  signInGate: signInGate.en,
   history: {
     filterAll: 'All',
     filterCoins: 'Coins',
@@ -134,13 +140,15 @@ export const ru: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) - токен на блокчейне Solana. Зарабатывайте токены в игре или призовые в турнирах.',
+      '{{name}} ({{ticker}}) - токен в блокчейне Solana, которым можно оплачивать предметы в Arcadeum.',
     mint: 'Минт',
     copy: 'Копировать',
     copied: 'Скопировано!',
   },
   tokenPage: tokenPage.ru,
   arcCheckout: arcCheckout.ru,
+  checkoutConsent: checkoutConsent.ru,
+  signInGate: signInGate.ru,
   history: {
     filterAll: 'Все',
     filterCoins: 'Монеты',
@@ -194,13 +202,15 @@ export const es: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{{name}} ({{ticker}}) es un token en la blockchain de Solana. Gana tokens jugando o en premios de torneos.',
+      '{{name}} ({{ticker}}) es un token en la blockchain de Solana que puedes usar para pagar artículos en Arcadeum.',
     mint: 'Mint',
     copy: 'Copiar',
     copied: '¡Copiado!',
   },
   tokenPage: tokenPage.es,
   arcCheckout: arcCheckout.es,
+  checkoutConsent: checkoutConsent.es,
+  signInGate: signInGate.es,
   history: {
     filterAll: 'Todos',
     filterCoins: 'Monedas',
@@ -255,13 +265,15 @@ export const fr: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{name} ({ticker}) est un token sur la blockchain Solana. Gagnez des tokens en jouant ou en prix de tournois.',
+      '{{name}} ({{ticker}}) est un jeton sur la blockchain Solana que vous pouvez utiliser pour payer des articles dans Arcadeum.',
     mint: 'Mint',
     copy: 'Copier',
     copied: 'Copié !',
   },
   tokenPage: tokenPage.fr,
   arcCheckout: arcCheckout.fr,
+  checkoutConsent: checkoutConsent.fr,
+  signInGate: signInGate.fr,
   history: {
     filterAll: 'Tout',
     filterCoins: 'Pièces',
@@ -315,13 +327,15 @@ export const by: DeepPartial<WalletMessages> = {
     name: 'ARCADEUM GAMES',
     ticker: 'ARC',
     description:
-      '{name} ({ticker}) - токен на блокчейне Solana. Зарабляйце токены ў гульні або прызавыя ў турнірах.',
+      '{{name}} ({{ticker}}) - токен у блокчейне Solana, якім можна плаціць за прадметы ў Arcadeum.',
     mint: 'Мінт',
     copy: 'Капіяваць',
     copied: 'Скапіявана!',
   },
   tokenPage: tokenPage.by,
   arcCheckout: arcCheckout.by,
+  checkoutConsent: checkoutConsent.by,
+  signInGate: signInGate.by,
   history: {
     filterAll: 'Усе',
     filterCoins: 'Манеты',

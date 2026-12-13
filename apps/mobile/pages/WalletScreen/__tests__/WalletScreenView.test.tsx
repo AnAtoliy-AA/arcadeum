@@ -26,6 +26,11 @@ jest.mock('@/stores/sessionTokens', () => ({
   useSessionTokens: jest.fn(),
 }));
 
+const mockPurchasesAvailable = jest.fn(() => true);
+jest.mock('@/lib/purchasePolicy', () => ({
+  arePurchasesAvailable: () => mockPurchasesAvailable(),
+}));
+
 // Mock gem widgets so WalletScreenView tests stay focused on wallet logic
 /* eslint-disable @typescript-eslint/no-require-imports */
 jest.mock('@/features/gems/ui/PendingGemPurchasesBanner', () => ({
@@ -105,6 +110,7 @@ const emptyTransactionResult = {
 } as unknown as ReturnType<typeof UseWalletTransactionsType>;
 
 beforeEach(() => {
+  mockPurchasesAvailable.mockReturnValue(true);
   useTranslation.mockReturnValue({ t: mockT, locale: 'en' });
   useColorScheme.mockReturnValue(mockColorScheme);
   useWalletBalance.mockReturnValue({
@@ -152,6 +158,14 @@ describe('WalletScreenView', () => {
     const { getByTestId } = render(<WalletScreenView />);
     expect(getByTestId('mock-pending-gem-purchases-banner')).toBeTruthy();
     expect(getByTestId('mock-gem-store-list')).toBeTruthy();
+    expect(getByTestId('mock-convert-gems-form')).toBeTruthy();
+  });
+
+  it('hides the real-money gem store when purchases are not available (native builds)', () => {
+    mockPurchasesAvailable.mockReturnValue(false);
+    const { queryByTestId, getByTestId } = render(<WalletScreenView />);
+    expect(queryByTestId('mock-gem-store-list')).toBeNull();
+    expect(getByTestId('mock-pending-gem-purchases-banner')).toBeTruthy();
     expect(getByTestId('mock-convert-gems-form')).toBeTruthy();
   });
 });

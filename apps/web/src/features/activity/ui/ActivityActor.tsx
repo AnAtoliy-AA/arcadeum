@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { UserIcon } from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
 import type { ActivityFeedActor } from '@/shared/api/activity';
 import { useTranslation } from '@/shared/i18n/useTranslation';
@@ -20,6 +21,19 @@ export function useActorLabel() {
 
 export function ActivityActorAvatar({ actor }: { actor: ActivityFeedActor }) {
   const label = useActorLabel()(actor);
+  // Private accounts get a neutral silhouette instead of initials made
+  // from the placeholder label.
+  if (actor.kind === 'hidden') {
+    return (
+      <span
+        aria-hidden
+        data-testid="activity-avatar-hidden"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--glassBorder)] bg-[var(--backgroundHover)] text-[var(--textSecondary)]"
+      >
+        <UserIcon size={16} />
+      </span>
+    );
+  }
   return (
     <span aria-hidden className="shrink-0">
       <EquippedPlayerAvatar

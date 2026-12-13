@@ -35,6 +35,10 @@ export interface ArcCheckoutMessages {
     arcPriceUnavailable: string;
     signatureAlreadyUsed: string;
     notConfigured: string;
+    wrongToken: string;
+    invalidAmount: string;
+    serviceUnavailable: string;
+    offline: string;
   };
 }
 
@@ -77,6 +81,12 @@ export const en: ArcCheckoutMessages = {
     arcPriceUnavailable: 'ARC price is unavailable right now.',
     signatureAlreadyUsed: 'This transaction was already used.',
     notConfigured: 'ARC payments are not available right now.',
+    wrongToken:
+      'ARC payments only accept the official ARC token. Please reload and try again.',
+    invalidAmount: 'The price changed. Please reload and try again.',
+    serviceUnavailable:
+      'The payment service is unavailable right now. Please try again in a few minutes.',
+    offline: 'You appear to be offline. Check your connection and try again.',
   },
 };
 
@@ -119,6 +129,13 @@ export const ru: DeepPartial<ArcCheckoutMessages> = {
     arcPriceUnavailable: 'Цена ARC сейчас недоступна.',
     signatureAlreadyUsed: 'Эта транзакция уже использована.',
     notConfigured: 'Оплата в ARC сейчас недоступна.',
+    wrongToken:
+      'Оплата принимается только официальным токеном ARC. Обновите страницу и попробуйте снова.',
+    invalidAmount: 'Цена изменилась. Обновите страницу и попробуйте снова.',
+    serviceUnavailable:
+      'Платежный сервис сейчас недоступен. Попробуйте через несколько минут.',
+    offline:
+      'Похоже, нет подключения к сети. Проверьте соединение и попробуйте снова.',
   },
 };
 
@@ -161,6 +178,14 @@ export const es: DeepPartial<ArcCheckoutMessages> = {
     arcPriceUnavailable: 'El precio de ARC no está disponible ahora.',
     signatureAlreadyUsed: 'Esta transacción ya fue utilizada.',
     notConfigured: 'Los pagos con ARC no están disponibles ahora.',
+    wrongToken:
+      'Solo se acepta el token ARC oficial. Recarga la página e inténtalo de nuevo.',
+    invalidAmount:
+      'El precio ha cambiado. Recarga la página e inténtalo de nuevo.',
+    serviceUnavailable:
+      'El servicio de pago no está disponible ahora. Inténtalo en unos minutos.',
+    offline:
+      'Parece que no tienes conexión. Revisa tu conexión e inténtalo de nuevo.',
   },
 };
 
@@ -205,6 +230,12 @@ export const fr: DeepPartial<ArcCheckoutMessages> = {
     signatureAlreadyUsed: 'Cette transaction a déjà été utilisée.',
     notConfigured:
       'Les paiements en ARC ne sont pas disponibles pour le moment.',
+    wrongToken:
+      'Seul le jeton ARC officiel est accepté. Rechargez la page et réessayez.',
+    invalidAmount: 'Le prix a changé. Rechargez la page et réessayez.',
+    serviceUnavailable:
+      'Le service de paiement est indisponible. Réessayez dans quelques minutes.',
+    offline: 'Vous semblez hors ligne. Vérifiez votre connexion et réessayez.',
   },
 };
 
@@ -247,5 +278,11 @@ export const by: DeepPartial<ArcCheckoutMessages> = {
     arcPriceUnavailable: 'Цана ARC зараз недаступная.',
     signatureAlreadyUsed: 'Гэта транзакцыя ўжо выкарыстана.',
     notConfigured: 'Аплата ў ARC зараз недаступная.',
+    wrongToken:
+      'Аплата прымаецца толькі афіцыйным токенам ARC. Абнавіце старонку і паспрабуйце зноў.',
+    invalidAmount: 'Цана змянілася. Абнавіце старонку і паспрабуйце зноў.',
+    serviceUnavailable:
+      'Плацежны сэрвіс зараз недаступны. Паспрабуйце праз некалькі хвілін.',
+    offline: 'Здаецца, няма падлучэння. Праверце злучэнне і паспрабуйце зноў.',
   },
 };

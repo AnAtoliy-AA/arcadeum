@@ -67,7 +67,8 @@ export function GiftDialog({
           const ownedSet = new Set(
             (invData.items ?? [])
               .filter(
-                (item) => item.acquiredVia !== 'starter' && item.soldAt === null,
+                (item) =>
+                  item.acquiredVia !== 'starter' && item.soldAt === null,
               )
               .map((item) => item.itemId),
           );
@@ -285,8 +286,7 @@ export function GiftDialog({
 
             {error && (
               <span className="text-[var(--danger)] text-[13px]">
-                {errorMessages[error] ||
-                  t('pages.friends.gift.error.generic')}
+                {errorMessages[error] || t('pages.friends.gift.error.generic')}
               </span>
             )}
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { useReplayStore, getActionAtStep } from './replayStore';
+import { useReplayStore } from './replayStore';
 import type { ReplayDetail } from '../lib/types';
 
 function createMockReplay(overrides: Partial<ReplayDetail> = {}): ReplayDetail {
@@ -13,24 +13,28 @@ function createMockReplay(overrides: Partial<ReplayDetail> = {}): ReplayDetail {
       { id: 'user-1', displayName: 'Alice' },
       { id: 'user-2', displayName: 'Bob' },
     ],
-    initialState: { board: [] },
+    initialState: {
+      positionHistory: [
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+      ],
+    },
     actions: [
       {
         action: 'move',
         userId: 'user-1',
-        payload: { from: 'e2', to: 'e4' },
+        payload: { message: 'e4 Move from (6, 4) to (4, 4)' },
         timestamp: '2026-01-01T00:01:00Z',
       },
       {
         action: 'move',
         userId: 'user-2',
-        payload: { from: 'e7', to: 'e5' },
+        payload: { message: 'e5 Move from (1, 4) to (3, 4)' },
         timestamp: '2026-01-01T00:02:00Z',
       },
       {
         action: 'move',
         userId: 'user-1',
-        payload: { from: 'd2', to: 'd4' },
+        payload: { message: 'd4 Move from (6, 3) to (4, 3)' },
         timestamp: '2026-01-01T00:03:00Z',
       },
     ],
@@ -58,6 +62,21 @@ describe('useReplayStore', () => {
       expect(state.isPlaying).toBe(false);
       expect(state.loading).toBe(false);
       expect(state.error).toBeNull();
+      expect(state.totalSteps).toBe(3);
+      expect(state.timeline?.mode).toBe('steps');
+    });
+
+    it('has no steps when the replay cannot be rebuilt', () => {
+      useReplayStore
+        .getState()
+        .loadReplay(
+          createMockReplay({ gameId: 'unknown_v1', initialState: {} }),
+        );
+      useReplayStore.getState().stepForward();
+
+      expect(useReplayStore.getState().totalSteps).toBe(0);
+      expect(useReplayStore.getState().currentStep).toBe(0);
+      expect(useReplayStore.getState().timeline?.mode).toBe('unavailable');
     });
   });
 
@@ -127,6 +146,16 @@ describe('useReplayStore', () => {
     });
   });
 
+  describe('togglePlay', () => {
+    it('starts and pauses playback', () => {
+      useReplayStore.getState().loadReplay(createMockReplay());
+      useReplayStore.getState().togglePlay();
+      expect(useReplayStore.getState().isPlaying).toBe(true);
+      useReplayStore.getState().togglePlay();
+      expect(useReplayStore.getState().isPlaying).toBe(false);
+    });
+  });
+
   describe('setSpeed', () => {
     it('should update playback speed', () => {
       useReplayStore.getState().loadReplay(createMockReplay());
@@ -148,29 +177,5 @@ describe('useReplayStore', () => {
       expect(state.isPlaying).toBe(false);
       expect(state.playbackSpeed).toBe(1);
     });
-  });
-});
-
-describe('getActionAtStep', () => {
-  const replay = createMockReplay();
-
-  it('should return null at step 0 (initial state)', () => {
-    expect(getActionAtStep(replay, 0)).toBeNull();
-  });
-
-  it('should return the action at step 1', () => {
-    const action = getActionAtStep(replay, 1);
-    expect(action?.action).toBe('move');
-    expect(action?.userId).toBe('user-1');
-  });
-
-  it('should return the last action', () => {
-    const action = getActionAtStep(replay, 3);
-    expect(action?.userId).toBe('user-1');
-    expect(action?.payload).toEqual({ from: 'd2', to: 'd4' });
-  });
-
-  it('should return null for out-of-range step', () => {
-    expect(getActionAtStep(replay, 10)).toBeNull();
   });
 });

@@ -46,6 +46,8 @@ export interface GameRoomSummary {
   visibility: 'public' | 'private';
   playerCount: number;
   maxPlayers: number | null;
+  /** Final roster size, locked when the game starts (absent for old rooms). */
+  startedWith?: number | null;
   createdAt: string;
   status: GameRoomStatus;
   notes?: string | null;

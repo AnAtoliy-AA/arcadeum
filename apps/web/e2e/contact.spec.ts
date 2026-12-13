@@ -68,3 +68,15 @@ test.describe('Contact Form', () => {
     await expect(page.locator('form')).not.toBeVisible();
   });
 });
+
+test.describe('Contact page claims', () => {
+  test('does not show invented support metrics or staff', async ({ page }) => {
+    await navigateTo(page, '/contact');
+    const body = page.locator('main');
+    await expect(body).toBeVisible();
+    await expect(body).not.toContainText(/humans online/i);
+    await expect(body).not.toContainText(/SLA hit rate/i);
+    await expect(body).not.toContainText(/uptime/i);
+    await expect(body).not.toContainText(/On call right now/i);
+  });
+});

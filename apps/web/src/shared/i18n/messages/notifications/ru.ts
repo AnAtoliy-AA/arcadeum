@@ -96,4 +96,24 @@ export const ru: DeepPartial<typeof en> = {
     title: 'Подарок от {{senderName}}',
     body: '{{itemName}}: {{message}}',
   },
+  moderation_report_actioned: {
+    title: 'Жалоба {{reference}} рассмотрена',
+    body: 'Спасибо. Мы рассмотрели вашу жалобу и приняли меры по нашим правилам.',
+  },
+  moderation_report_dismissed: {
+    title: 'Жалоба {{reference}} рассмотрена',
+    body: 'Мы рассмотрели вашу жалобу и не нашли нарушений правил.',
+  },
+  moderation_decision: {
+    title: 'Решение модерации по вашему аккаунту',
+    body: 'Модератор ограничил ваш аккаунт или контент. Откройте, чтобы узнать причины и как подать апелляцию.',
+  },
+  moderation_appeal_upheld: {
+    title: 'Апелляция рассмотрена',
+    body: 'Мы рассмотрели вашу апелляцию и оставили решение в силе.',
+  },
+  moderation_appeal_reversed: {
+    title: 'Апелляция принята',
+    body: 'Мы рассмотрели вашу апелляцию и отменили решение.',
+  },
 };

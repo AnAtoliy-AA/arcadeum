@@ -20,8 +20,39 @@ export function isBotRoom(room: GameRoomSummary): boolean {
 }
 
 export function seatsLeft(room: GameRoomSummary): number | null {
+  if (room.status !== GAME_ROOM_STATUS.LOBBY) return null;
   if (!room.maxPlayers) return null;
   return Math.max(0, room.maxPlayers - room.playerCount);
+}
+
+/** A match cannot start with fewer players than this (every game needs 2+). */
+const MIN_STARTED_ROSTER = 2;
+
+export type RoomSeats =
+  | { kind: 'lobby'; filled: number; capacity: number | null }
+  | { kind: 'roster'; players: number };
+
+/**
+ * What the seat counter shows. Lobbies show "joined / capacity" with open
+ * seats; started, finished and cancelled rooms show only the real roster,
+ * because the lobby capacity no longer means anything once play begins.
+ * `startedWith` is recorded by the server at start (it includes bots added at
+ * start); older rooms fall back to the participant count.
+ */
+export function resolveRoomSeats(room: GameRoomSummary): RoomSeats {
+  if (room.status === GAME_ROOM_STATUS.LOBBY) {
+    return {
+      kind: 'lobby',
+      filled: room.playerCount,
+      capacity: room.maxPlayers ?? null,
+    };
+  }
+  const recorded = room.startedWith;
+  const players =
+    typeof recorded === 'number' && recorded > 0
+      ? recorded
+      : Math.max(room.playerCount, MIN_STARTED_ROSTER);
+  return { kind: 'roster', players };
 }
 
 export type RoomCta = 'join' | 'resume' | 'full' | 'none';

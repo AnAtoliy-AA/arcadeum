@@ -8,7 +8,6 @@ import { Card } from '@arcadeum/ui/components/Card/Card';
 import { FloatingLabelInput } from '@arcadeum/ui/components/FloatingLabelInput';
 import { FloatingLabelTextArea } from '@arcadeum/ui/components/FloatingLabelTextArea';
 import { LaunchButton } from '@arcadeum/ui/components/LaunchButton';
-import { ContactAvatars } from './ContactAvatars';
 import { submitContactAction, type ContactActionState } from './actions';
 import type { ContactMessages } from '@/shared/i18n/messages/legal/types';
 
@@ -98,7 +97,6 @@ export function ContactForm({ form }: ContactFormProps) {
             </Typography>
           </div>
           <div className="flex flex-row items-center gap-2">
-            <ContactAvatars count={3} size={26} />
             <Typography variant="caption" alpha="high">
               {form?.repliesNote ?? 'Replies hit your email'}
             </Typography>

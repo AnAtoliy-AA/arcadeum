@@ -10,6 +10,7 @@ import { JsonLd } from '@/shared/ui/JsonLd';
 import { WebVitalsReporter } from '@/shared/seo/WebVitalsReporter';
 import { AnalyticsProvider } from '@/shared/analytics/AnalyticsProvider';
 import { VercelAnalytics } from './VercelAnalytics';
+import { PRECONSENT_SCRIPT } from '@/features/consent/lib/preconsent-script';
 
 import {
   DEFAULT_THEME_NAME,
@@ -204,6 +205,11 @@ export default async function RootLayout({
           }
         />
         {isStream ? null : <JsonLd data={jsonLd} />}
+        {isStream ? null : (
+          // Hides the server-rendered cookie banner before first paint when
+          // a choice is already stored (see features/consent).
+          <script dangerouslySetInnerHTML={{ __html: PRECONSENT_SCRIPT }} />
+        )}
       </head>
       <body className={FONT_CLASS}>
         {isStream ? null : (

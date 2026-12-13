@@ -3,6 +3,8 @@ import { gameSocket } from '@/shared/lib/socket';
 import { maybeDecrypt } from '@/shared/lib/socket-encryption';
 import { useGameChatStore } from '@/widgets/GameChat';
 import type { ChatScope, CriticalLogEntry } from '@/shared/types/games';
+import { useModerationStore } from '@/features/moderation/store/moderationStore';
+import { parseChatRestriction } from '@/features/moderation/lib/reportErrors';
 
 /**
  * Lobby-level chat that works WITHOUT a game session.
@@ -40,18 +42,29 @@ export function useGameRoomChat(
       }
     };
 
+    // Server refused our message (mute or word filter): tell the sender.
+    const handleRejected = async (payload: unknown) => {
+      const restriction = parseChatRestriction(await maybeDecrypt(payload));
+      if (restriction) {
+        useModerationStore.getState().setChatRestriction(restriction);
+      }
+    };
+
     gameSocket.on('games.room.chat', handleChat);
     gameSocket.on('games.room.delete_chat', handleDelete);
+    gameSocket.on('games.room.chat.rejected', handleRejected);
 
     return () => {
       gameSocket.off('games.room.chat', handleChat);
       gameSocket.off('games.room.delete_chat', handleDelete);
+      gameSocket.off('games.room.chat.rejected', handleRejected);
     };
   }, [roomId]);
 
   const sendMessage = useCallback(
     (message: string, scope: ChatScope) => {
       if (!userId) return;
+      useModerationStore.getState().setChatRestriction(null);
       gameSocket.emit('games.room.chat', { roomId, userId, message, scope });
     },
     [roomId, userId],

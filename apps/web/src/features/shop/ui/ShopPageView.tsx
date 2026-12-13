@@ -29,6 +29,7 @@ import {
   type ShopCatalogEmptyLabels,
 } from './ShopCatalogEmpty';
 import type { ShopCardLabels } from './ShopCard';
+import { ShopResumeCheckout } from './ShopResumeCheckout';
 import type {
   EffectiveShopItem,
   FeaturedDropView,
@@ -180,6 +181,16 @@ export function ShopPageView({
     ? (catalog.find((c) => c.id === featuredDrop.itemId) ?? null)
     : null;
 
+  const ownedIds = useMemo(
+    () =>
+      new Set(
+        inventory.items
+          .filter((row) => row.soldAt === null)
+          .map((row) => row.itemId),
+      ),
+    [inventory.items],
+  );
+
   const featuredOwned = featuredItem
     ? inventory.items.some(
         (row) => row.itemId === featuredItem.id && row.soldAt === null,
@@ -279,6 +290,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={3}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-avatars"
@@ -291,6 +303,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-frames"
@@ -303,6 +316,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-backgrounds"
@@ -315,6 +329,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-badges"
@@ -327,6 +342,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-banners"
@@ -339,6 +355,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-auras"
@@ -351,6 +368,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-colors"
@@ -364,6 +382,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
             <ShopRow
               id="row-skins"
@@ -376,6 +395,7 @@ export function ShopPageView({
               balance={balance}
               priorityCount={2}
               onPurchaseFallback={(item) => setPurchaseTarget(item)}
+              isAuthenticated={isAuthenticated}
             />
           </div>
         </div>
@@ -390,6 +410,13 @@ export function ShopPageView({
           onSuccess={() => setPurchaseTarget(null)}
           labels={labels.purchase}
           isAuthenticated={isAuthenticated}
+        />
+
+        <ShopResumeCheckout
+          catalog={catalog}
+          ownedIds={ownedIds}
+          isAuthenticated={isAuthenticated}
+          onResumeBuy={setPurchaseTarget}
         />
       </div>
     </PageLayout>

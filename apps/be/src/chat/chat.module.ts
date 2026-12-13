@@ -11,9 +11,11 @@ import { User, UserSchema } from '../auth/schemas/user.schema';
 import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
 
 import { ChatHelperService } from './chat-helper.service';
+import { ModerationModule } from '../moderation/moderation.module';
 
 @Module({
   imports: [
+    ModerationModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

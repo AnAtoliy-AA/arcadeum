@@ -6,15 +6,26 @@ Central reference for the WebSocket infrastructure in the Arcadeum web app.
 
 All sockets are singletons in `apps/web/src/shared/lib/socket.ts`.
 
-| Export              | Namespace       | Purpose                               |
-| ------------------- | --------------- | ------------------------------------- |
-| `gameSocket`        | `/games`        | Game rooms, matchmaking, game actions |
-| `chatSocket`        | `/` (root)      | In-game and global chat               |
-| `leaderboardSocket` | `/leaderboards` | Leaderboard live updates              |
-| `friendsSocket`     | `/friends`      | Friend list, online status            |
-| `walletSocket`      | `/wallet`       | Wallet balance push                   |
+| Export               | Namespace        | Purpose                               |
+| -------------------- | ---------------- | ------------------------------------- |
+| `gameSocket`         | `/games`         | Game rooms, matchmaking, game actions |
+| `chatSocket`         | `/` (root)       | In-game and global chat               |
+| `leaderboardSocket`  | `/leaderboards`  | Leaderboard live updates              |
+| `friendsSocket`      | `/friends`       | Friend list, online status            |
+| `walletSocket`       | `/wallet`        | Wallet balance push                   |
+| `clansSocket`        | `/clans`         | Clan live updates                     |
+| `notificationSocket` | `/notifications` | In-app notification push              |
 
 All are created with `autoConnect: false`. They must be explicitly connected.
+
+Each export is a lazy proxy created by `createLazySocket` (`shared/lib/socket-lazy.ts`): the real `socket.io-client` socket is created on first use, and emits for offline rooms (room ids starting with `offline_`) are routed to the local offline game router instead of the network. Do not create ad-hoc `socket.io-client` connections.
+
+The backend also exposes the namespaces `/chess-broadcast`, `/chess-matchmaking` and `/chess-puzzle-duel` (chess features) next to `games`, `leaderboards`, `wallet`, `friends`, `clans` and `notifications`. Gateways live next to their modules in `apps/be/src`.
+
+## Payload encryption and deltas
+
+- Socket payloads are encrypted with AES-256-GCM when `SOCKET_ENCRYPTION_ENABLED` (backend) and `NEXT_PUBLIC_SOCKET_ENCRYPTION_ENABLED` (web) are `true`. The key is delivered to the client over the socket at runtime, never through a `NEXT_PUBLIC_*` variable (`shared/lib/socket-encryption.ts`).
+- Game state can arrive as deltas (`StateDeltaPacket` in `shared/lib/socket-delta.ts`): a sequence id, base and target checksums and a diff. `SocketDeltaReconciler` applies them in order and asks for a full snapshot when a gap or checksum mismatch is detected.
 
 ## Authentication
 
@@ -70,7 +81,7 @@ useEffect(() => {
 
 ### Rule 2: Never call `disconnectSockets` on page navigation
 
-`disconnectSockets()` destroys all sockets (games, chat, leaderboard, friends, wallet) and clears encryption keys. It is only for:
+`disconnectSockets()` destroys all sockets (games, chat, leaderboard, friends, wallet, clans, notifications) and clears encryption keys. It is only for:
 
 - Logout
 - Token expiry / forced re-auth

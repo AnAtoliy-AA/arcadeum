@@ -1,4 +1,5 @@
 import { expect, type Page, type Response } from '@playwright/test';
+import { CONSENT_COOKIE } from './consent';
 
 export function getIsMobile(page: Page): boolean {
   return (page.viewportSize()?.width || 0) <= 900;
@@ -114,7 +115,14 @@ export async function navigateTo(
 }
 
 export async function clearState(page: Page): Promise<void> {
-  await page.context().clearCookies();
+  // Keep the stored cookie choice: without it the consent banner would cover
+  // the UI under test (specs about the banner start without one anyway).
+  const context = page.context();
+  const consent = (await context.cookies()).filter(
+    (c) => c.name === CONSENT_COOKIE,
+  );
+  await context.clearCookies();
+  if (consent.length > 0) await context.addCookies(consent);
   await page.addInitScript(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();

@@ -3,6 +3,25 @@ import { render, screen } from '@testing-library/react';
 import { GemPackageCard } from './GemPackageCard';
 import type { GemPackagePublic } from '../server/gems.types';
 
+vi.mock('@/shared/i18n/useTranslation', async () => {
+  const { en } = await import('@/shared/i18n/messages/wallet');
+  return {
+    useTranslation: () => ({
+      t: (key: string, params?: Record<string, string | number>) => {
+        let v: unknown = en;
+        for (const p of key.replace('wallet.', '').split('.')) {
+          v = (v as Record<string, unknown>)?.[p];
+        }
+        let out = typeof v === 'string' ? v : key;
+        for (const [k, val] of Object.entries(params ?? {})) {
+          out = out.replace(`{{${k}}}`, String(val));
+        }
+        return out;
+      },
+    }),
+  };
+});
+
 // BuyGemsButton is a client component with server action import; mock it.
 vi.mock('./BuyGemsButton', () => ({
   BuyGemsButton: ({ packageId }: { packageId: string }) => (
@@ -32,7 +51,9 @@ describe('GemPackageCard', () => {
 
   it('renders formatted price', () => {
     render(<GemPackageCard pkg={basePackage} />);
-    expect(screen.getByTestId('package-price').textContent).toBe('$9.99');
+    const price = screen.getByTestId('package-price').textContent ?? '';
+    expect(price).toContain('$9.99');
+    expect(price).toContain('USD');
   });
 
   it('does not show bonus badge when bonusGems is 0', () => {
@@ -56,7 +77,7 @@ describe('GemPackageCard', () => {
   it('renders price in dollars: 2999 cents → $29.99', () => {
     const pkg = { ...basePackage, priceUsdCents: 2999 };
     render(<GemPackageCard pkg={pkg} />);
-    expect(screen.getByTestId('package-price').textContent).toBe('$29.99');
+    expect(screen.getByTestId('package-price').textContent).toContain('$29.99');
   });
 
   it('renders card with testid', () => {

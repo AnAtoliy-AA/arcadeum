@@ -100,6 +100,15 @@ export const buildRoutes = (locale: Locale) => {
     privacy: `/${locale}/${s('privacy')}`,
     contact: `/${locale}/${s('contact')}`,
     cookies: `/${locale}/${s('cookies')}`,
+    refunds: `/${locale}/${s('refunds')}`,
+    legalNotice: `/${locale}/${s('legalNotice')}`,
+    accessibility: `/${locale}/${s('accessibility')}`,
+    licenses: `/${locale}/${s('licenses')}`,
+    legal: `/${locale}/${s('legal')}`,
+    // Literal segments (no localized slug): moderation and DSA pages.
+    moderationCenter: `/${locale}/moderation`,
+    dsaContact: `/${locale}/dsa`,
+    reportContent: `/${locale}/report-content`,
     help: `/${locale}/${s('help')}`,
     features: `/${locale}/${s('features')}`,
     roadmap: `/${locale}/${s('roadmap')}`,
@@ -116,6 +125,8 @@ export const buildRoutes = (locale: Locale) => {
     shop: `/${locale}/${s('shop')}`,
     // Literal segment (no localized slug) — keeps the path stable across locales.
     battlePass: `/${locale}/battle-pass`,
+    // Full community activity feed (results, achievements, tournament wins).
+    activity: `/${locale}/activity`,
     shopInventory: `/${locale}/${s('shop')}/inventory`,
     leaderboards: `/${locale}/${s('leaderboards')}`,
     friends: `/${locale}/${s('friends')}`,

@@ -1,9 +1,14 @@
 import { create } from 'zustand';
-import type { ReplayDetail, ReplayAction, PlaybackSpeed } from '../lib/types';
+import type { ReplayDetail, PlaybackSpeed } from '../lib/types';
 import { BASE_STEP_INTERVAL_MS } from '../lib/types';
+import type { ReplayTimeline } from '../lib/timeline.types';
+import { buildReplayTimeline, timelineMoveCount } from '../lib/timeline';
 
 interface ReplayState {
   replay: ReplayDetail | null;
+  timeline: ReplayTimeline | null;
+  /** Number of steppable moves (0 when the replay cannot be stepped). */
+  totalSteps: number;
   currentStep: number;
   isPlaying: boolean;
   playbackSpeed: PlaybackSpeed;
@@ -13,6 +18,7 @@ interface ReplayState {
   loadReplay: (replay: ReplayDetail) => void;
   play: () => void;
   pause: () => void;
+  togglePlay: () => void;
   stepForward: () => void;
   stepBackward: () => void;
   goToStep: (step: number) => void;
@@ -29,35 +35,19 @@ function clearPlayback(): void {
   }
 }
 
-export const useReplayStore = create<ReplayState>((set, get) => ({
+const INITIAL = {
   replay: null,
+  timeline: null,
+  totalSteps: 0,
   currentStep: 0,
   isPlaying: false,
-  playbackSpeed: 1,
+  playbackSpeed: 1 as PlaybackSpeed,
   loading: false,
   error: null,
+};
 
-  loadReplay: (replay: ReplayDetail) => {
-    clearPlayback();
-    set({
-      replay,
-      currentStep: 0,
-      isPlaying: false,
-      loading: false,
-      error: null,
-    });
-  },
-
-  play: () => {
-    const { replay, currentStep } = get();
-    if (!replay) return;
-
-    if (currentStep >= replay.actions.length) {
-      set({ currentStep: 0 });
-    }
-
-    set({ isPlaying: true });
-
+export const useReplayStore = create<ReplayState>((set, get) => {
+  const startTimer = (speed: PlaybackSpeed) => {
     clearPlayback();
     playbackTimer = setInterval(() => {
       const state = get();
@@ -65,90 +55,84 @@ export const useReplayStore = create<ReplayState>((set, get) => ({
         clearPlayback();
         return;
       }
-
       const nextStep = state.currentStep + 1;
-      if (nextStep > state.replay.actions.length) {
+      if (nextStep > state.totalSteps) {
         clearPlayback();
         set({ isPlaying: false });
         return;
       }
-
       set({ currentStep: nextStep });
-    }, BASE_STEP_INTERVAL_MS / get().playbackSpeed);
-  },
+    }, BASE_STEP_INTERVAL_MS / speed);
+  };
 
-  pause: () => {
-    clearPlayback();
-    set({ isPlaying: false });
-  },
+  return {
+    ...INITIAL,
 
-  stepForward: () => {
-    const { replay, currentStep } = get();
-    if (!replay) return;
-    if (currentStep < replay.actions.length) {
+    loadReplay: (replay: ReplayDetail) => {
       clearPlayback();
-      set({ currentStep: currentStep + 1, isPlaying: false });
-    }
-  },
+      const timeline = buildReplayTimeline(replay);
+      set({
+        replay,
+        timeline,
+        totalSteps: timelineMoveCount(timeline),
+        currentStep: 0,
+        isPlaying: false,
+        loading: false,
+        error: null,
+      });
+    },
 
-  stepBackward: () => {
-    const { currentStep } = get();
-    if (currentStep > 0) {
+    play: () => {
+      const { replay, currentStep, totalSteps, playbackSpeed } = get();
+      if (!replay || totalSteps === 0) return;
+      if (currentStep >= totalSteps) set({ currentStep: 0 });
+      set({ isPlaying: true });
+      startTimer(playbackSpeed);
+    },
+
+    pause: () => {
       clearPlayback();
-      set({ currentStep: currentStep - 1, isPlaying: false });
-    }
-  },
+      set({ isPlaying: false });
+    },
 
-  goToStep: (step: number) => {
-    const { replay } = get();
-    if (!replay) return;
-    const clamped = Math.max(0, Math.min(step, replay.actions.length));
-    clearPlayback();
-    set({ currentStep: clamped, isPlaying: false });
-  },
+    togglePlay: () => {
+      if (get().isPlaying) get().pause();
+      else get().play();
+    },
 
-  setSpeed: (speed: PlaybackSpeed) => {
-    const { isPlaying } = get();
-    set({ playbackSpeed: speed });
+    stepForward: () => {
+      const { replay, currentStep, totalSteps } = get();
+      if (!replay) return;
+      if (currentStep < totalSteps) {
+        clearPlayback();
+        set({ currentStep: currentStep + 1, isPlaying: false });
+      }
+    },
 
-    if (isPlaying) {
+    stepBackward: () => {
+      const { currentStep } = get();
+      if (currentStep > 0) {
+        clearPlayback();
+        set({ currentStep: currentStep - 1, isPlaying: false });
+      }
+    },
+
+    goToStep: (step: number) => {
+      const { replay, totalSteps } = get();
+      if (!replay) return;
+      const clamped = Math.max(0, Math.min(step, totalSteps));
       clearPlayback();
-      playbackTimer = setInterval(() => {
-        const state = get();
-        if (!state.replay || !state.isPlaying) {
-          clearPlayback();
-          return;
-        }
+      set({ currentStep: clamped, isPlaying: false });
+    },
 
-        const nextStep = state.currentStep + 1;
-        if (nextStep > state.replay.actions.length) {
-          clearPlayback();
-          set({ isPlaying: false });
-          return;
-        }
+    setSpeed: (speed: PlaybackSpeed) => {
+      set({ playbackSpeed: speed });
+      if (get().isPlaying) startTimer(speed);
+    },
 
-        set({ currentStep: nextStep });
-      }, BASE_STEP_INTERVAL_MS / speed);
-    }
-  },
-
-  reset: () => {
-    clearPlayback();
-    set({
-      replay: null,
-      currentStep: 0,
-      isPlaying: false,
-      playbackSpeed: 1,
-      loading: false,
-      error: null,
-    });
-  },
-}));
-
-export function getActionAtStep(
-  replay: ReplayDetail,
-  step: number,
-): ReplayAction | null {
-  if (step <= 0 || step > replay.actions.length) return null;
-  return replay.actions[step - 1];
-}
+    reset: () => {
+      clearPlayback();
+      set({ ...INITIAL });
+    },
+  };
+});

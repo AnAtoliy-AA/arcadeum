@@ -82,3 +82,42 @@ export function validateParticipantOrder(
     throw new BadRequestException('Invalid participant order');
   }
 }
+
+/** Capacity must stay inside the game's own player limits. */
+export function validateCapacityWithinRules(
+  maxPlayers: number | null | undefined,
+  rules: { minPlayers?: number; maxPlayers?: number },
+): void {
+  if (!maxPlayers) return;
+  if (rules.minPlayers != null && maxPlayers < rules.minPlayers) {
+    throw new BadRequestException(
+      `Room capacity cannot be below ${rules.minPlayers} players for this game`,
+    );
+  }
+  if (rules.maxPlayers != null && maxPlayers > rules.maxPlayers) {
+    throw new BadRequestException(
+      `Room capacity cannot exceed ${rules.maxPlayers} players for this game`,
+    );
+  }
+}
+
+/** Host or admin only, lobby only, inside the game's limits and the roster. */
+export function validateCapacityChange(
+  room: GameRoom,
+  userId: string,
+  maxPlayers: number,
+  isAdmin: boolean,
+  rules: { minPlayers?: number; maxPlayers?: number },
+): void {
+  if (!isAdmin && room.hostId !== userId)
+    throw new ForbiddenException('Only the host can change room capacity');
+  if (room.status !== 'lobby')
+    throw new BadRequestException(
+      'Cannot change capacity after game has started',
+    );
+  validateCapacityWithinRules(maxPlayers, rules);
+  if (maxPlayers < room.participants.length)
+    throw new BadRequestException(
+      'Capacity cannot be lower than the current number of players',
+    );
+}

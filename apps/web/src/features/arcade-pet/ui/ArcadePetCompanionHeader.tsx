@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '@arcadeum/ui';
+import { CloseIconButton } from '@arcadeum/ui';
 import type { PetState } from '@arcadeum/games-core';
 import { stageTranslationKey } from '../lib/arcade-pet-stage-key';
 import { useTranslation } from '@/shared/i18n/useTranslation';
@@ -49,15 +49,11 @@ export const ArcadePetCompanionHeader: React.FC<
             <ArcadePetRenameField name={pet.name} onRename={onRename} />
           )}
         </div>
-        <Button
-          variant="icon"
-          size="sm"
-          className="shrink-0"
+        <CloseIconButton
+          iconSize={16}
           onClick={onClose}
           aria-label={t('arcadePetCompanion.closeCompanion')}
-        >
-          <span aria-hidden="true">✕</span>
-        </Button>
+        />
       </div>
       <div
         data-testid="companion-header-meta"

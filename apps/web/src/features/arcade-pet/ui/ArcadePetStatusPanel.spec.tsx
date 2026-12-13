@@ -30,4 +30,36 @@ describe('ArcadePetStatusPanel', () => {
       'Paused at Home',
     );
   });
+
+  it('explains what drives growth speed on screen but not at home', () => {
+    const { rerender } = render(
+      <ArcadePetStatusPanel pet={pet} isAtHome={false} />,
+    );
+    expect(screen.getByTestId('pet-growth-hint')).toHaveTextContent(
+      'depends on fullness',
+    );
+    rerender(<ArcadePetStatusPanel pet={pet} isAtHome />);
+    expect(screen.queryByTestId('pet-growth-hint')).not.toBeInTheDocument();
+  });
+
+  it('colours stat bars so full is good and low is urgent', () => {
+    const bar = (name: string) => screen.getByRole('progressbar', { name });
+    const fill = (name: string) => bar(name).firstElementChild as HTMLElement;
+    const { rerender } = render(
+      <ArcadePetStatusPanel
+        pet={{ ...pet, stats: { ...pet.stats, hunger: 99, happiness: 100 } }}
+        isAtHome={false}
+      />,
+    );
+    expect(fill('Fullness').style.backgroundColor).toBe('var(--success)');
+    expect(fill('Happiness').style.backgroundColor).toBe('var(--success)');
+    rerender(
+      <ArcadePetStatusPanel
+        pet={{ ...pet, stats: { ...pet.stats, hunger: 10, happiness: 40 } }}
+        isAtHome={false}
+      />,
+    );
+    expect(fill('Fullness').style.backgroundColor).toBe('var(--danger)');
+    expect(fill('Happiness').style.backgroundColor).toBe('var(--warning)');
+  });
 });

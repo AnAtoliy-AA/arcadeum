@@ -100,6 +100,25 @@ export const adminEconomyEn = {
       name: 'VPN detection enabled',
       description: 'Toggle VPN detection enforcement.',
     },
+    sanctions_block_enabled: {
+      name: 'Sanctions block enabled',
+      description:
+        'Block real-money and ARC payments from comprehensively sanctioned jurisdictions (list set via SANCTIONED_COUNTRIES / SANCTIONED_REGIONS).',
+    },
+    geo_block_fail_closed: {
+      name: 'Geo-block fail closed',
+      description:
+        'Reject payments when the caller location cannot be determined. Off means payments are allowed if the lookup fails.',
+    },
+    gem_to_coin_conversion_enabled: {
+      name: 'Gem-to-coin conversion enabled',
+      description: 'Allow players to convert purchased gems into coins.',
+    },
+    paid_tournament_entry_enabled: {
+      name: 'Paid tournament entry enabled',
+      description:
+        'Allow tournaments with an entry fee. Per-region blocks use PAID_TOURNAMENT_BLOCKED_COUNTRIES.',
+    },
     signup_reward_coins: {
       name: 'Signup reward - coins',
       description: 'Coins credited to new users upon registration.',

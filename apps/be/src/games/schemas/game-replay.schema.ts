@@ -1,10 +1,21 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, SchemaTypes, Types } from 'mongoose';
 
+export interface ReplayPlayerActor {
+  kind: 'user' | 'guest' | 'bot' | 'hidden';
+  name: string | null;
+  profileId: string | null;
+  avatarId: string | null;
+  frameId: string | null;
+  role: string | null;
+}
+
 export interface ReplayPlayer {
   id: string;
   displayName: string;
   role?: string;
+  /** Public view resolved at read time (never stored). */
+  actor?: ReplayPlayerActor;
 }
 
 export interface ReplayAction {
@@ -41,8 +52,24 @@ export class GameReplay extends Document {
   @Prop({ type: SchemaTypes.Mixed, required: true })
   players: ReplayPlayer[];
 
-  @Prop({ type: SchemaTypes.Mixed, required: true })
+  /**
+   * Legacy (format 1): the FINAL state of the game minus logs (kept under
+   * this historical name). Empty for format 2 replays, which use frames.
+   */
+  @Prop({ type: SchemaTypes.Mixed })
   initialState: Record<string, unknown>;
+
+  /** 2 when the replay carries recorded per-move frames. */
+  @Prop({ type: Number })
+  format?: number;
+
+  /** Format 2: public snapshot before the first move. */
+  @Prop({ type: SchemaTypes.Mixed })
+  start?: Record<string, unknown> | null;
+
+  /** Format 2: one public snapshot per move. */
+  @Prop({ type: SchemaTypes.Mixed })
+  frames?: Record<string, unknown>[];
 
   @Prop({ type: SchemaTypes.Mixed, required: true })
   actions: ReplayAction[];

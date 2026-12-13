@@ -64,10 +64,13 @@ function getItemIcon(id: AdminSidebarItem['id']): ReactElement {
       return <FileTextIcon size={18} />;
     case 'announcements':
       return <MailIcon size={18} />;
+    case 'accountDeletions':
     case 'blockedIps':
       return <LockIcon size={18} />;
     case 'geoBlock':
       return <GlobeIcon size={18} />;
+    case 'moderation':
+      return <LockIcon size={18} />;
     default:
       return <SettingsIcon size={18} />;
   }

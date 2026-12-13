@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService } from '../../age-policy/age-policy.service';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -11,6 +12,7 @@ import { User } from '../../auth/schemas/user.schema';
 import {
   collectUserIds,
   FEED_USER_PROJECTION,
+  toActor,
   type FeedUserRecord,
 } from './activity-feed.actors';
 import {
@@ -25,6 +27,7 @@ import {
   type MatchEventInput,
 } from './activity-feed.match';
 import type {
+  ActivityFeedActorDto,
   ActivityFeedFilter,
   ActivityFeedPageDto,
 } from './activity-feed.types';
@@ -56,6 +59,7 @@ export class ActivityFeedService {
     private readonly feedModel: Model<ActivityFeedItemDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async recordEvent(event: CreateActivityEvent): Promise<void> {
@@ -165,6 +169,17 @@ export class ActivityFeedService {
     };
   }
 
+  /**
+   * Public actor view (name, cosmetics, or a guest/bot/hidden kind) for the
+   * given participant ids, honoring the age policy like the feed does.
+   */
+  async resolveActors(
+    ids: string[],
+  ): Promise<Record<string, ActivityFeedActorDto>> {
+    const users = await this.loadUsers(ids);
+    return Object.fromEntries(ids.map((id) => [id, toActor(id, users)]));
+  }
+
   private async loadUsers(ids: string[]): Promise<Map<string, FeedUserRecord>> {
     const userIds = collectUserIds(ids);
     if (userIds.length === 0) return new Map();
@@ -173,7 +188,16 @@ export class ActivityFeedService {
         .find({ _id: { $in: userIds } }, FEED_USER_PROJECTION)
         .lean<FeedUserRecord[]>()
         .exec();
-      return new Map(users.map((u) => [u._id.toString(), u]));
+      // Age policy: accounts without public visibility (minors, or not
+      // yet age-declared) render as hidden actors.
+      const visible = this.agePolicy
+        ? await this.agePolicy.filterVisible(userIds, 'public_activity')
+        : null;
+      return new Map(
+        users
+          .filter((u) => !visible || visible.has(u._id.toString()))
+          .map((u) => [u._id.toString(), u]),
+      );
     } catch (err) {
       this.logger.warn(`Feed user lookup failed: ${(err as Error).message}`);
       return new Map();

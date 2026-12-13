@@ -1,7 +1,7 @@
 import {
   Controller,
   Delete,
-  ForbiddenException,
+  UnauthorizedException,
   Get,
   Headers,
   HttpCode,
@@ -13,7 +13,8 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
+import { clientIp } from '../common/guards/geo-block.guard';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import { JwtOptionalAuthGuard } from '../auth/jwt/jwt-optional.guard';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
@@ -36,6 +37,8 @@ import type { WeeklyCupResponse } from './weekly-cups/weekly-cups.types';
 interface RequestWithUser {
   user?: AuthenticatedUser | null;
 }
+
+type RegisterRequest = RequestWithUser & Request;
 
 const LOCALE_SET = new Set<TournamentLocale>(TOURNAMENT_LOCALES);
 
@@ -156,15 +159,16 @@ export class PublicTournamentsController {
   @UseGuards(JwtAuthGuard)
   register(
     @Param('id') id: string,
-    @Req() req: RequestWithUser,
+    @Req() req: RegisterRequest,
   ): Promise<{ ok: true; waitlist: boolean }> {
     if (!isAuthenticatedUser(req.user)) {
-      throw new ForbiddenException({ code: 'AUTHENTICATION_REQUIRED' });
+      throw new UnauthorizedException({ code: 'AUTHENTICATION_REQUIRED' });
     }
     return this.service.register(
       id,
       req.user?.userId ?? '',
       req.user?.username ?? null,
+      clientIp(req),
     );
   }
 
@@ -176,7 +180,7 @@ export class PublicTournamentsController {
     @Req() req: RequestWithUser,
   ): Promise<void> {
     if (!isAuthenticatedUser(req.user)) {
-      throw new ForbiddenException({ code: 'AUTHENTICATION_REQUIRED' });
+      throw new UnauthorizedException({ code: 'AUTHENTICATION_REQUIRED' });
     }
     return this.service.unregister(id, req.user?.userId ?? '');
   }

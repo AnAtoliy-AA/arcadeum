@@ -32,7 +32,7 @@ export function AIvsAIViewer({
   gameId,
   variant,
   theme,
-  buttonVariant = 'victory',
+  buttonVariant = 'play',
   disabled = false,
 }: Props) {
   const router = useRouter();

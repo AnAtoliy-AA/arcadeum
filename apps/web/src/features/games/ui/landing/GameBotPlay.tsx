@@ -27,7 +27,7 @@ interface GameBotPlayProps {
   errorLabel?: string;
   size?: ButtonProps['size'];
   disabled?: boolean;
-  /** Variant of the button (defaults to secondary). */
+  /** Variant of the button (defaults to play). */
   buttonVariant?: ButtonProps['variant'];
 }
 
@@ -39,7 +39,7 @@ export function GameBotPlay({
   errorLabel,
   size = 'md',
   disabled = false,
-  buttonVariant = 'secondary',
+  buttonVariant = 'play',
 }: GameBotPlayProps) {
   const { t } = useTranslation();
   const [level, setLevel] = useState<BotLevel>(

@@ -12,6 +12,14 @@ export interface SupervisorOptions {
   /** Called when a dry run finished on its own. */
   onFinished?: () => void;
   killed?: (ops: StreamConfig['ops']) => boolean;
+  /**
+   * Desired state before any admin config was read. With admin control on
+   * this must be false: after a (re)start the stream stays stopped until the
+   * first successful config read (or a start command) says enabled, so a
+   * restart never starts a game the admin had stopped. Default true (env-only
+   * mode, no control credentials: start right away as before).
+   */
+  startEnabled?: boolean;
 }
 
 /**
@@ -22,13 +30,14 @@ export interface SupervisorOptions {
  */
 export class Supervisor {
   pipeline: Pipeline | null = null;
-  remoteEnabled = true;
+  remoteEnabled: boolean;
   remoteGraceful = false;
   private ticking = false;
   private readonly killed: (ops: StreamConfig['ops']) => boolean;
 
   constructor(private readonly o: SupervisorOptions) {
     this.killed = o.killed ?? ((ops) => isKilled(ops));
+    this.remoteEnabled = o.startEnabled ?? true;
   }
 
   /** Desired state from the admin settings or a start/stop command. */

@@ -81,8 +81,8 @@ export async function GemStore() {
           lineHeight: 1.5,
         }}
       >
-        All purchases are final. Virtual goods have no real-world monetary
-        value and cannot be refunded, exchanged, or cashed out.
+        All purchases are final. Virtual goods have no real-world monetary value
+        and cannot be refunded, exchanged, or cashed out.
       </p>
     </section>
   );

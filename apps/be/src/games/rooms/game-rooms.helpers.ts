@@ -61,3 +61,18 @@ export function canViewRoom(room: GameRoom, userId?: string | null): boolean {
     getPendingInvitedIds(room).includes(userId)
   );
 }
+
+/**
+ * On the first move to `in_progress`, freeze the roster size (humans + bots)
+ * on the room so lists and replays stay consistent. Returns the patch to
+ * mirror, or nothing when the roster was already locked.
+ */
+export function lockRosterOnStart(
+  room: GameRoom,
+  status: string,
+  startedWith?: number,
+): { startedWith?: number } {
+  if (status !== 'in_progress' || room.startedWith != null) return {};
+  room.startedWith = Math.max(1, startedWith ?? room.participants.length);
+  return { startedWith: room.startedWith };
+}

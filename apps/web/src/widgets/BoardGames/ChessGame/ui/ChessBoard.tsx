@@ -1,13 +1,7 @@
 'use client';
 
-import {
-  memo,
-  useMemo,
-  useCallback,
-  useState,
-  useRef,
-  useLayoutEffect,
-} from 'react';
+import { memo, useMemo, useCallback, useRef, useLayoutEffect } from 'react';
+import { diffBoardMoves } from '../lib/board-diff';
 import {
   FILES,
   type Board,
@@ -100,62 +94,56 @@ function ChessBoardImpl({
   const { activeBoardTheme } = useBoardThemePreference();
   const { pieceStyle: preferredPieceStyle } = useChessPieceStylePreference();
   const pieceStyle = pieceStyleProp ?? preferredPieceStyle ?? 'arcadeum';
-  const [hoveredSquare, setHoveredSquare] = useState<string | null>(null);
-  const [dragOverSquare, setDragOverSquare] = useState<string | null>(null);
   const prevBoardRef = useRef<Board>(board);
-  const [animating, setAnimating] = useState<
-    Map<string, { dx: number; dy: number }>
-  >(new Map());
+  const lastDropRef = useRef<{ to: BoardPosition; at: number } | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
+  // Slide moved pieces with the Web Animations API: no React state, so a move
+  // costs one render instead of three.
   useLayoutEffect(() => {
     const prev = prevBoardRef.current;
     if (prev === board) return;
-    const animations = new Map<string, { dx: number; dy: number }>();
-
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const piece = board[r]?.[c];
-        if (!piece) continue;
-        const prevPiece = prev[r]?.[c];
-        if (
-          prevPiece &&
-          prevPiece.type === piece.type &&
-          prevPiece.color === piece.color
-        )
-          continue;
-
-        for (let pr = 0; pr < 8; pr++) {
-          for (let pc = 0; pc < 8; pc++) {
-            const pp = prev[pr]?.[pc];
-            if (!pp) continue;
-            if (pp.type !== piece.type || pp.color !== piece.color) continue;
-            if (pr === r && pc === c) continue;
-            const dx = (pc - c) * (100 / 8);
-            const dy = (pr - r) * (100 / 8);
-            animations.set(`${r}-${c}`, { dx, dy });
-          }
-        }
-      }
-    }
-
     prevBoardRef.current = board;
-    if (animations.size > 0) {
-      let nextTimer: number;
-      const startTimer = requestAnimationFrame(() => {
-        setAnimating(animations);
-        nextTimer = requestAnimationFrame(() => setAnimating(new Map()));
-      });
-      return () => {
-        cancelAnimationFrame(startTimer);
-        cancelAnimationFrame(nextTimer);
-      };
+    const grid = gridRef.current;
+    if (
+      !grid ||
+      typeof window === 'undefined' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
+    const drop = lastDropRef.current;
+    for (const s of diffBoardMoves(prev, board)) {
+      const toFile = FILES[s.toCol];
+      const toRank = 8 - s.toRow;
+      // A piece the user just dragged is already under their pointer.
+      if (
+        drop &&
+        performance.now() - drop.at < 1500 &&
+        drop.to.file === toFile &&
+        drop.to.rank === toRank
+      )
+        continue;
+      const el = grid.querySelector<HTMLElement>(
+        `[data-testid="chess-${toFile}${toRank}"] [data-piece]`,
+      );
+      if (!el || typeof el.animate !== 'function') continue;
+      const sign = isFlipped ? -1 : 1;
+      // Piece box is 82% of a square; translate % is relative to that box.
+      const dx = ((s.fromCol - s.toCol) * sign * 100) / 0.82;
+      const dy = ((s.fromRow - s.toRow) * sign * 100) / 0.82;
+      el.animate(
+        [
+          { transform: `translate(${dx}%, ${dy}%)`, zIndex: 30 },
+          { transform: 'translate(0, 0)', zIndex: 30 },
+        ],
+        { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      );
     }
-  }, [board]);
+  }, [board, isFlipped]);
 
   const { arrows, circles, addArrow, toggleCircle, clearDrawings } =
     useBoardDrawings();
 
-  const gridRef = useRef<HTMLDivElement>(null);
   const pieceAt = useCallback(
     (sq: BoardPosition) => board[8 - sq.rank]?.[FILES.indexOf(sq.file)] ?? null,
     [board],
@@ -180,6 +168,7 @@ function ChessBoardImpl({
   );
   const handleDrop = useCallback(
     (from: BoardPosition, to: BoardPosition) => {
+      lastDropRef.current = { to, at: performance.now() };
       if (onPieceDrop) onPieceDrop(from.file, from.rank, to.file, to.rank);
       else onSquareClick(to.file, to.rank);
     },
@@ -228,10 +217,13 @@ function ChessBoardImpl({
     [selectedSquare],
   );
 
-  const isLegalTarget = useCallback(
-    (file: File, rank: Rank) =>
-      legalMoves.some((m) => m.file === file && m.rank === rank),
+  const legalSet = useMemo(
+    () => new Set(legalMoves.map((m) => `${m.file}${m.rank}`)),
     [legalMoves],
+  );
+  const isLegalTarget = useCallback(
+    (file: File, rank: Rank) => legalSet.has(`${file}${rank}`),
+    [legalSet],
   );
 
   const isLastMove = useCallback(
@@ -260,14 +252,6 @@ function ChessBoardImpl({
       isCheck && kingPosition?.file === file && kingPosition?.rank === rank,
     [isCheck, kingPosition],
   );
-
-  const handleHover = useCallback((sq: string | null) => {
-    setHoveredSquare(sq);
-  }, []);
-
-  const handleDragOver = useCallback((sq: string | null) => {
-    setDragOverSquare(sq);
-  }, []);
 
   const vars = useMemo(() => {
     const bVars = boardVars(theme);
@@ -319,7 +303,6 @@ function ChessBoardImpl({
                 const hintMoved = isHintMove(file, rank);
                 const pendingTarget = isPendingMove(file, rank);
                 const kingCheck = isKingInCheck(file, rank);
-                const hovered = hoveredSquare === `${file}-${rank}`;
                 const isMyPiece = piece?.color === myColor;
                 const isPremoveGhost = premoveQueue.some(
                   (p) => p.to.file === file && p.to.rank === rank,
@@ -327,8 +310,7 @@ function ChessBoardImpl({
                 const canInteract =
                   !disabled && (isMyPiece || legalTarget || isPremoveGhost);
                 const isDragOver =
-                  dragOverSquare === `${file}-${rank}` ||
-                  (drag?.over?.file === file && drag?.over?.rank === rank);
+                  drag?.over?.file === file && drag?.over?.rank === rank;
                 const isDragSource =
                   drag?.from.file === file && drag?.from.rank === rank;
                 const isLastFile = rows.files[rows.files.length - 1] === file;
@@ -348,7 +330,6 @@ function ChessBoardImpl({
                     hintMoved={hintMoved}
                     pendingTarget={pendingTarget}
                     kingCheck={kingCheck}
-                    hovered={hovered}
                     isDragOver={isDragOver}
                     isDragSource={isDragSource}
                     isMyPiece={isMyPiece}
@@ -371,10 +352,6 @@ function ChessBoardImpl({
                     cellFocusProps={getCellProps(navRow, navCol)}
                     pieceStyle={pieceStyle}
                     onSquareClick={onSquareClick}
-                    onPieceDrop={onPieceDrop}
-                    onHover={handleHover}
-                    onDragOver={handleDragOver}
-                    animating={animating}
                   />
                 );
               })}

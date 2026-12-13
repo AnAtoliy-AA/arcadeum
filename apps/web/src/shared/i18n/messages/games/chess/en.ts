@@ -393,6 +393,7 @@ export const enMessages = {
       draw: 'Draw',
       moves: '{{count}} moves',
       promotionTitle: 'Promote pawn to:',
+      promotionHint: 'Choose the piece your pawn becomes',
       collapse: 'Collapse',
       showAll: 'Show all ({{count}})',
       copied: 'Copied!',

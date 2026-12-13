@@ -395,6 +395,7 @@ export const ruMessages = {
       draw: 'Ничья',
       moves: '{{count}} ходов',
       promotionTitle: 'Превратить пешку в:',
+      promotionHint: 'Выберите фигуру, в которую превратится пешка',
       collapse: 'Свернуть',
       showAll: 'Показать все ({{count}})',
       copied: 'Скопировано!',

@@ -8,6 +8,7 @@ import type { GameRoom } from '../schemas/game-room.schema';
 import type { ChessService } from '../chess/chess.service';
 import type { CheckersService } from '../checkers/checkers.service';
 import type { TicTacToeService } from '../tic-tac-toe/tic-tac-toe.service';
+import type { TowerDefenseService } from '../tower-defense/tower-defense.service';
 import type { CascadeService } from '../cascade/cascade.service';
 import type { CatDashService } from '../cat-dash/cat-dash.service';
 import type { SeaBattleService } from '../sea-battle/sea-battle.service';
@@ -53,6 +54,9 @@ function buildService() {
     chess: { startSession: jest.fn() } as unknown as ChessService,
     checkers: { startSession: jest.fn() } as unknown as CheckersService,
     ticTacToe: { startSession: jest.fn() } as unknown as TicTacToeService,
+    towerDefense: {
+      startSession: jest.fn(),
+    } as unknown as TowerDefenseService,
     cascade: { startSession: jest.fn() } as unknown as CascadeService,
     catDash: { startSession: jest.fn() } as unknown as CatDashService,
     seaBattle: { startSession: jest.fn() } as unknown as SeaBattleService,
@@ -92,6 +96,7 @@ function buildService() {
     services.chess,
     services.checkers,
     services.ticTacToe,
+    services.towerDefense,
     services.cascade,
     services.catDash,
     services.seaBattle,

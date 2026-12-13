@@ -397,6 +397,7 @@ export const esMessages = {
       draw: 'Empate',
       moves: '{{count}} movimientos',
       promotionTitle: 'Promocionar peón a:',
+      promotionHint: 'Elige la pieza en la que se convertirá el peón',
       collapse: 'Colapsar',
       showAll: 'Mostrar todo ({{count}})',
       copied: '¡Copiado!',

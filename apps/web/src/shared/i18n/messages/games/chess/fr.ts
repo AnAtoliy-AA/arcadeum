@@ -397,6 +397,7 @@ export const frMessages = {
       draw: 'Nulle',
       moves: '{{count}} coups',
       promotionTitle: 'Promouvoir le pion en :',
+      promotionHint: 'Choisissez la pièce en laquelle le pion sera promu',
       collapse: 'Réduire',
       showAll: 'Tout afficher ({{count}})',
       copied: 'Copié !',

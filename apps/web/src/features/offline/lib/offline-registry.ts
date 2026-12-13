@@ -5,6 +5,8 @@ import type {
 } from '@arcadeum/games-core';
 import type { SeaBattleState as SeaBattleFullState } from '@arcadeum/games-core/games/sea-battle/sea-battle.types';
 import { criticalBotDecide } from './critical-bot';
+import { pachisiOfflineEntry } from './offline-pachisi';
+import { towerDefenseOfflineEntry } from './offline-tower-defense';
 
 export interface BotAction {
   action: string;
@@ -183,37 +185,9 @@ export const OFFLINE_GAMES: Record<string, OfflineGameEntry> = {
     },
   },
 
-  pachisi_v1: {
-    slug: 'pachisi',
-    async createEngine() {
-      const { PachisiEngine } =
-        await import('@arcadeum/games-core/games/pachisi/pachisi.engine');
-      return new PachisiEngine();
-    },
-    actions: {
-      roll: { action: 'roll_dice' },
-      move: {
-        action: 'move_token',
-        mapPayload: (p) => ({ tokenId: p.tokenId }),
-      },
-      pass: { action: 'pass_turn' },
-      forfeit: { action: 'forfeit' },
-    },
-    async botDecide(state, _engine, botId) {
-      const phase = (state as { phase?: string }).phase;
-      if (phase === 'roll') return { action: 'roll_dice' };
-      const { PachisiBot } =
-        await import('@arcadeum/games-core/games/pachisi/pachisi-bot');
-      const bot = new PachisiBot();
-      const move = bot.pickMove(
-        state as Parameters<typeof bot.pickMove>[0],
-        botId,
-      );
-      return move
-        ? { action: 'move_token', payload: { tokenId: move.tokenId } }
-        : null;
-    },
-  },
+  pachisi_v1: pachisiOfflineEntry,
+
+  tower_defense_v1: towerDefenseOfflineEntry,
 
   go_v1: {
     slug: 'go',

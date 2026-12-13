@@ -17,6 +17,7 @@ export type GameType =
   | 'spades_v1'
   | 'go_v1'
   | 'pachisi_v1'
+  | 'tower_defense_v1'
   | null;
 
 interface UseGameActionsOptions {

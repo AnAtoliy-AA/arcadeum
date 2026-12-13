@@ -53,6 +53,7 @@ import { HEARTS_THEMES } from '@/widgets/CardGames/HeartsGame/lib/constants';
 import { SPADES_THEMES } from '@/widgets/CardGames/SpadesGame/lib/constants';
 import { GO_THEMES } from '@/widgets/BoardGames/GoGame/lib/constants';
 import { PACHISI_THEMES } from '@/widgets/BoardGames/PachisiGame/lib/constants';
+import { TOWER_DEFENSE_THEMES } from '@/widgets/StrategyGames/TowerDefenseGame/lib/constants';
 import { SHARED_THEMES } from '@/features/games/lib/shared-themes';
 
 export const featuredGames: FeaturedGame[] = [
@@ -340,6 +341,27 @@ export const featuredGames: FeaturedGame[] = [
     variants: PACHISI_THEMES.map((v) => ({
       id: v.id,
       nameKey: v.nameKey as TranslationKey,
+    })),
+  },
+  {
+    id: 'tower_defense_v1',
+    nameKey: 'games.tower_defense_v1.name' as TranslationKey,
+    descriptionKey: 'games.tower_defense_v1.description' as TranslationKey,
+    accentColor: '#22c55e',
+    genre: 'Strategy',
+    pace: 'Co-op',
+    category: 'Strategy',
+    players: '1–4',
+    duration: '10–25 min',
+    playingNow: null,
+    isPlayable: true,
+    landingHref: '/games/tower-defense',
+    type: 'board',
+    rulesPrefix: 'games.tower_defense_v1.rules',
+    rulesKeys: ['objective', 'build', 'waves', 'gold'],
+    variants: TOWER_DEFENSE_THEMES.map((v) => ({
+      id: v.id,
+      nameKey: v.name,
     })),
   },
   {

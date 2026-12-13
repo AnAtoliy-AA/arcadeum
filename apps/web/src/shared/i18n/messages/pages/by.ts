@@ -311,6 +311,11 @@ export const by = {
         subtitle: 'Гонка фішак',
         icon: '🎯',
       },
+      tower_defense_v1: {
+        name: 'Абарона вежаў',
+        subtitle: 'Кааператыўная абарона',
+        icon: '🏰',
+      },
     },
     cup: {
       eyebrow: 'Турнір',

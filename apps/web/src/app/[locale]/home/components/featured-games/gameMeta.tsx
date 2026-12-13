@@ -12,6 +12,7 @@ import { HeartsSymbol } from './symbols/HeartsSymbol';
 import { SpadesSymbol } from './symbols/SpadesSymbol';
 import { GoSymbol } from './symbols/GoSymbol';
 import { PachisiSymbol } from './symbols/PachisiSymbol';
+import { TowerDefenseSymbol } from './symbols/TowerDefenseSymbol';
 import { SolitaireSymbol } from './symbols/SolitaireSymbol';
 import { MinesweeperSymbol } from './symbols/MinesweeperSymbol';
 import { SudokuSymbol } from './symbols/SudokuSymbol';
@@ -53,6 +54,8 @@ export function GameSymbol({ gameId, className }: GameSymbolProps) {
       return <GoSymbol className={className} />;
     case 'pachisi_v1':
       return <PachisiSymbol className={className} />;
+    case 'tower_defense_v1':
+      return <TowerDefenseSymbol className={className} />;
     case 'solitaire_v1':
       return <SolitaireSymbol className={className} />;
     case 'minesweeper_v1':

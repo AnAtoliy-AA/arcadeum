@@ -118,6 +118,15 @@ const GAMES = [
     href: '/games/pachisi',
   },
   {
+    id: 'tower_defense_v1',
+    name: 'Tower Defense',
+    description:
+      'Co-op turn-based tower defense: build, upgrade and survive every wave.',
+    players: '1–4',
+    duration: '10–25 min',
+    href: '/games/tower-defense',
+  },
+  {
     id: 'solitaire_v1',
     name: 'Solitaire',
     description:

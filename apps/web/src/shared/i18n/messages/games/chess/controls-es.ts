@@ -15,5 +15,6 @@ export const esControls = {
   cancel: 'Cancelar',
   abort: 'Anular',
   drawOffered: 'Tu rival ofrece tablas.',
+  drawCooldown: 'Haz una jugada antes de volver a ofrecer tablas',
   takebackRequested: 'Tu rival pide deshacer una jugada.',
 };

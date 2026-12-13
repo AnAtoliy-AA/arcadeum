@@ -15,5 +15,6 @@ export const frControls = {
   cancel: 'Retour',
   abort: 'Annuler la partie',
   drawOffered: 'Votre adversaire propose la nulle.',
+  drawCooldown: 'Jouez un coup avant de proposer à nouveau la nulle',
   takebackRequested: 'Votre adversaire demande à reprendre un coup.',
 };

@@ -316,6 +316,11 @@ export const es = {
         subtitle: 'Carrera de fichas',
         icon: '🎯',
       },
+      tower_defense_v1: {
+        name: 'Defensa de torres',
+        subtitle: 'Defensa cooperativa',
+        icon: '🏰',
+      },
     },
     cup: {
       eyebrow: 'Torneo',

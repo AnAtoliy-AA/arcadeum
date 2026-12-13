@@ -75,7 +75,7 @@ describe('ControlLoop config polling', () => {
     await loop.pollConfig();
     expect(loop.appliedVersion).toBe(4);
     expect(supervisor.setRemote).toHaveBeenCalledWith(true, false);
-    expect(config.director.games).toHaveLength(12);
+    expect(config.director.games).toHaveLength(13);
     await loop.pollConfig();
     expect(client.fetchConfig).toHaveBeenLastCalledWith('"stream-v4"');
   });

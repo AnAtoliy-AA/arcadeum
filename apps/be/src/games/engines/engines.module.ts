@@ -4,6 +4,7 @@ import { CriticalEngine } from './critical/critical.engine';
 
 import { SeaBattleEngine } from './sea-battle/sea-battle.engine';
 import { TicTacToeEngine } from './tic-tac-toe/tic-tac-toe.engine';
+import { TowerDefenseEngine } from './tower-defense/tower-defense.engine';
 import { CascadeEngine } from './cascade/cascade.engine';
 import { ChessEngine } from './chess/chess.engine';
 import { CheckersEngine } from './checkers/checkers.engine';
@@ -25,6 +26,7 @@ import { PachisiEngine } from './pachisi/pachisi.engine';
 
     SeaBattleEngine,
     TicTacToeEngine,
+    TowerDefenseEngine,
     CascadeEngine,
     ChessEngine,
     CheckersEngine,
@@ -55,6 +57,7 @@ export class GameEnginesModule implements OnModuleInit {
     private readonly spadesEngine: SpadesEngine,
     private readonly goEngine: GoEngine,
     private readonly pachisiEngine: PachisiEngine,
+    private readonly towerDefenseEngine: TowerDefenseEngine,
   ) {}
 
   /**
@@ -77,6 +80,7 @@ export class GameEnginesModule implements OnModuleInit {
     this.registry.register(this.spadesEngine);
     this.registry.register(this.goEngine);
     this.registry.register(this.pachisiEngine);
+    this.registry.register(this.towerDefenseEngine);
 
     // Log registration summary
     const stats = this.registry.getStats();

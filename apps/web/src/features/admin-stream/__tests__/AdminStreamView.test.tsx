@@ -440,7 +440,7 @@ describe('AdminStreamView: games table', () => {
     expect(
       within(row).getByTestId('stream-game-chess_v1-duration'),
     ).toHaveValue(10);
-    expect(screen.getAllByTestId(/^stream-game-[a-z_0-9]+$/)).toHaveLength(12);
+    expect(screen.getAllByTestId(/^stream-game-[a-z_0-9]+$/)).toHaveLength(13);
   });
 
   it('edits weight, duration (minutes) and themes per game', async () => {

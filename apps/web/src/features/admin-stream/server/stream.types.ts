@@ -13,6 +13,7 @@ export const STREAM_GAME_IDS = [
   'spades_v1',
   'go_v1',
   'pachisi_v1',
+  'tower_defense_v1',
 ] as const;
 export type StreamGameId = (typeof STREAM_GAME_IDS)[number];
 

@@ -56,6 +56,8 @@ export const buildRoutes = (locale: Locale) => {
     goLanding: `/${locale}/${s('games')}/go`,
     pachisi: `/${locale}/${s('games')}/pachisi`,
     pachisiLanding: `/${locale}/${s('games')}/pachisi`,
+    towerDefense: `/${locale}/${s('games')}/tower-defense`,
+    towerDefenseLanding: `/${locale}/${s('games')}/tower-defense`,
     solitaire: `/${locale}/${s('games')}/solitaire`,
     solitaireLanding: `/${locale}/${s('games')}/solitaire`,
     solitairePlay: `/${locale}/${s('games')}/solitaire/play`,

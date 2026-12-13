@@ -316,6 +316,11 @@ export const fr = {
         subtitle: 'Course de pions',
         icon: '🎯',
       },
+      tower_defense_v1: {
+        name: 'Tower Defense',
+        subtitle: 'Défense coopérative',
+        icon: '🏰',
+      },
     },
     cup: {
       eyebrow: 'Tournoi',

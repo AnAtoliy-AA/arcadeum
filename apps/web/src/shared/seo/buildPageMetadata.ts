@@ -48,6 +48,7 @@ const DEFAULT_PATH_BUILDERS: Partial<Record<SeoPageKey, PathBuilder>> = {
   catDashLanding: (r) => r.catDashLanding,
   backgammonLanding: (r) => r.backgammonLanding,
   pachisiLanding: (r) => r.pachisiLanding,
+  towerDefenseLanding: (r) => r.towerDefenseLanding,
   heartsLanding: (r) => r.heartsLanding,
   spadesLanding: (r) => r.spadesLanding,
   goLanding: (r) => r.goLanding,

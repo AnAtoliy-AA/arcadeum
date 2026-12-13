@@ -48,6 +48,7 @@ const GAME_IDS = {
   'texas-holdem': 'texas_holdem_v1',
   spades: 'spades_v1',
   pachisi: 'pachisi_v1',
+  'tower-defense': 'tower_defense_v1',
   2048: '2048_v1',
 };
 

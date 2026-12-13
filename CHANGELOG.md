@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.3] - 2026-12-13
+
+### Fixed
+- show real level from xp on the player page
+
+
 ## [1.33.2] - 2026-12-13
 
 ### Added

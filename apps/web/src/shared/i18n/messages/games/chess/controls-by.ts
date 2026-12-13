@@ -15,5 +15,6 @@ export const byControls = {
   cancel: 'Адмена',
   abort: 'Перапыніць',
   drawOffered: 'Супернік прапануе нічыю.',
+  drawCooldown: 'Зрабіце ход, перш чым зноў прапаноўваць нічыю',
   takebackRequested: 'Супернік просіць вярнуць ход.',
 };

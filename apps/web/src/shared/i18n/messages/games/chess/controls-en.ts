@@ -15,5 +15,6 @@ export const enControls = {
   cancel: 'Cancel',
   abort: 'Abort',
   drawOffered: 'Your opponent offers a draw.',
+  drawCooldown: 'Play a move before offering another draw',
   takebackRequested: 'Your opponent asks to take back a move.',
 };

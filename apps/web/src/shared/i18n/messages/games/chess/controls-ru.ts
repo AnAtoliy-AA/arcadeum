@@ -15,5 +15,6 @@ export const ruControls = {
   cancel: 'Отмена',
   abort: 'Прервать',
   drawOffered: 'Соперник предлагает ничью.',
+  drawCooldown: 'Сделайте ход, прежде чем предлагать ничью снова',
   takebackRequested: 'Соперник просит вернуть ход.',
 };

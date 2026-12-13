@@ -20,36 +20,37 @@ export function broadcastLiveAnalysis(
   logger: Logger,
 ): void {
   if (!stockfish?.isReady()) {
-    logger.warn(
+    logger.debug(
       `[Chess] Stockfish not ready, skipping analysis for room ${roomId}`,
     );
     return;
   }
   const fullFen = toFen(state);
   const gameOver = isChessGameOver(state);
-  stockfish
-    .analyzePositionMultiPV(fullFen, 12, 1500, 3)
-    .then((result) => {
-      const payload = {
-        roomId,
-        eval: {
-          cp: result.cp,
-          mate: result.mate,
-          pv: result.pv,
-          depth: result.depth,
-          selDepth: result.selDepth,
-          nodes: result.nodes,
-          nps: result.nps,
-          timeMs: result.timeMs,
-        },
-        alternatives: result.alternatives,
-      };
-      if (gameOver) realtime.emitToRoom(roomId, CHESS_ANALYZED_EVENT, payload);
-      realtime.emitToSpectators(roomId, CHESS_ANALYZED_EVENT, payload);
-    })
-    .catch((err: unknown) => {
-      logger.error(
-        `[Chess] Stockfish analysis failed for room ${roomId}: ${String(err)}`,
-      );
-    });
+  void (async () => {
+    // Mid-game output only ever reaches spectators, so skip the 1.5s engine
+    // run (and the shared worker pool it occupies) when nobody is watching.
+    if (!gameOver && !(await realtime.hasSpectators(roomId))) return;
+    const result = await stockfish.analyzePositionMultiPV(fullFen, 12, 1500, 3);
+    const payload = {
+      roomId,
+      eval: {
+        cp: result.cp,
+        mate: result.mate,
+        pv: result.pv,
+        depth: result.depth,
+        selDepth: result.selDepth,
+        nodes: result.nodes,
+        nps: result.nps,
+        timeMs: result.timeMs,
+      },
+      alternatives: result.alternatives,
+    };
+    if (gameOver) realtime.emitToRoom(roomId, CHESS_ANALYZED_EVENT, payload);
+    realtime.emitToSpectators(roomId, CHESS_ANALYZED_EVENT, payload);
+  })().catch((err: unknown) => {
+    logger.error(
+      `[Chess] Stockfish analysis failed for room ${roomId}: ${String(err)}`,
+    );
+  });
 }

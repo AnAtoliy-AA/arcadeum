@@ -6,6 +6,7 @@ import {
   OnModuleInit,
   forwardRef,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -41,21 +42,24 @@ export class LeaderboardsCaptureService
     private readonly gateway: LeaderboardsGateway,
     private readonly cache: LeaderboardsCacheService,
     private readonly historyStats: GameHistoryStatsService,
+    private readonly config: ConfigService,
   ) {}
 
   onModuleInit(): void {
-    if (process.env.LEADERBOARDS_CAPTURE_DISABLED === 'true') {
+    if (this.config.get<string>('LEADERBOARDS_CAPTURE_DISABLED') === 'true') {
       this.logger.log(
         'Capture loop disabled via LEADERBOARDS_CAPTURE_DISABLED.',
       );
       return;
     }
-    if (process.env.NODE_ENV === 'test') return;
-    if (process.env.E2E === 'true') {
+    if (this.config.get<string>('NODE_ENV') === 'test') return;
+    if (this.config.get<string>('E2E') === 'true') {
       this.logger.log('Capture loop disabled in e2e (E2E=true).');
       return;
     }
-    const baseInterval = readIntervalMs();
+    const baseInterval = readIntervalMs(
+      this.config.get<string>('LEADERBOARDS_CAPTURE_INTERVAL_MS'),
+    );
     this.logger.log(`Capture loop scheduled every ${baseInterval}ms.`);
     this.scheduleNext(baseInterval);
   }
@@ -134,8 +138,7 @@ export class LeaderboardsCaptureService
   }
 }
 
-function readIntervalMs(): number {
-  const raw = process.env.LEADERBOARDS_CAPTURE_INTERVAL_MS;
+function readIntervalMs(raw: string | undefined): number {
   if (!raw) return DEFAULT_INTERVAL_MS;
   const parsed = Number.parseInt(raw, 10);
   return Number.isFinite(parsed) && parsed >= 5_000

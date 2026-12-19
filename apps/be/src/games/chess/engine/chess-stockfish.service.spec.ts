@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { EventEmitter } from 'events';
 import { ChessStockfishService } from './chess-stockfish.service';
 import type { EconomySettingsService } from '../../../economy/economy-settings.service';
@@ -15,7 +16,11 @@ describe('ChessStockfishService', () => {
       isAvailable: jest.fn().mockReturnValue(false),
     } as unknown as SyzygyTablebaseService;
 
-    service = new ChessStockfishService(mockEconomy, mockTablebase);
+    service = new ChessStockfishService(
+      mockEconomy,
+      mockTablebase,
+      new ConfigService(),
+    );
   });
 
   it('safely handles onModuleDestroy when instances have closed or broken stdin', () => {

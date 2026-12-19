@@ -4,6 +4,7 @@ import {
   OnModuleInit,
   OnModuleDestroy,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class EventLoopMonitorService implements OnModuleInit, OnModuleDestroy {
@@ -13,8 +14,13 @@ export class EventLoopMonitorService implements OnModuleInit, OnModuleDestroy {
   private readonly checkIntervalMs = 1000;
   private readonly maxLagMs = 8000;
 
+  constructor(private readonly config: ConfigService) {}
+
   onModuleInit(): void {
-    if (process.env.NODE_ENV === 'test' || process.env.E2E === 'true') {
+    if (
+      this.config.get<string>('NODE_ENV') === 'test' ||
+      this.config.get<string>('E2E') === 'true'
+    ) {
       return;
     }
     this.lastTick = Date.now();
@@ -29,8 +35,8 @@ export class EventLoopMonitorService implements OnModuleInit, OnModuleDestroy {
           `CRITICAL: Event loop blocked for ${lag}ms (threshold ${this.maxLagMs}ms). Restarting worker to protect cluster availability.`,
         );
         if (
-          process.env.NODE_ENV === 'production' &&
-          process.env.E2E !== 'true'
+          this.config.get<string>('NODE_ENV') === 'production' &&
+          this.config.get<string>('E2E') !== 'true'
         ) {
           process.exit(1);
         }

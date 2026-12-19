@@ -24,11 +24,7 @@ export function resolvePiiEncryptionKey(config: ConfigService): Buffer {
     return createHash('sha256').update(`${jwtSecret.trim()}:pii-key`).digest();
   }
 
-  const env = (
-    config.get<string>('NODE_ENV') ??
-    process.env.NODE_ENV ??
-    ''
-  ).toLowerCase();
+  const env = (config.get<string>('NODE_ENV') ?? '').toLowerCase();
   if (env === 'production') {
     throw new Error(
       'PII_ENCRYPTION_KEY or AUTH_JWT_SECRET must be configured in production',

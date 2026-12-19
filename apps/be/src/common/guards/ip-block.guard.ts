@@ -202,6 +202,7 @@ export class IpBlockGuard implements CanActivate {
   constructor(private readonly ipBlockService: IpBlockService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    // Global guard built with `new` in main.ts before DI exists, so no ConfigService.
     if (isE2EMode() || process.env.NODE_ENV === 'test') return true;
 
     const request = context.switchToHttp().getRequest<Request>();

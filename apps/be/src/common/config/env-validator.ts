@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Runs at startup before the Nest container exists, so ConfigService is not available.
 /**
  * Environment variable validation for the backend.
  * Validates required environment variables at startup and provides

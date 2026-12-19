@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Created with `new` in main.ts and worker.ts before the Nest app exists.
 import { ConsoleLogger, Injectable, Scope } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';

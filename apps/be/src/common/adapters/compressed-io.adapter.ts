@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { IoAdapter } from '@nestjs/platform-socket.io';
 import { createAdapter } from '@socket.io/redis-adapter';
 import Redis from 'ioredis';
@@ -11,13 +12,20 @@ export class CompressedIoAdapter extends IoAdapter {
 
   constructor(app: INestApplication) {
     super(app);
-    const redisUrl = process.env.REDIS_URL;
+    const config = app.get(ConfigService);
+    const redisUrl = config.get<string>('REDIS_URL');
     if (redisUrl) {
       const pubClient = new Redis(redisUrl);
       const subClient = pubClient.duplicate();
+      const bePort = config.get<string>('BE_PORT');
+      const isDefaultProdPort = !bePort || bePort === '4000';
+      const defaultKeySuffix =
+        config.get<string>('NODE_ENV') === 'production' && isDefaultProdPort
+          ? 'prod'
+          : bePort || 'default';
       const key =
-        process.env.SOCKET_IO_REDIS_KEY ||
-        `socket.io:${process.env.NODE_ENV === 'production' && (!process.env.BE_PORT || process.env.BE_PORT === '4000') ? 'prod' : process.env.BE_PORT || 'default'}`;
+        config.get<string>('SOCKET_IO_REDIS_KEY') ||
+        `socket.io:${defaultKeySuffix}`;
       this.adapterConstructor = createAdapter(pubClient, subClient, { key });
     }
   }

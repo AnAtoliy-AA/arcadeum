@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.5] - 2026-12-19
+
+### Fixed
+- make PGN import actually work and open it for analysis
+- accurate captures, accessible HUD and translated in-game UI
+
+
 ## [1.33.4] - 2026-12-13
 
 ### Added

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.8] - 2026-12-19
+
+### Refactored
+- split Icons module, remove explicit any, refresh roadmap (ARC-000) (ARC-000)
+
+
 ## [1.33.7] - 2026-12-19
 
 ### Fixed

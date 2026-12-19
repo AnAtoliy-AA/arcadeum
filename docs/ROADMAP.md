@@ -30,7 +30,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 **Existing infrastructure** (already built):
 
-- 19 games live (Tower Defense added in December 2026): Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Tower Defense, Solitaire, Minesweeper, Sudoku, 2048
+- 22 games in the registry (December 2026; Tower Defense added in v1.33.3): Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Tower Defense, Solitaire, Minesweeper, Sudoku, 2048, Arcade Pet, The Heist, The Cursed Banquet
 - Stockfish 19 chess engine with Syzygy 7-piece tablebases and Web Worker offloading
 - Unified visual theme system across all games with scoped CSS tokens
 - Shared checkerboard field component across Chess and Checkers
@@ -47,7 +47,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 - Core proposition very clear: "Free online board games + friends + AI + no download"
 - No-signup / no-download experience is major advantage (9.5/10)
-- Deep variety across classic, card, puzzle, and original proprietary IP (19 games)
+- Deep variety across classic, card, puzzle, and original proprietary IP (22 games)
 - Multiplayer features: rooms, invite links, AI filling, spectator, stats, replays, brackets
 
 **Growth gaps identified (Tier 7 & Growth priorities):**

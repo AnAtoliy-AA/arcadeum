@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Bootstrap code: most reads happen before the Nest container exists.
 import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';

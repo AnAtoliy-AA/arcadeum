@@ -19,11 +19,7 @@ export function resolveJwtSecret(config: ConfigService): string {
   const configured = config.get<string>('AUTH_JWT_SECRET');
   if (configured && configured.trim().length > 0) return configured;
 
-  const env = (
-    config.get<string>('NODE_ENV') ??
-    process.env.NODE_ENV ??
-    ''
-  ).toLowerCase();
+  const env = (config.get<string>('NODE_ENV') ?? '').toLowerCase();
   if (env === 'production') {
     throw new Error('AUTH_JWT_SECRET is not set');
   }

@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Tracing must start before Nest and the instrumented modules load.
 /**
  * OpenTelemetry tracing setup.
  *

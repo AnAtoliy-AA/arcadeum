@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Pure helper called from guards and utilities with no DI context.
 // True when the BE is started as part of an e2e test run. The flag is set
 // by apps/web/playwright.config.ts on the spawned BE webServer, and is the
 // switch that tells the support module to skip side effects: no real

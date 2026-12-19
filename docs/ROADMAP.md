@@ -16,8 +16,8 @@
 - **Node 26 on the VMs**: the repository already targets Node 26; confirm and finish the VM upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
 - **Tower Defense follow-ups**: add the game to [FEATURES.md](FEATURES.md) and the games count above (18 live before it shipped), and decide when to promote it from `experimental` if the registry marks it so
 - **Technical debt (from the December 2026 review)**:
-  - `apps/be/src` has about 96 direct `process.env` reads in non-test code; classify them and move runtime configuration to `ConfigService` (bootstrap code in `main.ts` may stay)
-  - Explicit `any` at `apps/be/src/app.controller.ts:112` (the web `cardRoles.ts` and Storybook ones are fixed)
+  - Backend `process.env` migration is done for injectable classes (PRs #1805, #1807, #1808 and the exemptions PR); the remaining direct reads are in startup, import-time and DI-free helper code and each such file carries a `process.env is read directly on purpose` comment
+  - Explicit `any` removal is done for the backend, web `cardRoles.ts` and Storybook
   - Split files over 500 lines: `packages/games-core/src/games/chess/chess-bot-personalities.ts` (950), `chess.engine.ts` (817), `bots/task-bot/src/github/github.service.ts` (717); `Icons/index.tsx` is already split
   - `scripts/check-file-length.js` scans only `apps/`, so `packages/` and `bots/` are not enforced; extend the check after the splits (the shared game locale dictionaries stay exempt)
   - Not yet audited: guard and DTO coverage on every backend route, test coverage gaps, accessibility and loading, error and empty states in web and mobile

@@ -48,7 +48,7 @@
 
 - **Always validate DTOs** with `class-validator` decorators — never trust raw request bodies.
 - **Protect routes** with `@UseGuards(JwtAuthGuard)` — unauthenticated access must be an explicit, documented decision.
-- **Use `ConfigService`** for all environment variables — never access `process.env` directly in application code.
+- **Use `ConfigService`** for environment variables in injectable classes (services, guards, gateways, controllers) — never access `process.env` there. Direct reads are allowed only in code that runs before the Nest container exists or has no DI context (startup validation, `main.ts`, tracing, import-time `@Module` and decorator arguments, pure helper functions). Mark each such file with a `process.env is read directly on purpose` comment that states why.
 
 ### File size
 

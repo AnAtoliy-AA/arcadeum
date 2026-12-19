@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.13] - 2026-12-19
+
+### Documentation
+- correct the games count to the 22 registry entries (ARC-000) (ARC-000)
+- add Tower Defense to features and update the games count (ARC-000) (ARC-000)
+
+
 ## [1.33.12] - 2026-12-19
 
 ### Documentation

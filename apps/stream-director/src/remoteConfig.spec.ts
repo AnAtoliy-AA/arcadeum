@@ -109,7 +109,7 @@ describe('applyRemote (diffing)', () => {
     s.games.go_v1.enabled = false;
     applyRemote(c, s);
     expect(c.director.games.map((g) => g.id)).not.toContain('go_v1');
-    expect(c.director.games).toHaveLength(11);
+    expect(c.director.games).toHaveLength(12);
   });
 
   it('flags max duration as live for the running game', () => {

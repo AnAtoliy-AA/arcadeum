@@ -184,14 +184,12 @@ function Profile({
         wins={player.wins}
         losses={player.losses}
         draws={player.draws}
-        winrate={player.winrate}
         streak={player.streak}
         rating={player.rating}
         elo={player.elo}
         rank={player.rank}
         tier={player.tier}
         xp={profile.xp}
-        level={profile.level}
         prestige={profile.prestige}
       />
 

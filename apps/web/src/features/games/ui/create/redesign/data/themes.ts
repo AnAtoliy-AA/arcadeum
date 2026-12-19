@@ -11,7 +11,8 @@ export type GameId =
   | 'hearts_v1'
   | 'spades_v1'
   | 'go_v1'
-  | 'pachisi_v1';
+  | 'pachisi_v1'
+  | 'tower_defense_v1';
 
 export interface GameMeta {
   id: GameId;
@@ -183,6 +184,18 @@ export const GAMES: Record<GameId, GameMeta> = {
     hasThemes: true,
     rules: ['idle', 'teams', 'spectators'],
   },
+  tower_defense_v1: {
+    id: 'tower_defense_v1',
+    title: 'Tower Defense',
+    desc: 'Co-op turn-based tower defense for 1–4 players - build, upgrade and survive every wave.',
+    players: { min: 1, max: 4, label: '1–4' },
+    duration: '10–25 min',
+    kind: 'Strategy · co-op',
+    category: 'Strategy',
+    hasExpansion: false,
+    hasThemes: true,
+    rules: ['spectators'],
+  },
 };
 
 export const VISIBLE_GAMES: GameId[] = [
@@ -199,6 +212,7 @@ export const VISIBLE_GAMES: GameId[] = [
   'spades_v1',
   'go_v1',
   'pachisi_v1',
+  'tower_defense_v1',
 ];
 
 export function getGamesByCategory(): Array<{
@@ -381,6 +395,11 @@ import {
   findPachisiTheme,
   type PachisiThemeMeta,
 } from './pachisi-themes';
+import {
+  TOWER_DEFENSE_THEMES,
+  findTowerDefenseTheme,
+  type TowerDefenseThemeMeta,
+} from './tower-defense-themes';
 export { TIC_TAC_TOE_THEMES, findTicTacToeTheme, type TicTacToeThemeMeta };
 export { CASCADE_THEMES, findCascadeTheme, type CascadeThemeMeta };
 export { CHESS_THEMES, findChessTheme, type ChessThemeMeta };
@@ -390,6 +409,11 @@ export { HEARTS_THEMES, findHeartsTheme, type HeartsThemeMeta };
 export { SPADES_THEMES, findSpadesTheme, type SpadesThemeMeta };
 export { GO_THEMES, findGoTheme, type GoThemeMeta };
 export { PACHISI_THEMES, findPachisiTheme, type PachisiThemeMeta };
+export {
+  TOWER_DEFENSE_THEMES,
+  findTowerDefenseTheme,
+  type TowerDefenseThemeMeta,
+};
 
 export interface GlimwormThemeMeta {
   id: string;
@@ -421,6 +445,7 @@ export function themesFor(gameId: GameId) {
   if (gameId === 'spades_v1') return SPADES_THEMES;
   if (gameId === 'go_v1') return GO_THEMES;
   if (gameId === 'pachisi_v1') return PACHISI_THEMES;
+  if (gameId === 'tower_defense_v1') return TOWER_DEFENSE_THEMES;
   return [];
 }
 export function findCriticalTheme(id: string | undefined): CriticalTheme {

@@ -11,6 +11,7 @@ import {
   INITIAL_CASTLING_RIGHTS,
 } from './chess.constants';
 import type { PieceType } from './chess.constants';
+import { canOfferDrawNow } from './chess.types';
 import type {
   ChessEngineConfig,
   ChessMove,
@@ -232,8 +233,8 @@ export class ChessEngine extends BaseGameEngine<ChessState> {
       case ACTION.ABORT:
         return canAbort(state);
       case ACTION.DRAW_OFFER:
-        // FIDE 9.1.2.2: a draw may be offered at any time, once per offer.
-        return state.drawOfferedBy === null;
+        // FIDE 9.1.2.2: no repeat offer until a move has been played.
+        return canOfferDrawNow(state, player.color);
       case ACTION.DRAW_ACCEPT:
       case ACTION.DRAW_DECLINE:
         return (
@@ -698,6 +699,11 @@ export class ChessEngine extends BaseGameEngine<ChessState> {
     if (!player) return this.errorResult('Player not found');
     const newState = this.cloneState(state);
     newState.drawOfferedBy = context.userId;
+    newState.drawOfferPlies = {
+      white: state.drawOfferPlies?.white ?? -1,
+      black: state.drawOfferPlies?.black ?? -1,
+      [player.color]: state.moveHistory.length,
+    };
     newState.logs = [
       ...state.logs,
       this.createLogEntry('system', `${player.color} offers a draw.`, {

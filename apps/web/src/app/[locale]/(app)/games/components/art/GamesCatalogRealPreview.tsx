@@ -12,6 +12,7 @@ import { HeartsRealCards } from './HeartsRealCards';
 import { SpadesRealCards } from './SpadesRealCards';
 import { GoRealBoard } from './GoRealBoard';
 import { PachisiRealBoard } from './PachisiRealBoard';
+import { TowerDefenseRealBoard } from './TowerDefenseRealBoard';
 import { SolitaireRealCards } from './SolitaireRealCards';
 import { MinesweeperRealBoard } from './MinesweeperRealBoard';
 import { SudokuRealBoard } from './SudokuRealBoard';
@@ -48,6 +49,8 @@ export function GamesCatalogRealPreview({ gameId }: Props) {
       return <GoRealBoard />;
     case 'pachisi_v1':
       return <PachisiRealBoard />;
+    case 'tower_defense_v1':
+      return <TowerDefenseRealBoard />;
     case 'solitaire_v1':
       return <SolitaireRealCards />;
     case 'minesweeper_v1':

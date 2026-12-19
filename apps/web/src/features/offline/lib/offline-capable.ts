@@ -21,10 +21,9 @@ export const OFFLINE_GAME_SLUGS: ReadonlyArray<{
   { engineId: 'sea_battle_v1', slug: 'sea-battle' },
   { engineId: 'critical_v1', slug: 'critical' },
   { engineId: 'cat_dash_v1', slug: 'cat-dash' },
+  { engineId: 'tower_defense_v1', slug: 'tower-defense' },
 ];
 
 export function offlineSlugForEngine(engineId: string): string | null {
-  return (
-    OFFLINE_GAME_SLUGS.find((g) => g.engineId === engineId)?.slug ?? null
-  );
+  return OFFLINE_GAME_SLUGS.find((g) => g.engineId === engineId)?.slug ?? null;
 }

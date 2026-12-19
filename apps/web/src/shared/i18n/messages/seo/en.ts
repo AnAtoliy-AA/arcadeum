@@ -72,6 +72,10 @@ export const en = {
     title: `Pachisi (Ludo) · Free Online Race Board Game · ${APP}`,
     description: `Play Pachisi online on ${APP} - roll a six to launch your tokens, capture rivals, dodge danger zones, and race all four home. 2–4 players, AI bots, free instant rooms.`,
   },
+  towerDefenseLanding: {
+    title: `Tower Defense · Free Online Co-op Strategy Game · ${APP}`,
+    description: `Play Tower Defense online on ${APP} - build and upgrade towers, team up with friends or AI bots, and survive every wave. 1-4 players, free instant rooms.`,
+  },
   heartsLanding: {
     title: `Hearts · Free Online Multiplayer Card Game · ${APP}`,
     description: `Play Hearts online on ${APP} - classic 4-player trick-taking card game with passing, Hearts, Queen of Spades, and AI opponents. Free, instant rooms.`,

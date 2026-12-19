@@ -86,6 +86,9 @@ import { GlimwormStateStore } from './glimworm/glimworm.state';
 import { TicTacToeGateway } from './tic-tac-toe.gateway';
 import { TicTacToeService } from './tic-tac-toe/tic-tac-toe.service';
 import { TicTacToeBotService } from './tic-tac-toe/tic-tac-toe-bot.service';
+import { TowerDefenseGateway } from './tower-defense.gateway';
+import { TowerDefenseService } from './tower-defense/tower-defense.service';
+import { TowerDefenseBotService } from './tower-defense/tower-defense-bot.service';
 import { CascadeGateway } from './cascade.gateway';
 import { CascadeService } from './cascade/cascade.service';
 import { CascadeBotService } from './cascade/cascade-bot.service';
@@ -275,6 +278,8 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
     // Tic-Tac-Toe
     TicTacToeService,
     TicTacToeBotService,
+    TowerDefenseService,
+    TowerDefenseBotService,
     // Cascade
     CascadeService,
     CascadeBotService,
@@ -335,6 +340,7 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
     SpadesGateway,
     GoGateway,
     PachisiGateway,
+    TowerDefenseGateway,
     ArcadePetGateway,
     SocketDeltaService,
     {
@@ -356,6 +362,7 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
         SpadesGateway,
         GoGateway,
         PachisiGateway,
+        TowerDefenseGateway,
         ArcadePetGateway,
       ],
     },

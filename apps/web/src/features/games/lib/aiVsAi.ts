@@ -17,6 +17,7 @@ export const AI_VS_AI_SUPPORTED_GAME_IDS = new Set([
   'spades_v1',
   'go_v1',
   'pachisi_v1',
+  'tower_defense_v1',
 ]);
 
 export const AI_VS_AI_DELAYS = [1000, 2000, 5000] as const;

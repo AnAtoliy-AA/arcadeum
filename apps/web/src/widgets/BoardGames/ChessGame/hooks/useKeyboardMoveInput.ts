@@ -4,10 +4,13 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import type { File, Rank, LegalMove } from '../types';
 import { FILES } from '../types';
 
+/** Why a typed move was rejected; the UI turns this into translated copy. */
+export type KeyboardMoveError = 'format' | 'illegal';
+
 export interface KeyboardMoveInputState {
   active: boolean;
   inputValue: string;
-  error: string | null;
+  error: KeyboardMoveError | null;
 }
 
 export interface UseKeyboardMoveInputOptions {
@@ -54,7 +57,7 @@ export function useKeyboardMoveInput({
 }: UseKeyboardMoveInputOptions): UseKeyboardMoveInputResult {
   const [active, setActive] = useState(false);
   const [inputValue, setInputValue] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<KeyboardMoveError | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -94,7 +97,7 @@ export function useKeyboardMoveInput({
   const onSubmit = useCallback(() => {
     const parsed = parseInput(inputValue);
     if (!parsed) {
-      setError('Enter a move like e2e4 or d1h5');
+      setError('format');
       return;
     }
     const isLegal = legalMoves.some(
@@ -105,7 +108,7 @@ export function useKeyboardMoveInput({
         m.to.rank === parsed.to.rank,
     );
     if (!isLegal) {
-      setError('Illegal move');
+      setError('illegal');
       return;
     }
     onMove(parsed.from.file, parsed.from.rank, parsed.to.file, parsed.to.rank);

@@ -321,6 +321,11 @@ export const ru = {
         subtitle: 'Гонка фишек',
         icon: '🎯',
       },
+      tower_defense_v1: {
+        name: 'Защита башен',
+        subtitle: 'Кооп-оборона',
+        icon: '🏰',
+      },
     },
     cup: {
       eyebrow: 'Турнир',

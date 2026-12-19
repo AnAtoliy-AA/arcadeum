@@ -4,6 +4,7 @@ import type {
   File,
   Rank,
   ChessPiece,
+  CastlingRights,
   ChessState,
 } from '@arcadeum/games-core/games/chess/chess.types';
 import type {
@@ -18,6 +19,110 @@ import {
 import { isInCheck } from '@arcadeum/games-core/games/chess/chess.attacks';
 import { getLegalMoves } from '@arcadeum/games-core/games/chess/chess.move-generator';
 import { parseFenPiecePlacement } from '@/features/analysis/lib/fen';
+
+/**
+ * What a bare board cannot say: who may still castle, and whether a pawn can
+ * be taken en passant right now.
+ */
+interface PositionContext {
+  castlingRights: CastlingRights;
+  enPassantTarget: BoardPosition | null;
+}
+
+/** Used for boards that did not come from a FEN or a move (legacy callers). */
+const PERMISSIVE_CONTEXT: PositionContext = {
+  castlingRights: {
+    whiteKingSide: true,
+    whiteQueenSide: true,
+    blackKingSide: true,
+    blackQueenSide: true,
+  },
+  enPassantTarget: null,
+};
+
+/**
+ * Context is recorded against the board object itself by the two functions
+ * that create puzzle boards (`getPuzzleInitialBoard`, `applyUciMoveToBoard`),
+ * so every caller that passes those boards back in gets correct castling and
+ * en passant without threading an extra argument through the UI.
+ */
+const contexts = new WeakMap<Board, PositionContext>();
+
+function contextOf(board: Board): PositionContext {
+  return contexts.get(board) ?? PERMISSIVE_CONTEXT;
+}
+
+function contextFromFen(fen: string): PositionContext {
+  const parts = fen.trim().split(/\s+/);
+  // A bare placement string (custom puzzles) carries no rights: stay permissive.
+  if (parts.length < 3) return PERMISSIVE_CONTEXT;
+  const castling = parts[2] ?? '-';
+  const ep = parts[3];
+  return {
+    castlingRights: {
+      whiteKingSide: castling.includes('K'),
+      whiteQueenSide: castling.includes('Q'),
+      blackKingSide: castling.includes('k'),
+      blackQueenSide: castling.includes('q'),
+    },
+    enPassantTarget:
+      ep && /^[a-h][1-8]$/.test(ep)
+        ? { file: ep[0] as File, rank: parseInt(ep[1], 10) as Rank }
+        : null,
+  };
+}
+
+/** Rights and en passant target after `movingPiece` goes from -> to. */
+function advanceContext(
+  ctx: PositionContext,
+  movingPiece: ChessPiece,
+  from: BoardPosition,
+  to: BoardPosition,
+  captured: ChessPiece | null | undefined,
+): PositionContext {
+  const rights = { ...ctx.castlingRights };
+  const home = (color: PieceColor) => (color === 'white' ? 1 : 8);
+
+  if (movingPiece.type === 'king') {
+    if (movingPiece.color === 'white') {
+      rights.whiteKingSide = false;
+      rights.whiteQueenSide = false;
+    } else {
+      rights.blackKingSide = false;
+      rights.blackQueenSide = false;
+    }
+  }
+  // A rook leaving, or being captured on, its home corner loses that side.
+  const corner = (sq: BoardPosition, color: PieceColor) =>
+    sq.rank === home(color)
+      ? sq.file === 'h'
+        ? 'K'
+        : sq.file === 'a'
+          ? 'Q'
+          : null
+      : null;
+  if (movingPiece.type === 'rook') {
+    const side = corner(from, movingPiece.color);
+    if (side)
+      rights[`${movingPiece.color}${side === 'K' ? 'KingSide' : 'QueenSide'}`] =
+        false;
+  }
+  if (captured?.type === 'rook') {
+    const side = corner(to, captured.color);
+    if (side)
+      rights[`${captured.color}${side === 'K' ? 'KingSide' : 'QueenSide'}`] =
+        false;
+  }
+
+  const doublePush =
+    movingPiece.type === 'pawn' && Math.abs(to.rank - from.rank) === 2;
+  return {
+    castlingRights: rights,
+    enPassantTarget: doublePush
+      ? { file: from.file, rank: ((from.rank + to.rank) / 2) as Rank }
+      : null,
+  };
+}
 
 const PROMO_MAP: Record<string, PieceType> = {
   q: 'queen',
@@ -94,6 +199,11 @@ export function applyUciMoveToBoard(
   nextBoard[tr][tf] = pieceToPlace;
   nextBoard[fr][ff] = null;
 
+  contexts.set(
+    nextBoard,
+    advanceContext(contextOf(board), movingPiece, from, to, targetPiece),
+  );
+
   const opponentColor = oppositeColor(movingPiece.color);
   const isCheck = isInCheck(nextBoard, opponentColor);
   const kingPos = findKing(nextBoard, opponentColor);
@@ -113,13 +223,8 @@ function puzzleState(board: Board, turnColor: PieceColor): ChessState {
     timeControl: null,
     board,
     currentTurnColor: turnColor,
-    castlingRights: {
-      whiteKingSide: true,
-      whiteQueenSide: true,
-      blackKingSide: true,
-      blackQueenSide: true,
-    },
-    enPassantTarget: null,
+    castlingRights: contextOf(board).castlingRights,
+    enPassantTarget: contextOf(board).enPassantTarget,
     halfMoveClock: 0,
     fullMoveNumber: 1,
     moveHistory: [],
@@ -158,7 +263,9 @@ export function getLegalDestinations(
 }
 
 export function getPuzzleInitialBoard(fen: string): Board {
-  return parseFenPiecePlacement(fen);
+  const board = parseFenPiecePlacement(fen);
+  contexts.set(board, contextFromFen(fen));
+  return board;
 }
 
 export function getPuzzleTurnColor(fen: string): PieceColor {

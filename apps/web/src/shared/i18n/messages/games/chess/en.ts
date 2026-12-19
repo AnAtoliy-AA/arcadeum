@@ -1,6 +1,7 @@
 import { enBoard, enSettings } from './board-en';
 import { enClock } from './clock-en';
 import { enControls } from './controls-en';
+import { enTools } from './tools-en';
 import { enEndReasons } from './end-reasons-en';
 import { enMoveList } from './move-list-en';
 import { enPlay } from './play-en';
@@ -12,6 +13,7 @@ export const enMessages = {
     settings: enSettings,
     clock: enClock,
     controls: enControls,
+    tools: enTools,
     endReason: enEndReasons,
     play: enPlay,
     name: 'Chess',
@@ -393,6 +395,7 @@ export const enMessages = {
       draw: 'Draw',
       moves: '{{count}} moves',
       promotionTitle: 'Promote pawn to:',
+      promotionHint: 'Choose the piece your pawn becomes',
       collapse: 'Collapse',
       showAll: 'Show all ({{count}})',
       copied: 'Copied!',

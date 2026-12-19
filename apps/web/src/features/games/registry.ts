@@ -21,6 +21,7 @@ export const gameLoaders: Record<
   spades_v1: () => import('@/widgets/CardGames/SpadesGame'),
   go_v1: () => import('@/widgets/BoardGames/GoGame'),
   pachisi_v1: () => import('@/widgets/BoardGames/PachisiGame'),
+  tower_defense_v1: () => import('@/widgets/StrategyGames/TowerDefenseGame'),
 } as const;
 
 export const gameMetadata: Partial<Record<GameSlug, GameMetadata>> = {
@@ -338,6 +339,25 @@ export const gameMetadata: Partial<Record<GameSlug, GameMetadata>> = {
     tags: ['pachisi', 'ludo', 'dice', 'board', 'race', 'family'],
     implementationPath: '@/widgets/BoardGames/PachisiGame',
     lastUpdated: '2026-08-23',
+    status: 'beta',
+  },
+  tower_defense_v1: {
+    slug: 'tower_defense_v1',
+    name: 'Tower Defense',
+    description:
+      'Co-op turn-based tower defense for 1-4 players - build, upgrade and survive every wave',
+    category: 'Strategy',
+    minPlayers: 1,
+    maxPlayers: 4,
+    estimatedDuration: 15,
+    complexity: 3,
+    ageRating: 'E10+',
+    thumbnail: '/games/tower-defense.svg',
+    version: '1.0.0',
+    supportsAI: true,
+    tags: ['tower defense', 'strategy', 'co-op', 'waves', 'turn-based'],
+    implementationPath: '@/widgets/StrategyGames/TowerDefenseGame',
+    lastUpdated: '2026-12-13',
     status: 'beta',
   },
   solitaire_v1: {

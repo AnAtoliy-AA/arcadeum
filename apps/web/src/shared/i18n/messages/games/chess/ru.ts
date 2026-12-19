@@ -1,6 +1,7 @@
 import { ruBoard, ruSettings } from './board-ru';
 import { ruClock } from './clock-ru';
 import { ruControls } from './controls-ru';
+import { ruTools } from './tools-ru';
 import { ruEndReasons } from './end-reasons-ru';
 import { ruMoveList } from './move-list-ru';
 import { ruPlay } from './play-ru';
@@ -12,6 +13,7 @@ export const ruMessages = {
     settings: ruSettings,
     clock: ruClock,
     controls: ruControls,
+    tools: ruTools,
     endReason: ruEndReasons,
     play: ruPlay,
     name: 'Шахматы',
@@ -395,6 +397,7 @@ export const ruMessages = {
       draw: 'Ничья',
       moves: '{{count}} ходов',
       promotionTitle: 'Превратить пешку в:',
+      promotionHint: 'Выберите фигуру, в которую превратится пешка',
       collapse: 'Свернуть',
       showAll: 'Показать все ({{count}})',
       copied: 'Скопировано!',

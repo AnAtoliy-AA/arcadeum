@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { WsException } from '@nestjs/websockets';
 import type { Socket } from 'socket.io';
 import { CriticalGateway } from './critical.gateway';
@@ -7,9 +8,6 @@ import { GamesService } from './games.service';
 import { CriticalService } from './critical/critical.service';
 import { maybeEncrypt } from '../common/utils/socket-encryption.util';
 import type { StartCriticalSessionResult } from './games.types';
-
-const mockJwt = {} as never;
-const mockConfig = {} as never;
 
 describe('CriticalGateway', () => {
   let gateway: CriticalGateway;
@@ -63,8 +61,7 @@ describe('CriticalGateway', () => {
     actionsGateway = new CriticalActionsGateway(
       gamesService,
       criticalService,
-      mockJwt,
-      mockConfig,
+      new ConfigService(),
     );
   });
 

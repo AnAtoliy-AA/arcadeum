@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { OriginGuard } from './origin.guard';
 
@@ -30,7 +31,7 @@ describe('OriginGuard', () => {
 
   let guard: OriginGuard;
   beforeEach(() => {
-    guard = new OriginGuard();
+    guard = new OriginGuard(new ConfigService());
   });
 
   it('allows requests whose Origin matches an allowed value', () => {
@@ -79,7 +80,7 @@ describe('OriginGuard', () => {
 
   it('ignores X-Internal-Token when SUPPORT_INTERNAL_TOKEN is unset', () => {
     delete process.env.SUPPORT_INTERNAL_TOKEN;
-    guard = new OriginGuard();
+    guard = new OriginGuard(new ConfigService());
     // No token, but with a foreign Origin — still rejected.
     expect(() =>
       guard.canActivate(
@@ -95,21 +96,21 @@ describe('OriginGuard', () => {
     it('allows no-Origin/no-Referer requests in dev when token is unset', () => {
       delete process.env.SUPPORT_INTERNAL_TOKEN;
       process.env.NODE_ENV = 'development';
-      guard = new OriginGuard();
+      guard = new OriginGuard(new ConfigService());
       expect(guard.canActivate(buildCtx({}))).toBe(true);
     });
 
     it('still rejects no-Origin requests in production when token is unset', () => {
       delete process.env.SUPPORT_INTERNAL_TOKEN;
       process.env.NODE_ENV = 'production';
-      guard = new OriginGuard();
+      guard = new OriginGuard(new ConfigService());
       expect(() => guard.canActivate(buildCtx({}))).toThrow(ForbiddenException);
     });
 
     it('does not take the fallback when a foreign Origin is present', () => {
       delete process.env.SUPPORT_INTERNAL_TOKEN;
       process.env.NODE_ENV = 'development';
-      guard = new OriginGuard();
+      guard = new OriginGuard(new ConfigService());
       expect(() =>
         guard.canActivate(buildCtx({ origin: 'https://evil.example' })),
       ).toThrow(ForbiddenException);

@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { WsException } from '@nestjs/websockets';
 import type { Socket } from 'socket.io';
 import type {
@@ -26,6 +27,7 @@ export class CriticalActionsGateway implements GameMessageHandler {
   constructor(
     private readonly gamesService: GamesService,
     private readonly criticalService: CriticalService,
+    private readonly config: ConfigService,
   ) {}
 
   private handleException(params: {
@@ -102,7 +104,7 @@ export class CriticalActionsGateway implements GameMessageHandler {
 
     validatePayloadUserId(client, userId);
 
-    if (process.env.NODE_ENV !== 'test') {
+    if (this.config.get<string>('NODE_ENV') !== 'test') {
       this.logger.log(
         `handleSessionPlayAction: card=${card}, targetPlayerId=${targetPlayerId}`,
       );

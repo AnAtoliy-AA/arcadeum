@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.7] - 2026-12-19
+
+### Fixed
+- puzzle castling and en passant, silent-by-default tones, robust stats
+
+
 ## [1.33.6] - 2026-12-19
 
 ### Fixed

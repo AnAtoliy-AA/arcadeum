@@ -246,10 +246,7 @@ export class PaymentsService {
       return fromConfig;
     }
 
-    const fromProcess = process.env[key];
-    return typeof fromProcess === 'string' && fromProcess.length > 0
-      ? fromProcess
-      : undefined;
+    return undefined;
   }
 
   private getRequiredEnv(key: string): string {

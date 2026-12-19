@@ -6,6 +6,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import Redis from 'ioredis';
 import { SkipThrottle } from '@nestjs/throttler';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection, ConnectionStates } from 'mongoose';
@@ -111,7 +112,6 @@ export class AppController {
     try {
       const redisUrl = this.configService.get<string>('REDIS_URL');
       if (!redisUrl) return true;
-      const Redis = (await import('ioredis')).default.default;
       const client = new Redis(redisUrl, {
         maxRetriesPerRequest: 1,
         connectTimeout: 2000,

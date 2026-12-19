@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface EngineEval {
   cp: number | null;
@@ -30,10 +31,20 @@ interface LiveEvalDisplayProps {
  * and analysis status. Engine: Stockfish 19 (latest stable, released
  * 2026-09-05, SFNNv16 architecture).
  */
-function LiveEvalDisplayImpl({ eval_, analyzing, myColor, isSpectator, spectatorPerspective, onTogglePerspective }: LiveEvalDisplayProps) {
+function LiveEvalDisplayImpl({
+  eval_,
+  analyzing,
+  myColor,
+  isSpectator,
+  spectatorPerspective,
+  onTogglePerspective,
+}: LiveEvalDisplayProps) {
+  const { t } = useTranslation();
   // Stockfish panel: always RAW eval (White's perspective)
   const displayEval = eval_;
-  const perspective = isSpectator ? (spectatorPerspective ?? 'white') : (myColor ?? 'white');
+  const perspective = isSpectator
+    ? (spectatorPerspective ?? 'white')
+    : (myColor ?? 'white');
 
   if (!displayEval && !analyzing) return null;
 
@@ -82,7 +93,7 @@ function LiveEvalDisplayImpl({ eval_, analyzing, myColor, isSpectator, spectator
             <div className="flex items-center gap-1.5">
               <div className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
               <span className="text-[9px] text-amber-400 font-medium">
-                Analyzing
+                {t('games.chess_v1.controls.analyzing')}
               </span>
             </div>
           )}
@@ -92,7 +103,9 @@ function LiveEvalDisplayImpl({ eval_, analyzing, myColor, isSpectator, spectator
               onClick={onTogglePerspective}
               className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--backgroundHover)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] cursor-pointer transition-colors"
             >
-              {perspective === 'white' ? '♔ White' : '♚ Black'}
+              {perspective === 'white'
+                ? `♔ ${t('games.chess_v1.status.white')}`
+                : `♚ ${t('games.chess_v1.status.black')}`}
             </button>
           )}
         </div>

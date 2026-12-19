@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface EvalBarProps {
   evalScore: number | null;
@@ -41,6 +42,11 @@ export function EvalBar({
     return evalScore > 0 ? `+${pawns}` : evalScore < 0 ? `-${pawns}` : '0.0';
   }, [evalScore, mateScore]);
 
+  const { t } = useTranslation();
+  const evalText = t('games.chess_v1.controls.evaluation', {
+    value: evalLabel,
+  });
+
   const clampedHeight = Math.max(2, Math.min(98, Math.round(bottomHeight)));
   const badgePosition = Math.max(12, Math.min(88, clampedHeight));
 
@@ -48,8 +54,8 @@ export function EvalBar({
     return (
       <div
         className="w-full flex items-center gap-2 select-none px-1 py-0.5"
-        title={`Evaluation: ${evalLabel}`}
-        aria-label={`Evaluation: ${evalLabel}`}
+        title={evalText}
+        aria-label={evalText}
       >
         <span
           className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-md text-[11px] font-black font-mono leading-none tracking-tight tabular-nums shadow-sm border shrink-0 whitespace-nowrap ${
@@ -80,8 +86,8 @@ export function EvalBar({
   return (
     <div
       className="relative h-full flex items-center select-none py-0.5 overflow-visible"
-      title={`Evaluation: ${evalLabel}`}
-      aria-label={`Evaluation: ${evalLabel}`}
+      title={evalText}
+      aria-label={evalText}
     >
       <div className="relative h-full w-10 sm:w-11 shrink-0 overflow-visible">
         <div

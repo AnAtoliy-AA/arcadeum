@@ -1,4 +1,5 @@
 import type { ChessPuzzle } from './puzzle-api';
+import { loadStoredSettings } from '@/shared/lib/settings-storage';
 
 const ANALYTICS_KEY = 'arcadeum_puzzle_analytics_stats';
 const MISTAKES_KEY = 'arcadeum_puzzle_mistakes';
@@ -24,37 +25,53 @@ export interface FailedPuzzleRecord {
   wrongMoves: string[];
 }
 
-export function loadAnalytics(): OverallAnalytics {
-  if (typeof window === 'undefined') {
-    return {
-      totalAttempts: 0,
-      totalSolved: 0,
-      currentStreak: 0,
-      bestStreak: 0,
-      themeStats: {},
-    };
-  }
+const emptyAnalytics = (): OverallAnalytics => ({
+  totalAttempts: 0,
+  totalSolved: 0,
+  currentStreak: 0,
+  bestStreak: 0,
+  themeStats: {},
+});
 
-  try {
-    const raw = window.localStorage.getItem(ANALYTICS_KEY);
-    if (!raw) {
-      return {
-        totalAttempts: 0,
-        totalSolved: 0,
-        currentStreak: 0,
-        bestStreak: 0,
-        themeStats: {},
+const count = (v: unknown): number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+
+/**
+ * Stored stats can be partial or from an older shape. Coerce them to a valid
+ * record so recording a result can never throw halfway through a puzzle.
+ */
+function normalizeAnalytics(raw: unknown): OverallAnalytics {
+  if (!raw || typeof raw !== 'object') return emptyAnalytics();
+  const r = raw as Record<string, unknown>;
+  const themeStats: OverallAnalytics['themeStats'] = {};
+  if (r.themeStats && typeof r.themeStats === 'object') {
+    for (const [theme, value] of Object.entries(r.themeStats)) {
+      if (!value || typeof value !== 'object') continue;
+      const v = value as Record<string, unknown>;
+      const attempts = count(v.attempts);
+      themeStats[theme] = {
+        attempts,
+        solved: Math.min(count(v.solved), attempts),
       };
     }
-    return JSON.parse(raw);
+  }
+  return {
+    totalAttempts: count(r.totalAttempts),
+    totalSolved: count(r.totalSolved),
+    currentStreak: count(r.currentStreak),
+    bestStreak: count(r.bestStreak),
+    themeStats,
+  };
+}
+
+export function loadAnalytics(): OverallAnalytics {
+  if (typeof window === 'undefined') return emptyAnalytics();
+  try {
+    const raw = window.localStorage.getItem(ANALYTICS_KEY);
+    if (!raw) return emptyAnalytics();
+    return normalizeAnalytics(JSON.parse(raw));
   } catch {
-    return {
-      totalAttempts: 0,
-      totalSolved: 0,
-      currentStreak: 0,
-      bestStreak: 0,
-      themeStats: {},
-    };
+    return emptyAnalytics();
   }
 }
 
@@ -191,18 +208,37 @@ export function clearMistakesQueue(): void {
   window.localStorage.removeItem(MISTAKES_KEY);
 }
 
+/**
+ * Browsers cap concurrent AudioContexts (about 6 in Chrome), so one context
+ * is created lazily and reused for every tone instead of one per call.
+ */
+let sharedAudioContext: AudioContext | null = null;
+
+function getAudioContext(): AudioContext | null {
+  const AudioContextClass =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!AudioContextClass) return null;
+  if (!sharedAudioContext || sharedAudioContext.state === 'closed') {
+    sharedAudioContext = new AudioContextClass();
+  }
+  if (sharedAudioContext.state === 'suspended') {
+    void sharedAudioContext.resume().catch(() => {});
+  }
+  return sharedAudioContext;
+}
+
 export function playTacticsAudio(
   type: 'solve' | 'fail' | 'fanfare' | 'streak',
 ): void {
   if (typeof window === 'undefined') return;
+  // Sound effects are opt-in everywhere else in the app: stay silent unless
+  // the player turned them on.
+  if (!(loadStoredSettings().soundEnabled ?? false)) return;
   try {
-    const AudioContextClass =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioContextClass) return;
-
-    const ctx = new AudioContextClass();
+    const ctx = getAudioContext();
+    if (!ctx) return;
     const now = ctx.currentTime;
 
     if (type === 'solve') {

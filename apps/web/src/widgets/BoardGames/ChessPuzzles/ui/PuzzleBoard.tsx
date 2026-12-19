@@ -3,7 +3,6 @@
 import { memo, useMemo, useCallback, useState } from 'react';
 import { ChessBoard } from '@/widgets/BoardGames/ChessGame/ui/ChessBoard';
 import type { ChessPuzzle } from '@/features/chess/lib/puzzle-api';
-import { parseFenPiecePlacement } from '@/features/analysis/lib/fen';
 import type {
   Board,
   BoardPosition,
@@ -12,7 +11,10 @@ import type {
   PieceColor,
 } from '@/widgets/BoardGames/ChessGame/types';
 import type { PuzzlePhase } from '../hooks/usePuzzleState';
-import { getLegalDestinations } from '../lib/puzzle-chess-engine';
+import {
+  getLegalDestinations,
+  getPuzzleInitialBoard,
+} from '../lib/puzzle-chess-engine';
 
 interface PuzzleBoardProps {
   puzzle?: ChessPuzzle;
@@ -53,7 +55,7 @@ function PuzzleBoardImpl({
   const puzzleFen = puzzle?.fen;
 
   const fallbackBoard = useMemo(
-    () => (puzzleFen ? parseFenPiecePlacement(puzzleFen) : []),
+    () => (puzzleFen ? getPuzzleInitialBoard(puzzleFen) : []),
     [puzzleFen],
   );
 

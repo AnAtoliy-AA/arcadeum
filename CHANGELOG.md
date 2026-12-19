@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.6] - 2026-12-19
+
+### Fixed
+- board editor writes valid FEN, trainer can't be farmed, tools translated
+
+
 ## [1.33.5] - 2026-12-19
 
 ### Fixed

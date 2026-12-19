@@ -14,7 +14,7 @@
 - **Owner inputs for compliance**: company facts, lawyer review of the legal texts, and the open owner decisions in [legal/REVIEW_NOTES.md](legal/REVIEW_NOTES.md)
 - **Receipts UI**: receipts are available from the API only (`apps/be/src/payments/receipts`); add purchase receipt screens in web and mobile
 - **Node 26 on the VMs**: the repository already targets Node 26; confirm and finish the VM upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
-- **Tower Defense follow-ups**: add the game to [FEATURES.md](FEATURES.md) and the games count above (18 live before it shipped), and decide when to promote it from `experimental` if the registry marks it so
+- **Tower Defense follow-ups**: the game is `beta` in the registry; promote it after soak time, and verify its gameplay shorts entry in a browser (the shipping commit marked it unverified)
 - **Technical debt (from the December 2026 review)**:
   - Backend `process.env` migration is done for injectable classes (PRs #1805, #1807, #1808 and the exemptions PR); the remaining direct reads are in startup, import-time and DI-free helper code and each such file carries a `process.env is read directly on purpose` comment
   - Explicit `any` removal is done for the backend, web `cardRoles.ts` and Storybook
@@ -30,7 +30,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 **Existing infrastructure** (already built):
 
-- 18 games live: Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Solitaire, Minesweeper, Sudoku, 2048
+- 22 games in the registry (December 2026; Tower Defense added in v1.33.3): Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Tower Defense, Solitaire, Minesweeper, Sudoku, 2048, Arcade Pet, The Heist, The Cursed Banquet
 - Stockfish 19 chess engine with Syzygy 7-piece tablebases and Web Worker offloading
 - Unified visual theme system across all games with scoped CSS tokens
 - Shared checkerboard field component across Chess and Checkers
@@ -47,7 +47,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 - Core proposition very clear: "Free online board games + friends + AI + no download"
 - No-signup / no-download experience is major advantage (9.5/10)
-- Deep variety across classic, card, puzzle, and original proprietary IP (18 games)
+- Deep variety across classic, card, puzzle, and original proprietary IP (22 games)
 - Multiplayer features: rooms, invite links, AI filling, spectator, stats, replays, brackets
 
 **Growth gaps identified (Tier 7 & Growth priorities):**

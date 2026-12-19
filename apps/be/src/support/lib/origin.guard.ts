@@ -5,6 +5,7 @@ import {
   Injectable,
   Logger,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 import { getAllowedOrigins } from '../../common/utils/cors.util';
 
@@ -24,25 +25,24 @@ import { getAllowedOrigins } from '../../common/utils/cors.util';
 @Injectable()
 export class OriginGuard implements CanActivate {
   private readonly logger = new Logger(OriginGuard.name);
-  private readonly warnedAboutMissingTokenInProd = (() => {
+
+  constructor(private readonly config: ConfigService) {
     if (
-      process.env.NODE_ENV === 'production' &&
-      !process.env.SUPPORT_INTERNAL_TOKEN
+      this.config.get<string>('NODE_ENV') === 'production' &&
+      !this.config.get<string>('SUPPORT_INTERNAL_TOKEN')
     ) {
-      new Logger(OriginGuard.name).warn(
+      this.logger.warn(
         'SUPPORT_INTERNAL_TOKEN is not set in production: contact form ' +
           'submissions via the Next.js server action will be rejected by ' +
           'OriginGuard. Set the same value on both web and BE.',
       );
     }
-    return true;
-  })();
+  }
 
   canActivate(ctx: ExecutionContext): boolean {
-    void this.warnedAboutMissingTokenInProd;
     const req = ctx.switchToHttp().getRequest<Request>();
     const token = req.headers['x-internal-token'];
-    const expected = process.env.SUPPORT_INTERNAL_TOKEN;
+    const expected = this.config.get<string>('SUPPORT_INTERNAL_TOKEN');
     if (expected && typeof token === 'string' && token === expected) {
       return true;
     }
@@ -60,7 +60,7 @@ export class OriginGuard implements CanActivate {
     // Referer (the Next.js server-action case). Production never takes
     // this path — token must be set there.
     if (
-      process.env.NODE_ENV !== 'production' &&
+      this.config.get<string>('NODE_ENV') !== 'production' &&
       !expected &&
       !origin &&
       !referer

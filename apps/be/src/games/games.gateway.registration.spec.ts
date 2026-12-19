@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { GamesGateway } from './games.gateway';
 import { HeartsGateway } from './hearts.gateway';
 import { HeartsService } from './hearts/hearts.service';
@@ -236,7 +237,7 @@ describe('GamesGateway covers every catalog game', () => {
       new CatDashGateway(inert),
       new TexasHoldemGateway(inert, inert),
       new CriticalGateway(inert),
-      new CriticalActionsGateway(inert, inert),
+      new CriticalActionsGateway(inert, inert, new ConfigService()),
       new SeaBattleGateway(inert, inert, inert, inert),
       new GlimwormGateway(
         inert,

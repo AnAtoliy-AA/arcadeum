@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.11] - 2026-12-19
+
+### Refactored
+- migrate support origin guard and critical actions env reads (ARC-000) (ARC-000)
+
+
 ## [1.33.10] - 2026-12-19
 
 ### Refactored

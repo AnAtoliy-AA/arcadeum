@@ -30,10 +30,11 @@ Comprehensive list of all implemented features across the platform.
 
 ### Multiplayer Action Games
 
-| Game     | Players | Modes                         |
-| -------- | ------- | ----------------------------- |
-| Glimworm | 2-10    | Classic, Battle Royale, Speed |
-| Cat Dash | 2-4     | Standard                      |
+| Game          | Players | Modes                          |
+| ------------- | ------- | ------------------------------ |
+| Glimworm      | 2-10    | Classic, Battle Royale, Speed  |
+| Cat Dash      | 2-4     | Standard                       |
+| Tower Defense | 1-4     | Co-op, turn-based waves (beta) |
 
 ### Single-Player Puzzle Games
 
@@ -420,6 +421,7 @@ Dedicated rules for each AI crawler, allowing public content:
 ## 23. Recent additions (November to December 2026)
 
 - **Chess**: server-authoritative clocks with millisecond precision, FIDE-correct draws, castling, SAN, takebacks and timeouts, resign confirmation, draw decline, early abort, real game-over reason, history navigation with keyboard, engine aids hidden from seated players, bot search in worker threads, server-validated puzzles, localized square labels and coordinate toggle
+- **Tower Defense** (beta): co-op turn-based waves for 1-4 players with bot support, server-authoritative engine, deterministic wave replay on the client, landing page with SEO and OG image, offline entry, leaderboard and stream lists, i18n in all five locales
 - **Pachisi**: 2v2 team play, 4th player fix, hints, accessibility and animation polish
 - **Arcade Pet**: backend hardening, home booth, away report, accessible modals
 - **Home Activity section**: live and recent activity in one feed

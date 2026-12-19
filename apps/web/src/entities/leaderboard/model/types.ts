@@ -13,7 +13,8 @@ export type GameMode =
   | 'hearts_v1'
   | 'spades_v1'
   | 'go_v1'
-  | 'pachisi_v1';
+  | 'pachisi_v1'
+  | 'tower_defense_v1';
 
 export type Region = 'na' | 'eu' | 'sa' | 'asia' | 'oceania' | 'africa' | 'me';
 

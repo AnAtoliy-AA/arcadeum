@@ -104,6 +104,14 @@ const PachisiRulesModal = dynamic(
   { ssr: false },
 );
 
+const TowerDefenseRulesModal = dynamic(
+  () =>
+    import('@/widgets/StrategyGames/TowerDefenseGame/ui/RulesModal').then(
+      (m) => m.RulesModal,
+    ),
+  { ssr: false },
+);
+
 interface Props {
   gameId: GameId;
   themeId: string;
@@ -185,6 +193,9 @@ export function RulesAccess({ gameId, themeId }: Props) {
       ) : null}
       {gameId === 'pachisi_v1' ? (
         <PachisiRulesModal open={open} onClose={() => setOpen(false)} />
+      ) : null}
+      {gameId === 'tower_defense_v1' ? (
+        <TowerDefenseRulesModal open={open} onClose={() => setOpen(false)} />
       ) : null}
     </>
   );

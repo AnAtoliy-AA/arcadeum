@@ -221,15 +221,15 @@ function ChessBoardPanelImpl({
       topName: top?.playerId
         ? resolveName(top.playerId)
         : tColor === 'white'
-          ? 'White'
-          : 'Black',
+          ? t('games.chess_v1.status.white')
+          : t('games.chess_v1.status.black'),
       bottomName: bottom?.playerId
         ? resolveName(bottom.playerId)
         : bColor === 'white'
-          ? 'White'
-          : 'Black',
+          ? t('games.chess_v1.status.white')
+          : t('games.chess_v1.status.black'),
     };
-  }, [snapshot?.players, isFlipped, resolveName]);
+  }, [snapshot?.players, isFlipped, resolveName, t]);
 
   if (!snapshot) return null;
 
@@ -245,6 +245,7 @@ function ChessBoardPanelImpl({
       gameCreatedAt={createdAt}
       incrementSeconds={snapshot.timeControl?.incrementSeconds}
       board={snapshot.board}
+      moveHistory={snapshot.moveHistory}
       pieceStyle={pieceStyle}
       rating={topPlayer?.rating}
     />
@@ -262,6 +263,7 @@ function ChessBoardPanelImpl({
       gameCreatedAt={createdAt}
       incrementSeconds={snapshot.timeControl?.incrementSeconds}
       board={snapshot.board}
+      moveHistory={snapshot.moveHistory}
       pieceStyle={pieceStyle}
       rating={bottomPlayer?.rating}
     />

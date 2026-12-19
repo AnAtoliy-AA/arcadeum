@@ -121,6 +121,8 @@ export interface ChessState extends BaseGameState {
   isInsufficientMaterial: boolean;
   isDrawByAgreement: boolean;
   drawOfferedBy: string | null;
+  /** Move count when each color last offered a draw (FIDE 9.1.2.2 re-offer guard). */
+  drawOfferPlies?: { white: number; black: number };
   takebackOfferedBy: string | null;
   takebackMoveIndex: number | null;
   clocks: Record<PieceColor, PlayerClock> | null;
@@ -136,6 +138,16 @@ export interface ChessState extends BaseGameState {
   /** Game aborted before both sides moved: no result, no rating change. */
   isAborted?: boolean;
   capturedPieces?: { white: PieceType[]; black: PieceType[] };
+}
+
+/** A color may re-offer a draw only after more moves have been played. */
+export function canOfferDrawNow(
+  state: Pick<ChessState, 'drawOfferedBy' | 'drawOfferPlies' | 'moveHistory'>,
+  color: PieceColor,
+): boolean {
+  if (state.drawOfferedBy !== null) return false;
+  const last = state.drawOfferPlies?.[color];
+  return last === undefined || state.moveHistory.length > last;
 }
 
 export interface MovePayload {

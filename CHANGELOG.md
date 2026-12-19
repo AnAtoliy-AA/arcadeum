@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.5] - 2026-12-19
+
+### Fixed
+- make PGN import actually work and open it for analysis
+- accurate captures, accessible HUD and translated in-game UI
+
+
+## [1.33.4] - 2026-12-13
+
+### Added
+- add tower defense game, landing page and wiring
+- add tower defense engine, backend service, bot and gateway
+
+
+## [1.33.3] - 2026-12-13
+
+### Fixed
+- show real level from xp on the player page
+
+
+## [1.33.2] - 2026-12-13
+
+### Added
+- block repeat draw offers until a move is played
+
+
+## [1.33.1] - 2026-12-13
+
+### Fixed
+- keep 2s increment, skip idle engine analysis, animate piece moves
+
+
+## [1.33.0] - 2026-12-06
+
+### Changed
+- Internal improvements and maintenance
+
+
 ## [1.32.79] - 2026-12-06
 
 ### Documentation

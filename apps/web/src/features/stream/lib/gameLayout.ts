@@ -38,6 +38,7 @@ export const STREAM_GAME_LAYOUT: Record<StreamGameId, StreamGameLayout> = {
   spades_v1: { scale: 1.2, verdict: 'followup' },
   go_v1: { scale: 1.15, verdict: 'good' },
   pachisi_v1: { scale: 0.8, verdict: 'good' },
+  tower_defense_v1: { scale: 1, verdict: 'followup' },
 };
 
 export function getStreamGameLayout(gameId: string): StreamGameLayout {

@@ -20,6 +20,7 @@ export const STREAM_GAME_IDS = [
   'spades_v1',
   'go_v1',
   'pachisi_v1',
+  'tower_defense_v1',
 ] as const;
 export type StreamGameId = (typeof STREAM_GAME_IDS)[number];
 
@@ -83,6 +84,7 @@ export const DEFAULT_MAX_DURATION_SEC: Record<StreamGameId, number> = {
   spades_v1: 720,
   go_v1: 840,
   pachisi_v1: 840,
+  tower_defense_v1: 900,
 };
 
 export interface StreamGameSettings {

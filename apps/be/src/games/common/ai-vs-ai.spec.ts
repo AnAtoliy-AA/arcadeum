@@ -37,6 +37,7 @@ describe('ai-vs-ai helpers', () => {
       'spades_v1',
       'go_v1',
       'pachisi_v1',
+      'tower_defense_v1',
     ]);
   });
 

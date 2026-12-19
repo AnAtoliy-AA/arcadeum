@@ -7,6 +7,8 @@ import type { TranslationKey } from '@/shared/i18n/useTranslation';
 interface ChessGameActionsProps {
   t: (key: TranslationKey, params?: Record<string, string | number>) => string;
   hasDrawOffer: boolean;
+  /** False right after a declined offer, until a move is played. */
+  canOfferDraw?: boolean;
   isMyDrawOffer: boolean;
   hasTakebackOffer: boolean;
   isMyTakebackOffer: boolean;
@@ -30,6 +32,7 @@ interface ChessGameActionsProps {
 function ChessGameActionsImpl({
   t,
   hasDrawOffer,
+  canOfferDraw = true,
   isMyDrawOffer,
   hasTakebackOffer,
   isMyTakebackOffer,
@@ -157,7 +160,12 @@ function ChessGameActionsImpl({
         <Button
           variant="outline"
           size="sm"
-          disabled={hasDrawOffer}
+          disabled={hasDrawOffer || !canOfferDraw}
+          title={
+            !hasDrawOffer && !canOfferDraw
+              ? t('games.chess_v1.controls.drawCooldown')
+              : undefined
+          }
           onClick={onOfferDraw}
         >
           {isMyDrawOffer

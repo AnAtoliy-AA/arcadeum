@@ -17,7 +17,6 @@ export interface ChessCellProps {
   hintMoved: boolean;
   pendingTarget: boolean;
   kingCheck: boolean;
-  hovered: boolean;
   isDragOver: boolean;
   /** The piece on this square is currently being dragged elsewhere. */
   isDragSource?: boolean;
@@ -32,15 +31,6 @@ export interface ChessCellProps {
   disabled: boolean;
   cellFocusProps: Record<string, unknown>;
   onSquareClick: (file: File, rank: Rank) => void;
-  onPieceDrop?: (
-    fromFile: File,
-    fromRank: Rank,
-    toFile: File,
-    toRank: Rank,
-  ) => void;
-  onHover: (square: string | null) => void;
-  onDragOver: (square: string | null) => void;
-  animating: Map<string, { dx: number; dy: number }>;
 }
 
 const UNICODE_PIECES: Record<string, string> = {
@@ -70,7 +60,6 @@ function ChessCell({
   hintMoved,
   pendingTarget,
   kingCheck,
-  hovered,
   isDragOver,
   isDragSource = false,
   isMyPiece,
@@ -83,13 +72,7 @@ function ChessCell({
   disabled,
   cellFocusProps,
   onSquareClick,
-  onPieceDrop: _onPieceDrop,
-  onHover,
-  onDragOver: _onDragOver,
-  animating: _animating,
 }: ChessCellProps) {
-  const square = `${file}-${rank}`;
-
   let bgClass = isLight
     ? 'bg-[var(--chess-light-square)]'
     : 'bg-[var(--chess-dark-square)]';
@@ -117,18 +100,16 @@ function ChessCell({
       role="gridcell"
       data-testid={`chess-${file}${rank}`}
       data-movable={isMyPiece && !disabled ? 'true' : undefined}
-      className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none ${
+      className={`flex-1 aspect-square relative flex items-center justify-center select-none ${
         isMyPiece && !disabled ? 'touch-none' : 'touch-manipulation'
       } motion-safe:transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
         canInteract ? 'cursor-pointer' : 'cursor-default'
-      } ${legalTarget && (hovered || isDragOver) ? 'brightness-125' : ''}`}
+      } ${legalTarget ? (isDragOver ? 'brightness-125' : 'hover:brightness-125') : ''}`}
       aria-label={ariaLabel}
       {...cellFocusProps}
       onClick={() => {
         if (!disabled) onSquareClick(file, rank);
       }}
-      onMouseEnter={() => onHover(square)}
-      onMouseLeave={() => onHover(null)}
     >
       {showCoordinates && isLastFile && (
         <span className="pointer-events-none absolute top-0.5 right-0.5 text-[9px] sm:text-[11px] font-bold font-mono text-[var(--chess-coord)] opacity-70 leading-none">
@@ -152,6 +133,7 @@ function ChessCell({
 
       {piece && (
         <div
+          data-piece
           className={`pointer-events-none relative z-10 w-[82%] h-[82%] flex items-center justify-center motion-safe:transition-transform ${
             isDragSource ? 'opacity-30' : ''
           } ${
@@ -180,7 +162,6 @@ function areChessCellPropsEqual(
   if (prev.hintMoved !== next.hintMoved) return false;
   if (prev.pendingTarget !== next.pendingTarget) return false;
   if (prev.kingCheck !== next.kingCheck) return false;
-  if (prev.hovered !== next.hovered) return false;
   if (prev.isDragOver !== next.isDragOver) return false;
   if (prev.isDragSource !== next.isDragSource) return false;
   if (prev.isMyPiece !== next.isMyPiece) return false;
@@ -191,7 +172,6 @@ function areChessCellPropsEqual(
   if (prev.ariaLabel !== next.ariaLabel) return false;
   if (prev.showCoordinates !== next.showCoordinates) return false;
   if (prev.onSquareClick !== next.onSquareClick) return false;
-  if (prev.onPieceDrop !== next.onPieceDrop) return false;
   if (prev.piece?.type !== next.piece?.type) return false;
   if (prev.piece?.color !== next.piece?.color) return false;
   return true;

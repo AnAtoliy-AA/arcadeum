@@ -67,6 +67,11 @@ const MODE_TO_GAME_PATH: Record<
   go_v1: { name: 'Go', path: '/games/go', icon: '⚪' },
   pachisi: { name: 'Pachisi', path: '/games/pachisi', icon: '🎯' },
   pachisi_v1: { name: 'Pachisi', path: '/games/pachisi', icon: '🎯' },
+  tower_defense_v1: {
+    name: 'Tower Defense',
+    path: '/games/tower-defense',
+    icon: '🏰',
+  },
   game_2048: { name: '2048', path: '/games/2048', icon: '🔢' },
   '2048': { name: '2048', path: '/games/2048', icon: '🔢' },
   minesweeper: { name: 'Minesweeper', path: '/games/minesweeper', icon: '💣' },

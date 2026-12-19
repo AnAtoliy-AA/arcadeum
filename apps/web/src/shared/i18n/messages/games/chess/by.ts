@@ -394,6 +394,7 @@ export const byMessages = {
       draw: 'Нічыя',
       moves: '{{count}} хадоў',
       promotionTitle: 'Прэміяваць пешку ў:',
+      promotionHint: 'Абярыце фігуру, у якую ператворыцца пешка',
       collapse: 'Згарнуць',
       showAll: 'Паказаць усе ({{count}})',
       copied: 'Скапіявана!',

@@ -407,6 +407,15 @@ export class GamesRealtimeService implements OnModuleDestroy {
       .emit(event, maybeEncrypt(payload as Record<string, unknown>));
   }
 
+  /** Cluster-aware check for anyone watching the room as a spectator. */
+  async hasSpectators(roomId: string): Promise<boolean> {
+    if (!this.server) return false;
+    const sockets = await this.server
+      .in(this.spectatorChannel(roomId))
+      .fetchSockets();
+    return sockets.length > 0;
+  }
+
   emitToSpectators(roomId: string, event: string, payload: unknown): void {
     if (!this.server) {
       return;

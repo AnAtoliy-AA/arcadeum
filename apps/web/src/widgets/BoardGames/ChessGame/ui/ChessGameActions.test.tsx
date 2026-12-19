@@ -90,4 +90,23 @@ describe('ChessGameActions', () => {
     expect(props.onAcceptTakeback).toHaveBeenCalled();
     expect(props.onDeclineTakeback).toHaveBeenCalled();
   });
+
+  it('disables the draw button with a hint right after a declined offer', () => {
+    const props = setup({ canOfferDraw: false });
+    const btn = screen
+      .getByText('games.chess_v1.actions.draw')
+      .closest('button')!;
+    expect(btn.disabled).toBe(true);
+    expect(btn.title).toBe('games.chess_v1.controls.drawCooldown');
+    fireEvent.click(btn);
+    expect(props.onOfferDraw).not.toHaveBeenCalled();
+  });
+
+  it('keeps the draw button enabled by default', () => {
+    setup();
+    const btn = screen
+      .getByText('games.chess_v1.actions.draw')
+      .closest('button')!;
+    expect(btn.disabled).toBe(false);
+  });
 });

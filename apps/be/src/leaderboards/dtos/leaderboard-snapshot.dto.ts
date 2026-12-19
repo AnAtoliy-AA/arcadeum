@@ -106,6 +106,10 @@ export type PlayerProfileDto = {
   squad?: SquadDto;
   /** Total XP earned across all seasons. */
   xp: number;
+  /** Level derived from total XP (single source of truth: xp-level). */
+  level: number;
+  /** Number of times the player has prestiged. */
+  prestige: number;
   /** Currently equipped cosmetics. Resolved client-side via the shop catalog. */
   equippedAvatarId?: string | null;
   equippedBadgeId?: string | null;

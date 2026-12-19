@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
 import type { File, Rank } from '@arcadeum/games-core/games/chess/chess.types';
 import {
   FILES,
@@ -17,6 +19,49 @@ function randomSquare(): { file: File; rank: Rank } {
     file: FILES[Math.floor(Math.random() * 8)] as File,
     rank: (Math.floor(Math.random() * 8) + 1) as Rank,
   };
+}
+
+interface TrainerSquareProps {
+  square: string;
+  bgClass: string;
+  /** Buttons in "find the square" mode; plain cells while naming. */
+  interactive: boolean;
+  piece?: { type: string; color: string };
+  focusProps: Record<string, unknown>;
+  onSelect: () => void;
+}
+
+function TrainerSquare({
+  square,
+  bgClass,
+  interactive,
+  piece,
+  focusProps,
+  onSelect,
+}: TrainerSquareProps) {
+  const content = piece ? (
+    <span className="text-[min(5vmin,2.5rem)] leading-none select-none opacity-60">
+      {
+        PIECE_SYMBOLS[piece.type as keyof typeof PIECE_SYMBOLS][
+          piece.color as 'white' | 'black'
+        ]
+      }
+    </span>
+  ) : null;
+  const className = `flex items-center justify-center aspect-square ${bgClass}`;
+  if (!interactive) return <div className={className}>{content}</div>;
+  return (
+    <button
+      type="button"
+      role="gridcell"
+      aria-label={square}
+      className={className}
+      onClick={onSelect}
+      {...focusProps}
+    >
+      {content}
+    </button>
+  );
 }
 
 const DEFAULT_DEMO_PIECES: ReadonlyArray<
@@ -119,7 +164,15 @@ export function CoordinateTrainer() {
 
   const handleSquareClick = useCallback(
     (file: File, rank: Rank) => {
-      if (phase !== 'playing' || mode !== 'findSquare' || !targetSquare) return;
+      // Ignore input while the feedback for the last answer is showing, so one
+      // correct square cannot be clicked repeatedly for extra points.
+      if (
+        phase !== 'playing' ||
+        mode !== 'findSquare' ||
+        !targetSquare ||
+        isCorrect !== null
+      )
+        return;
       const correct = file === targetSquare.file && rank === targetSquare.rank;
       setIsCorrect(correct);
       setHighlightSquare({ file, rank });
@@ -133,14 +186,19 @@ export function CoordinateTrainer() {
       } else {
         setStreak(0);
       }
-      setTimeout(nextTarget, correct ? 300 : 600);
     },
-    [phase, mode, targetSquare, nextTarget, bestStreak],
+    [phase, mode, targetSquare, isCorrect, bestStreak],
   );
 
   const handleNameSubmit = useCallback(
     (name: string) => {
-      if (phase !== 'playing' || mode !== 'nameSquare' || !targetSquare) return;
+      if (
+        phase !== 'playing' ||
+        mode !== 'nameSquare' ||
+        !targetSquare ||
+        isCorrect !== null
+      )
+        return;
       const clean = name.trim().toLowerCase();
       const correct = clean === `${targetSquare.file}${targetSquare.rank}`;
       setIsCorrect(correct);
@@ -155,9 +213,8 @@ export function CoordinateTrainer() {
       } else {
         setStreak(0);
       }
-      setTimeout(nextTarget, correct ? 300 : 600);
     },
-    [phase, mode, targetSquare, nextTarget, bestStreak],
+    [phase, mode, targetSquare, isCorrect, bestStreak],
   );
 
   useEffect(() => {
@@ -176,16 +233,32 @@ export function CoordinateTrainer() {
     [nameInput, handleNameSubmit],
   );
 
+  const { t } = useTranslation();
+
+  // Show the answer's feedback briefly, then move on. The cleanup cancels the
+  // pending step when the round ends, restarts or the component unmounts.
+  useEffect(() => {
+    if (phase !== 'playing' || isCorrect === null) return;
+    const id = setTimeout(nextTarget, isCorrect ? 300 : 600);
+    return () => clearTimeout(id);
+  }, [phase, isCorrect, nextTarget]);
+
+  const { gridProps, getCellProps } = useBoardKeyboardNavigation({
+    rows: 8,
+    cols: 8,
+    disabled: phase !== 'playing' || mode !== 'findSquare',
+    onActivate: ({ row, col }) => handleSquareClick(files[col], ranks[row]),
+  });
+
   if (phase === 'menu') {
     return (
       <div className="flex flex-col items-center gap-6 py-8">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-[var(--text)] mb-2">
-            Coordinate Trainer
+            {t('games.chess_v1.tools.trainerTitle')}
           </h2>
           <p className="text-sm text-[var(--textSecondary)] max-w-md">
-            Learn chess board coordinates by heart. Know instantly where every
-            square is: essential for speed chess and communication.
+            {t('games.chess_v1.tools.trainerIntro')}
           </p>
         </div>
 
@@ -194,13 +267,13 @@ export function CoordinateTrainer() {
             onClick={() => startGame('findSquare')}
             className="px-6 py-3 rounded-xl bg-[var(--primary)] text-white font-semibold hover:opacity-90 transition-opacity"
           >
-            Find the Square
+            {t('games.chess_v1.tools.findSquare')}
           </button>
           <button
             onClick={() => startGame('nameSquare')}
             className="px-6 py-3 rounded-xl bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--text)] font-semibold hover:bg-[var(--backgroundHover)] transition-colors"
           >
-            Name the Square
+            {t('games.chess_v1.tools.nameSquare')}
           </button>
         </div>
 
@@ -209,7 +282,9 @@ export function CoordinateTrainer() {
             onClick={() => setFlipBoard((f) => !f)}
             className="px-3 py-1.5 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] hover:text-[var(--color)] transition-colors"
           >
-            {flipBoard ? 'White Perspective' : 'Black Perspective'}
+            {flipBoard
+              ? t('games.chess_v1.tools.whitePerspective')
+              : t('games.chess_v1.tools.blackPerspective')}
           </button>
         </div>
 
@@ -250,10 +325,12 @@ export function CoordinateTrainer() {
       <div className="flex flex-col items-center gap-6 py-12">
         <div className="text-center">
           <h2 className="text-3xl font-bold text-[var(--text)] mb-2">
-            Time&apos;s Up!
+            {t('games.chess_v1.tools.timesUp')}
           </h2>
           <p className="text-sm text-[var(--textSecondary)]">
-            {mode === 'findSquare' ? 'Find the Square' : 'Name the Square'}
+            {mode === 'findSquare'
+              ? t('games.chess_v1.tools.findSquare')
+              : t('games.chess_v1.tools.nameSquare')}
           </p>
         </div>
 
@@ -262,14 +339,16 @@ export function CoordinateTrainer() {
             <div className="text-4xl font-bold text-[var(--primary)]">
               {score}
             </div>
-            <div className="text-xs text-[var(--textSecondary)]">Score</div>
+            <div className="text-xs text-[var(--textSecondary)]">
+              {t('games.chess_v1.tools.score')}
+            </div>
           </div>
           <div className="text-center">
             <div className="text-4xl font-bold text-[var(--color)]">
               {bestStreak}
             </div>
             <div className="text-xs text-[var(--textSecondary)]">
-              Best Streak
+              {t('games.chess_v1.tools.bestStreak')}
             </div>
           </div>
         </div>
@@ -279,13 +358,13 @@ export function CoordinateTrainer() {
             onClick={() => startGame(mode)}
             className="px-6 py-3 rounded-xl bg-[var(--primary)] text-white font-semibold hover:opacity-90 transition-opacity"
           >
-            Play Again
+            {t('games.chess_v1.tools.playAgain')}
           </button>
           <button
             onClick={() => setPhase('menu')}
             className="px-6 py-3 rounded-xl bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--text)] font-semibold hover:bg-[var(--backgroundHover)] transition-colors"
           >
-            Back to Menu
+            {t('games.chess_v1.tools.backToMenu')}
           </button>
         </div>
       </div>
@@ -294,8 +373,10 @@ export function CoordinateTrainer() {
 
   const promptText =
     mode === 'findSquare'
-      ? `Find: ${targetSquare?.file}${targetSquare?.rank}`
-      : 'What square is highlighted?';
+      ? t('games.chess_v1.tools.findPrompt', {
+          square: `${targetSquare?.file}${targetSquare?.rank}`,
+        })
+      : t('games.chess_v1.tools.namePrompt');
 
   return (
     <div className="flex flex-col items-center gap-4 py-6">
@@ -307,7 +388,7 @@ export function CoordinateTrainer() {
           }}
           className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
         >
-          Quit
+          {t('games.chess_v1.tools.quit')}
         </button>
         <div className="flex items-center gap-4">
           <div className="text-sm font-semibold text-[var(--text)]">
@@ -316,16 +397,24 @@ export function CoordinateTrainer() {
           <div
             className={`text-sm font-bold ${timeLeft <= 5 ? 'text-red-400' : 'text-[var(--textSecondary)]'}`}
           >
-            {timeLeft}s
+            {t('games.chess_v1.tools.secondsShort', { count: timeLeft })}
           </div>
           <div className="text-xs text-[var(--textSecondary)]">🔥 {streak}</div>
         </div>
       </div>
 
       <div
+        role="status"
         className={`text-lg font-bold ${isCorrect === true ? 'text-green-400' : isCorrect === false ? 'text-red-400' : 'text-[var(--text)]'}`}
       >
         {promptText}
+        <span className="sr-only">
+          {isCorrect === true
+            ? ` ${t('games.chess_v1.tools.correct')}`
+            : isCorrect === false
+              ? ` ${t('games.chess_v1.tools.incorrect')}`
+              : ''}
+        </span>
       </div>
 
       {mode === 'nameSquare' && (
@@ -336,16 +425,21 @@ export function CoordinateTrainer() {
           onChange={(e) => setNameInput(e.target.value)}
           onKeyDown={handleNameKeyDown}
           className="w-full max-w-[200px] px-4 py-2 text-center text-lg font-mono rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
-          placeholder="e.g. e4"
+          placeholder={t('games.chess_v1.tools.namePlaceholder')}
+          aria-label={t('games.chess_v1.tools.namePrompt')}
           autoComplete="off"
           autoFocus
         />
       )}
 
       <div className="w-full max-w-[400px] aspect-square rounded-xl overflow-hidden border-2 border-[rgba(255,255,255,0.1)] shadow-2xl">
-        <div className="grid grid-cols-8 grid-rows-8 w-full h-full">
-          {ranks.map((rank) =>
-            files.map((file) => {
+        <div
+          className="grid grid-cols-8 grid-rows-8 w-full h-full"
+          role={mode === 'findSquare' ? 'grid' : undefined}
+          {...gridProps}
+        >
+          {ranks.map((rank, rowIndex) =>
+            files.map((file, colIndex) => {
               const rowIdx = 8 - rank;
               const colIdx = FILES.indexOf(file);
               const isLight = (rowIdx + colIdx) % 2 === 0;
@@ -365,21 +459,15 @@ export function CoordinateTrainer() {
                 bgClass = 'bg-emerald-500/50';
 
               return (
-                <div
+                <TrainerSquare
                   key={`${file}-${rank}`}
-                  className={`flex items-center justify-center aspect-square ${bgClass}`}
-                  onClick={() => handleSquareClick(file, rank)}
-                >
-                  {piece && (
-                    <span className="text-[min(5vmin,2.5rem)] leading-none select-none opacity-60">
-                      {
-                        PIECE_SYMBOLS[piece.type as keyof typeof PIECE_SYMBOLS][
-                          piece.color as 'white' | 'black'
-                        ]
-                      }
-                    </span>
-                  )}
-                </div>
+                  square={`${file}${rank}`}
+                  bgClass={bgClass}
+                  interactive={mode === 'findSquare'}
+                  piece={piece}
+                  focusProps={getCellProps(rowIndex, colIndex)}
+                  onSelect={() => handleSquareClick(file, rank)}
+                />
               );
             }),
           )}

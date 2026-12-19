@@ -1,6 +1,7 @@
 import { byBoard, bySettings } from './board-by';
 import { byClock } from './clock-by';
 import { byControls } from './controls-by';
+import { byTools } from './tools-by';
 import { byEndReasons } from './end-reasons-by';
 import { byMoveList } from './move-list-by';
 import { byPlay } from './play-by';
@@ -12,6 +13,7 @@ export const byMessages = {
     settings: bySettings,
     clock: byClock,
     controls: byControls,
+    tools: byTools,
     endReason: byEndReasons,
     play: byPlay,
     name: 'Шахматы',

@@ -1,6 +1,7 @@
 import { frBoard, frSettings } from './board-fr';
 import { frClock } from './clock-fr';
 import { frControls } from './controls-fr';
+import { frTools } from './tools-fr';
 import { frEndReasons } from './end-reasons-fr';
 import { frMoveList } from './move-list-fr';
 import { frPlay } from './play-fr';
@@ -12,6 +13,7 @@ export const frMessages = {
     settings: frSettings,
     clock: frClock,
     controls: frControls,
+    tools: frTools,
     endReason: frEndReasons,
     play: frPlay,
     name: 'Échecs',

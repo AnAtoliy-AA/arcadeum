@@ -1,6 +1,7 @@
 import { esBoard, esSettings } from './board-es';
 import { esClock } from './clock-es';
 import { esControls } from './controls-es';
+import { esTools } from './tools-es';
 import { esEndReasons } from './end-reasons-es';
 import { esMoveList } from './move-list-es';
 import { esPlay } from './play-es';
@@ -12,6 +13,7 @@ export const esMessages = {
     settings: esSettings,
     clock: esClock,
     controls: esControls,
+    tools: esTools,
     endReason: esEndReasons,
     play: esPlay,
     name: 'Ajedrez',

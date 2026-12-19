@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.9] - 2026-12-19
+
+### Refactored
+- import ioredis statically in the health check (ARC-000) (ARC-000)
+- split bot personalities into focused modules (ARC-000) (ARC-000)
+- read Redis and payments config through ConfigService (ARC-000) (ARC-000)
+
+
 ## [1.33.8] - 2026-12-19
 
 ### Refactored

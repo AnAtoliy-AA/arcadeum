@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { getModelToken } from '@nestjs/mongoose';
 import { LeaderboardsSeederService } from './leaderboards.seeder';
 import { LeaderboardEntry } from './schemas/leaderboard-entry.schema';
@@ -50,6 +51,7 @@ describe('LeaderboardsSeederService', () => {
     module = await Test.createTestingModule({
       providers: [
         LeaderboardsSeederService,
+        ConfigService,
         {
           provide: getModelToken(LeaderboardEntry.name),
           useValue: entryModel,

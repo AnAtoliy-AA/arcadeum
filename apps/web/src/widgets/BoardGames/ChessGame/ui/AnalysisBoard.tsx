@@ -13,76 +13,32 @@ import {
   FILES,
   PIECE_SYMBOLS,
 } from '@arcadeum/games-core/games/chess/chess.constants';
-import { parseFen } from '@arcadeum/games-core/games/chess/chess.board';
 import { toFen } from '@arcadeum/games-core/games/chess/chess-fen';
 import { getLegalMoves } from '@arcadeum/games-core/games/chess/chess.move-generator';
 import { analyzePositionWithStockfish } from '@/features/analysis/lib/stockfish-api';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { INITIAL_FEN, parseFullFen } from '../lib/fen-state';
 import { AnalysisBoardGrid } from './AnalysisBoardGrid';
 import { AnalysisSidebar } from './AnalysisSidebar';
 import { OpeningExplorer } from '@/features/analysis/ui/OpeningExplorer';
 
-const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-
-function parseFullFen(fen: string): ChessState | null {
-  try {
-    const parts = fen.split(' ');
-    const board = parseFen(fen);
-    const turn = (parts[1] ?? 'w') === 'w' ? 'white' : 'black';
-    const castling = parts[2] ?? '-';
-    return {
-      variant: 'standard',
-      gameCreatedAt: Date.now(),
-      timeControl: null,
-      board,
-      currentTurnColor: turn,
-      castlingRights: {
-        whiteKingSide: castling.includes('K'),
-        whiteQueenSide: castling.includes('Q'),
-        blackKingSide: castling.includes('k'),
-        blackQueenSide: castling.includes('q'),
-      },
-      enPassantTarget:
-        parts[3] && parts[3] !== '-'
-          ? { file: parts[3][0] as File, rank: parseInt(parts[3][1]) as Rank }
-          : null,
-      halfMoveClock: parseInt(parts[4] ?? '0'),
-      fullMoveNumber: parseInt(parts[5] ?? '1'),
-      moveHistory: [],
-      players: [
-        { playerId: 'white', color: 'white', isBot: false },
-        { playerId: 'black', color: 'black', isBot: false },
-      ],
-      winnerColor: null,
-      isCheck: false,
-      isCheckmate: false,
-      isStalemate: false,
-      isDrawByRepetition: false,
-      isDrawByFiftyMoveRule: false,
-      isInsufficientMaterial: false,
-      isDrawByAgreement: false,
-      drawOfferedBy: null,
-      takebackOfferedBy: null,
-      takebackMoveIndex: null,
-      clocks: null,
-      positionHistory: [fen],
-      currentTurnIndex: 0,
-      logs: [],
-      legalMovesForCurrentPlayer: [],
-    };
-  } catch {
-    return null;
-  }
-}
-
 // Shared FEN writer (the old local copy wrote knights as kings: 'K'/'k').
 const boardToFen = (state: ChessState): string => toFen(state);
 
-export function AnalysisBoard() {
+interface AnalysisBoardProps {
+  /** Position to start from; falls back to the standard start if unusable. */
+  initialFen?: string | null;
+}
+
+export function AnalysisBoard({ initialFen }: AnalysisBoardProps = {}) {
   const { t } = useTranslation();
   const engine = useMemo(() => new ChessEngine(), []);
+  // Resolved once: a bad or missing FEN quietly falls back to the start.
+  const [startFen] = useState(() =>
+    initialFen && parseFullFen(initialFen) ? initialFen : INITIAL_FEN,
+  );
   const [state, setState] = useState<ChessState | null>(() =>
-    parseFullFen(INITIAL_FEN),
+    parseFullFen(startFen),
   );
   const [moveHistory, setMoveHistory] = useState<string[]>([]);
   const [selectedSquare, setSelectedSquare] = useState<BoardPosition | null>(
@@ -95,7 +51,7 @@ export function AnalysisBoard() {
     depth: number;
   } | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [fenInput, setFenInput] = useState(INITIAL_FEN);
+  const [fenInput, setFenInput] = useState(startFen);
   const [flipBoard, setFlipBoard] = useState(false);
   const [pendingPromotion, setPendingPromotion] = useState<{
     from: BoardPosition;
@@ -307,7 +263,7 @@ export function AnalysisBoard() {
     <div className="flex flex-col lg:flex-row gap-4 w-full max-w-[1100px] mx-auto p-4">
       <div className="flex flex-col gap-3 flex-none lg:w-[min(60vmin,480px)]">
         <h2 className="text-lg font-bold text-[var(--text)]">
-          {t('games.chess_v1.name')} Analysis
+          {t('games.chess_v1.name')}
         </h2>
         <div
           className="flex gap-1 items-stretch"

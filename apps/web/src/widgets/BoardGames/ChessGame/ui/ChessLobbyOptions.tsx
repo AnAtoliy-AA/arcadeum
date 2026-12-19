@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useRoutes } from '@/shared/config/useRoutes';
 import { type GameLobbyTheme } from '@/features/games/ui/ReusableGameLobby';
 import {
   LobbyChoice,
@@ -138,6 +140,8 @@ export function ChessLobbyOptionsPanel({
 }) {
   const { t } = useTranslation();
   const { setOption } = useRoomOptions({ roomId, userId });
+  const router = useRouter();
+  const routes = useRoutes();
   const [showPgnImport, setShowPgnImport] = useState(false);
   const variantItems = [
     {
@@ -224,8 +228,11 @@ export function ChessLobbyOptionsPanel({
       <PgnImportModal
         isOpen={showPgnImport}
         onClose={() => setShowPgnImport(false)}
-        onImport={(_moves, _variant) => {
-          // PGN import creates a new room with the imported position
+        onImport={(game) => {
+          // Open the imported game's final position on the analysis board.
+          router.push(
+            `${routes.chessAnalysis}?fen=${encodeURIComponent(game.finalFen)}`,
+          );
         }}
       />
     </>

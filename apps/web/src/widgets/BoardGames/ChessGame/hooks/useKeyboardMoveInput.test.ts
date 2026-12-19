@@ -62,7 +62,7 @@ describe('useKeyboardMoveInput', () => {
     );
     act(() => result.current.onInputChange('xyz'));
     act(() => result.current.onSubmit());
-    expect(result.current.state.error).toBeTruthy();
+    expect(result.current.state.error).toBe('format');
   });
 
   it('onSubmit sets error for illegal move', () => {
@@ -75,7 +75,7 @@ describe('useKeyboardMoveInput', () => {
     );
     act(() => result.current.onInputChange('a1a8'));
     act(() => result.current.onSubmit());
-    expect(result.current.state.error).toBe('Illegal move');
+    expect(result.current.state.error).toBe('illegal');
   });
 
   it('onSubmit calls onMove and clears state for legal move', () => {

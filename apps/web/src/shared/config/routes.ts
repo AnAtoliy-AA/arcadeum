@@ -36,6 +36,7 @@ export const buildRoutes = (locale: Locale) => {
     cascadeLanding: `/${locale}/${s('games')}/cascade`,
     chess: `/${locale}/${s('games')}/chess`,
     chessLanding: `/${locale}/${s('games')}/chess`,
+    chessAnalysis: `/${locale}/${s('games')}/chess/analysis`,
     chessPuzzles: `/${locale}/${s('games')}/chess/puzzles`,
     chessDailyPuzzle: `/${locale}/${s('games')}/chess/puzzles/daily`,
     chessPuzzleRush: `/${locale}/${s('games')}/chess/puzzles/rush`,

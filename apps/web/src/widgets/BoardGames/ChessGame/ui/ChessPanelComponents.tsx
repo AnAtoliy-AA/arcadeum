@@ -150,7 +150,7 @@ export function GameInfoPanel({
   isSpectator,
   spectatorPerspective,
   onTogglePerspective,
-  t: _t,
+  t,
 }: {
   snapshot: ChessClientState;
   liveEval?: { cp: number | null; mate: number | null } | null;
@@ -209,7 +209,7 @@ export function GameInfoPanel({
     <div className="p-3 rounded-xl bg-[var(--glassBg)] border border-[var(--glassBorder)] flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <div className="text-[10px] font-semibold text-[var(--textSecondary)] uppercase tracking-wider">
-          GAME INFO
+          {t('games.chess_v1.controls.gameInfo')}
         </div>
         {isSpectator && onTogglePerspective && (
           <button
@@ -217,7 +217,9 @@ export function GameInfoPanel({
             onClick={onTogglePerspective}
             className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--backgroundHover)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] cursor-pointer transition-colors"
           >
-            {perspective === 'white' ? '♔ White' : '♚ Black'}
+            {perspective === 'white'
+              ? `♔ ${t('games.chess_v1.status.white')}`
+              : `♚ ${t('games.chess_v1.status.black')}`}
           </button>
         )}
       </div>
@@ -247,9 +249,9 @@ export function GameInfoPanel({
           <span>
             {displayEval && displayEval.cp != null
               ? displayEval.cp > 0
-                ? 'White'
+                ? t('games.chess_v1.status.white')
                 : displayEval.cp < 0
-                  ? 'Black'
+                  ? t('games.chess_v1.status.black')
                   : ''
               : ''}
           </span>
@@ -257,16 +259,18 @@ export function GameInfoPanel({
       </div>
       <div className="flex justify-between items-center py-1.5 border-t border-[var(--glassBorder)]">
         <span className="text-xs text-[var(--textSecondary)] font-medium">
-          Turn
+          {t('games.chess_v1.controls.turn')}
         </span>
         <span className="text-xs font-semibold text-[var(--color)] px-2.5 py-0.5 rounded-lg bg-[var(--backgroundHover)] border border-[var(--glassBorder)]">
           {KING_SYMBOLS[snapshot.currentTurnColor]}{' '}
-          {snapshot.currentTurnColor === 'white' ? 'White' : 'Black'}
+          {snapshot.currentTurnColor === 'white'
+            ? t('games.chess_v1.status.white')
+            : t('games.chess_v1.status.black')}
         </span>
       </div>
       <div className="flex justify-between items-center py-1.5 border-t border-[var(--glassBorder)]">
         <span className="text-xs text-[var(--textSecondary)] font-medium">
-          Move
+          {t('games.chess_v1.controls.move')}
         </span>
         <span className="text-xs font-bold text-[var(--color)]">
           #{snapshot.fullMoveNumber}

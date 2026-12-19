@@ -1,9 +1,30 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { enMessages } from '@/shared/i18n/messages/games/chess/en';
 import { ChessPieceIcon } from './ChessPieceIcon';
 import { EvalBar } from './EvalBar';
 import { ChessPlayerHud } from './ChessPlayerHud';
 import type { Board, PlayerClock, PieceColor } from '../types';
+
+// Resolve keys against the real English chess messages.
+vi.mock('@/shared/i18n/useTranslation', () => ({
+  useTranslation: () => ({
+    t: (key: string, params?: Record<string, string | number>) => {
+      const path = key.replace(/^games\./, '').split('.');
+      let value: unknown = enMessages;
+      for (const k of path) {
+        value =
+          value && typeof value === 'object'
+            ? (value as Record<string, unknown>)[k]
+            : undefined;
+      }
+      if (typeof value !== 'string') return key;
+      return value.replace(/\{\{(\w+)\}\}/g, (_, p: string) =>
+        String(params?.[p] ?? ''),
+      );
+    },
+  }),
+}));
 
 function createBoard(): Board {
   const board: Board = Array.from({ length: 8 }, () => Array(8).fill(null));

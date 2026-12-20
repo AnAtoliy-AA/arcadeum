@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.15] - 2026-12-20
+
+### Refactored
+- split github.service.ts and enforce file length everywhere (ARC-000) (ARC-000)
+
+
 ## [1.33.14] - 2026-12-20
 
 ### Refactored

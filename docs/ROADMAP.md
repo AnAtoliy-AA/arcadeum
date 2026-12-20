@@ -18,7 +18,7 @@
 - **Technical debt (from the December 2026 review)**:
   - Backend `process.env` migration is done for injectable classes (PRs #1805, #1807, #1808 and the exemptions PR); the remaining direct reads are in startup, import-time and DI-free helper code and each such file carries a `process.env is read directly on purpose` comment
   - Explicit `any` removal is done for the backend, web `cardRoles.ts` and Storybook
-  - Split files over 500 lines: `packages/games-core/src/games/chess/chess-bot-personalities.ts` (950), `chess.engine.ts` (817), `bots/task-bot/src/github/github.service.ts` (717); `Icons/index.tsx` is already split
+  - Split the remaining file over 500 lines: `bots/task-bot/src/github/github.service.ts` (717); `chess.engine.ts`, `chess-bot-personalities.ts` and `Icons/index.tsx` are already split
   - `scripts/check-file-length.js` scans only `apps/`, so `packages/` and `bots/` are not enforced; extend the check after the splits (the shared game locale dictionaries stay exempt)
   - Not yet audited: guard and DTO coverage on every backend route, test coverage gaps, accessibility and loading, error and empty states in web and mobile
 

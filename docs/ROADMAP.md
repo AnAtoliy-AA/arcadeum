@@ -18,8 +18,7 @@
 - **Technical debt (from the December 2026 review)**:
   - Backend `process.env` migration is done for injectable classes (PRs #1805, #1807, #1808 and the exemptions PR); the remaining direct reads are in startup, import-time and DI-free helper code and each such file carries a `process.env is read directly on purpose` comment
   - Explicit `any` removal is done for the backend, web `cardRoles.ts` and Storybook
-  - Split the remaining file over 500 lines: `bots/task-bot/src/github/github.service.ts` (717); `chess.engine.ts`, `chess-bot-personalities.ts` and `Icons/index.tsx` are already split
-  - `scripts/check-file-length.js` scans only `apps/`, so `packages/` and `bots/` are not enforced; extend the check after the splits (the shared game locale dictionaries stay exempt)
+  - File length: every source file in `apps/`, `packages/` and `bots/` is now within 500 lines, and `scripts/check-file-length.js` enforces it in all three (the shared game locale dictionaries stay exempt). `bots/task-bot` is not in the pnpm workspace and is not built by PR CI, so verify changes there locally (`pnpm install --ignore-workspace --no-lockfile` inside `bots/task-bot`, then `tsc` and `jest`); its two processor specs currently have 7 stale failing tests
   - Not yet audited: guard and DTO coverage on every backend route, test coverage gaps, accessibility and loading, error and empty states in web and mobile
 
 The tiered plan below is the long-term backlog. Items that are implemented are described in FEATURES.md; the tier sections were written earlier and are not re-audited line by line.

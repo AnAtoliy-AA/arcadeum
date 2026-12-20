@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.14] - 2026-12-20
+
+### Refactored
+- split chess.engine.ts into focused modules (ARC-000) (ARC-000)
+
+
 ## [1.33.13] - 2026-12-19
 
 ### Documentation

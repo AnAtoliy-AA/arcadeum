@@ -6,6 +6,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 
 - [Root README](../README.md): overview, stack, quick start, scripts, deploy summary
 - [Environment variables](ENVIRONMENT.md): every variable by app, with defaults and which are required
+- [Analytics and funnel events](ANALYTICS.md): consent-gated events, funnel definition, attribution
 - [Contributing](../CONTRIBUTING.md): branches, commits, PR titles, hooks, merge policy
 - [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md): rules for AI coding agents (same rules as contributors)
 - [Translation type safety](TRANSLATION_TYPE_SAFETY.md)

@@ -111,7 +111,7 @@ export const NavHeaderLink = ({
       accent && 'font-bold',
       className,
     )}
-    style={accent ? { color: 'var(--accent)' } : undefined}
+    style={accent ? { color: 'var(--primaryFg)' } : undefined}
     data-testid={testId}
     data-active={dataActive}
   >

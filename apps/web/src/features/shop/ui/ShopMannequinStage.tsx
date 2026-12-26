@@ -75,7 +75,7 @@ export function ShopMannequinStage({
       >
         {labels.tryOn}
       </Typography>
-      <Typography uiSize="xs" color="#94a3b8">
+      <Typography uiSize="xs" color="var(--textSecondary)">
         · {hoverName}
       </Typography>
     </div>

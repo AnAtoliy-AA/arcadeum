@@ -102,7 +102,7 @@ export function LiveActivityPopover({ onClose }: LiveActivityPopoverProps) {
 
       <div className="my-3 grid grid-cols-2 min-[440px]:grid-cols-5 gap-1.5 text-center">
         <div className="col-span-2 min-[440px]:col-span-1 rounded-xl border border-emerald-500/30 bg-[var(--backgroundHover)] p-2">
-          <div className="font-mono text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+          <div className="font-mono text-sm font-extrabold text-[var(--successFg)]">
             {stats.onlineUsers}
           </div>
           <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--textSecondary)] leading-tight">
@@ -171,7 +171,7 @@ export function LiveActivityPopover({ onClose }: LiveActivityPopoverProps) {
           <Link
             href={routes.rooms}
             onClick={handleClose}
-            className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="text-[11px] font-semibold text-[var(--successFg)] hover:underline"
           >
             {t('home.liveViewAllRooms')} →
           </Link>
@@ -195,7 +195,7 @@ export function LiveActivityPopover({ onClose }: LiveActivityPopoverProps) {
                 <Link
                   href={`${routes.rooms}/${room.id}`}
                   onClick={handleClose}
-                  className="shrink-0 rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-300 transition-colors hover:bg-emerald-500/40 hover:text-[var(--color)]"
+                  className="shrink-0 rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-[var(--successFg)] transition-colors hover:bg-emerald-500/40 hover:text-[var(--color)]"
                 >
                   {room.status === 'in_progress'
                     ? t('home.liveSpectateAction')

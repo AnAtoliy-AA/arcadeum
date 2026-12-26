@@ -408,7 +408,7 @@ export function ShopCard({
           <Typography
             uiSize="3xl"
             weight="600"
-            color="#94a3b8"
+            color="var(--textSecondary)"
             tracking="md"
             className="uppercase cursor-pointer py-1 text-center hover:text-[var(--errorFg)]"
             onClick={() => {

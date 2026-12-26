@@ -50,6 +50,11 @@ export interface SolitaireState {
   moves: number;
   score: number;
   drawMode: DrawMode;
+  /**
+   * UTC date key (YYYY-MM-DD) when this game is the shared daily deal.
+   * Absent for ordinary random deals, including games saved before this field existed.
+   */
+  dailyDate?: string;
 }
 
 export interface GameOutcome {

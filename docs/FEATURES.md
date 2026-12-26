@@ -38,7 +38,7 @@ Comprehensive list of all implemented features across the platform.
 
 ### Single-Player Puzzle Games
 
-- Solitaire (Klondike)
+- Solitaire (Klondike): Turn 1 or Turn 3, a daily deal that is the same for every player each UTC day, and a separate leaderboard for each mode and each daily deal
 - Minesweeper (Beginner/Intermediate/Expert)
 - Sudoku (Easy/Medium/Hard)
 - 2048

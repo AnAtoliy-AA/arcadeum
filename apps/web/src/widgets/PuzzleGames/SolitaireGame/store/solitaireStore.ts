@@ -15,6 +15,7 @@ import {
   isValidMove,
   nextAutoPlaceAction,
 } from '../lib/engine';
+import { dealDaily, leaderboardDifficulty, utcDateKey } from '../lib/daily';
 import type {
   DrawMode,
   MoveSource,
@@ -64,10 +65,26 @@ interface SolitaireStoreState {
   autoPlaceStep: () => AutoPlaceStepResult;
   undo: () => void;
   newGame: () => void;
+  newDailyGame: () => void;
   setDrawMode: (mode: DrawMode) => void;
   requestHint: () => void;
   clearHint: () => void;
   applyHint: () => void;
+}
+
+/** Everything that resets when a new deal starts, whatever kind of deal it is. */
+function freshRun(game: SolitaireState): Partial<SolitaireStoreState> {
+  return {
+    game,
+    startedAt: Date.now(),
+    finishedAt: null,
+    finished: null,
+    history: [],
+    usedUndo: false,
+    activeHint: null,
+    activeMilestone: null,
+    reachedMilestones: [],
+  };
 }
 
 function commitGame(
@@ -78,7 +95,7 @@ function commitGame(
   const result = finishIfOver({
     gameId: SOLITAIRE_GAME_ID,
     sessionPrefix: 'sol',
-    difficulty: 'default',
+    difficulty: leaderboardDifficulty(game),
     isOver: outcome.won || outcome.stuck,
     won: outcome.won,
     score: outcome.won ? game.score : 0,
@@ -186,24 +203,26 @@ export const useSolitaireStore = create<SolitaireStoreState>()(
 
       newGame: () => {
         clearMilestoneTimer();
-        set((state) => ({
-          game: deal(undefined, state.game.drawMode),
-          startedAt: Date.now(),
-          finishedAt: null,
-          finished: null,
-          history: [],
-          usedUndo: false,
-          activeHint: null,
-          activeMilestone: null,
-          reachedMilestones: [],
-        }));
+        set((state) => freshRun(deal(undefined, state.game.drawMode)));
       },
 
+      newDailyGame: () => {
+        clearMilestoneTimer();
+        set((state) => freshRun(dealDaily(utcDateKey(), state.game.drawMode)));
+      },
+
+      // The draw mode picks the leaderboard, so it can only change before the
+      // first move. Switching mid-game would move a score between boards.
       setDrawMode: (mode) =>
-        set((state) => ({
-          game: { ...state.game, drawMode: mode },
-          activeHint: null,
-        })),
+        set((state) => {
+          if (state.history.length > 0 || state.finishedAt !== null) {
+            return state;
+          }
+          return {
+            game: { ...state.game, drawMode: mode },
+            activeHint: null,
+          };
+        }),
 
       requestHint: () => {
         const state = get();

@@ -157,6 +157,7 @@ function NavigationRoot() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="payment" />
           <Stack.Screen name="support" />
+          <Stack.Screen name="licenses" />
           <Stack.Screen name="wallet" />
           <Stack.Screen name="+not-found" />
         </Stack>

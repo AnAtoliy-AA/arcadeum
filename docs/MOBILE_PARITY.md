@@ -15,3 +15,24 @@ Status of the Expo app (`apps/mobile`) against the web app. Updated per PR.
 | Native purchases     | Hidden (`EXPO_PUBLIC_NATIVE_PURCHASES_ENABLED` off). See `docs/plans/mobile-iap.md`.                                                                       |
 
 Mobile ships three languages (en, es, fr); the web ships five.
+
+## Age gate (#1769)
+
+- Sign-up: birth month and year are required and sent to `/auth/register`.
+- Existing users: `AgePromptHost` asks once (undeclared) or shows the locked screen (under minimum).
+- Backend 403/400 age codes (`age_restricted`, `age_below_minimum`, `age_required`, `age_invalid`, read from the body or `details`) become localized messages in the error toast and the sign-up form (`features/age-gate/lib/ageErrors.ts`).
+- Guest chat age confirmation (#1747) does not apply: mobile chat requires sign-in.
+
+## UI parity
+
+| Item                                   | Status                                                                                                                                                         |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gold `play` button                     | `PlayButton` (same gradient and dark text as the web `play` variant) on Join room and Create room. Use it for the main play action in new screens.             |
+| Compact room cards, real player counts | Mobile room cards already show `playerCount/maxPlayers` from the API and member names.                                                                         |
+| Sign-in before purchase                | Not applicable: purchases are hidden on native.                                                                                                                |
+| Replay viewer (#1774)                  | Not built. Backend has `GET /games/replays`, `/mine`, `/by-room/:roomId`, `/:replayId`; a mobile viewer needs a per-game board renderer, so it is a follow-up. |
+| Pet panel (#1783)                      | Not built: mobile has no pet UI yet.                                                                                                                           |
+
+## In-app purchases
+
+Design for the owner to decide: [plans/mobile-iap.md](plans/mobile-iap.md). No IAP code; native purchases stay hidden.

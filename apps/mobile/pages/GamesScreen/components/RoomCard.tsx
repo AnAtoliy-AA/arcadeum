@@ -1,13 +1,9 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import { PlayButton } from '@/components/ui/PlayButton';
 import { useThemedStyles, type Palette } from '@/hooks/useThemedStyles';
 import { useTranslation } from '@/lib/i18n';
 import { platformShadow } from '@/lib/platformShadow';
@@ -165,32 +161,13 @@ export function RoomCard({
             </ThemedText>
           </TouchableOpacity>
           {room.status === GAME_ROOM_STATUS.LOBBY && (
-            <TouchableOpacity
-              style={[
-                styles.joinButton,
-                isJoining && styles.joinButtonDisabled,
-              ]}
+            <PlayButton
+              title={t('games.common.joinRoom')}
               onPress={onJoin}
-              disabled={isJoining}
-            >
-              {isJoining ? (
-                <ActivityIndicator
-                  size="small"
-                  color={styles.joinButtonText.color as string}
-                />
-              ) : (
-                <>
-                  <IconSymbol
-                    name="arrow.right.circle.fill"
-                    size={18}
-                    color={styles.joinButtonText.color as string}
-                  />
-                  <ThemedText style={styles.joinButtonText}>
-                    {t('games.common.joinRoom')}
-                  </ThemedText>
-                </>
-              )}
-            </TouchableOpacity>
+              loading={isJoining}
+              style={styles.joinButton}
+              testID="room-join-button"
+            />
           )}
         </View>
       </View>
@@ -327,23 +304,7 @@ function createStyles(palette: Palette) {
       fontWeight: '600',
       fontSize: 13,
     },
-    joinButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
-      borderRadius: 12,
-      backgroundColor: palette.tint,
-    },
-    joinButtonDisabled: {
-      opacity: 0.7,
-    },
-    joinButtonText: {
-      color: palette.background,
-      fontWeight: '700',
-      fontSize: 13,
-    },
+    joinButton: { flexShrink: 1, minWidth: 120 },
     fastRoomChip: {
       flexDirection: 'row',
       alignItems: 'center',

@@ -111,6 +111,44 @@ describe('AgePolicyService (integration)', () => {
     expect(after?.isBlocked).toBe(false);
   });
 
+  describe('session revocation hooks', () => {
+    let sessions: {
+      onAccountBlocked: jest.Mock;
+      onAccountUnblocked: jest.Mock;
+    };
+    beforeEach(() => {
+      sessions = {
+        onAccountBlocked: jest.fn().mockResolvedValue(undefined),
+        onAccountUnblocked: jest.fn(),
+      };
+      (policy as unknown as { sessions: typeof sessions }).sessions = sessions;
+    });
+    afterEach(() => {
+      (policy as unknown as { sessions?: unknown }).sessions = undefined;
+    });
+
+    it('ends the sessions of an under-minimum account, and only then', async () => {
+      const adult = await makeUser();
+      await policy.declare(adult, { birthYear: 1990, birthMonth: 1 });
+      await policy.getStatus(adult);
+      await policy.exportForUser(adult);
+      expect(sessions.onAccountBlocked).not.toHaveBeenCalled();
+      expect(sessions.onAccountUnblocked).not.toHaveBeenCalled();
+
+      const child = await makeUser();
+      await policy.declare(child, { birthYear: 2020, birthMonth: 1 });
+      expect(sessions.onAccountBlocked).toHaveBeenCalledTimes(1);
+      expect(sessions.onAccountBlocked).toHaveBeenCalledWith(child);
+    });
+
+    it('lets an admin reset free the account immediately', async () => {
+      const child = await makeUser();
+      await policy.declare(child, { birthYear: 2020, birthMonth: 1 });
+      await policy.adminReset(child);
+      expect(sessions.onAccountUnblocked).toHaveBeenCalledWith(child);
+    });
+  });
+
   it('rejects implausible dates', async () => {
     const id = await makeUser();
     await expect(

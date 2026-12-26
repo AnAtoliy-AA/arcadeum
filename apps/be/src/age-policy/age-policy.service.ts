@@ -240,6 +240,7 @@ export class AgePolicyService {
       { _id: userId, isBlocked: true, blockedReason: AGE_BLOCK_REASON },
       { $set: { isBlocked: false, blockedAt: null, blockedReason: null } },
     );
+    this.sessions?.onAccountUnblocked(userId);
     this.cache.delete(userId);
     return this.getAdminStatus(userId);
   }
@@ -264,7 +265,6 @@ export class AgePolicyService {
       .lean()
       .exec();
     if (!d) return null;
-    this.sessions?.onAccountUnblocked(userId);
     return {
       birthYear: d.birthYear ?? null,
       birthMonth: d.birthMonth ?? null,
@@ -308,6 +308,7 @@ export class AgePolicyService {
           },
         },
       );
+      await this.sessions?.onAccountBlocked(userId);
     }
     this.cache.delete(userId);
   }
@@ -332,7 +333,6 @@ export class AgePolicyService {
       countryCode: user?.countryCode ?? null,
       at: Date.now(),
     };
-    await this.sessions?.onAccountBlocked(userId);
     this.remember(userId, snap);
     return snap;
   }

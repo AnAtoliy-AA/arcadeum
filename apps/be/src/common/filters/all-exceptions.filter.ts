@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
+import { reportError } from '../error-reporting/error-reporting';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -55,6 +56,16 @@ export class AllExceptionsFilter implements ExceptionFilter {
         `Unhandled exception: ${message}`,
         exception instanceof Error ? exception.stack : undefined,
       );
+    }
+
+    if (httpStatus >= 500) {
+      reportError(exception, {
+        request: {
+          method: ctx.getRequest<{ method?: string }>().method,
+          url: path,
+        },
+        tags: { status: String(httpStatus) },
+      });
     }
 
     httpAdapter.reply(ctx.getResponse(), responseBody, httpStatus);

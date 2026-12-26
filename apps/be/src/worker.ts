@@ -10,9 +10,14 @@
 
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
 import { ArcadeumLogger } from './common/logger/arcadeum-logger.service';
 import { initTracing, shutdownTracing } from './common/tracing/opentelemetry';
+import {
+  initErrorReporting,
+  installProcessErrorHandlers,
+} from './common/error-reporting/error-reporting';
 
 async function bootstrap() {
   initTracing();
@@ -24,6 +29,16 @@ async function bootstrap() {
   const app = await NestFactory.createApplicationContext(AppModule, {
     logger,
   });
+
+  const config = app.get(ConfigService);
+  initErrorReporting({
+    dsn: config.get<string>('SENTRY_DSN'),
+    environment:
+      config.get<string>('SENTRY_ENVIRONMENT') ??
+      config.get<string>('NODE_ENV'),
+    release: config.get<string>('SENTRY_RELEASE'),
+  });
+  installProcessErrorHandlers();
 
   logger.log('[Worker] BullMQ worker ready: processing jobs');
 

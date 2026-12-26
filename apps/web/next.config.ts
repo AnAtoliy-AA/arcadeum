@@ -10,6 +10,7 @@ import {
 } from './src/shared/config/locale-slugs';
 import { buildGameOgRewrites } from './src/shared/seo/gameOgRewrites';
 import { localBuildOverrides } from './src/shared/config/local-build-overrides';
+import { sentryCspOrigins } from './src/shared/error-reporting/csp';
 // Build rewrite rules that map localized URLs (`/fr/jeux/...`) to the
 // English filesystem directories Next.js actually serves
 // (`/fr/games/...`). One pair per (locale, slug) where the localized
@@ -102,9 +103,8 @@ const withPWA = withPWAInit({
 });
 
 // Analytics providers (roadmap 6C): only allowlisted when the corresponding
-// env vars are set at build time — deployments without analytics keep the
-// strict CSP. Plausible loads its script from the API host and beacons events
-// to the same host; PostHog uses the API host plus an -assets host for JS.
+// env vars are set at build time (deployments without analytics keep the strict
+// CSP). Plausible: API host. PostHog: API + -assets host. Errors: the DSN host.
 function analyticsCspOrigins(): string[] {
   const provider =
     process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER?.trim().toLowerCase();
@@ -126,7 +126,7 @@ function analyticsCspOrigins(): string[] {
     origins.add(host);
     origins.add(assetsHost);
   }
-  return Array.from(origins);
+  return [...origins, ...sentryCspOrigins()];
 }
 
 const analyticsOrigins = analyticsCspOrigins();

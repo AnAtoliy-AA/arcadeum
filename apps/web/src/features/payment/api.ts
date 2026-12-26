@@ -1,15 +1,13 @@
 import { apiClient, ApiClientOptions } from '@/shared/lib/api-client';
+import {
+  buildCreatePaymentRequest,
+  type CreatePaymentRequest,
+  type CreatePaymentResponse,
+} from '@arcadeum/games-core/contracts';
 
-export interface CreatePaymentSessionParams {
-  amount: number;
-  currency: string;
-  description?: string;
-}
+export type CreatePaymentSessionParams = CreatePaymentRequest;
 
-export interface CreatePaymentSessionResponse {
-  paymentUrl: string;
-  sessionId: string;
-}
+export type CreatePaymentSessionResponse = CreatePaymentResponse;
 
 export interface CreateNoteParams {
   note: string;
@@ -44,7 +42,7 @@ export const paymentApi = {
   ): Promise<CreatePaymentSessionResponse> => {
     return apiClient.post<CreatePaymentSessionResponse>(
       '/payments/session',
-      params,
+      buildCreatePaymentRequest(params),
       options,
     );
   },

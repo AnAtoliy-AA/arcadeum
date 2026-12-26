@@ -14,8 +14,9 @@ import {
   type GameRoomVisibility,
 } from '../schemas/game-room.schema';
 import { sanitizeNotes } from '../utils/sanitize-notes';
+import type { CreateRoomRequest } from '@arcadeum/games-core/contracts';
 
-export class CreateGameRoomDto {
+export class CreateGameRoomDto implements CreateRoomRequest {
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)

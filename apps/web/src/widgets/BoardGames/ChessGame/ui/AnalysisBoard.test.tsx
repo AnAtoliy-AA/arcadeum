@@ -35,4 +35,20 @@ describe('AnalysisBoard FEN', () => {
       'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
     );
   });
+
+  it('opens at a supplied position (e.g. an imported game)', () => {
+    render(<AnalysisBoard initialFen="4k3/8/8/8/8/8/8/4K3 b - - 0 1" />);
+    expect(explorerFens.at(-1)).toMatch(/^4k3\/8\/8\/8\/8\/8\/8\/4K3 b /);
+  });
+
+  it('falls back to the start position for an unusable FEN', () => {
+    for (const bad of ['garbage', '8/8/8/8/8/8/8/8 w - - 0 1', '', null]) {
+      explorerFens.length = 0;
+      const { unmount } = render(<AnalysisBoard initialFen={bad} />);
+      expect(explorerFens.at(-1)).toBe(
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+      );
+      unmount();
+    }
+  });
 });

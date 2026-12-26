@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type {
   File,
   Rank,
@@ -15,112 +16,28 @@ import {
   PIECE_SYMBOLS,
 } from '@arcadeum/games-core/games/chess/chess.constants';
 import { parseFen } from '@arcadeum/games-core/games/chess/chess.board';
-
-const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-
-const PRESET_POSITIONS = [
-  { name: 'Starting Position', fen: INITIAL_FEN },
-  {
-    name: 'Sicilian Defense',
-    fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
-  },
-  {
-    name: "King's Gambit",
-    fen: 'rnbqkbnr/pppp1ppp/8/4P3/5p2/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3',
-  },
-  {
-    name: 'Ruy Lopez',
-    fen: 'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3',
-  },
-  {
-    name: "Queen's Gambit",
-    fen: 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2',
-  },
-  { name: 'King and Queen vs King', fen: '4k3/8/8/8/8/8/8/3QK3 w - - 0 1' },
-  { name: 'Rook Endgame', fen: '4k3/8/8/8/8/8/4R3/4K3 w - - 0 1' },
-  { name: 'Bishop vs Knight', fen: '4k3/8/8/4B3/8/8/8/4K3 w - - 0 1' },
-];
-
-function parseFullFen(fen: string): {
-  board: Board;
-  turn: PieceColor;
-  castling: Record<string, boolean>;
-  ep: string;
-} | null {
-  try {
-    const parts = fen.split(' ');
-    const board = parseFen(fen);
-    const turn = (parts[1] ?? 'w') === 'w' ? 'white' : 'black';
-    const castling = parts[2] ?? '-';
-    return {
-      board,
-      turn,
-      castling: {
-        whiteKingSide: castling.includes('K'),
-        whiteQueenSide: castling.includes('Q'),
-        blackKingSide: castling.includes('k'),
-        blackQueenSide: castling.includes('q'),
-      },
-      ep: parts[3] ?? '-',
-    };
-  } catch {
-    return null;
-  }
-}
-
-function boardToFen(
-  board: Board,
-  turn: PieceColor,
-  castling: Record<string, boolean>,
-  ep: string,
-): string {
-  const rows: string[] = [];
-  for (let r = 0; r < 8; r++) {
-    let empty = 0;
-    let row = '';
-    for (let c = 0; c < 8; c++) {
-      const piece = board[r][c];
-      if (piece) {
-        if (empty > 0) {
-          row += empty;
-          empty = 0;
-        }
-        const ch = piece.type.charAt(0);
-        row += piece.color === 'white' ? ch.toUpperCase() : ch;
-      } else {
-        empty++;
-      }
-    }
-    if (empty > 0) row += empty;
-    rows.push(row);
-  }
-  const placement = rows.join('/');
-  const turnChar = turn === 'white' ? 'w' : 'b';
-  let castlingStr = '';
-  if (castling.whiteKingSide) castlingStr += 'K';
-  if (castling.whiteQueenSide) castlingStr += 'Q';
-  if (castling.blackKingSide) castlingStr += 'k';
-  if (castling.blackQueenSide) castlingStr += 'q';
-  if (!castlingStr) castlingStr = '-';
-  return `${placement} ${turnChar} ${castlingStr} ${ep} 0 1`;
-}
-
-const PIECE_PALETTE: { type: PieceType; color: PieceColor }[] = [
-  { type: 'king', color: 'white' },
-  { type: 'queen', color: 'white' },
-  { type: 'rook', color: 'white' },
-  { type: 'bishop', color: 'white' },
-  { type: 'knight', color: 'white' },
-  { type: 'pawn', color: 'white' },
-  { type: 'king', color: 'black' },
-  { type: 'queen', color: 'black' },
-  { type: 'rook', color: 'black' },
-  { type: 'bishop', color: 'black' },
-  { type: 'knight', color: 'black' },
-  { type: 'pawn', color: 'black' },
-];
+import { INITIAL_FEN } from '../lib/fen-state';
+import {
+  PIECE_PALETTE,
+  PRESET_POSITIONS,
+  boardToFen,
+  parseEditorFen,
+} from '../lib/board-editor';
 
 export function BoardEditor() {
+  const { t } = useTranslation();
+  const fenInputId = useId();
+  const fenOutputId = useId();
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>(
+    'idle',
+  );
+  const copyTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
   const [board, setBoard] = useState<Board>(() => parseFen(INITIAL_FEN));
   const [turn, setTurn] = useState<PieceColor>('white');
   const [castling, setCastling] = useState<Record<string, boolean>>({
@@ -174,8 +91,31 @@ export function BoardEditor() {
     [board, selectedPalettePiece, eraseMode, updateBoard],
   );
 
+  const pieceLabel = (color: PieceColor, type: PieceType) =>
+    `${
+      color === 'white'
+        ? t('games.chess_v1.status.white')
+        : t('games.chess_v1.status.black')
+    } ${t(`games.chess_v1.board.pieces.${type}`)}`;
+
+  const copyFen = useCallback(() => {
+    const done = (next: 'copied' | 'failed') => {
+      setCopyState(next);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopyState('idle'), 2000);
+    };
+    if (!navigator.clipboard) {
+      done('failed');
+      return;
+    }
+    navigator.clipboard.writeText(fenOutput).then(
+      () => done('copied'),
+      () => done('failed'),
+    );
+  }, [fenOutput]);
+
   const loadPreset = useCallback((fen: string) => {
-    const parsed = parseFullFen(fen);
+    const parsed = parseEditorFen(fen);
     if (parsed) {
       setBoard(parsed.board);
       setTurn(parsed.turn);
@@ -189,7 +129,7 @@ export function BoardEditor() {
   }, []);
 
   const loadFenInput = useCallback(() => {
-    const parsed = parseFullFen(fenInput);
+    const parsed = parseEditorFen(fenInput);
     if (parsed) {
       setBoard(parsed.board);
       setTurn(parsed.turn);
@@ -240,19 +180,23 @@ export function BoardEditor() {
     <div className="flex flex-col lg:flex-row gap-4 w-full max-w-[1100px] mx-auto p-4">
       <div className="flex flex-col gap-3 flex-none lg:w-[min(60vmin,480px)]">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[var(--text)]">Board Editor</h2>
+          <h2 className="text-lg font-bold text-[var(--text)]">
+            {t('games.chess_v1.tools.editorTitle')}
+          </h2>
           <div className="flex gap-2">
             <button
+              type="button"
               onClick={() => setFlipBoard((f) => !f)}
               className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
             >
-              Flip
+              {t('games.chess_v1.tools.editorFlip')}
             </button>
             <button
+              type="button"
               onClick={clearBoard}
               className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
             >
-              Clear
+              {t('games.chess_v1.tools.editorClear')}
             </button>
           </div>
         </div>
@@ -308,28 +252,37 @@ export function BoardEditor() {
 
         <div className="p-2 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
           <div className="text-[10px] font-semibold text-[var(--textSecondary)] mb-1.5">
-            Piece Palette
+            {t('games.chess_v1.tools.paletteTitle')}
           </div>
           <div className="flex flex-wrap gap-1">
             <button
+              type="button"
               onClick={() => {
                 setSelectedPalettePiece(null);
                 setEraseMode(!eraseMode);
               }}
               className={`w-10 h-10 flex items-center justify-center rounded-lg text-lg transition-all ${eraseMode ? 'bg-red-500/30 ring-2 ring-red-400' : 'bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)]'}`}
-              title="Erase"
+              title={t('games.chess_v1.tools.erase')}
+              aria-label={t('games.chess_v1.tools.erase')}
+              aria-pressed={eraseMode}
             >
               ✕
             </button>
             {PIECE_PALETTE.map(({ type, color }) => (
               <button
+                type="button"
                 key={`${color}-${type}`}
                 onClick={() => {
                   setSelectedPalettePiece({ type, color });
                   setEraseMode(false);
                 }}
                 className={`w-10 h-10 flex items-center justify-center rounded-lg text-xl transition-all ${selectedPalettePiece?.type === type && selectedPalettePiece?.color === color ? 'bg-[var(--primary)]/30 ring-2 ring-[var(--primary)]' : 'bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)]'}`}
-                title={`${color} ${type}`}
+                title={pieceLabel(color, type)}
+                aria-label={pieceLabel(color, type)}
+                aria-pressed={
+                  selectedPalettePiece?.type === type &&
+                  selectedPalettePiece?.color === color
+                }
               >
                 {
                   PIECE_SYMBOLS[type as keyof typeof PIECE_SYMBOLS][
@@ -344,57 +297,66 @@ export function BoardEditor() {
 
       <div className="flex-1 flex flex-col gap-3 min-w-0">
         <div>
-          <label className="block text-xs font-semibold text-[var(--textSecondary)] mb-1">
-            FEN Input
+          <label
+            htmlFor={fenInputId}
+            className="block text-xs font-semibold text-[var(--textSecondary)] mb-1"
+          >
+            {t('games.chess_v1.tools.fenInput')}
           </label>
           <div className="flex gap-2">
             <input
+              id={fenInputId}
               type="text"
               value={fenInput}
               onChange={(e) => setFenInput(e.target.value)}
               className="flex-1 px-3 py-2 text-xs font-mono rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
-              placeholder="Paste FEN here..."
+              placeholder={t('games.chess_v1.controls.fenPlaceholder')}
             />
             <button
+              type="button"
               onClick={loadFenInput}
               className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--primary)] text-white hover:opacity-90 transition-opacity"
             >
-              Load
+              {t('games.chess_v1.controls.fenLoad')}
             </button>
           </div>
         </div>
 
         <div className="p-3 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
           <div className="text-xs font-semibold text-[var(--textSecondary)] mb-2">
-            Options
+            {t('games.chess_v1.tools.options')}
           </div>
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <span className="text-xs text-[var(--textSecondary)] w-20">
-                Turn:
+                {t('games.chess_v1.tools.turn')}:
               </span>
               <button
+                type="button"
                 onClick={() => {
                   setTurn('white');
                   setFenOutput(boardToFen(board, 'white', castling, ep));
                 }}
+                aria-pressed={turn === 'white'}
                 className={`px-3 py-1 text-xs rounded-lg transition-colors ${turn === 'white' ? 'bg-white text-black' : 'bg-[rgba(255,255,255,0.1)] text-[var(--textSecondary)]'}`}
               >
-                White
+                {t('games.chess_v1.status.white')}
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setTurn('black');
                   setFenOutput(boardToFen(board, 'black', castling, ep));
                 }}
+                aria-pressed={turn === 'black'}
                 className={`px-3 py-1 text-xs rounded-lg transition-colors ${turn === 'black' ? 'bg-gray-800 text-white' : 'bg-[rgba(255,255,255,0.1)] text-[var(--textSecondary)]'}`}
               >
-                Black
+                {t('games.chess_v1.status.black')}
               </button>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-xs text-[var(--textSecondary)] w-20">
-                Castling:
+                {t('games.chess_v1.tools.castling')}:
               </span>
               <div className="flex gap-1">
                 {(['K', 'Q', 'k', 'q'] as const).map((k) => {
@@ -404,6 +366,12 @@ export function BoardEditor() {
                     k: 'bK',
                     q: 'bQ',
                   };
+                  const names: Record<string, string> = {
+                    K: t('games.chess_v1.tools.castleWhiteKing'),
+                    Q: t('games.chess_v1.tools.castleWhiteQueen'),
+                    k: t('games.chess_v1.tools.castleBlackKing'),
+                    q: t('games.chess_v1.tools.castleBlackQueen'),
+                  };
                   const keys: Record<string, string> = {
                     K: 'whiteKingSide',
                     Q: 'whiteQueenSide',
@@ -412,7 +380,11 @@ export function BoardEditor() {
                   };
                   return (
                     <button
+                      type="button"
                       key={k}
+                      title={names[k]}
+                      aria-label={names[k]}
+                      aria-pressed={castling[keys[k]]}
                       onClick={() => {
                         const newCastling = {
                           ...castling,
@@ -434,34 +406,43 @@ export function BoardEditor() {
 
         <div className="p-3 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
           <div className="text-xs font-semibold text-[var(--textSecondary)] mb-2">
-            FEN Output
+            <label htmlFor={fenOutputId}>
+              {t('games.chess_v1.tools.fenOutput')}
+            </label>{' '}
           </div>
           <input
+            id={fenOutputId}
             type="text"
             readOnly
             value={fenOutput}
             className="w-full px-3 py-2 text-xs font-mono rounded-lg bg-[rgba(255,255,255,0.03)] border border-[var(--glassBorder)] text-[var(--text)]"
           />
           <button
-            onClick={() => navigator.clipboard.writeText(fenOutput)}
+            type="button"
+            onClick={copyFen}
             className="mt-2 px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
           >
-            Copy FEN
+            {copyState === 'copied'
+              ? t('games.chess_v1.moveList.copied')
+              : copyState === 'failed'
+                ? t('games.chess_v1.moveList.copyFailed')
+                : t('games.chess_v1.controls.analysisCopyFen')}{' '}
           </button>
         </div>
 
         <div className="p-3 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
           <div className="text-xs font-semibold text-[var(--textSecondary)] mb-2">
-            Preset Positions
+            {t('games.chess_v1.tools.presetsTitle')}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {PRESET_POSITIONS.map((pos) => (
               <button
-                key={pos.name}
+                type="button"
+                key={pos.id}
                 onClick={() => loadPreset(pos.fen)}
                 className="px-3 py-1.5 text-[11px] rounded-lg bg-[rgba(255,255,255,0.05)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] hover:bg-[var(--backgroundHover)] transition-colors"
               >
-                {pos.name}
+                {t(`games.chess_v1.tools.presets.${pos.id}`)}
               </button>
             ))}
           </div>

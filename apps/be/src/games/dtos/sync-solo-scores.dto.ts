@@ -11,11 +11,15 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import type {
+  SoloScoreSyncRecord,
+  SoloScoreSyncRequest,
+} from '@arcadeum/games-core/contracts';
 
 const SOLO_RESULT_VALUES = ['won', 'lost', 'draw'] as const;
 type SoloResultValue = (typeof SOLO_RESULT_VALUES)[number];
 
-export class SyncSoloScoreRecordDto {
+export class SyncSoloScoreRecordDto implements SoloScoreSyncRecord {
   @IsString()
   @MaxLength(128)
   gameId!: string;
@@ -54,7 +58,7 @@ export class SyncSoloScoreRecordDto {
   usedUndo?: boolean;
 }
 
-export class SyncSoloScoresDto {
+export class SyncSoloScoresDto implements SoloScoreSyncRequest {
   @IsArray()
   @ArrayNotEmpty()
   @ArrayMaxSize(500)

@@ -1,5 +1,8 @@
 'use client';
 
+import { useId } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+
 interface EngineEval {
   cp: number | null;
   mate: number | null;
@@ -47,54 +50,65 @@ export function AnalysisSidebar({
         ? `${(evalCp / 100).toFixed(2)}`
         : '-';
 
+  const { t } = useTranslation();
+  const fenId = useId();
+
   return (
     <div className="flex-1 flex flex-col gap-3 min-w-0">
       <div className="flex items-center gap-2">
         <button
+          type="button"
           onClick={onFlipBoard}
           className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
         >
-          Flip
+          {t('games.chess_v1.controls.analysisFlip')}
         </button>
         <button
+          type="button"
           onClick={onReset}
           className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors"
         >
-          Reset
+          {t('games.chess_v1.controls.analysisReset')}
         </button>
         <button
+          type="button"
           onClick={onUndo}
           disabled={!canUndo}
           className="px-3 py-1.5 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors disabled:opacity-40"
         >
-          Undo
+          {t('games.chess_v1.controls.analysisUndo')}
         </button>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-[var(--textSecondary)] mb-1">
+        <label
+          htmlFor={fenId}
+          className="block text-xs font-semibold text-[var(--textSecondary)] mb-1"
+        >
           FEN
         </label>
         <div className="flex gap-2">
           <input
+            id={fenId}
             type="text"
             value={fenInput}
             onChange={(e) => onFenInputChange(e.target.value)}
             className="flex-1 px-3 py-2 text-xs font-mono rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
-            placeholder="Paste FEN here..."
+            placeholder={t('games.chess_v1.controls.fenPlaceholder')}
           />
           <button
+            type="button"
             onClick={onLoadFen}
             className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--primary)] text-white hover:opacity-90 transition-opacity"
           >
-            Load
+            {t('games.chess_v1.controls.fenLoad')}
           </button>
         </div>
       </div>
 
       <div className="p-3 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
         <div className="text-xs font-semibold text-[var(--textSecondary)] mb-2">
-          Engine Analysis
+          {t('games.chess_v1.controls.engineAnalysis')}
         </div>
         {eval_ ? (
           <div className="space-y-1">
@@ -109,14 +123,18 @@ export function AnalysisSidebar({
           </div>
         ) : (
           <div className="text-xs text-[var(--textSecondary)]">
-            {analyzing ? 'Computing...' : 'Load a position to analyze'}
+            {analyzing
+              ? t('games.chess_v1.controls.computing')
+              : t('games.chess_v1.controls.loadToAnalyze')}
           </div>
         )}
       </div>
 
       <div className="p-3 rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)]">
         <div className="text-xs font-semibold text-[var(--textSecondary)] mb-2">
-          Moves ({moveHistory.length})
+          {t('games.chess_v1.controls.analysisMoves', {
+            count: moveHistory.length,
+          })}
         </div>
         <div className="flex flex-wrap gap-1 text-xs font-mono text-[var(--text)]">
           {moveHistory.map((move, i) => (
@@ -135,16 +153,17 @@ export function AnalysisSidebar({
         </div>
         {moveHistory.length === 0 && (
           <div className="text-xs text-[var(--textSecondary)] opacity-85">
-            Click pieces on the board to make moves
+            {t('games.chess_v1.controls.analysisMakeMoves')}
           </div>
         )}
       </div>
 
       <button
+        type="button"
         onClick={onCopyFen}
         className="px-3 py-2 text-xs rounded-lg bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:text-[var(--color)] transition-colors self-start"
       >
-        Copy FEN
+        {t('games.chess_v1.controls.analysisCopyFen')}
       </button>
     </div>
   );

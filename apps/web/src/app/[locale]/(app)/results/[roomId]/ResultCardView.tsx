@@ -41,6 +41,7 @@ const GAME_ACCENTS: Record<string, string> = {
   glimworm_v1: '#a855f7',
   cat_dash_v1: '#f43f5e',
   pachisi_v1: '#d946ef',
+  tower_defense_v1: '#22c55e',
 };
 
 interface ResultCardViewProps {

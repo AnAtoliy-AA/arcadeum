@@ -30,6 +30,7 @@ import {
 } from './ShopCatalogEmpty';
 import type { ShopCardLabels } from './ShopCard';
 import { ShopResumeCheckout } from './ShopResumeCheckout';
+import { ReceiptsLink } from '@/features/receipts/ui/ReceiptsLink';
 import type {
   EffectiveShopItem,
   FeaturedDropView,
@@ -399,6 +400,8 @@ export function ShopPageView({
             />
           </div>
         </div>
+
+        {isAuthenticated && <ReceiptsLink />}
 
         <PurchaseConfirmDialog
           item={purchaseTarget}

@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Used in gateway decorators at import time and in main.ts bootstrap, before DI exists.
 /**
  * Common CORS utility for resolving allowed origins from environment variables.
  */

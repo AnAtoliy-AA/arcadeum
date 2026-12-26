@@ -96,4 +96,15 @@ export const adminStatisticsEs = {
     totalParticipants: 'Inscripciones',
     noCountries: 'Sin datos geográficos disponibles',
   },
+  challenges: {
+    title: 'Embudo de desafíos a amigos (30 días)',
+    subtitle: 'Del enlace de desafío a la recompensa del invitador',
+    created: 'Enlaces creados',
+    accepted: 'Abiertos por un amigo',
+    completed: 'El amigo terminó una partida',
+    rewarded: 'Invitador recompensado',
+    payoutLabel: 'Monedas pagadas a invitadores',
+    empty: 'No se crearon enlaces de desafío en los últimos 30 días.',
+    error: 'Las estadísticas de desafíos no están disponibles ahora.',
+  },
 };

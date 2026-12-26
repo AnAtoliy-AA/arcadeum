@@ -26,6 +26,7 @@ const GAME_ICONS: Record<string, string> = {
   spades_v1: '♠️',
   texas_holdem_v1: '🂠',
   pachisi_v1: '🎯',
+  tower_defense_v1: '🏰',
   cat_dash_v1: '🐱',
   glimworm_v1: '🪱',
 };

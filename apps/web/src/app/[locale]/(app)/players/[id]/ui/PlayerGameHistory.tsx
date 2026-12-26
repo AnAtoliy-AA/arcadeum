@@ -39,6 +39,7 @@ const GAME_INFO: Record<string, { name: string; icon: string }> = {
   go_v1: { name: 'Go', icon: '⚪' },
   pachisi: { name: 'Pachisi', icon: '🎯' },
   pachisi_v1: { name: 'Pachisi', icon: '🎯' },
+  tower_defense_v1: { name: 'Tower Defense', icon: '🏰' },
   game_2048: { name: '2048', icon: '🔢' },
   '2048': { name: '2048', icon: '🔢' },
   minesweeper: { name: 'Minesweeper', icon: '💣' },

@@ -180,6 +180,21 @@ export const GAME_CATALOG: ReadonlyArray<GameCatalogEntry> = [
     ],
   },
   {
+    gameId: 'tower_defense_v1',
+    startMode: 'immediate',
+    themes: [...SHARED_VISUAL_THEMES],
+    modes: ['quick', 'classic', 'marathon'],
+    variants: ['quick', 'classic', 'marathon'],
+    rules: [
+      {
+        ruleId: 'spectators',
+        label: 'Allow spectators',
+        description:
+          'Other users can watch the match in real time without joining.',
+      },
+    ],
+  },
+  {
     gameId: 'cascade_v1',
     startMode: 'immediate',
     themes: [...SHARED_VISUAL_THEMES],

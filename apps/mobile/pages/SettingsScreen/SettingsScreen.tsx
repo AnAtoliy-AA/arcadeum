@@ -27,6 +27,8 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { getDownloadLinks } from '@/lib/downloadLinks';
 import { platform } from '@/constants/platform';
 import { PrivacySection } from './PrivacySection';
+import { SafetySection } from './SafetySection';
+import { BlockedUsersSection } from './BlockedUsersSection';
 
 export default function SettingsScreen() {
   const styles = useThemedStyles(createStyles);
@@ -226,6 +228,10 @@ export default function SettingsScreen() {
         ) : null}
 
         <PrivacySection isAuthenticated={isAuthenticated} />
+
+        {isAuthenticated ? <BlockedUsersSection /> : null}
+
+        <SafetySection isAuthenticated={isAuthenticated} />
 
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>

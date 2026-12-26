@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Builds a module-level singleton at import time, before DI exists.
 import axios, { type AxiosInstance } from 'axios';
 import { Agent as HttpsAgent } from 'node:https';
 import { Agent as HttpAgent } from 'node:http';

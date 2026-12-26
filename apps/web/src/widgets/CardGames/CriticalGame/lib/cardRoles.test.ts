@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ALL_GAME_CARDS } from '../types';
-import { getCardRole } from './cardRoles';
+import { getCardRole, ROLE_BY_CARD } from './cardRoles';
 
 describe('getCardRole', () => {
   it.each([
@@ -63,11 +63,7 @@ describe('getCardRole', () => {
     }
     // Extra guard: every card must have an explicit entry in ROLE_BY_CARD
     // (fallback to 'special' is only for engine-future cards not yet added to types)
-    const unexpectedFallbacks = ALL_GAME_CARDS.filter(
-      (c) =>
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        !((getCardRole as any).__rolesByCard ?? {})[c],
-    );
+    const unexpectedFallbacks = ALL_GAME_CARDS.filter((c) => !ROLE_BY_CARD[c]);
     // If this triggers, an engine-known card is relying on the fallback —
     // the test author should decide its intended role and add it to ROLE_BY_CARD.
     expect(unexpectedFallbacks).toEqual([]);

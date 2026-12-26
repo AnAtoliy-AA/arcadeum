@@ -45,6 +45,7 @@ export const walletRu: WalletI18n = {
     gem_to_coin_conversion_credit: 'Монеты из конвертации',
     referral_bonus: 'Бонус за приглашение',
     referral_tier_bonus: 'Бонус за уровень приглашений',
+    challenge_reward: 'Награда за вызов другу',
     daily_reward: 'Ежедневная награда',
     shop_purchase: 'Покупка в магазине',
     shop_sell_refund: 'Возврат за продажу',

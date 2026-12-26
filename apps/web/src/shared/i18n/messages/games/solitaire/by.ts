@@ -27,6 +27,13 @@ export const byMessages = {
       hintHint: 'Паказаць лепшы ход',
       applyHint: 'Ужыць',
       dismissHint: 'Закрыць',
+      daily: 'Расклад дня',
+      drawModeLocked: 'Пачніце новую гульню, каб змяніць рэжым раздачы',
+    },
+    mode: {
+      draw3: 'Па 3 карты',
+      daily: 'Штодзённы {{date}}',
+      dailyDraw3: 'Штодзённы {{date}}, па 3 карты',
     },
     hint: {
       wasteToFoundation: 'Перамясціце карту са скіду ў дом',

@@ -4,14 +4,22 @@
 
 **Shipped since September 2026** (see [FEATURES.md](FEATURES.md) section 23): chess rules and clock overhaul, Pachisi 2v2 teams, Arcade Pet hardening, home Activity section, replay stepping for all games, ARC payment hardening and receipts, age policy and age gate, legal documents rewrite, DSA moderation, account deletion, data export, retention and marketing consent, 24/7 stream director with admin control, immutable web releases, Node.js 26 LTS.
 
+**Shipped since late 2026 (v1.33.x):** Tower Defense (engine, backend service, bot, gateway, web widget and landing page), chess UX and correctness fixes (PGN import and analysis, accessible and localized promotion dialog, valid board editor FEN, draw-offer guard, puzzle castling and en passant, trainer farming guard, translated tools), profile level computed from real XP, and idempotent post-match stats.
+
 **Next (open items):**
 
 - **Stream launch**: provide licensed music, point the director at a platform ingest, enable `STREAM_ENABLED` for production and run the first public broadcast ([apps/stream-director/README.md](../apps/stream-director/README.md))
 - **Mobile in-app purchases**: store IAP so real-money purchases can return to the native apps (hidden today, `EXPO_PUBLIC_NATIVE_PURCHASES_ENABLED`)
 - **Chess follow-ups**: Chess and Checkers are still `experimental` in the games registry; remaining work is promoting them after soak time, more puzzle content and the premium feature plans in [plans/2026-09-05-chess-premium-features-roadmap.md](plans/2026-09-05-chess-premium-features-roadmap.md) and [plans/2026-09-06-chess-feature-expansion.md](plans/2026-09-06-chess-feature-expansion.md)
 - **Owner inputs for compliance**: company facts, lawyer review of the legal texts, and the open owner decisions in [legal/REVIEW_NOTES.md](legal/REVIEW_NOTES.md)
-- **Receipts UI**: receipts are available from the API only; add a screen in web and mobile
-- **Node 26 on the VMs**: confirm and finish the upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
+- **Receipts UI (mobile)**: the web has Purchases and receipts (`/account/receipts`, see [ARC_PAYMENTS.md](ARC_PAYMENTS.md#purchases-and-receipts-web)); add the same screens in the mobile app using `GET /payments/receipts/history`
+- **Node 26 on the VMs**: the repository already targets Node 26; confirm and finish the VM upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
+- **Tower Defense follow-ups**: the game is `beta` in the registry; promote it after soak time, and verify its gameplay shorts entry in a browser (the shipping commit marked it unverified)
+- **Technical debt (from the December 2026 review)**:
+  - Backend `process.env` migration is done for injectable classes (PRs #1805, #1807, #1808 and the exemptions PR); the remaining direct reads are in startup, import-time and DI-free helper code and each such file carries a `process.env is read directly on purpose` comment
+  - Explicit `any` removal is done for the backend, web `cardRoles.ts` and Storybook
+  - File length: every source file in `apps/`, `packages/` and `bots/` is now within 500 lines, and `scripts/check-file-length.js` enforces it in all three (the shared game locale dictionaries stay exempt). `bots/task-bot` is not in the pnpm workspace and is not built by PR CI, so verify changes there locally (`pnpm install --ignore-workspace --no-lockfile` inside `bots/task-bot`, then `tsc` and `jest`); its two processor specs currently have 7 stale failing tests
+  - Not yet audited: guard and DTO coverage on every backend route, test coverage gaps, accessibility and loading, error and empty states in web and mobile
 
 The tiered plan below is the long-term backlog. Items that are implemented are described in FEATURES.md; the tier sections were written earlier and are not re-audited line by line.
 
@@ -21,7 +29,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 **Existing infrastructure** (already built):
 
-- 18 games live: Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Solitaire, Minesweeper, Sudoku, 2048
+- 22 games in the registry (December 2026; Tower Defense added in v1.33.3): Critical, Sea Battle, Texas Hold'em, Glimworm, Tic-Tac-Toe, Cascade, Chess, Checkers, Cat Dash, Backgammon, Hearts, Spades, Go, Pachisi, Tower Defense, Solitaire, Minesweeper, Sudoku, 2048, Arcade Pet, The Heist, The Cursed Banquet
 - Stockfish 19 chess engine with Syzygy 7-piece tablebases and Web Worker offloading
 - Unified visual theme system across all games with scoped CSS tokens
 - Shared checkerboard field component across Chess and Checkers
@@ -38,7 +46,7 @@ The tiered plan below is the long-term backlog. Items that are implemented are d
 
 - Core proposition very clear: "Free online board games + friends + AI + no download"
 - No-signup / no-download experience is major advantage (9.5/10)
-- Deep variety across classic, card, puzzle, and original proprietary IP (18 games)
+- Deep variety across classic, card, puzzle, and original proprietary IP (22 games)
 - Multiplayer features: rooms, invite links, AI filling, spectator, stats, replays, brackets
 
 **Growth gaps identified (Tier 7 & Growth priorities):**
@@ -1199,6 +1207,8 @@ Don't give the visitor six decisions before they've played.
 ---
 
 ### 7C. Viral Loop — Challenge Flow (Days 4-30)
+
+> **Status: implemented** (backend `apps/be/src/challenges`, web `features/challenges` + `/challenge/[token]`). Differs from the sketch below: the link is an opaque token (not the room URL), expires after 7 days, is rate limited, and pays the inviter a configurable coin reward. See `docs/BACKEND_ARCHITECTURE.md` (Challenges Module).
 
 **Effort: Medium (3-4 days)**
 

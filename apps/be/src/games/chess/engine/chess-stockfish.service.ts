@@ -11,6 +11,7 @@
  * Upgrade: replace binary with newer release, no code changes needed.
  */
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { spawn, type ChildProcess } from 'child_process';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -68,14 +69,16 @@ export class ChessStockfishService implements OnModuleDestroy {
   constructor(
     private readonly economy: EconomySettingsService,
     private readonly tablebase: SyzygyTablebaseService,
+    private readonly config: ConfigService,
   ) {
     // 1 instance per container — each handles ~20 analyses/min.
     // Scale via STOCKFISH_POOL_SIZE env var if needed later.
-    this.poolSize = parseInt(process.env.STOCKFISH_POOL_SIZE ?? '1', 10);
+    const poolSize = this.config.get<string>('STOCKFISH_POOL_SIZE', '1');
+    this.poolSize = parseInt(poolSize, 10);
 
     const localPath = path.join(__dirname, '../../../../bin/stockfish');
     const candidates = [
-      process.env.STOCKFISH_PATH,
+      this.config.get<string>('STOCKFISH_PATH'),
       '/usr/local/bin/stockfish',
       '/opt/homebrew/bin/stockfish',
       localPath,
@@ -91,8 +94,8 @@ export class ChessStockfishService implements OnModuleDestroy {
     if (!fs.existsSync(this.binaryPath)) {
       const msg = `Stockfish 19 binary not found at ${this.binaryPath}`;
       if (
-        process.env.E2E === 'true' ||
-        process.env.NEXT_PUBLIC_E2E === 'true'
+        this.config.get<string>('E2E') === 'true' ||
+        this.config.get<string>('NEXT_PUBLIC_E2E') === 'true'
       ) {
         this.logger.debug(`${msg} (expected in E2E)`);
       } else {

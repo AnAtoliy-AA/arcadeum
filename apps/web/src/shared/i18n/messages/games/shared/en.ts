@@ -142,6 +142,10 @@ export const enMessages = {
       rewardsClaim: 'Claim',
       addFriend: 'Add Friend',
       friendAdded: 'Friend Request Sent',
+      saveResultsTitle: 'Save your results',
+      saveResultsBody:
+        'Create a free account to keep your stats, rating and rewards.',
+      saveResultsCta: 'Sign up free',
     },
     lobbyRefreshRoom: 'Refresh Room',
     lobbyWaiting: 'Waiting...',

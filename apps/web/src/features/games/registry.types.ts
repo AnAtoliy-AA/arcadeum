@@ -34,6 +34,7 @@ export type GameSlug =
   | 'spades_v1'
   | 'hearts_v1'
   | 'pachisi_v1'
+  | 'tower_defense_v1'
   | 'bridge_v1'
   | 'dominion_v1'
   | 'terraforming_mars_v1'

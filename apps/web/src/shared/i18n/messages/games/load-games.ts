@@ -45,6 +45,10 @@ const GAME_LOADERS: Record<string, GameLoader> = {
   go: (locale) => import('./go/index').then((m) => m.loadGoMessages(locale)),
   pachisi: (locale) =>
     import('./pachisi/index').then((m) => m.loadPachisiMessages(locale)),
+  towerDefense: (locale) =>
+    import('./tower-defense/index').then((m) =>
+      m.loadTowerDefenseMessages(locale),
+    ),
   solitaire: (locale) =>
     import('./solitaire/index').then((m) => m.loadSolitaireMessages(locale)),
   minesweeper: (locale) =>

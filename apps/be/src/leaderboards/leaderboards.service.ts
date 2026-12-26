@@ -10,6 +10,7 @@ import { Cup } from './schemas/cup.schema';
 import { Squad } from './schemas/squad.schema';
 import { TickerEvent } from './schemas/ticker-event.schema';
 import { User } from '../auth/schemas/user.schema';
+import { levelFromXp } from '../xp/lib/xp-level';
 import { LeaderboardsGateway } from './leaderboards.gateway';
 import { LeaderboardsCacheService } from './leaderboards.cache';
 import { GameHistoryStatsService } from '../games/history/game-history-stats.service';
@@ -242,11 +243,13 @@ export class LeaderboardsService {
     let equippedGameSkinId: string | null = null;
     let equippedBackgroundId: string | null = null;
     let xp = 0;
+    let prestige = 0;
     if (Types.ObjectId.isValid(userId)) {
       const userDoc = await this.userModel
         .findById(userId, {
           displayName: 1,
           xp: 1,
+          prestige: 1,
           equippedAvatarId: 1,
           equippedBadgeId: 1,
           equippedNameColorId: 1,
@@ -259,6 +262,7 @@ export class LeaderboardsService {
         .lean<{
           displayName?: string | null;
           xp?: number | null;
+          prestige?: number | null;
           equippedAvatarId?: string | null;
           equippedBadgeId?: string | null;
           equippedNameColorId?: string | null;
@@ -273,6 +277,7 @@ export class LeaderboardsService {
           primary.entry.displayName = userDoc.displayName.trim();
         }
         xp = userDoc.xp ?? 0;
+        prestige = userDoc.prestige ?? 0;
         equippedAvatarId = userDoc.equippedAvatarId ?? null;
         equippedBadgeId = userDoc.equippedBadgeId ?? null;
         equippedNameColorId = userDoc.equippedNameColorId ?? null;
@@ -289,6 +294,8 @@ export class LeaderboardsService {
       modeRanks,
       squad,
       xp,
+      level: levelFromXp(xp),
+      prestige,
       equippedAvatarId,
       equippedBadgeId,
       equippedNameColorId,

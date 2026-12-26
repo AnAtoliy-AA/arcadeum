@@ -13,6 +13,7 @@ import { useAccountDeletion } from '../model/useAccountDeletion';
 import { formatDate, privacyCopy } from '../lib/copy';
 import { DataExportPanel } from './DataExportPanel';
 import { MarketingPreferencesPanel } from './MarketingPreferencesPanel';
+import { receiptsCopy } from '@/features/receipts/lib/copy';
 
 /**
  * "Your privacy" block in Settings (anchor `#privacy`). Ties together the
@@ -22,6 +23,7 @@ import { MarketingPreferencesPanel } from './MarketingPreferencesPanel';
 export function PrivacySettingsSection() {
   const { locale, messages } = useLanguage();
   const copy = privacyCopy(messages);
+  const receipts = receiptsCopy(messages).links;
   const routes = useRoutes();
   const { snapshot } = useSessionTokens();
   const token = snapshot.accessToken;
@@ -121,6 +123,27 @@ export function PrivacySettingsSection() {
                 copy={copy.marketing}
                 locale={locale}
               />
+            </div>
+          )}
+
+          {token && (
+            <div className="flex flex-col gap-3">
+              <h3 className="text-[16px] font-semibold text-[var(--color)]">
+                {receipts.privacyTitle}
+              </h3>
+              <p className="text-[15px] text-[var(--color)] opacity-75">
+                {receipts.privacySummary}
+              </p>
+              <div>
+                <LinkButton
+                  href={routes.receipts}
+                  variant="secondary"
+                  size="sm"
+                  data-testid="privacy-receipts-open"
+                >
+                  {receipts.privacyOpen}
+                </LinkButton>
+              </div>
             </div>
           )}
 

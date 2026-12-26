@@ -35,7 +35,23 @@ pay for gem packs and gem-priced shop items with ARC through Solana Pay.
 
 ## Receipts
 
-Every confirmed purchase (PayPal or ARC) creates a receipt, listed at `GET /payments/receipts` (API only: no web or mobile screen reads it yet). A receipt holds the seller identity, lines, amount and currency (USD cents or whole ARC tokens), whether tax is included, the waiver and virtual-currency notice timestamps and the Terms version the buyer accepted. Receipts are kept for `RECEIPT_RETENTION_YEARS` (default 10), pseudonymised when the account is deleted, and purged by a daily job. Seller identity comes from the `LEGAL_ENTITY_*` variables ([ENVIRONMENT.md](ENVIRONMENT.md)).
+Every confirmed purchase (PayPal or ARC) creates a receipt. A receipt holds the seller identity, lines, amount and currency (USD cents or whole ARC tokens), whether tax is included, the waiver and virtual-currency notice timestamps and the Terms version the buyer accepted. Receipts are kept for `RECEIPT_RETENTION_YEARS` (default 10), pseudonymised when the account is deleted, and purged by a daily job. Seller identity comes from the `LEGAL_ENTITY_*` variables ([ENVIRONMENT.md](ENVIRONMENT.md)); unset values print as a visible `[PLACEHOLDER: set ...]` line.
+
+### Purchases and receipts (web)
+
+Signed-in users open **Purchases and receipts** at `/{locale}/account/receipts`. It is linked from Settings > Your privacy, the shop and the wallet page. The list shows date, item, amount and currency, payment method (PayPal or ARC), status (`Paid`: receipts only exist for completed purchases), and the receipt number, ten per page, with loading, error and empty states. Each row opens `/{locale}/account/receipts/{receiptNumber}`: the full receipt with seller details, the tax line, the virtual-currency notice, the withdrawal-waiver record and the accepted Terms version. **Download or print** uses the browser print dialog (choose "Save as PDF"); only the receipt is printed. ARC receipts show the transaction signature as a link to Solscan (devnet links carry `?cluster=devnet`). No internal ids or provider secrets are shown.
+
+**Need help or a refund?** on every receipt links to the refund policy and to the contact form with the subject and message prefilled with the receipt number (`/contact?subject=...&message=...`). Refunds stay manual: support reads the receipt number and decides.
+
+Endpoints (all behind `JwtAuthGuard`, filtered by the session user; age and consent rules for purchasing are unchanged):
+
+| Endpoint                                         | Purpose                                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `GET /payments/receipts`                         | Latest 50 receipts (array, used by data export and mobile).                                |
+| `GET /payments/receipts/history?page=&pageSize=` | Paginated history (`pageSize` 1 to 50, default 10): `{ items, total, page, pageSize }`.    |
+| `GET /payments/receipts/:receiptNumber`          | One receipt. Another user's or an unknown number is a `404` (existence is never revealed). |
+
+The explorer cluster comes from `SOLANA_CLUSTER` (`mainnet-beta` or `devnet`); when unset it is `devnet` if `SOLANA_RPC_URL` contains `devnet`, otherwise mainnet.
 
 ## Price sources
 

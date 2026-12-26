@@ -30,14 +30,15 @@ Comprehensive list of all implemented features across the platform.
 
 ### Multiplayer Action Games
 
-| Game     | Players | Modes                         |
-| -------- | ------- | ----------------------------- |
-| Glimworm | 2-10    | Classic, Battle Royale, Speed |
-| Cat Dash | 2-4     | Standard                      |
+| Game          | Players | Modes                          |
+| ------------- | ------- | ------------------------------ |
+| Glimworm      | 2-10    | Classic, Battle Royale, Speed  |
+| Cat Dash      | 2-4     | Standard                       |
+| Tower Defense | 1-4     | Co-op, turn-based waves (beta) |
 
 ### Single-Player Puzzle Games
 
-- Solitaire (Klondike)
+- Solitaire (Klondike): Turn 1 or Turn 3, a daily deal that is the same for every player each UTC day, and a separate leaderboard for each mode and each daily deal
 - Minesweeper (Beginner/Intermediate/Expert)
 - Sudoku (Easy/Medium/Hard)
 - 2048
@@ -61,6 +62,7 @@ Comprehensive list of all implemented features across the platform.
 - Quickplay matchmaking (bot matches)
 - Matchmaking queue for human opponents
 - Room invite codes
+- Challenge a friend: opaque, expiring (7 days) share links from the post-game screen that open a landing page (`/{locale}/challenge/{token}`); the friend joins as a guest with one tap, no sign-up; guests are offered sign-up to save results; the registered inviter earns a small, capped coin reward (Admin > Economy) when the friend finishes a game
 - Room kick player
 - Room spectator/watch mode
 - Room leave
@@ -420,6 +422,7 @@ Dedicated rules for each AI crawler, allowing public content:
 ## 23. Recent additions (November to December 2026)
 
 - **Chess**: server-authoritative clocks with millisecond precision, FIDE-correct draws, castling, SAN, takebacks and timeouts, resign confirmation, draw decline, early abort, real game-over reason, history navigation with keyboard, engine aids hidden from seated players, bot search in worker threads, server-validated puzzles, localized square labels and coordinate toggle
+- **Tower Defense** (beta): co-op turn-based waves for 1-4 players with bot support, server-authoritative engine, deterministic wave replay on the client, landing page with SEO and OG image, offline entry, leaderboard and stream lists, i18n in all five locales
 - **Pachisi**: 2v2 team play, 4th player fix, hints, accessibility and animation polish
 - **Arcade Pet**: backend hardening, home booth, away report, accessible modals
 - **Home Activity section**: live and recent activity in one feed

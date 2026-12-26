@@ -16,6 +16,11 @@ const GAMES = [
   { id: 'spades_v1', name: 'Spades', href: '/games/spades' },
   { id: 'go_v1', name: 'Go (Baduk)', href: '/games/go' },
   { id: 'pachisi_v1', name: 'Pachisi', href: '/games/pachisi' },
+  {
+    id: 'tower_defense_v1',
+    name: 'Tower Defense',
+    href: '/games/tower-defense',
+  },
   { id: 'solitaire_v1', name: 'Solitaire', href: '/games/solitaire' },
   { id: 'minesweeper_v1', name: 'Minesweeper', href: '/games/minesweeper' },
   { id: 'sudoku_v1', name: 'Sudoku', href: '/games/sudoku' },

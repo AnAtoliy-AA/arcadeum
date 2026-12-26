@@ -40,6 +40,7 @@ const SEEDS: GameSeed[] = [
   { id: 'spades_v1', title: 'Spades', maxDurationMs: 12 * MIN },
   { id: 'go_v1', title: 'Go', maxDurationMs: 14 * MIN },
   { id: 'pachisi_v1', title: 'Pachisi', maxDurationMs: 14 * MIN },
+  { id: 'tower_defense_v1', title: 'Tower Defense', maxDurationMs: 15 * MIN },
 ];
 
 export const GAMES: GameConfig[] = SEEDS.map((g) => ({

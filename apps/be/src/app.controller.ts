@@ -5,6 +5,8 @@ import {
   Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import Redis from 'ioredis';
 import { SkipThrottle } from '@nestjs/throttler';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection, ConnectionStates } from 'mongoose';
@@ -35,6 +37,7 @@ export class AppController {
 
   constructor(
     private readonly appService: AppService,
+    private readonly configService: ConfigService,
     @InjectConnection(OCI_CONNECTION)
     private readonly ociConnection: Connection,
     @Optional()
@@ -107,10 +110,9 @@ export class AppController {
 
   private async isRedisConnected(): Promise<boolean> {
     try {
-      if (!process.env.REDIS_URL) return true;
-      /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
-      const Redis: any = (await import('ioredis')).default;
-      const client = new Redis(process.env.REDIS_URL, {
+      const redisUrl = this.configService.get<string>('REDIS_URL');
+      if (!redisUrl) return true;
+      const client = new Redis(redisUrl, {
         maxRetriesPerRequest: 1,
         connectTimeout: 2000,
         lazyConnect: true,
@@ -118,11 +120,10 @@ export class AppController {
       await client.connect();
       const pong: unknown = await client.ping();
       await client.quit();
-      /* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
       return pong === 'PONG';
     } catch {
       // Redis may not be configured (local dev) — treat as healthy
-      return !process.env.REDIS_URL;
+      return !this.configService.get<string>('REDIS_URL');
     }
   }
 

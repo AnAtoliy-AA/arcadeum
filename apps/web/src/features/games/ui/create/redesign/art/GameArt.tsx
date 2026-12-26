@@ -10,6 +10,7 @@ import { HeartsBoardPoster } from './HeartsBoardPoster';
 import { SpadesBoardPoster } from './SpadesBoardPoster';
 import { GoBoardPoster } from './GoBoardPoster';
 import { PachisiBoardPoster } from './PachisiBoardPoster';
+import { TowerDefenseBoardPoster } from './TowerDefenseBoardPoster';
 import {
   findCascadeTheme,
   findChessTheme,
@@ -22,6 +23,7 @@ import {
   findSpadesTheme,
   findGoTheme,
   findPachisiTheme,
+  findTowerDefenseTheme,
   type GameId,
 } from '../data/themes';
 import { findCheckersTheme } from '../data/checkers-themes';
@@ -82,6 +84,10 @@ export function GameArt({ gameId, themeId, size = 'sm' }: Props) {
   if (gameId === 'pachisi_v1') {
     const theme = findPachisiTheme(themeId);
     return <PachisiBoardPoster theme={theme} size={size} />;
+  }
+  if (gameId === 'tower_defense_v1') {
+    const theme = findTowerDefenseTheme(themeId);
+    return <TowerDefenseBoardPoster theme={theme} size={size} />;
   }
   return <GlimwormPoster size={size} />;
 }

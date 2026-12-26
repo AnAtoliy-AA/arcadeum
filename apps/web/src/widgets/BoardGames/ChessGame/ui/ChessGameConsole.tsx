@@ -158,6 +158,10 @@ function ChessGameConsoleImpl({
 
   const hasDrawOffer = !!snapshot.drawOfferedBy;
   const isMyDrawOffer = snapshot.drawOfferedBy === currentUserId;
+  // Mirrors the engine: no repeat offer until a move has been played.
+  const lastOfferPly = myColor ? snapshot.drawOfferPlies?.[myColor] : undefined;
+  const canOfferDraw =
+    lastOfferPly === undefined || snapshot.moveHistory.length > lastOfferPly;
   const hasTakebackOffer = !!snapshot.takebackOfferedBy;
   const isMyTakebackOffer = snapshot.takebackOfferedBy === currentUserId;
 
@@ -378,6 +382,7 @@ function ChessGameConsoleImpl({
           <ChessGameActions
             t={t}
             hasDrawOffer={hasDrawOffer}
+            canOfferDraw={canOfferDraw}
             isMyDrawOffer={isMyDrawOffer}
             hasTakebackOffer={hasTakebackOffer}
             isMyTakebackOffer={isMyTakebackOffer}

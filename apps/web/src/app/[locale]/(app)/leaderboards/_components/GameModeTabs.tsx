@@ -20,6 +20,7 @@ const GRADIENTS: Record<GameMode, string> = {
   spades_v1: 'linear-gradient(135deg,#38bdf8,#6366f1)',
   go_v1: 'linear-gradient(135deg,#06b6d4,#10b981)',
   pachisi_v1: 'linear-gradient(135deg,#f97316,#e11d48)',
+  tower_defense_v1: 'linear-gradient(135deg,#22c55e,#15803d)',
 };
 
 const FALLBACK_ICONS: Record<GameMode, string> = {
@@ -38,6 +39,7 @@ const FALLBACK_ICONS: Record<GameMode, string> = {
   spades_v1: '♠',
   go_v1: '⚪',
   pachisi_v1: '🎯',
+  tower_defense_v1: '🏰',
 };
 
 type ModeMeta = { name?: string; subtitle?: string; icon?: string };

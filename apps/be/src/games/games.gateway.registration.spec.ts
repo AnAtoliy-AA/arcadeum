@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { GamesGateway } from './games.gateway';
 import { HeartsGateway } from './hearts.gateway';
 import { HeartsService } from './hearts/hearts.service';
@@ -7,6 +8,7 @@ import { PachisiGateway } from './pachisi.gateway';
 import { PachisiService } from './pachisi/pachisi.service';
 import { CheckersGateway } from './checkers.gateway';
 import { TicTacToeGateway } from './tic-tac-toe.gateway';
+import { TowerDefenseGateway } from './tower-defense.gateway';
 import { ChessGateway } from './chess.gateway';
 import { CascadeGateway } from './cascade.gateway';
 import { CatDashGateway } from './cat-dash.gateway';
@@ -47,6 +49,7 @@ const EXPECTED_START_EVENT: ExpectedStartEvents = {
   texas_holdem_v1: 'games.session.start_holdem',
   glimworm_v1: 'glimworm.start',
   tic_tac_toe_v1: 'ticTacToe.session.start',
+  tower_defense_v1: 'towerDefense.session.start',
   cascade_v1: 'cascade.session.start',
   chess_v1: 'chess.session.start',
   checkers_v1: 'checkers.session.start',
@@ -228,12 +231,13 @@ describe('GamesGateway covers every catalog game', () => {
     const handlers = [
       new CheckersGateway(inert),
       new TicTacToeGateway(inert),
+      new TowerDefenseGateway(inert),
       new ChessGateway(inert),
       new CascadeGateway(inert),
       new CatDashGateway(inert),
       new TexasHoldemGateway(inert, inert),
       new CriticalGateway(inert),
-      new CriticalActionsGateway(inert, inert),
+      new CriticalActionsGateway(inert, inert, new ConfigService()),
       new SeaBattleGateway(inert, inert, inert, inert),
       new GlimwormGateway(
         inert,

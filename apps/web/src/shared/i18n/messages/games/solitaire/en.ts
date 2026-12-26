@@ -27,6 +27,13 @@ export const enMessages = {
       hintHint: 'Suggest a smart legal move',
       applyHint: 'Apply move',
       dismissHint: 'Dismiss',
+      daily: 'Daily deal',
+      drawModeLocked: 'Start a new game to change the draw mode',
+    },
+    mode: {
+      draw3: 'Turn 3',
+      daily: 'Daily {{date}}',
+      dailyDraw3: 'Daily {{date}}, Turn 3',
     },
     hint: {
       wasteToFoundation: 'Move card from waste to foundation',

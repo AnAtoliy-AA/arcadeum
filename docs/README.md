@@ -6,6 +6,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 
 - [Root README](../README.md): overview, stack, quick start, scripts, deploy summary
 - [Environment variables](ENVIRONMENT.md): every variable by app, with defaults and which are required
+- [Analytics and funnel events](ANALYTICS.md): consent-gated events, funnel definition, attribution
 - [Contributing](../CONTRIBUTING.md): branches, commits, PR titles, hooks, merge policy
 - [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md): rules for AI coding agents (same rules as contributors)
 - [Translation type safety](TRANSLATION_TYPE_SAFETY.md)
@@ -22,6 +23,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 - [Frontend architecture](FRONTEND_ARCHITECTURE.md)
 - [Socket architecture](SOCKET_ARCHITECTURE.md)
 - [Task bot flow](TASK-BOT-FLOW.md)
+- [Mobile parity and store compliance](MOBILE_PARITY.md)
 - Per-app notes: [web](../apps/web/README.md), [backend](../apps/be/README.md), [mobile](../apps/mobile/README.md), [stream director](../apps/stream-director/README.md)
 
 ## Payments
@@ -41,6 +43,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 ## Operations
 
 - [Admin guide](ADMIN_GUIDE.md): what each admin page does
+- [Testing and monitoring](TESTING_AND_MONITORING.md): contract safety, staging smoke suite, error reporting, health checks
 - [Wiki pages](wiki/README.md): sources of the GitHub wiki (short guides that point back here)
 
 ## Deploy and operations

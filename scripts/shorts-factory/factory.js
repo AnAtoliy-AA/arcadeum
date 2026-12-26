@@ -130,6 +130,7 @@ const FALLBACK_GAME_SLUGS = [
   'spades_v1',
   'go_v1',
   'pachisi_v1',
+  'tower_defense_v1',
 ];
 
 function loadBackendGameCatalogSlugs() {

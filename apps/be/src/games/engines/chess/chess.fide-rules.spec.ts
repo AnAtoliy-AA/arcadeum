@@ -336,12 +336,34 @@ describe('Chess FIDE rules', () => {
       expect(engine.validateAction(s, 'draw_accept', ctx('b'))).toBe(false);
     });
 
-    it('can be declined explicitly and offered again', () => {
+    it('can be declined explicitly', () => {
       let s = play(engine.initializeState(['w', 'b']), 'e2e4');
       s = engine.executeAction(s, 'draw_offer', ctx('w')).state!;
       expect(engine.validateAction(s, 'draw_decline', ctx('w'))).toBe(false);
       s = engine.executeAction(s, 'draw_decline', ctx('b')).state!;
       expect(s.drawOfferedBy).toBeNull();
+    });
+
+    it('blocks an immediate re-offer after a decline (FIDE 9.1.2.2)', () => {
+      let s = play(engine.initializeState(['w', 'b']), 'e2e4');
+      s = engine.executeAction(s, 'draw_offer', ctx('w')).state!;
+      s = engine.executeAction(s, 'draw_decline', ctx('b')).state!;
+      expect(engine.validateAction(s, 'draw_offer', ctx('w'))).toBe(false);
+      // The opponent is not restricted by the other side's offer.
+      expect(engine.validateAction(s, 'draw_offer', ctx('b'))).toBe(true);
+    });
+
+    it('allows the re-offer once a move has been played', () => {
+      let s = play(engine.initializeState(['w', 'b']), 'e2e4');
+      s = engine.executeAction(s, 'draw_offer', ctx('w')).state!;
+      s = engine.executeAction(s, 'draw_decline', ctx('b')).state!;
+      s = play(s, 'e7e5');
+      expect(engine.validateAction(s, 'draw_offer', ctx('w'))).toBe(true);
+    });
+
+    it('still allows a first offer on legacy states without the guard', () => {
+      const s = engine.initializeState(['w', 'b']);
+      delete s.drawOfferPlies;
       expect(engine.validateAction(s, 'draw_offer', ctx('w'))).toBe(true);
     });
 

@@ -160,6 +160,7 @@ const STATIC_OPTIONS: Partial<Record<GameId, Record<string, unknown>>> = {
   spades_v1: { nilEnabled: true, targetScore: 500 },
   go_v1: { boardSize: 9 },
   pachisi_v1: { mode: 'standard' },
+  tower_defense_v1: { mode: 'classic' },
 };
 
 export function buildGameOptions(

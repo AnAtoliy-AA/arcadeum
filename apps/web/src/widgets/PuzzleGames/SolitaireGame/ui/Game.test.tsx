@@ -25,6 +25,8 @@ vi.mock('@/shared/hooks/useMediaQuery', () => ({
 describe('SolitaireGame UI', () => {
   beforeEach(() => {
     useSolitaireStore.getState().newGame();
+    // newGame keeps the draw mode, so reset it between tests.
+    useSolitaireStore.getState().setDrawMode('draw1');
   });
 
   it('renders HUD, score, moves, time, draw pile, and tableau piles', () => {
@@ -47,6 +49,65 @@ describe('SolitaireGame UI', () => {
     fireEvent.click(drawBtn);
 
     expect(useSolitaireStore.getState().game.waste.length).toBeGreaterThan(0);
+  });
+
+  it('lets the player pick the draw mode before the first move', () => {
+    render(<SolitaireGame />);
+
+    const toggle = screen.getByTestId('solitaire-draw-mode-button');
+    expect(toggle).toBeEnabled();
+    fireEvent.click(toggle);
+
+    expect(useSolitaireStore.getState().game.drawMode).toBe('draw3');
+    expect(screen.getByTestId('solo-difficulty-badge')).toHaveTextContent(
+      'games.solitaire_v1.mode.draw3',
+    );
+  });
+
+  it('locks the draw mode once the first card is drawn', () => {
+    render(<SolitaireGame />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'games.solitaire_v1.board.draw' }),
+    );
+
+    const toggle = screen.getByTestId('solitaire-draw-mode-button');
+    expect(toggle).toBeDisabled();
+    expect(toggle).toHaveAttribute(
+      'title',
+      'games.solitaire_v1.hud.drawModeLocked',
+    );
+    fireEvent.click(toggle);
+    expect(useSolitaireStore.getState().game.drawMode).toBe('draw1');
+  });
+
+  it('shows no difficulty badge for an ordinary Draw 1 game', () => {
+    render(<SolitaireGame />);
+    expect(screen.queryByTestId('solo-difficulty-badge')).toBeNull();
+  });
+
+  it("starts today's daily deal from the Daily button", () => {
+    render(<SolitaireGame />);
+
+    fireEvent.click(screen.getByTestId('solitaire-daily-button'));
+
+    expect(useSolitaireStore.getState().game.dailyDate).toMatch(
+      /^\d{4}-\d{2}-\d{2}$/,
+    );
+    expect(screen.getByTestId('solo-difficulty-badge')).toHaveTextContent(
+      'games.solitaire_v1.mode.daily',
+    );
+  });
+
+  it('labels a Draw 3 daily deal on its badge', () => {
+    useSolitaireStore.getState().setDrawMode('draw3');
+    render(<SolitaireGame />);
+
+    fireEvent.click(screen.getByTestId('solitaire-daily-button'));
+
+    expect(screen.getByTestId('solo-difficulty-badge')).toHaveTextContent(
+      'games.solitaire_v1.mode.dailyDraw3',
+    );
   });
 
   it('resets game when clicking new game button', () => {

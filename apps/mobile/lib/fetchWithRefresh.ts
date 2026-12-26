@@ -9,6 +9,11 @@ import {
 } from '@/lib/globalErrorHandler';
 import { beginPendingRequest } from '@/lib/pendingRequestTracker';
 import { getAnonymousId } from './anonymousId';
+import {
+  ageErrorTranslation,
+  parseAgeError,
+} from '@/features/age-gate/lib/ageErrors';
+import { DEFAULT_MINIMUM_AGE } from '@/features/age-gate/lib/age';
 
 export interface FetchWithRefreshOptions {
   accessToken?: string | null;
@@ -126,6 +131,16 @@ async function extractErrorPayload(
       parsed?.detail,
       parsed?.title,
     );
+
+    // Age policy blocks get a friendly localized message, never raw codes.
+    const ageError = parseAgeError(parsed);
+    if (ageError) {
+      const { key, replacements } = ageErrorTranslation(
+        ageError,
+        DEFAULT_MINIMUM_AGE,
+      );
+      return { translationKey: key, replacements };
+    }
 
     const descriptor = findApiMessageDescriptor({
       code: messageCode,

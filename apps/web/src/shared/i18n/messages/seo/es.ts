@@ -62,6 +62,10 @@ export const es: DeepPartial<SeoMessages> = {
     title: `Pachisi (Ludo) · Juego de mesa de carrera gratis · ${APP}`,
     description: `Juega Pachisi en línea en ${APP} - saca un seis, captura rivales, esquiva peligros y lleva tus cuatro fichas a casa. 2–4 jugadores, bots IA, salas gratis.`,
   },
+  towerDefenseLanding: {
+    title: `Defensa de torres · Juego de estrategia cooperativo gratis · ${APP}`,
+    description: `Juega a Defensa de torres online en ${APP}: construye y mejora torres, forma equipo con amigos o bots y sobrevive a todas las oleadas. 1-4 jugadores, salas gratis al instante.`,
+  },
   backgammonLanding: {
     title: `Backgammon · Juego de mesa multijugador gratis · ${APP}`,
     description: `Juega Backgammon en línea en ${APP} - tablero clásico de 24 puntos, dados, capturas al bar y bots IA. Gratis, sin descargas.`,

@@ -1,7 +1,20 @@
 'use client';
 
+import { Suspense } from 'react';
 import dynamicImport from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
+function AnalysisLoading() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="text-[var(--textSecondary)]">
+        {t('games.chess_v1.controls.analysisLoading')}
+      </div>
+    </div>
+  );
+}
 
 const AnalysisBoard = dynamicImport(
   () =>
@@ -10,27 +23,31 @@ const AnalysisBoard = dynamicImport(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-[var(--textSecondary)]">
-          Loading analysis board...
-        </div>
-      </div>
-    ),
+    loading: () => <AnalysisLoading />,
   },
 );
 
+/** Reads `?fen=` so an imported game (or a shared link) opens at its position. */
+function AnalysisFromUrl() {
+  const fen = useSearchParams()?.get('fen') ?? null;
+  // Keyed so navigating to another position remounts the board with it.
+  return <AnalysisBoard key={fen ?? 'start'} initialFen={fen} />;
+}
+
 export default function ChessAnalysisPage() {
+  const { t } = useTranslation();
   return (
     <main className="flex flex-col items-center min-h-screen py-6">
       <div className="w-full max-w-[1100px] px-4">
         <h1 className="text-2xl font-bold text-[var(--color)] mb-2 text-center">
-          Analysis Board
+          {t('games.chess_v1.controls.analysisPageTitle')}
         </h1>
         <p className="text-sm text-[var(--textSecondary)] text-center mb-6">
-          Set up positions, make moves, and analyze with Stockfish 19
+          {t('games.chess_v1.controls.analysisPageSubtitle')}
         </p>
-        <AnalysisBoard />
+        <Suspense fallback={<AnalysisLoading />}>
+          <AnalysisFromUrl />
+        </Suspense>
       </div>
     </main>
   );

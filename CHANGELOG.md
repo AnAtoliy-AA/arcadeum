@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.29] - 2026-12-26
+
+### Fixed
+- end sessions only when an age lock is applied
+- bans end open sessions
+
+
 ## [1.33.28] - 2026-12-26
 
 ### Added

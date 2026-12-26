@@ -1,6 +1,15 @@
 export const enMessages = {
   checkers_v1: {
     name: 'Checkers',
+    boardA11y: {
+      boardLabel: 'Checkers {{size}}×{{size}} board',
+      empty: 'empty',
+      light: 'light',
+      dark: 'dark',
+      man: 'man',
+      king: 'king',
+      selected: 'selected',
+    },
     description:
       'Classic 8×8 checkers with forced captures, multi-jump, and king promotion',
     summary:

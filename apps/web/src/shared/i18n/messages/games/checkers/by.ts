@@ -1,6 +1,15 @@
 export const byMessages = {
   checkers_v1: {
     name: 'Шашкі',
+    boardA11y: {
+      boardLabel: 'Дошка для шашак {{size}}×{{size}}',
+      empty: 'пуста',
+      light: 'светлая',
+      dark: 'цёмная',
+      man: 'шашка',
+      king: 'дамка',
+      selected: 'выбрана',
+    },
     description:
       'Класічныя шашкі 8×8 з абавязковымі захопамі, скачкамі і promotion каралёў',
     summary:

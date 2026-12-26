@@ -1,6 +1,15 @@
 export const esMessages = {
   checkers_v1: {
     name: 'Damas',
+    boardA11y: {
+      boardLabel: 'Tablero de damas {{size}}×{{size}}',
+      empty: 'vacía',
+      light: 'clara',
+      dark: 'oscura',
+      man: 'peón',
+      king: 'rey',
+      selected: 'seleccionada',
+    },
     description:
       'Damas clásicas 8×8 con capturas obligatorias, salto múltiple y promoción de rey',
     summary:

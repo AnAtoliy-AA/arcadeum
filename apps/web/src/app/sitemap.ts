@@ -59,6 +59,8 @@ type RouteKey =
   | 'spadesLanding'
   | 'goLanding'
   | 'pachisiLanding'
+  | 'towerDefenseLanding'
+  | 'arcadePetLanding'
   | 'shop';
 
 // Last-meaningful-content-change per page. Update by hand when the
@@ -114,6 +116,8 @@ const PAGE_LAST_MODIFIED: Record<RouteKey, string> = {
   spadesLanding: '2026-09-11',
   goLanding: '2026-09-11',
   pachisiLanding: '2026-09-11',
+  towerDefenseLanding: '2026-09-11',
+  arcadePetLanding: '2026-09-11',
   shop: '2026-09-06',
 };
 
@@ -162,6 +166,8 @@ const GAME_LANDING_KEYS: RouteKey[] = [
   'spadesLanding',
   'goLanding',
   'pachisiLanding',
+  'towerDefenseLanding',
+  'arcadePetLanding',
 ];
 
 const ROUTE_KEYS: RouteKey[] = (Object.keys(PAGE_LAST_MODIFIED) as RouteKey[])
@@ -211,6 +217,8 @@ const PAGE_CHANGE_FREQ: Partial<
   spadesLanding: 'weekly',
   goLanding: 'weekly',
   pachisiLanding: 'weekly',
+  towerDefenseLanding: 'weekly',
+  arcadePetLanding: 'weekly',
   terms: 'yearly',
   privacy: 'yearly',
   cookies: 'yearly',
@@ -265,6 +273,8 @@ const PAGE_PRIORITY: Record<RouteKey, number> = {
   spadesLanding: 0.9,
   goLanding: 0.9,
   pachisiLanding: 0.9,
+  towerDefenseLanding: 0.9,
+  arcadePetLanding: 0.8,
   leaderboards: 0.7,
   tournaments: 0.7,
   rewards: 0.7,

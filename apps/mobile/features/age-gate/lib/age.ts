@@ -3,6 +3,9 @@ export interface BirthYearMonth {
   birthMonth: number;
 }
 
+/** Published 18+ policy, used when /age/policy cannot be reached. */
+export const DEFAULT_MINIMUM_AGE = 18;
+
 const OLDEST_PLAUSIBLE_AGE = 120;
 
 /** Same conservative rule as the backend: the birth month counts as

@@ -1208,6 +1208,8 @@ Don't give the visitor six decisions before they've played.
 
 ### 7C. Viral Loop — Challenge Flow (Days 4-30)
 
+> **Status: implemented** (backend `apps/be/src/challenges`, web `features/challenges` + `/challenge/[token]`). Differs from the sketch below: the link is an opaque token (not the room URL), expires after 7 days, is rate limited, and pays the inviter a configurable coin reward. See `docs/BACKEND_ARCHITECTURE.md` (Challenges Module).
+
 **Effort: Medium (3-4 days)**
 
 Turn every game result into an acquisition channel.

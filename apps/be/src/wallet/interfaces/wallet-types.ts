@@ -14,6 +14,7 @@ export const WALLET_REASONS = [
   'gem_to_coin_conversion_credit',
   'referral_bonus',
   'referral_tier_bonus',
+  'challenge_reward',
   'daily_reward',
   'shop_purchase',
   'shop_purchase_arc',

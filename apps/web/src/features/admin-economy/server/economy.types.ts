@@ -26,7 +26,9 @@ export type EconomyKey =
   | 'paid_tournament_entry_enabled'
   | 'signup_reward_coins'
   | 'signup_reward_gems'
-  | 'social_reward_gems';
+  | 'social_reward_gems'
+  | 'challenge_inviter_reward_coins'
+  | 'challenge_inviter_daily_cap_coins';
 
 export const BOOLEAN_ECONOMY_KEYS: ReadonlySet<EconomyKey> = new Set([
   'shop_allow_gems',

@@ -11,6 +11,7 @@ import { XpSettingsService } from '../xp/xp-settings.service';
 import { ActivityFeedService } from './activity-feed/activity-feed.service';
 import { ClanWarsQueueService } from '../clans/clan-wars-queue.service';
 import { ArcadePetTreatRewardService } from '../arcade-pet/arcade-pet-treat-reward.service';
+import { ChallengesService } from '../challenges/challenges.service';
 import { GameRoomsService } from './rooms/game-rooms.service';
 import { GamesLeaderboardSyncService } from './games.leaderboard-sync.service';
 import { GameSessionsArchiveService } from './sessions/game-sessions.archive.service';
@@ -51,6 +52,8 @@ export class GamePostMatchService implements OnModuleInit {
     private readonly clanWarsAutomation?: ClanWarsAutomationService,
     @Optional()
     private readonly petTreats?: ArcadePetTreatRewardService,
+    @Optional()
+    private readonly challenges?: ChallengesService,
   ) {}
 
   onModuleInit(): void {
@@ -113,6 +116,14 @@ export class GamePostMatchService implements OnModuleInit {
     const winners = await this.resolveWinners(session);
     await this.payoutGameWin(session, players, winners);
     await this.archiveService.archiveSessionToAtlas(session);
+
+    try {
+      await this.challenges?.onRoomGameCompleted(session.roomId, players);
+    } catch (err) {
+      this.logger.warn(
+        `Challenge completion failed for session ${session.id}: ${(err as Error).message}`,
+      );
+    }
 
     let replayId: string | null = null;
     try {

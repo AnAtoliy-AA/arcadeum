@@ -7,7 +7,8 @@ import { cx } from '@arcadeum/ui/utils/cx';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes, useLocale } from '@/shared/config/useRoutes';
 import { useSessionTokens } from '@/entities/session/model/useSessionTokens';
-import { shareLink, buildChallengeShareText } from '@/shared/lib/share';
+import { shareLink } from '@/shared/lib/share';
+import { challengesApi } from '@/features/challenges/api';
 import {
   trackInviteShared,
   trackPostGameShare,
@@ -65,15 +66,27 @@ export function PostGameSuggestions({
     if (!roomId) return;
 
     const { origin } = window.location;
-    const params = new URLSearchParams({
-      utm_source: 'challenge',
-      utm_medium: 'invite',
-      utm_campaign: 'post_game',
-      ...(inviteCode ? { inviteCode } : {}),
-    });
-    const inviteUrl = `${origin}/${locale}/rooms/${roomId}?${params.toString()}`;
+    // Prefer an opaque, expiring challenge link (no ids in the URL). If the
+    // backend refuses (limit, offline), fall back to the plain room invite.
+    let inviteUrl: string;
+    try {
+      const { token } = await challengesApi.create(roomId, 'post_game');
+      inviteUrl = `${origin}${routes.challenge(token)}?utm_source=challenge&utm_medium=invite&utm_campaign=post_game`;
+    } catch {
+      const params = new URLSearchParams({
+        utm_source: 'challenge',
+        utm_medium: 'invite',
+        utm_campaign: 'post_game',
+        ...(inviteCode ? { inviteCode } : {}),
+      });
+      inviteUrl = `${origin}/${locale}/rooms/${roomId}?${params.toString()}`;
+    }
 
-    const shareText = buildChallengeShareText(gameName, inviteUrl);
+    const shareText = {
+      title: t('referrals.challenge.shareTitle', { game: gameName }),
+      text: t('referrals.challenge.shareText', { game: gameName }),
+      url: inviteUrl,
+    };
     const success = await shareLink({
       ...shareText,
       event: 'challenge.shared',
@@ -88,7 +101,7 @@ export function PostGameSuggestions({
       );
       onChallengeShared?.();
     }
-  }, [gameName, locale, roomId, inviteCode, onChallengeShared]);
+  }, [gameName, locale, roomId, inviteCode, onChallengeShared, routes, t]);
 
   const handleShareResult = useCallback(async () => {
     if (!roomId) return;
@@ -176,6 +189,24 @@ export function PostGameSuggestions({
             data-testid="watch-replay-button"
           >
             🎬 {t('games.replay.card.watch')}
+          </Link>
+        )}
+
+        {!snapshot.userId && (
+          <Link
+            href={routes.auth}
+            className="flex flex-col gap-0.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--primary)]/10 px-3.5 py-2.5 no-underline transition-all duration-200 hover:bg-[var(--primary)]/20"
+            data-testid="post-game-save-results"
+          >
+            <span className="text-xs font-bold text-[var(--text)]">
+              {t('games.common.postGame.saveResultsTitle')}
+            </span>
+            <span className="text-xs text-[var(--textSecondary)]">
+              {t('games.common.postGame.saveResultsBody')}
+            </span>
+            <span className="mt-1 text-xs font-bold text-[var(--primary)]">
+              {t('games.common.postGame.saveResultsCta')} →
+            </span>
           </Link>
         )}
 

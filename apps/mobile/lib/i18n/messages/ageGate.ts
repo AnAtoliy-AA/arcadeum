@@ -18,6 +18,15 @@ export const ageGateMessages = {
     lockedTitle: 'Account unavailable',
     lockedBody:
       'You need to be at least {{age}} to use an account on {{appName}}, so this account has been locked. If this is a mistake, contact support.',
+    errors: {
+      restricted: 'This feature is not available for your age group.',
+      undeclared:
+        'Please confirm your date of birth first. Until then purchases, crypto, prize tournaments and public chat are paused.',
+      belowMinimum:
+        'Sorry, you need to be at least {{age}} to create an account.',
+      required: 'Please enter your month and year of birth.',
+      invalid: 'That date of birth does not look right. Please check it.',
+    },
   },
   es: {
     legend: 'Fecha de nacimiento',
@@ -38,6 +47,15 @@ export const ageGateMessages = {
     lockedTitle: 'Cuenta no disponible',
     lockedBody:
       'Necesitas tener al menos {{age}} años para usar una cuenta en {{appName}}, por lo que esta cuenta se ha bloqueado. Si es un error, contacta con soporte.',
+    errors: {
+      restricted: 'Esta función no está disponible para tu grupo de edad.',
+      undeclared:
+        'Confirma primero tu fecha de nacimiento. Hasta entonces, las compras, las criptomonedas, los torneos con premios y el chat público quedan en pausa.',
+      belowMinimum:
+        'Lo sentimos, necesitas tener al menos {{age}} años para crear una cuenta.',
+      required: 'Introduce tu mes y año de nacimiento.',
+      invalid: 'Esa fecha de nacimiento no parece correcta. Revísala.',
+    },
   },
   fr: {
     legend: 'Date de naissance',
@@ -58,5 +76,16 @@ export const ageGateMessages = {
     lockedTitle: 'Compte indisponible',
     lockedBody:
       "Vous devez avoir au moins {{age}} ans pour utiliser un compte sur {{appName}}, ce compte a donc été bloqué. S'il s'agit d'une erreur, contactez le support.",
+    errors: {
+      restricted:
+        "Cette fonctionnalité n'est pas disponible pour votre tranche d'âge.",
+      undeclared:
+        "Confirmez d'abord votre date de naissance. D'ici là, les achats, les cryptomonnaies, les tournois à prix et le chat public sont suspendus.",
+      belowMinimum:
+        'Désolé, vous devez avoir au moins {{age}} ans pour créer un compte.',
+      required: 'Veuillez saisir votre mois et votre année de naissance.',
+      invalid:
+        'Cette date de naissance semble incorrecte. Veuillez la vérifier.',
+    },
   },
 };

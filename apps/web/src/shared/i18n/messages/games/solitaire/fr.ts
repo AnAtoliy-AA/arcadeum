@@ -27,6 +27,14 @@ export const frMessages = {
       hintHint: 'Suggérer un coup légal optimal',
       applyHint: 'Appliquer',
       dismissHint: 'Fermer',
+      daily: 'Donne du jour',
+      drawModeLocked:
+        'Lancez une nouvelle partie pour changer le mode de tirage',
+    },
+    mode: {
+      draw3: 'Tirer 3',
+      daily: 'Du jour {{date}}',
+      dailyDraw3: 'Du jour {{date}}, tirer 3',
     },
     hint: {
       wasteToFoundation: 'Déplacez la carte du talon vers la fondation',

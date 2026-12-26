@@ -27,6 +27,13 @@ export const esMessages = {
       hintHint: 'Sugerir un movimiento legal óptimo',
       applyHint: 'Mover',
       dismissHint: 'Cerrar',
+      daily: 'Reparto diario',
+      drawModeLocked: 'Empieza una partida nueva para cambiar el modo de robo',
+    },
+    mode: {
+      draw3: 'Robar 3',
+      daily: 'Diario {{date}}',
+      dailyDraw3: 'Diario {{date}}, robar 3',
     },
     hint: {
       wasteToFoundation: 'Mueve la carta del descarte a la base',

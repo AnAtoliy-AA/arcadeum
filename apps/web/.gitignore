@@ -58,3 +58,8 @@ storybook-static
 
 # Third-party licence texts, generated at build time
 /public/third-party-notices.txt
+
+# Staging smoke suite artifacts
+/smoke/.auth/
+/smoke-results/
+/smoke-report/

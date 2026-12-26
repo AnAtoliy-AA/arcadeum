@@ -11,6 +11,7 @@ import {
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
+import { AllowBlocked } from '../../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../../auth/jwt/jwt.guard';
 import type { AuthenticatedUser } from '../../auth/jwt/jwt.strategy';
@@ -60,12 +61,14 @@ export class ModerationController {
     return this.reports.listMine(requireUserId(req));
   }
 
+  @AllowBlocked()
   @Get('decisions')
   @UseGuards(JwtAuthGuard)
   listDecisions(@Req() req: RequestWithUser): Promise<DecisionView[]> {
     return this.sanctions.listForUser(requireUserId(req));
   }
 
+  @AllowBlocked()
   @Post('decisions/:id/appeal')
   @UseGuards(JwtAuthGuard)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })

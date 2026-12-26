@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-jwt';
@@ -9,6 +9,7 @@ import {
   cookieCipherKey,
   decryptTokenCookie,
 } from '../../common/utils/token-cookie-cipher.util';
+import { AccountStatusService } from '../sessions/account-status.service';
 
 interface JwtPayload {
   sub: string;
@@ -20,6 +21,8 @@ export interface AuthenticatedUser {
   userId: string;
   email: string;
   username: string;
+  /** Set when the account is banned, suspended, age-locked or removed. */
+  blocked?: boolean;
 }
 
 function headerValue(
@@ -62,7 +65,10 @@ export function extractJwtFromRequest(
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(configService: ConfigService) {
+  constructor(
+    configService: ConfigService,
+    @Optional() private readonly accountStatus?: AccountStatusService,
+  ) {
     const jwtSecret = resolveJwtSecret(configService);
     const cookieKey = cookieCipherKey(jwtSecret);
     super({
@@ -72,11 +78,17 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: JwtPayload): AuthenticatedUser {
-    return {
+  async validate(payload: JwtPayload): Promise<AuthenticatedUser> {
+    const user: AuthenticatedUser = {
       userId: payload.sub,
       email: payload.email,
       username: payload.username,
     };
+    // A ban must end open sessions: the token itself stays valid until it
+    // expires, so the account status is checked (cached) on every request.
+    if (await this.accountStatus?.isBlocked(payload.sub)) {
+      user.blocked = true;
+    }
+    return user;
   }
 }

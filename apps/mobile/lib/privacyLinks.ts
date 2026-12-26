@@ -37,3 +37,29 @@ export function getPrivacyLinks(): PrivacyLinks {
     deleteAccount: `${origin}/account/delete`,
   };
 }
+
+export type SafetyLinks = {
+  /** Public DSA Art. 16 "Report illegal content" form. */
+  reportContent: string;
+  /** Signed-in "My reports and decisions" page. */
+  moderationCenter: string;
+  dsa: string;
+  terms: string;
+  privacy: string;
+  cookies: string;
+  legalNotice: string;
+};
+
+/** Legal and safety pages on the web app (unprefixed, locale-redirected). */
+export function getSafetyLinks(): SafetyLinks {
+  const origin = getWebOrigin();
+  return {
+    reportContent: `${origin}/report-content`,
+    moderationCenter: `${origin}/moderation`,
+    dsa: `${origin}/dsa`,
+    terms: `${origin}/terms`,
+    privacy: `${origin}/privacy`,
+    cookies: `${origin}/cookies`,
+    legalNotice: `${origin}/legal-notice`,
+  };
+}

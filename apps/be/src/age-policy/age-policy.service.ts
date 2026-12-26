@@ -4,7 +4,9 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { SessionRevocationService } from '../auth/sessions/session-revocation.service';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
@@ -70,6 +72,7 @@ export class AgePolicyService {
     @InjectModel(UserAgeDeclaration.name)
     private readonly declarations: Model<UserAgeDeclarationDocument>,
     @InjectModel(User.name) private readonly users: Model<UserDocument>,
+    @Optional() private readonly sessions?: SessionRevocationService,
   ) {
     this.config = buildAgePolicyConfig((key) => configService.get<string>(key));
   }
@@ -261,6 +264,7 @@ export class AgePolicyService {
       .lean()
       .exec();
     if (!d) return null;
+    this.sessions?.onAccountUnblocked(userId);
     return {
       birthYear: d.birthYear ?? null,
       birthMonth: d.birthMonth ?? null,
@@ -328,6 +332,7 @@ export class AgePolicyService {
       countryCode: user?.countryCode ?? null,
       at: Date.now(),
     };
+    await this.sessions?.onAccountBlocked(userId);
     this.remember(userId, snap);
     return snap;
   }

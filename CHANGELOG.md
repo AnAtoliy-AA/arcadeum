@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.24] - 2026-12-26
+
+### Added
+- consent-gated funnel milestones and admin challenge funnel
+
+
 ## [1.33.23] - 2026-12-26
 
 ### Added

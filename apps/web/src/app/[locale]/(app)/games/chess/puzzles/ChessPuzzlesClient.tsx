@@ -11,6 +11,7 @@ import {
 } from '@/features/chess/lib/puzzle-api';
 import { removeMistakeFromQueue } from '@/features/chess/lib/puzzle-analytics';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 const PuzzleAnalyticsModal = dynamic(
   () =>
@@ -25,6 +26,7 @@ interface ChessPuzzlesClientProps {
 }
 
 export function ChessPuzzlesClient({ locale }: ChessPuzzlesClientProps) {
+  const { t } = useTranslation();
   const [selectedTheme, setSelectedTheme] = useState('all');
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [reviewPuzzle, setReviewPuzzle] = useState<ChessPuzzle | null>(null);
@@ -86,7 +88,7 @@ export function ChessPuzzlesClient({ locale }: ChessPuzzlesClientProps) {
                       : 'bg-[var(--glassBg)] border border-[var(--glassBorder)] text-[var(--textSecondary)] hover:bg-[var(--backgroundHover)] hover:text-[var(--foreground)]',
                   )}
                 >
-                  {cat.label}
+                  {t(`games.chess_v1.puzzleThemes.${cat.id}`) ?? cat.label}
                 </button>
               );
             })}

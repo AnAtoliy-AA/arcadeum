@@ -5,6 +5,7 @@ import { esTools } from './tools-es';
 import { esEndReasons } from './end-reasons-es';
 import { esMoveList } from './move-list-es';
 import { esPlay } from './play-es';
+import { esThemes } from './themes-es';
 
 export const esMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const esMessages = {
     tools: esTools,
     endReason: esEndReasons,
     play: esPlay,
+    puzzleThemes: esThemes,
     name: 'Ajedrez',
     description:
       'El clásico juego de tablero de estrategia con reglas completas incluyendo enroque, captura al paso y promoción',

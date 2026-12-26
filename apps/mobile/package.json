@@ -27,6 +27,7 @@
     "format": "prettier --write \"{api,app,components,constants,hooks,lib,pages,scripts,stores}/**/*.{js,jsx,ts,tsx,json}\"",
     "build": "tsc --noEmit",
     "test": "jest",
+    "licenses:generate": "node scripts/generate-licenses.ts",
     "test:watch": "jest --watch"
   },
   "dependencies": {

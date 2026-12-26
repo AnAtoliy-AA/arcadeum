@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.25] - 2026-12-26
+
+### Added
+- home today card, streak shield copy and consented daily reminder
+
+
 ## [1.33.24] - 2026-12-26
 
 ### Added

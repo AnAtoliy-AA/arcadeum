@@ -92,6 +92,9 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Audit web client calls against backend DTOs
+        run: pnpm audit:dto
+
       - name: Run Backend Unit Tests
         run: NODE_OPTIONS='--max-old-space-size=4096' pnpm exec turbo run test --filter be --log-order=stream -- --forceExit --detectOpenHandles --passWithNoTests
 

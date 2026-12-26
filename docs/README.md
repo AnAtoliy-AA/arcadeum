@@ -42,6 +42,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 ## Operations
 
 - [Admin guide](ADMIN_GUIDE.md): what each admin page does
+- [Testing and monitoring](TESTING_AND_MONITORING.md): contract safety, staging smoke suite, error reporting, health checks
 - [Wiki pages](wiki/README.md): sources of the GitHub wiki (short guides that point back here)
 
 ## Deploy and operations

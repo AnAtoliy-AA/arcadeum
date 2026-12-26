@@ -1,4 +1,9 @@
 import { apiClient, type ApiClientOptions } from '@/shared/lib/api-client';
+import {
+  buildSoloScoreSyncRequest,
+  type SoloScoreSyncRequest,
+  type SyncResponse,
+} from '@arcadeum/games-core/contracts';
 
 export interface SoloScoreRecord {
   gameId: string;
@@ -97,10 +102,14 @@ export const soloScoresApi = {
   syncScores: async (
     records: SoloScoreRecord[],
     options?: ApiClientOptions,
-  ): Promise<{ synced: number; duplicates: number }> => {
-    return apiClient.post<{ synced: number; duplicates: number }>(
+  ): Promise<SyncResponse> => {
+    // The builder projects onto the shared contract, so stale fields on
+    // locally persisted records can never trigger a 400 from the backend's
+    // forbidNonWhitelisted validation pipe.
+    const body: SoloScoreSyncRequest = buildSoloScoreSyncRequest(records);
+    return apiClient.post<SyncResponse>(
       '/games/solo-scores/sync',
-      { records },
+      body,
       options,
     );
   },

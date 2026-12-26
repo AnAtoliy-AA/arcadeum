@@ -132,6 +132,16 @@ export const adminEconomyEn = {
       description:
         'Gems credited to users per social network subscription/follow.',
     },
+    challenge_inviter_reward_coins: {
+      name: 'Friend challenge reward - coins',
+      description:
+        'Coins the inviter earns once, when a friend finishes a game from their challenge link. Registered inviters only. 0 disables.',
+    },
+    challenge_inviter_daily_cap_coins: {
+      name: 'Friend challenge reward - daily cap',
+      description:
+        'Maximum challenge reward coins one inviter can earn per UTC day.',
+    },
   },
   table: {
     key: 'Setting',

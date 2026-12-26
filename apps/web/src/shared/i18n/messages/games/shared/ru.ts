@@ -144,6 +144,10 @@ export const ruMessages = {
       rewardsClaim: 'Забрать',
       addFriend: 'Добавить друга',
       friendAdded: 'Заявка отправлена',
+      saveResultsTitle: 'Сохраните результаты',
+      saveResultsBody:
+        'Создайте бесплатный аккаунт, чтобы сохранить статистику, рейтинг и награды.',
+      saveResultsCta: 'Зарегистрироваться',
     },
     lobbyRefreshRoom: 'Обновить комнату',
     lobbyWaiting: 'Ожидание...',

@@ -142,6 +142,10 @@ export const byMessages = {
       rewardsClaim: 'Забраць',
       addFriend: 'Дадаць сябра',
       friendAdded: 'Запыт адпраўлены',
+      saveResultsTitle: 'Захавайце вынікі',
+      saveResultsBody:
+        'Стварыце бясплатны акаўнт, каб захаваць статыстыку, рэйтынг і ўзнагароды.',
+      saveResultsCta: 'Зарэгістравацца',
     },
     lobbyRefreshRoom: 'Абнавіць пакой',
     lobbyWaiting: 'Чаканне...',

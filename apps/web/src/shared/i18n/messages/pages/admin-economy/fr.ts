@@ -131,6 +131,16 @@ export const adminEconomyFr = {
       description:
         'Nombre de gemmes attribuées par abonnement/suivi à chaque réseau social.',
     },
+    challenge_inviter_reward_coins: {
+      name: "Récompense de défi d'ami - pièces",
+      description:
+        "Pièces gagnées une seule fois par l'invitant quand un ami termine une partie via son lien. Comptes inscrits uniquement. 0 désactive.",
+    },
+    challenge_inviter_daily_cap_coins: {
+      name: "Récompense de défi d'ami - plafond quotidien",
+      description:
+        "Maximum de pièces de défi qu'un joueur peut gagner par jour UTC.",
+    },
   },
   table: {
     key: 'Paramètre',

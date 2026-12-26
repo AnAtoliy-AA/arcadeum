@@ -116,6 +116,10 @@ The games module is the most complex part of the backend (97 files), featuring a
 - Tournament creation and management
 - Bracket systems and prize distribution
 
+### 11b. Challenges Module (`src/challenges/`)
+
+"Challenge a friend" links. `POST /challenges` (guests allowed, throttled 10/min, 20 links per inviter per day, caller must sit in the room) returns an opaque token; the public URL carries no user id, name or room id. Links expire after 7 days (TTL index) and show `ended` once the room completes. `GET /challenges/:token` is a PII-free preview (game id, status, inviter display name for registered inviters). `POST /challenges/:token/accept` counts the visit and returns the room id and invite code to join. `GamePostMatchService` calls `onRoomGameCompleted`: when a friend finishes a game in the room, the registered inviter earns `challenge_inviter_reward_coins` once, bounded by `challenge_inviter_daily_cap_coins` per UTC day (both editable in Admin > Economy, wallet reason `challenge_reward`). Guest inviters are never paid. `GET /challenges/admin/stats?days=30` (admin) reports created / accepted / completed / rewarded.
+
 ### 12. Referrals Module (`src/referrals/`)
 
 - **Controller**: HTTP endpoints for referral system

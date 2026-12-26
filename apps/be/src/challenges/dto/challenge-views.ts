@@ -27,5 +27,6 @@ export interface ChallengeStatsView {
   accepted: number;
   completed: number;
   rewarded: number;
-  rewardCoins: number;
+  /** Total reward currency paid out to inviters in the window. */
+  payout: number;
 }

@@ -75,8 +75,9 @@ export class ChallengesService {
     const now = new Date();
     const existing = await this.challengeModel
       .findOne({
-        roomId,
-        inviterId: inviter.userId,
+        // $eq keeps request values from being read as query operators.
+        roomId: { $eq: roomId },
+        inviterId: { $eq: inviter.userId },
         expiresAt: { $gt: now },
       })
       .lean()
@@ -85,7 +86,7 @@ export class ChallengesService {
 
     const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const recent = await this.challengeModel.countDocuments({
-      inviterId: inviter.userId,
+      inviterId: { $eq: inviter.userId },
       createdAt: { $gte: since },
     });
     if (recent >= CHALLENGE_DAILY_CREATE_LIMIT) {
@@ -151,7 +152,7 @@ export class ChallengesService {
   ): Promise<void> {
     const humans = playerIds.filter((id) => !isBotId(id));
     const open = await this.challengeModel
-      .find({ roomId, completedAt: null })
+      .find({ roomId: { $eq: roomId }, completedAt: null })
       .lean()
       .exec();
     for (const challenge of open) {
@@ -179,7 +180,7 @@ export class ChallengesService {
       accepted: number;
       completed: number;
       rewarded: number;
-      rewardCoins: number;
+      payout: number;
     }>([
       { $match: { createdAt: { $gte: since } } },
       {
@@ -191,7 +192,7 @@ export class ChallengesService {
             $sum: { $cond: [{ $ne: ['$completedAt', null] }, 1, 0] },
           },
           rewarded: { $sum: { $cond: [{ $ne: ['$rewardedAt', null] }, 1, 0] } },
-          rewardCoins: { $sum: '$rewardCoins' },
+          payout: { $sum: '$rewardCoins' },
         },
       },
     ]);
@@ -201,7 +202,7 @@ export class ChallengesService {
       accepted: row?.accepted ?? 0,
       completed: row?.completed ?? 0,
       rewarded: row?.rewarded ?? 0,
-      rewardCoins: row?.rewardCoins ?? 0,
+      payout: row?.payout ?? 0,
     };
   }
 
@@ -250,7 +251,7 @@ export class ChallengesService {
       throw new NotFoundException('Challenge not found');
     }
     const challenge = await this.challengeModel
-      .findOne({ token })
+      .findOne({ token: { $eq: token } })
       .lean()
       .exec();
     if (!challenge) throw new NotFoundException('Challenge not found');

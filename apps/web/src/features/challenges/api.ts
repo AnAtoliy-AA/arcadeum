@@ -31,7 +31,7 @@ export const challengesApi = {
     try {
       return await apiClient.get<ChallengePreview>(
         `/challenges/${encodeURIComponent(token)}`,
-        { ...options, cache: 'no-store' },
+        options,
       );
     } catch (error) {
       if (error instanceof ApiError && error.status === HttpStatus.NOT_FOUND) {

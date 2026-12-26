@@ -15,6 +15,7 @@ import { walletMessages } from './wallet';
 import { welcomeMessages } from './welcome';
 import { gemsMessages } from './gems';
 import { ageGateMessages } from './ageGate';
+import { moderationMessages } from './moderation';
 
 export const translations = {
   en: {
@@ -35,6 +36,7 @@ export const translations = {
     wallet: walletMessages.en,
     gems: gemsMessages.en,
     ageGate: ageGateMessages.en,
+    moderation: moderationMessages.en,
   },
   es: {
     api: apiMessages.es,
@@ -54,6 +56,7 @@ export const translations = {
     wallet: walletMessages.es,
     gems: gemsMessages.es,
     ageGate: ageGateMessages.es,
+    moderation: moderationMessages.es,
   },
   fr: {
     api: apiMessages.fr,
@@ -73,6 +76,7 @@ export const translations = {
     wallet: walletMessages.fr,
     gems: gemsMessages.fr,
     ageGate: ageGateMessages.fr,
+    moderation: moderationMessages.fr,
   },
 } as const satisfies TranslationMap;
 

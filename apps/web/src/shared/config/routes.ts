@@ -97,6 +97,10 @@ export const buildRoutes = (locale: Locale) => {
     paymentSuccess: `/${locale}/${s('payment')}/success`,
     paymentCancel: `/${locale}/${s('payment')}/cancel`,
     notes: `/${locale}/${s('notes')}`,
+    // Literal segments (no localized slug): purchase history and receipts.
+    receipts: `/${locale}/account/receipts`,
+    receiptDetail: (receiptNumber: string) =>
+      `/${locale}/account/receipts/${encodeURIComponent(receiptNumber)}`,
 
     // Legal
     terms: `/${locale}/${s('terms')}`,

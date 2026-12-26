@@ -22,6 +22,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 - [Frontend architecture](FRONTEND_ARCHITECTURE.md)
 - [Socket architecture](SOCKET_ARCHITECTURE.md)
 - [Task bot flow](TASK-BOT-FLOW.md)
+- [Mobile parity and store compliance](MOBILE_PARITY.md)
 - Per-app notes: [web](../apps/web/README.md), [backend](../apps/be/README.md), [mobile](../apps/mobile/README.md), [stream director](../apps/stream-director/README.md)
 
 ## Payments

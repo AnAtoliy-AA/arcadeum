@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.19] - 2026-12-26
+
+### Added
+- purchases and receipts pages with print and help action (ARC-000) (ARC-000)
+
+
+## [1.33.18] - 2026-12-26
+
+### Added
+- report content, block users, legal links and licences screen
+
+
+## [1.33.17] - 2026-12-26
+
+### Fixed
+- patch mongodb, axios, vite, es-toolkit, parse5 and tar (ARC-000) (ARC-000)
+
+
 ## [1.33.16] - 2026-12-26
 
 ### Added

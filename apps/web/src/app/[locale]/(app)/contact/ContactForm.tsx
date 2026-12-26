@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
+import { useSearchParams } from 'next/navigation';
 import { GlassCard } from '@arcadeum/ui/components/GlassCard/GlassCard';
 import { Typography } from '@arcadeum/ui/components/Typography/Typography';
 import { Card } from '@arcadeum/ui/components/Card/Card';
@@ -54,6 +55,10 @@ const HELP_LINK_CLASS =
 const ERROR_TEXT_CLASS = 'text-xs text-[#ef4444] mt-1 leading-[1.3]';
 
 export function ContactForm({ form }: ContactFormProps) {
+  // Prefill from `?subject=&message=` (e.g. the receipt help action).
+  const search = useSearchParams();
+  const prefillSubject = (search?.get('subject') ?? '').slice(0, 200);
+  const prefillMessage = (search?.get('message') ?? '').slice(0, 1200);
   const [actionState, formAction] = useActionState(
     submitContactAction,
     initialContactActionState,
@@ -207,6 +212,7 @@ export function ContactForm({ form }: ContactFormProps) {
                   label={form?.subject ?? form?.subjectLabel ?? 'Subject'}
                   required
                   maxLength={200}
+                  defaultValue={prefillSubject}
                   error={!!fieldErrors?.subject}
                   data-testid="contact-subject-input"
                 />
@@ -224,6 +230,7 @@ export function ContactForm({ form }: ContactFormProps) {
                   required
                   minLength={10}
                   maxLength={1200}
+                  defaultValue={prefillMessage}
                   error={!!fieldErrors?.message}
                   data-testid="contact-message-textarea"
                 />

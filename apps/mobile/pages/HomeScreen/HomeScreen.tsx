@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { PlayButton } from '@/components/ui/PlayButton';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -176,25 +177,12 @@ export default function HomeScreen() {
                 ))}
               </View>
               <View style={styles.actionsRow}>
-                <TouchableOpacity
-                  style={[
-                    styles.primaryButton,
-                    !isPlayable && styles.primaryButtonDisabled,
-                  ]}
+                <PlayButton
+                  title={t('games.common.createRoom')}
                   onPress={() => handleCreate(game)}
                   disabled={!isPlayable}
-                  accessibilityRole="button"
-                  accessibilityState={{ disabled: !isPlayable }}
-                >
-                  <ThemedText
-                    style={[
-                      styles.primaryButtonText,
-                      !isPlayable && styles.primaryButtonTextDisabled,
-                    ]}
-                  >
-                    {t('games.common.createRoom')}
-                  </ThemedText>
-                </TouchableOpacity>
+                  style={styles.primaryButton}
+                />
                 <TouchableOpacity
                   style={styles.secondaryButton}
                   onPress={() => handlePreview(game)}
@@ -370,25 +358,7 @@ function createStyles(palette: Palette) {
       flexDirection: 'row',
       gap: 12,
     },
-    primaryButton: {
-      flex: 1,
-      paddingVertical: 12,
-      borderRadius: 12,
-      backgroundColor: palette.tint,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    primaryButtonDisabled: {
-      opacity: 0.45,
-    },
-    primaryButtonText: {
-      color: palette.background,
-      fontWeight: '600',
-      fontSize: 15,
-    },
-    primaryButtonTextDisabled: {
-      color: palette.background,
-    },
+    primaryButton: { flex: 1 },
     secondaryButton: {
       flex: 1,
       paddingVertical: 12,

@@ -217,6 +217,7 @@ The games module is the most complex part of the backend (97 files), featuring a
 - Public API: `GET /age/policy`, `GET /age/status`, `POST /age/declaration`, `GET`/`POST /age/guest` (guest confirmation)
 - `@RequireAgeCapability('purchase' | 'crypto' | ...)` guard (`AgeCapabilityGuard`) on payment, ARC, shop wallet and paid tournament endpoints; `ChatAgePolicyService` limits chat for minors
 - Admin: `GET`/`DELETE /admin/users/:id/age` to inspect or reset a user's age declaration
+- Public lists mask private accounts as "Private player" through `filterHidden` ([privacy/public-visibility.md](privacy/public-visibility.md))
 
 ### 30. Legal Module (`src/legal/`)
 

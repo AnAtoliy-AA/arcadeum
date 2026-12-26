@@ -380,13 +380,24 @@ export class AuthService {
       .lean()
       .exec();
 
-    return users.map((user) => ({
-      id: String(user._id),
-      email: user.email,
-      username: user.username,
-      displayName: resolveDisplayName(user),
-      role: user.role ?? 'free',
-    }));
+    // Accounts the age policy keeps private cannot be found by name.
+    const hidden = await this.agePolicy.filterHidden(
+      users.map((u) => String(u._id)),
+      'public_profile',
+    );
+    return users
+      .filter(
+        (user) =>
+          !hidden.has(String(user._id)) ||
+          String(user._id) === params.requestingUserId,
+      )
+      .map((user) => ({
+        id: String(user._id),
+        email: user.email,
+        username: user.username,
+        displayName: resolveDisplayName(user),
+        role: user.role ?? 'free',
+      }));
   }
 
   async getUserProfileById(userId: string): Promise<AuthUserProfile> {

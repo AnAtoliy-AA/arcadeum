@@ -41,6 +41,12 @@ export type LeaderboardPlayerDto = {
   equippedFrameId?: string | null;
   equippedAuraId?: string | null;
   equippedBannerId?: string | null;
+  /**
+   * True when the age policy keeps this player private: `name` is the
+   * neutral fallback and clients show their own localized label and a
+   * silhouette instead of an avatar.
+   */
+  isPrivate?: boolean;
 };
 
 export type MythicPlayerDto = LeaderboardPlayerDto & {

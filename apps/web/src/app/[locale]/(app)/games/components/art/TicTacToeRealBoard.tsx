@@ -14,7 +14,6 @@ export function TicTacToeRealBoard() {
           <stop offset="60%" stopColor="#0891b2" stopOpacity="0.06" />
           <stop offset="100%" stopColor="#030712" stopOpacity="0" />
         </radialGradient>
-
       </defs>
 
       <rect width="360" height="220" fill="#030712" />

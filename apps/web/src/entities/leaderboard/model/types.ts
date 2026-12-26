@@ -56,6 +56,8 @@ export type LeaderboardPlayer = {
   equippedFrameId?: string | null;
   equippedAuraId?: string | null;
   equippedBannerId?: string | null;
+  /** Age policy keeps this player private: show a neutral name and avatar. */
+  isPrivate?: boolean;
   equippedGameSkinId?: string | null;
 };
 

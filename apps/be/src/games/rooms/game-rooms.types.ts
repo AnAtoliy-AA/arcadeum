@@ -14,6 +14,8 @@ export interface GameRoomMemberSummary {
   equippedAuraId?: string | null;
   equippedBannerId?: string | null;
   equippedBackgroundId?: string | null;
+  /** Age policy keeps this player private from non-participants. */
+  isPrivate?: boolean;
 }
 
 export interface GameRoomSummary {

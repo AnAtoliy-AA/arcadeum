@@ -31,6 +31,8 @@ export interface SoloLeaderboardEntry {
   equippedBadgeId: string | null;
   equippedNameColorId: string | null;
   equippedFrameId: string | null;
+  /** Age policy keeps this player private: show a neutral name and avatar. */
+  isPrivate?: boolean;
 }
 
 export interface SoloLeaderboardResponse {

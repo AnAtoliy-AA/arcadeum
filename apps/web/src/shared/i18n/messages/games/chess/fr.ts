@@ -5,6 +5,7 @@ import { frTools } from './tools-fr';
 import { frEndReasons } from './end-reasons-fr';
 import { frMoveList } from './move-list-fr';
 import { frPlay } from './play-fr';
+import { frThemes } from './themes-fr';
 
 export const frMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const frMessages = {
     tools: frTools,
     endReason: frEndReasons,
     play: frPlay,
+    puzzleThemes: frThemes,
     name: 'Échecs',
     description:
       'Le classique jeu de plateau de stratégie avec des règles complètes incluant le roque, la prise en passant et la promotion',

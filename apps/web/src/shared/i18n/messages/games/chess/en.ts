@@ -5,6 +5,7 @@ import { enTools } from './tools-en';
 import { enEndReasons } from './end-reasons-en';
 import { enMoveList } from './move-list-en';
 import { enPlay } from './play-en';
+import { enThemes } from './themes-en';
 
 export const enMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const enMessages = {
     tools: enTools,
     endReason: enEndReasons,
     play: enPlay,
+    puzzleThemes: enThemes,
     name: 'Chess',
     description:
       'The classic strategy board game with full rules including castling, en passant, and promotion',

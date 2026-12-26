@@ -5,6 +5,7 @@ import { byTools } from './tools-by';
 import { byEndReasons } from './end-reasons-by';
 import { byMoveList } from './move-list-by';
 import { byPlay } from './play-by';
+import { byThemes } from './themes-by';
 
 export const byMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const byMessages = {
     tools: byTools,
     endReason: byEndReasons,
     play: byPlay,
+    puzzleThemes: byThemes,
     name: 'Шахматы',
     description:
       'Класічная стратэгічная настольная гульня з поўнымі правіламі, уключаючы рокіраванне, узяцце на праходзе і прэміяцыю',

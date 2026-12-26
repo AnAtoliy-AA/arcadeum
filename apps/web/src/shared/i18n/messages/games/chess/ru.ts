@@ -5,6 +5,7 @@ import { ruTools } from './tools-ru';
 import { ruEndReasons } from './end-reasons-ru';
 import { ruMoveList } from './move-list-ru';
 import { ruPlay } from './play-ru';
+import { ruThemes } from './themes-ru';
 
 export const ruMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const ruMessages = {
     tools: ruTools,
     endReason: ruEndReasons,
     play: ruPlay,
+    puzzleThemes: ruThemes,
     name: 'Шахматы',
     description:
       'Классическая стратегическая настольная игра с полными правилами, включая рокировку, взятие на проходе и превращение пешки',

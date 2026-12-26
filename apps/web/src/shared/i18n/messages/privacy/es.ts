@@ -14,7 +14,7 @@ export const es: typeof en = {
       'Elimina de forma permanente tu cuenta y los datos personales vinculados a ella.',
     open: 'Eliminar mi cuenta',
     pendingBadge: 'Eliminación programada',
-    pendingText: 'Tu cuenta se eliminará el {date}.',
+    pendingText: 'Tu cuenta se eliminará el {{date}}.',
     cancel: 'Cancelar eliminación',
     cancelled: 'Eliminación cancelada. Tu cuenta sigue activa.',
   },
@@ -37,12 +37,13 @@ export const es: typeof en = {
     ],
     graceTitle: 'Periodo de gracia',
     graceText:
-      'Tu cuenta se elimina {days} días después de confirmar. Hasta entonces puedes cancelar aquí o en Ajustes.',
+      'Tu cuenta se elimina {{days}} días después de confirmar. Hasta entonces puedes cancelar aquí o en Ajustes.',
     graceNone: 'Tu cuenta se elimina justo después de confirmar.',
     signInPrompt: 'Inicia sesión en la cuenta que quieres eliminar.',
     signIn: 'Iniciar sesión',
     form: {
-      confirmLabel: 'Escribe tu nombre de usuario ({username}) para confirmar',
+      confirmLabel:
+        'Escribe tu nombre de usuario ({{username}}) para confirmar',
       passwordLabel: 'Contraseña actual',
       passwordHint:
         '¿Inicias sesión con Google, Apple, Discord o un enlace por correo? Déjalo vacío si iniciaste sesión en los últimos 15 minutos, o vuelve a iniciar sesión primero.',
@@ -75,11 +76,11 @@ export const es: typeof en = {
     preparing: 'Estamos preparando tu archivo. Suele tardar un minuto.',
     refresh: 'Comprobar de nuevo',
     ready:
-      'Tu archivo está listo. El enlace de descarga funciona hasta el {date}.',
+      'Tu archivo está listo. El enlace de descarga funciona hasta el {{date}}.',
     download: 'Descargar (JSON)',
     failed: 'No pudimos crear tu archivo. Vuelve a solicitarlo.',
     expired: 'Tu último archivo ha caducado. Puedes solicitar uno nuevo.',
-    nextAllowed: 'Podrás solicitar una nueva copia después del {date}.',
+    nextAllowed: 'Podrás solicitar una nueva copia después del {{date}}.',
     rateLimited: 'Solicitaste una copia hace poco. Inténtalo más tarde.',
     error: 'Algo salió mal. Inténtalo de nuevo.',
     loadError: 'No se pudo cargar el estado de la exportación.',
@@ -94,7 +95,7 @@ export const es: typeof en = {
     emailDescription: 'Novedades, eventos y ofertas especiales por correo.',
     pushLabel: 'Notificaciones promocionales',
     pushDescription: 'Ofertas y promociones como notificaciones push.',
-    updatedAt: '(cambiado el {date})',
+    updatedAt: '(cambiado el {{date}})',
     saveError: 'No se pudo guardar tu elección. Inténtalo de nuevo.',
     loadError: 'No se pudieron cargar tus preferencias.',
     loading: 'Cargando...',

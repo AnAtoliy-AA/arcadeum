@@ -1,4 +1,6 @@
-import { Module } from '@nestjs/common';
+import { Logger, Module } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import Redis from 'ioredis';
 import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from '../auth/schemas/user.schema';
 import {
@@ -14,6 +16,10 @@ import {
   AccountDeletionRequestSchema,
 } from './schemas/account-deletion-request.schema';
 import { AccountErasureService } from './erasure/account-erasure.service';
+import {
+  ERASURE_REDIS,
+  RedisErasureService,
+} from './erasure/redis-erasure.service';
 import { AccountDeletionService } from './account-deletion.service';
 import { AccountDeletionController } from './account-deletion.controller';
 import { AdminAccountDeletionController } from './admin-account-deletion.controller';
@@ -61,6 +67,24 @@ import { MarketingController } from './marketing/marketing.controller';
     MarketingController,
   ],
   providers: [
+    {
+      // Dedicated client: the sweep must not share state with game services.
+      provide: ERASURE_REDIS,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): Redis | null => {
+        const redisUrl = config.get<string>('REDIS_URL');
+        if (!redisUrl) return null;
+        const client = new Redis(redisUrl, {
+          maxRetriesPerRequest: 3,
+          lazyConnect: true,
+        });
+        client.on('error', (err: Error) => {
+          new Logger('PrivacyModule').warn(`Erasure Redis: ${err.message}`);
+        });
+        return client;
+      },
+    },
+    RedisErasureService,
     AccountErasureService,
     AccountDeletionService,
     AccountDeletionCron,

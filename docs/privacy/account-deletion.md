@@ -44,6 +44,46 @@ The declarative plan lives in `apps/be/src/privacy/erasure/erasure-plan.ts`.
   unusable password, `deletedAt` set) so that retained records never resolve to
   a real identity.
 
+### Shared records, caches and the second database
+
+These copies cannot be found with a plain `userId` match, so they have their own
+steps (`erasure/shared-record-erasure.ts`, `erasure/redis-erasure.service.ts`):
+
+- **Chess clubs** (`chess_clubs`, string ids): a plain member or admin is removed
+  from the lists. An owner hands the club to the longest-standing admin, else the
+  longest-standing member (list order is join order), who becomes an admin. A
+  club left with nobody is deleted. This is the same rule as social clans.
+- **Clan war logs** keep player names as plain text without a user id. Every
+  `playerName` / `opponentName` equal to the user's username or display name is
+  replaced with "Deleted user". The match is deliberately broad: a player with the
+  same name is anonymised too, because leaving a name behind is the worse error.
+- **Hosted room names** ("<name>'s game #4") are rewritten for rooms the user
+  hosted, and the event MVP name is cleared.
+- **Both databases**: live game data (rooms, replays, chess clubs, stats) is on the
+  OCI database while the default connection is Atlas. The plan now runs against
+  both; without Atlas the second pass is a harmless no-op.
+- **Redis**: leaderboard and chess matchmaking sorted sets (the leaderboard sets
+  have no TTL), presence, matchmaking queue entries (they hold the IP address),
+  login lockout counters (keyed by email) and every other key that embeds the user
+  id (BullMQ and Socket.IO adapter keys are left alone). Redis errors fail the run
+  so the request is retried; the sweep runs before the user tombstone so a retry
+  still knows the original email and names.
+
+### Not erased (known remainder)
+
+- **Application and web server logs** (stdout, reverse proxy and hosting
+  provider logs) can contain IP addresses, user ids and usernames. They are not
+  searchable per user; they age out with the log rotation of the host (set it to
+  30 days or less) and are not part of the database erasure.
+- **Backups and snapshots** of MongoDB and Redis expire with their own rotation;
+  erased data is not restored into live systems (re-run erasure after a restore).
+- **Short-lived Redis and HTTP response caches** and **queued BullMQ job payloads**
+  expire on their own TTL (seconds to minutes) and are not swept one by one.
+- **Moderation records** (reports, sanctions, audit log) are kept as the DSA
+  statement-of-reasons record, linked to the tombstone only.
+- **Third parties** that already received data (PayPal, email provider, Discord
+  support webhook) keep it under their own retention; see the privacy policy.
+
 ## Other lanes
 
 Erasure also calls `AgePolicyService.deleteForUser` (age declarations are

@@ -1,6 +1,6 @@
 {
   "name": "stream-director",
-  "version": "1.33.17",
+  "version": "1.33.18",
   "description": "24/7 bot-vs-bot stream director and RTMP push runner",
   "private": true,
   "license": "UNLICENSED",

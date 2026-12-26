@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.16] - 2026-12-26
+
+### Added
+- daily deal and separate leaderboards per draw mode (ARC-000) (ARC-000)
+
+
 ## [1.33.15] - 2026-12-20
 
 ### Refactored

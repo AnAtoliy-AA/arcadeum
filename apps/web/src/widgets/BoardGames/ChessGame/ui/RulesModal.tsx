@@ -6,9 +6,11 @@ import { GameRulesModal } from '@/features/games/ui/GameRulesModal';
 interface RulesModalProps {
   open: boolean;
   onClose: () => void;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
-export function RulesModal({ open, onClose }: RulesModalProps) {
+export function RulesModal({ open, onClose, panel }: RulesModalProps) {
   const { t } = useTranslation();
 
   const rules = [
@@ -20,7 +22,7 @@ export function RulesModal({ open, onClose }: RulesModalProps) {
     {
       badge: '👑',
       title: t('games.chess_v1.rules.pieces'),
-      body: '♔ King, ♕ Queen, ♖ Rook, ♗ Bishop, ♘ Knight, ♙ Pawn: each moves with distinct tactical movement patterns.',
+      body: t('games.chess_v1.rules.piecesText'),
     },
     {
       badge: '⚡',
@@ -41,6 +43,7 @@ export function RulesModal({ open, onClose }: RulesModalProps) {
       title={t('games.chess_v1.rules.title')}
       icon="♟️"
       rules={rules}
+      panel={panel}
     />
   );
 }

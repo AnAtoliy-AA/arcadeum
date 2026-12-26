@@ -285,6 +285,8 @@ export const enMessages = {
     rules: {
       title: 'Chess Rules',
       objective: 'Objective',
+      piecesText:
+        '♔ King: one square in any direction. ♕ Queen: any distance, straight or diagonal. ♖ Rook: straight lines. ♗ Bishop: diagonals. ♘ Knight: an L-shaped jump. ♙ Pawn: one step forward (two from its start square), captures diagonally.',
       objectiveText:
         "Checkmate your opponent's king. The king is in checkmate when it is in check and there is no legal move to escape.",
       pieces: 'Pieces',

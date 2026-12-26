@@ -288,6 +288,8 @@ export const frMessages = {
     rules: {
       title: 'Règles des Échecs',
       objective: 'Objectif',
+      piecesText:
+        "♔ Roi : une case dans toutes les directions. ♕ Dame : n'importe quelle distance, en ligne droite ou en diagonale. ♖ Tour : en ligne droite. ♗ Fou : en diagonale. ♘ Cavalier : saut en L. ♙ Pion : un pas en avant (deux depuis sa case de départ), prend en diagonale.",
       objectiveText:
         "Échec et mat au roi de votre adversaire. Le roi est en échec et mat lorsqu'il est en échec et qu'aucun coup légal ne permet d'échapper.",
       pieces: 'Pièces',

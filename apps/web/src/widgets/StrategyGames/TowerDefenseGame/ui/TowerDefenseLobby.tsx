@@ -78,6 +78,7 @@ export function TowerDefenseLobby({
           />
         }
         onStartGame={withDifficultyDefault(onStartGame)}
+        howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
         onLeaveRoom={onLeaveRoom}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}

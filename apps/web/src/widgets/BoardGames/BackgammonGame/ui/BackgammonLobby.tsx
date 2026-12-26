@@ -81,6 +81,7 @@ export function BackgammonLobby({
           />
         }
         onStartGame={withBotDifficulty(onStartGame)}
+        howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
         onLeaveRoom={onLeaveRoom}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}

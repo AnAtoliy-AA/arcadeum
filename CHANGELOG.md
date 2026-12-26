@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.26] - 2026-12-26
+
+### Fixed
+- use {{placeholder}} syntax in privacy copy
+
+
 ## [1.33.25] - 2026-12-26
 
 ### Added

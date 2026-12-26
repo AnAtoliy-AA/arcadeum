@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.19] - 2026-12-26
+
+### Added
+- purchases and receipts pages with print and help action (ARC-000) (ARC-000)
+
+
 ## [1.33.18] - 2026-12-26
 
 ### Added

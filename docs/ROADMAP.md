@@ -12,7 +12,7 @@
 - **Mobile in-app purchases**: store IAP so real-money purchases can return to the native apps (hidden today, `EXPO_PUBLIC_NATIVE_PURCHASES_ENABLED`)
 - **Chess follow-ups**: Chess and Checkers are still `experimental` in the games registry; remaining work is promoting them after soak time, more puzzle content and the premium feature plans in [plans/2026-09-05-chess-premium-features-roadmap.md](plans/2026-09-05-chess-premium-features-roadmap.md) and [plans/2026-09-06-chess-feature-expansion.md](plans/2026-09-06-chess-feature-expansion.md)
 - **Owner inputs for compliance**: company facts, lawyer review of the legal texts, and the open owner decisions in [legal/REVIEW_NOTES.md](legal/REVIEW_NOTES.md)
-- **Receipts UI**: receipts are available from the API only (`apps/be/src/payments/receipts`); add purchase receipt screens in web and mobile
+- **Receipts UI (mobile)**: the web has Purchases and receipts (`/account/receipts`, see [ARC_PAYMENTS.md](ARC_PAYMENTS.md#purchases-and-receipts-web)); add the same screens in the mobile app using `GET /payments/receipts/history`
 - **Node 26 on the VMs**: the repository already targets Node 26; confirm and finish the VM upgrade ([deploy/node-upgrade.md](deploy/node-upgrade.md))
 - **Tower Defense follow-ups**: the game is `beta` in the registry; promote it after soak time, and verify its gameplay shorts entry in a browser (the shipping commit marked it unverified)
 - **Technical debt (from the December 2026 review)**:

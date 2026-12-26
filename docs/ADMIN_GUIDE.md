@@ -13,7 +13,7 @@ Never paste user data, tokens or stream keys into tickets or chats. Everything h
 | Monitoring        | `/admin/monitoring`        | Server and cluster status.                                                                                                        |
 | Users             | `/admin/users`             | Find users, change role, block and unblock, soft delete and restore, bulk delete. Also shows and resets a user's age declaration. |
 | Moderation        | `/admin/moderation`        | Reports queue, decisions, appeals, chat word filter settings, audit log.                                                          |
-| Payments          | `/admin/payments`          | Payment notes and payment monitoring.                                                                                             |
+| Payments          | `/admin/payments`          | Payment notes and payment monitoring. There is no receipt lookup here: see [Receipts and refunds](#receipts-and-refunds).         |
 | Tournaments       | `/admin/tournaments`       | Create, edit and run tournaments, brackets and results, weekly cups and Sea Battle blitz toggles.                                 |
 | Economy           | `/admin/economy`           | Runtime-editable economy and compliance settings.                                                                                 |
 | Stream            | `/admin/stream`            | Control of the 24/7 live stream.                                                                                                  |
@@ -73,3 +73,7 @@ Standard create, edit and remove flows. Tournament entry fees above zero are sub
 ### Blocked IPs and geo block
 
 Blocked IPs lists addresses blocked automatically after repeated failures; you can remove one or clear all. Geo block manages the optional admin country list for crypto payments. The sanctions baseline is always enforced by `SANCTIONED_COUNTRIES` and `SANCTIONED_REGIONS` while `sanctions_block_enabled` is on.
+
+## Receipts and refunds
+
+Buyers see their own receipts at **Purchases and receipts** (`/account/receipts`) and use **Need help or a refund?** on a receipt to write to support with the receipt number (`R-YYYYMMDD-XXXXXXXX`) already in the message. Admins have no receipt page: the support inbox message carries the number, and the receipt record (`purchase_receipts`, looked up by `receiptNumber`) holds the amount, method, payment reference, consent record and Terms version. Refunds are decided and paid manually. Details: [ARC_PAYMENTS.md](ARC_PAYMENTS.md#purchases-and-receipts-web).

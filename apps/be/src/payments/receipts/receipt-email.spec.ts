@@ -25,6 +25,10 @@ const base: ReceiptView = {
     contactEmail: 'help@example.com',
   },
   issuedAt: '2026-11-29T10:00:01.000Z',
+  paymentMethod: 'paypal',
+  status: 'paid',
+  transactionSignature: null,
+  explorerUrl: null,
 };
 
 describe('formatReceiptEmail', () => {

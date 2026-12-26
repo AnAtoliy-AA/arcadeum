@@ -206,4 +206,42 @@ describe('ReceiptsService (integration)', () => {
     expect(view?.termsAcceptedVersion).toBeNull();
     expect(view?.termsAcceptedAt).toBeNull();
   });
+
+  it('finds a receipt for its owner only (other users get null)', async () => {
+    const a = await createTestUser(userModel);
+    const b = await createTestUser(userModel);
+    const view = await receipts.issue(input(a.id, 'OWN-1'));
+    const number = view!.receiptNumber;
+    expect((await receipts.findForUser(a.id, number))?.receiptNumber).toBe(
+      number,
+    );
+    expect(await receipts.findForUser(b.id, number)).toBeNull();
+    expect(await receipts.findForUser('not-an-id', number)).toBeNull();
+  });
+
+  it('paginates history and exposes the ARC signature and explorer link', async () => {
+    const { id } = await createTestUser(userModel);
+    for (let i = 1; i <= 3; i += 1) await receipts.issue(input(id, `PG-${i}`));
+    await receipts.issue({
+      ...input(id, 'SoLsig111'),
+      kind: 'gems_arc',
+      currency: 'ARC',
+      amount: 1200,
+    });
+    const first = await receipts.listPageForUser(id, 1, 3);
+    expect(first.total).toBe(4);
+    expect(first.items).toHaveLength(3);
+    const second = await receipts.listPageForUser(id, 2, 3);
+    expect(second.items).toHaveLength(1);
+    const arc = [...first.items, ...second.items].find(
+      (r) => r.paymentMethod === 'arc',
+    );
+    expect(arc?.transactionSignature).toBe('SoLsig111');
+    expect(arc?.explorerUrl).toBe('https://solscan.io/tx/SoLsig111');
+    const paypal = first.items
+      .concat(second.items)
+      .find((r) => r.paymentMethod === 'paypal');
+    expect(paypal?.explorerUrl).toBeNull();
+    expect(paypal?.transactionSignature).toBeNull();
+  });
 });

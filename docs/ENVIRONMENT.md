@@ -64,12 +64,14 @@ The backend validates its required variables at startup (`apps/be/src/common/con
 
 Every economy value has an environment fallback and an admin override at `/admin/economy` (stored in MongoDB, cached for `ECONOMY_CACHE_TTL_SECONDS`). Removing the override restores the environment value, then the code default. The full key list with defaults is `apps/be/src/economy/economy-keys.ts`.
 
-| Variable                                    | Purpose                 | Default             |
-| ------------------------------------------- | ----------------------- | ------------------- |
-| `GAME_WIN_COIN_REWARD`                      | Coins per game win      | `50`                |
-| `GEM_TO_COIN_RATE`                          | Coins per gem           | `100`               |
-| `REFERRAL_REWARD_COINS_PER`                 | Coins per referral      | `50`                |
-| `REFERRAL_TIER_1_BONUS_COINS`, `_2_`, `_3_` | Bonus at 3/5/10 invites | `100`, `200`, `500` |
+| Variable                                    | Purpose                                                                            | Default             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------- |
+| `GAME_WIN_COIN_REWARD`                      | Coins per game win                                                                 | `50`                |
+| `GEM_TO_COIN_RATE`                          | Coins per gem                                                                      | `100`               |
+| `REFERRAL_REWARD_COINS_PER`                 | Coins per referral                                                                 | `50`                |
+| `CHALLENGE_INVITER_REWARD_COINS`            | Coins the inviter earns once when a challenged friend finishes a game (0 disables) | `20`                |
+| `CHALLENGE_INVITER_DAILY_CAP_COINS`         | Max challenge reward coins per inviter per UTC day                                 | `100`               |
+| `REFERRAL_TIER_1_BONUS_COINS`, `_2_`, `_3_` | Bonus at 3/5/10 invites                                                            | `100`, `200`, `500` |
 
 ### Payments, ARC, receipts
 

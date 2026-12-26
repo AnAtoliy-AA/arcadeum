@@ -23,6 +23,7 @@ export const buildRoutes = (locale: Locale) => {
     rooms: `/${locale}/${s('rooms')}`,
     gameDetail: (id: string) => `/${locale}/${s('games')}/${id}`,
     gameCreate: `/${locale}/${s('games')}/create`,
+    challenge: (token: string) => `/${locale}/challenge/${token}`,
     gameRoom: (id: string) => `/${locale}/${s('rooms')}/${id}`,
     arcadePet: `/${locale}/${s('games')}/arcade-pet`,
     arcadePetLanding: `/${locale}/${s('games')}/arcade-pet`,

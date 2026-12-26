@@ -22,6 +22,7 @@ const REASON_LABELS: Record<WalletReason, string> = {
   gem_to_coin_conversion_credit: 'Coins from conversion',
   referral_bonus: 'Referral bonus',
   referral_tier_bonus: 'Referral tier bonus',
+  challenge_reward: 'Friend challenge reward',
   daily_reward: 'Daily reward',
   shop_purchase: 'Shop purchase',
   shop_purchase_arc: 'Shop purchase (ARC)',

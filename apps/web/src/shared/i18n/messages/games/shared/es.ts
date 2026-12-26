@@ -143,6 +143,10 @@ export const esMessages = {
       rewardsClaim: 'Reclamar',
       addFriend: 'Agregar amigo',
       friendAdded: 'Solicitud enviada',
+      saveResultsTitle: 'Guarda tus resultados',
+      saveResultsBody:
+        'Crea una cuenta gratis para conservar tus estadísticas, clasificación y recompensas.',
+      saveResultsCta: 'Registrarse gratis',
     },
     lobbyRefreshRoom: 'Actualizar sala',
     lobbyWaiting: 'Esperando...',

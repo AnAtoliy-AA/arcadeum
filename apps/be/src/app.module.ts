@@ -13,6 +13,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { PaymentsModule } from './payments/payments.module';
 import { ReceiptsModule } from './payments/receipts';
 import { ReferralModule } from './referrals/referral.module';
+import { ChallengesModule } from './challenges/challenges.module';
 import { LeaderboardsModule } from './leaderboards/leaderboards.module';
 import { RankingModule } from './ranking/ranking.module';
 import { AdminModule } from './admin/admin.module';
@@ -74,6 +75,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     PaymentsModule,
     ReceiptsModule,
     ReferralModule,
+    ChallengesModule,
     LeaderboardsModule,
     RankingModule,
     AdminModule,

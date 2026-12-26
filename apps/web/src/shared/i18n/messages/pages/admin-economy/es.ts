@@ -125,6 +125,16 @@ export const adminEconomyEs = {
       description:
         'Cantidad de gemas otorgadas por suscripción/seguimiento a cada red social.',
     },
+    challenge_inviter_reward_coins: {
+      name: 'Recompensa por desafiar a un amigo - monedas',
+      description:
+        'Monedas que gana quien invita, una vez, cuando un amigo termina una partida desde su enlace. Solo usuarios registrados. 0 lo desactiva.',
+    },
+    challenge_inviter_daily_cap_coins: {
+      name: 'Recompensa por desafiar a un amigo - límite diario',
+      description:
+        'Máximo de monedas por desafíos que un jugador puede ganar por día UTC.',
+    },
   },
   table: {
     key: 'Ajuste',

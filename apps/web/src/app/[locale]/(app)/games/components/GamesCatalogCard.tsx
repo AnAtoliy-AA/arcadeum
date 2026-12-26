@@ -83,7 +83,7 @@ export function GamesCatalogCard({
         <div className="box-border p-5 pb-3 flex flex-col flex-1 justify-between gap-3">
           <div className="box-border flex flex-col gap-2">
             <div className="box-border flex items-center justify-between gap-2">
-              <h2 className="box-border m-0 text-xl font-bold text-[var(--color)] group-hover:text-[var(--primary)] transition-colors truncate">
+              <h2 className="box-border m-0 text-xl font-bold text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors truncate">
                 {game.name}
               </h2>
             </div>

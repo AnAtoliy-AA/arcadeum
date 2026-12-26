@@ -212,7 +212,7 @@ export const HeartsBoard = memo(function HeartsBoard({
                 ? t('games.hearts_v1.game.waitingForOpponent')
                 : t('games.hearts_v1.game.selectCardsToPass')}
             </span>
-            <span className="rounded-full bg-[var(--accent)]/20 px-2 py-0.5 text-[11px] font-black text-[var(--accent)] border border-[var(--accent)]/30">
+            <span className="rounded-full bg-[var(--accent)]/20 px-2 py-0.5 text-[11px] font-black text-[var(--primaryFg)] border border-[var(--accent)]/30">
               {selectedCards.length}/3
             </span>
           </div>

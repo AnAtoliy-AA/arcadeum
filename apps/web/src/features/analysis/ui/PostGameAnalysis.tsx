@@ -38,7 +38,7 @@ const SUMMARY_COLORS = {
   book: 'text-[#9ca3af] border-[rgba(156,163,175,0.35)]',
   inaccuracy: 'text-[#eab308] border-[rgba(234,179,8,0.35)]',
   mistake: 'text-[#f97316] border-[rgba(249,115,22,0.35)]',
-  blunder: 'text-[#ef4444] border-[rgba(239,68,68,0.35)]',
+  blunder: 'text-[var(--errorFg)] border-[rgba(239,68,68,0.35)]',
 } as const;
 
 function getAccuracyGrade(accuracy: number): {
@@ -72,7 +72,7 @@ function getAccuracyGrade(accuracy: number): {
   return {
     grade: 'D',
     colorClass:
-      'text-[#ef4444] border-[rgba(239,68,68,0.35)] bg-[rgba(239,68,68,0.1)]',
+      'text-[var(--errorFg)] border-[rgba(239,68,68,0.35)] bg-[rgba(239,68,68,0.1)]',
   };
 }
 
@@ -314,7 +314,9 @@ export function PostGameAnalysis({
           <span className="rounded-md border border-[var(--glassBorder)] bg-[var(--glassBg)] px-2 py-1 text-[11px] font-semibold text-[var(--textSecondary)]">
             {t('games.chess_v1.analysis.summary.finalEval')}:{' '}
             <span
-              className={finalEval >= 0 ? 'text-[#22c55e]' : 'text-[#ef4444]'}
+              className={
+                finalEval >= 0 ? 'text-[#22c55e]' : 'text-[var(--errorFg)]'
+              }
             >
               {finalEval > 0 ? '+' : ''}
               {finalEval}

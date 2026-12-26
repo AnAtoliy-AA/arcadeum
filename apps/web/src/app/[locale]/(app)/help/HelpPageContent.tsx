@@ -255,7 +255,7 @@ export default function HelpPageContent({ t: initialT }: HelpPageContentProps) {
                             variant="heading"
                             uiSize="md"
                             weight="700"
-                            className="text-[var(--color)] group-hover:text-[var(--primary)] transition-colors"
+                            className="text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors"
                           >
                             {category?.title}
                           </Typography>
@@ -334,7 +334,7 @@ export default function HelpPageContent({ t: initialT }: HelpPageContentProps) {
                           </span>
                           <span
                             className={cx(
-                              'text-lg text-[var(--primary)] transition-transform duration-200',
+                              'text-lg text-[var(--primaryFg)] transition-transform duration-200',
                               isOpen ? 'rotate-180' : 'rotate-0',
                             )}
                           >

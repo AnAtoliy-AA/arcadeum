@@ -249,8 +249,8 @@ const TURN_PILL_CLASSES: Record<TurnStatusVariant, string> = {
 };
 
 const TURN_TEXT_CLASSES: Record<TurnStatusVariant, string> = {
-  yourTurn: 'text-[var(--success)]',
-  waiting: 'text-[var(--warning)]',
+  yourTurn: 'text-[var(--successFg)]',
+  waiting: 'text-[var(--warningFg)]',
   completed: 'text-[var(--secondary)]',
   default: 'text-[var(--color)] opacity-[0.7]',
 };

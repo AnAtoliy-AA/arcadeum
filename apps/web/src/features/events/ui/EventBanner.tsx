@@ -58,16 +58,16 @@ export const EventBanner = ({
           <div className="flex flex-col gap-2 max-w-3xl">
             <div className="flex items-center gap-2.5 flex-wrap">
               {isLive ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--errorBgSoft)] text-[var(--danger)] border border-[var(--errorBorder)] animate-pulse">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--errorBgSoft)] text-[var(--errorFg)] border border-[var(--errorBorder)] animate-pulse">
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--danger)]" />
                   {translations.liveBadge ?? t('home.eventBadgeLive')}
                 </span>
               ) : (
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--primary)]/15 text-[var(--accent)] border border-[var(--primary)]/30">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--primary)]/15 text-[var(--primaryFg)] border border-[var(--primary)]/30">
                   {translations.upcomingBadge ?? t('home.eventBadgeUpcoming')}
                 </span>
               )}
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--glassBorder)]/40 border border-[var(--glassBorder)]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--primaryFg)] px-2.5 py-0.5 rounded-md bg-[var(--glassBorder)]/40 border border-[var(--glassBorder)]">
                 {featuredEvent.gameType}
               </span>
               {featuredEvent.prizeBadge && (

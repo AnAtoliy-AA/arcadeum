@@ -39,14 +39,14 @@ export function ChangelogStats({
       label: t('pages.changelog.stats.totalVersions'),
       value: totalVersions.toString(),
       icon: '📦',
-      accent: 'text-[var(--success)]',
+      accent: 'text-[var(--successFg)]',
       bg: 'bg-[var(--success)]/10 border-[var(--success)]/20',
     },
     {
       label: t('pages.changelog.stats.totalChanges'),
       value: totalChanges.toString(),
       icon: '✨',
-      accent: 'text-[var(--warning)]',
+      accent: 'text-[var(--warningFg)]',
       bg: 'bg-[var(--warning)]/10 border-[var(--warning)]/20',
     },
     {

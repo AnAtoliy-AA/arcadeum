@@ -145,7 +145,11 @@ export function OfflineDownloadsSection() {
         <div
           className={`grid transition-[grid-template-rows] duration-200 ease-in-out ${expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
         >
-          <div className="flex max-h-80 flex-col gap-3 overflow-y-auto overflow-hidden">
+          <div
+            tabIndex={0}
+            inert={!expanded}
+            className="flex max-h-80 flex-col gap-3 overflow-y-auto overflow-hidden focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+          >
             {games.map(({ game, name, status, info, manifestBytes }) => (
               <GameDownloadRow
                 key={game.slug}
@@ -261,7 +265,7 @@ function GameDownloadRow({
 
         <div className="flex items-center gap-2">
           {status === 'error' && (
-            <span className="text-[12px] text-[var(--danger)]">
+            <span className="text-[12px] text-[var(--errorFg)]">
               {dl?.error ?? 'Error'}
             </span>
           )}

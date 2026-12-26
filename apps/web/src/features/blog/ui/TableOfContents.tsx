@@ -73,7 +73,7 @@ export function TableOfContents({ blocks }: TableOfContentsProps) {
               className={cx(
                 'block pl-4 py-1 text-sm no-underline transition-all duration-150',
                 activeId === item.id
-                  ? 'text-[var(--primary)] font-semibold border-l-2 border-[var(--primary)] -ml-[2px]'
+                  ? 'text-[var(--primaryFg)] font-semibold border-l-2 border-[var(--primary)] -ml-[2px]'
                   : 'text-[var(--colorMuted)] hover:text-[var(--color)]',
                 item.level === 3 && 'text-xs',
               )}

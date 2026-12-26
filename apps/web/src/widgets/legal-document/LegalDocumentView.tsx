@@ -90,7 +90,7 @@ function Block({
     <p className="m-0">
       <Link
         href={hrefFor(block.link, locale)}
-        className="font-semibold text-[var(--accent)] underline underline-offset-2"
+        className="font-semibold text-[var(--primaryFg)] underline underline-offset-2"
       >
         {fill(block.label, ui, values)}
       </Link>

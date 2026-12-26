@@ -335,7 +335,7 @@ export function AdminStreamView({
             {hasErrors ? (
               <span
                 role="alert"
-                className="text-sm font-semibold text-[var(--danger)]"
+                className="text-sm font-semibold text-[var(--errorFg)]"
                 data-testid="stream-has-errors"
               >
                 {t('form.hasErrors')}
@@ -349,7 +349,7 @@ export function AdminStreamView({
             >
               {dirty ? (
                 <strong
-                  className="text-[var(--warning)]"
+                  className="text-[var(--warningFg)]"
                   data-testid="stream-unsaved"
                 >
                   {t('form.unsaved')}

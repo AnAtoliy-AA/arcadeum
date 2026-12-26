@@ -75,6 +75,9 @@
 /* ─── Layout ───────────────────────────────────────────── */
 .layout-main {
   flex: 1;
+  /* Keep the footer below the fold while route content streams in, so a
+     skeleton -> content swap cannot shove a visible footer down (CLS). */
+  min-height: 100svh;
 }
 
 /* ─── Accessibility ─────────────────────────────────────── */

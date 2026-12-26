@@ -34,7 +34,7 @@ export function SignInRequiredPanel({
     >
       <span
         aria-hidden
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--glassBorder)] text-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_14%,transparent)]"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--glassBorder)] text-[var(--primaryFg)] bg-[color-mix(in_srgb,var(--primary)_14%,transparent)]"
       >
         <LockIcon size={20} />
       </span>

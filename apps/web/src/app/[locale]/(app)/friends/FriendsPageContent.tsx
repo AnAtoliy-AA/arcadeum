@@ -266,7 +266,7 @@ export default function FriendsPageContent({
 
         {error && (
           <Card variant="error">
-            <span className="text-[var(--danger)] text-[16px]">{error}</span>
+            <span className="text-[var(--errorFg)] text-[16px]">{error}</span>
           </Card>
         )}
 

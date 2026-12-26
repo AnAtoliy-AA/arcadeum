@@ -73,7 +73,7 @@ export const FieldStatus = memo(function FieldStatus({
           </span>
         </div>
       </div>
-      <span className="text-[11px] text-[rgba(255,255,255,0.5)] ml-1.5 font-mono">
+      <span className="text-[11px] text-[var(--textSecondary)] ml-1.5 font-mono">
         {stats.unexploredCells}/{stats.totalCells} (
         {Math.round((stats.unexploredCells / stats.totalCells) * 100)}%)
       </span>

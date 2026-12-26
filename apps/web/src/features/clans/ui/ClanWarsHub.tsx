@@ -84,7 +84,7 @@ export function ClanWarsHub({
             {labels.activeWarsCount ?? 'Active Wars'}
           </span>
           <span
-            className="text-2xl font-bold text-[var(--primary)]"
+            className="text-2xl font-bold text-[var(--primaryFg)]"
             data-testid="active-wars-counter"
           >
             {activeCount}
@@ -94,7 +94,7 @@ export function ClanWarsHub({
           <span className="text-xs font-semibold text-[var(--foreground)]/60 uppercase tracking-wider">
             {labels.completedWarsCount ?? 'Resolved Wars'}
           </span>
-          <span className="text-2xl font-bold text-[var(--success)]">
+          <span className="text-2xl font-bold text-[var(--successFg)]">
             {completedCount}
           </span>
         </div>

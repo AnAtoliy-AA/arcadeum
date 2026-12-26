@@ -10,6 +10,12 @@
   --glassBgHover: rgba(255, 255, 255, 0.12);
   --backgroundRadialStart: rgba(56, 189, 248, 0.15); /* Light blue fallback */
   --backgroundRadialEnd: rgba(15, 17, 18, 1);
+  --primaryFg: #38bdf8;
+  --goldFg: #facc15;
+  --successFg: #34d399;
+  --warningFg: #fbbf24;
+  --errorFg: #f87171;
+  --infoFg: #7dd3fc;
 
   /* Legacy spacing/radius scale (still consumed by home/animations SCSS) */
   --t-space-2: 8px;
@@ -27,6 +33,14 @@
   --muted-foreground: rgba(71, 85, 105, 0.85);
   --glassBg: rgba(255, 255, 255, 0.8);
   --glassBgHover: rgba(241, 245, 249, 0.95);
+  --primaryFg: #0369a1;
+  --goldFg: #92400e;
+  --pillMixTarget: #0f172a;
+  --pillMixPct: 45%;
+  --successFg: #047857;
+  --warningFg: #92400e;
+  --errorFg: #b91c1c;
+  --infoFg: #0369a1;
 }
 
 [data-theme='dark'],
@@ -41,6 +55,7 @@
   --glassBorder: rgba(255, 255, 255, 0.12);
   --glassBorderStrong: rgba(255, 255, 255, 0.22);
   --primary: #38bdf8;
+  --primaryFg: #38bdf8;
   --borderColor: #32353d;
   --backgroundRadialStart: rgba(56, 189, 248, 0.12);
   --backgroundRadialEnd: #151718;

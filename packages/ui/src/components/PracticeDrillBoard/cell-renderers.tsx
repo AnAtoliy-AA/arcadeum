@@ -102,14 +102,14 @@ function renderTicTacToeCell(char: string): CellRenderResult {
   let color = '';
   if (char === 'X') {
     content = 'X';
-    color = 'text-[var(--primary)] font-black text-2xl sm:text-3xl';
+    color = 'text-[var(--primaryFg)] font-black text-2xl sm:text-3xl';
   } else if (char === 'O') {
     content = 'O';
     color = 'text-red-400 font-black text-2xl sm:text-3xl';
   } else if (char === '*') {
     content = '★';
     color =
-      'text-[var(--success)] font-black text-xl sm:text-2xl bg-[var(--success)]/15';
+      'text-[var(--successFg)] font-black text-xl sm:text-2xl bg-[var(--success)]/15';
   }
   return {
     className: cx(

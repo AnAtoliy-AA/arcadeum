@@ -366,7 +366,7 @@ export function AdminDashboardView({ data, t }: AdminDashboardViewProps) {
                       variant="label"
                       uiSize="md"
                       weight="800"
-                      className="text-[var(--colorText)] group-hover:text-[var(--primary)] transition-colors"
+                      className="text-[var(--colorText)] group-hover:text-[var(--primaryFg)] transition-colors"
                     >
                       {mod.title}
                     </Typography>

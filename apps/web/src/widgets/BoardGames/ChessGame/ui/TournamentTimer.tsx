@@ -77,7 +77,7 @@ export function TournamentTimer({
         <Typography variant="caption" alpha="high" className="text-[11px]">
           {t?.timer?.startsIn ?? 'Starts in'}
         </Typography>
-        <div className="text-2xl font-mono font-bold text-[var(--primary)]">
+        <div className="text-2xl font-mono font-bold text-[var(--primaryFg)]">
           {formatTimeRemaining(diff)}
         </div>
       </GlassCard>

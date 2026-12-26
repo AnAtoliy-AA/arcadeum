@@ -305,7 +305,7 @@ describe('ActivityFeed', () => {
       within(toolbar).getByTestId('activity-filter-wins'),
     ).toBeInTheDocument();
     expect(
-      within(toolbar).getByLabelText('home.activityFeed.gameFilterLabel'),
+      within(toolbar).getByLabelText(/home\.activityFeed\.gameFilterLabel/),
     ).toBeInTheDocument();
   });
 });

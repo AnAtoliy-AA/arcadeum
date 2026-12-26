@@ -249,7 +249,7 @@ export function TutorialOverlay({
       >
         <button
           type="button"
-          className="absolute top-4 right-4 text-[var(--accent)] opacity-60 hover:opacity-100 transition-opacity p-1 rounded-full cursor-pointer"
+          className="absolute top-4 right-4 text-[var(--primaryFg)] opacity-60 hover:opacity-100 transition-opacity p-1 rounded-full cursor-pointer"
           onClick={() => handleClose(isCompleteStep)}
           aria-label={t(TUTORIAL_UI_KEYS.close)}
           data-testid="tutorial-close-button"
@@ -270,7 +270,7 @@ export function TutorialOverlay({
               🎉
             </span>
             <h2
-              className="text-[22px] font-bold tracking-[-0.15px] text-[var(--accent)]"
+              className="text-[22px] font-bold tracking-[-0.15px] text-[var(--primaryFg)]"
               data-testid="tutorial-complete-title"
             >
               {t(TUTORIAL_UI_KEYS.completeTitle)}
@@ -301,7 +301,7 @@ export function TutorialOverlay({
               )}
               <h2
                 id="tutorial-step-title"
-                className="text-[18px] font-bold leading-[24px] text-[var(--accent)]"
+                className="text-[18px] font-bold leading-[24px] text-[var(--primaryFg)]"
                 data-testid="tutorial-step-title"
               >
                 {t(step!.titleKey)}
@@ -314,7 +314,7 @@ export function TutorialOverlay({
 
             {step?.interactiveAction && (
               <div
-                className="flex items-center gap-2 rounded-lg bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--primary)]"
+                className="flex items-center gap-2 rounded-lg bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--primaryFg)]"
                 data-testid="interactive-step-badge"
               >
                 <span className="relative flex h-2 w-2">

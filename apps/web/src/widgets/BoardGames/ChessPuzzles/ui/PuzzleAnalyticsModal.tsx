@@ -149,7 +149,7 @@ export function PuzzleAnalyticsModal({
                 <div className="text-[10px] text-[var(--textSecondary)] font-medium">
                   Overall Accuracy
                 </div>
-                <div className="text-xl font-bold text-[var(--accent)] mt-0.5">
+                <div className="text-xl font-bold text-[var(--primaryFg)] mt-0.5">
                   {overallAccuracy}%
                 </div>
               </div>

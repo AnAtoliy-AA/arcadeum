@@ -61,7 +61,7 @@ export const ServerLoadingNotice = memo(function ServerLoadingNotice({
             <span className="text-[16px] font-bold leading-[24px] text-[var(--color)]">
               {Math.round(progress)}%
             </span>
-            <span className="text-[14px] font-medium leading-[18px] opacity-60">
+            <span className="text-[14px] font-medium leading-[18px] opacity-75">
               {elapsedSeconds}s
             </span>
           </div>

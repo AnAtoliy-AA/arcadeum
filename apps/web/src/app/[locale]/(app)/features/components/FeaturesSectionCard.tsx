@@ -83,7 +83,7 @@ export function FeaturesSectionCard({
         <div className="flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--glassBorder)]">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 flex items-center justify-center shrink-0 text-xl font-black text-[var(--primary)] shadow-sm">
+              <div className="w-11 h-11 rounded-2xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 flex items-center justify-center shrink-0 text-xl font-black text-[var(--primaryFg)] shadow-sm">
                 {section.icon}
               </div>
               <div className="flex flex-col">
@@ -109,7 +109,7 @@ export function FeaturesSectionCard({
             </div>
 
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span                 className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--bgCard)]/80 text-[var(--color)] border border-[var(--glassBorder)]">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--bgCard)]/80 text-[var(--color)] border border-[var(--glassBorder)]">
                 {section.badge}
               </span>
               <button

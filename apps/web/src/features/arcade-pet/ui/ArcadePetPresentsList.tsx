@@ -95,7 +95,7 @@ export function ArcadePetPresentsList({
                     </span>
                   )}
                 </span>
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--primaryFg)]">
                   {t('arcadePetCompanion.gifts.from', {
                     name: present.senderName,
                   })}

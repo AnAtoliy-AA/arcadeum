@@ -25,7 +25,7 @@
   --gc-line-strong: var(--glassBorderHover, rgba(255, 255, 255, 0.16));
   --gc-text: var(--color);
   --gc-text-dim: var(--textSecondary, rgba(180, 180, 200, 0.7));
-  --gc-text-faint: rgba(127, 127, 145, 0.7);
+  --gc-text-faint: var(--textSecondary, #8e9196);
   --gc-accent: var(--goldAccent, #ffd166);
   --gc-accent-2: #ff9f4a;
   --gc-accent-violet: #b794ff;
@@ -168,7 +168,7 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 12px;
   font-weight: 600;
-  color: var(--gc-accent);
+  color: var(--goldFg, var(--gc-accent));
   letter-spacing: 0.1em;
   white-space: nowrap;
 }

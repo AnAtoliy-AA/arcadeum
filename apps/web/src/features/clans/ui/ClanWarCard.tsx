@@ -33,9 +33,9 @@ export function ClanWarCard({
   const statusColor = useMemo(() => {
     switch (war.status) {
       case 'active':
-        return 'bg-[var(--success)]/10 text-[var(--success)] border-[var(--success)]/30';
+        return 'bg-[var(--success)]/10 text-[var(--successFg)] border-[var(--success)]/30';
       case 'completed':
-        return 'bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/30';
+        return 'bg-[var(--primary)]/10 text-[var(--primaryFg)] border-[var(--primary)]/30';
       case 'pending':
         return 'bg-amber-500/10 text-amber-500 border-amber-500/30';
       default:
@@ -67,7 +67,7 @@ export function ClanWarCard({
           >
             {labels[`status_${war.status}`] ?? war.status}
           </span>
-          <span className="rounded bg-[var(--primary)]/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+          <span className="rounded bg-[var(--primary)]/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--primaryFg)]">
             {war.gameId === 'all'
               ? (labels.allGames ?? 'All Games')
               : war.gameId}
@@ -81,7 +81,7 @@ export function ClanWarCard({
 
       <div className="grid grid-cols-2 items-center gap-4 text-center">
         <div className="flex flex-col items-center gap-1 rounded-lg bg-[var(--surface)]/50 p-3">
-          <span className="text-xs font-bold text-[var(--primary)]">
+          <span className="text-xs font-bold text-[var(--primaryFg)]">
             [{war.initiatorClanTag}]
           </span>
           <h3 className="truncate text-base font-bold text-[var(--foreground)] max-w-full">
@@ -144,7 +144,7 @@ export function ClanWarCard({
       </div>
 
       {war.status === 'completed' && winningClanName && (
-        <div className="rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/20 p-2 text-center text-xs font-semibold text-[var(--primary)]">
+        <div className="rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/20 p-2 text-center text-xs font-semibold text-[var(--primaryFg)]">
           🏆 {labels.warVictory ?? 'Victorious'}: {winningClanName}
         </div>
       )}
@@ -174,12 +174,12 @@ export function ClanWarCard({
                 className="flex items-center justify-between rounded bg-[var(--surface)]/30 px-2 py-1"
               >
                 <span className="truncate">
-                  <strong className="text-[var(--primary)]">
+                  <strong className="text-[var(--primaryFg)]">
                     {log.playerName}
                   </strong>{' '}
                   vs {log.opponentName}
                 </span>
-                <span className="text-[10px] uppercase font-bold text-[var(--success)]">
+                <span className="text-[10px] uppercase font-bold text-[var(--successFg)]">
                   {labels.victory ?? 'Win'}
                 </span>
               </div>

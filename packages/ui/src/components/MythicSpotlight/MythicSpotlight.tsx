@@ -94,7 +94,7 @@ export function MythicSpotlight({
         <div className="flex min-w-[240px] flex-1 flex-col gap-2">
           <div className="flex flex-row flex-wrap items-center gap-2">
             <RankBadge tier="mythic">{`#${rank}`}</RankBadge>
-            <span className="text-[14px] font-bold tracking-[2px] text-[var(--mythicAccent)]">
+            <span className="text-[14px] font-bold tracking-[2px] text-[#f472b6]">
               MYTHIC
             </span>
             <div className="flex flex-row items-center gap-1 rounded-full border border-[rgba(251,146,60,0.4)] bg-[rgba(251,146,60,0.12)] px-2 py-0.5">

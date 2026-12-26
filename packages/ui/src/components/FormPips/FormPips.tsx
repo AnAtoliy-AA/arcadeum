@@ -23,8 +23,8 @@ const letterTileClasses: Record<FormResult, string> = {
 };
 
 const letterTextClasses: Record<FormResult, string> = {
-  W: 'text-[var(--success)]',
-  L: 'text-[var(--danger)]',
+  W: 'text-[var(--successFg)]',
+  L: 'text-[var(--errorFg)]',
   D: 'text-[var(--textSecondary)]',
 };
 

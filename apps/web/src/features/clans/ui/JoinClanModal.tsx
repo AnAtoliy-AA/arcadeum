@@ -130,7 +130,7 @@ export function JoinClanModal({ open, onClose }: JoinClanModalProps) {
           </>
         )}
 
-        {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+        {error && <p className="text-sm text-[var(--errorFg)]">{error}</p>}
 
         <div className="flex justify-end">
           <Button variant="secondary" onClick={onClose}>

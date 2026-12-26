@@ -410,7 +410,7 @@ export function ShopCard({
             weight="600"
             color="#94a3b8"
             tracking="md"
-            className="uppercase cursor-pointer py-1 text-center hover:text-[#ef4444]"
+            className="uppercase cursor-pointer py-1 text-center hover:text-[var(--errorFg)]"
             onClick={() => {
               track('shop.sell.click', {
                 itemId: item.id,

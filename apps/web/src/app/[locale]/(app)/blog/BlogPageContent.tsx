@@ -202,7 +202,7 @@ export default function BlogPageContent({
                         variant="heading"
                         uiSize="xl"
                         weight="800"
-                        className="transition-colors group-hover:text-[var(--primary)]"
+                        className="transition-colors group-hover:text-[var(--primaryFg)]"
                       >
                         {featuredPost.title}
                       </Typography>
@@ -274,7 +274,7 @@ export default function BlogPageContent({
                             variant="heading"
                             uiSize="md"
                             weight="700"
-                            className="transition-colors group-hover:text-[var(--primary)]"
+                            className="transition-colors group-hover:text-[var(--primaryFg)]"
                           >
                             {post.title}
                           </Typography>
@@ -320,7 +320,7 @@ export default function BlogPageContent({
                 </div>
 
                 {subscribed ? (
-                  <span className="rounded-xl border border-[var(--success)]/30 bg-[var(--success)]/10 px-5 py-3 text-sm font-bold text-[var(--success)]">
+                  <span className="rounded-xl border border-[var(--success)]/30 bg-[var(--success)]/10 px-5 py-3 text-sm font-bold text-[var(--successFg)]">
                     ✓ {newsletter.success}
                   </span>
                 ) : (

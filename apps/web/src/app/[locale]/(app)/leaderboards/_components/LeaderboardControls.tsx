@@ -103,9 +103,7 @@ export function LeaderboardControls({
             <span
               className={cx(
                 'text-[14px]',
-                scope === s
-                  ? 'font-bold text-[var(--mythicAccent)]'
-                  : 'font-medium',
+                scope === s ? 'font-bold text-[#f472b6]' : 'font-medium',
               )}
             >
               {(tt[s] as string) ?? s}

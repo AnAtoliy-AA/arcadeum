@@ -76,10 +76,10 @@ export const QuestTrackerCard: React.FC<QuestTrackerCardProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs font-medium text-[var(--accent)]">
+                    <span className="text-xs font-medium text-[var(--primaryFg)]">
                       +{quest.rewardXp} XP
                     </span>
-                    <span className="text-xs font-medium text-[var(--warning)]">
+                    <span className="text-xs font-medium text-[var(--warningFg)]">
                       +{quest.rewardCoins} 🪙
                     </span>
                   </div>
@@ -117,7 +117,7 @@ export const QuestTrackerCard: React.FC<QuestTrackerCardProps> = ({
                   )}
 
                   {quest.claimed && (
-                    <span className="text-xs font-bold text-[var(--success)] px-2 py-1 bg-[var(--success)]/10 rounded-lg">
+                    <span className="text-xs font-bold text-[var(--successFg)] px-2 py-1 bg-[var(--success)]/10 rounded-lg">
                       Claimed ✓
                     </span>
                   )}

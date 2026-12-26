@@ -51,7 +51,7 @@ export const ArcadePetCommitmentModal: React.FC<
               >
                 {t('arcadePetCompanion.commitTitle')}
               </span>
-              <span className="text-xs font-semibold text-[var(--success)]">
+              <span className="text-xs font-semibold text-[var(--successFg)]">
                 {t('arcadePetCompanion.commitFree')}
               </span>
             </div>

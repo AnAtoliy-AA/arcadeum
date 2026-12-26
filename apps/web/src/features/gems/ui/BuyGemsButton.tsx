@@ -103,7 +103,7 @@ export function BuyGemsButton({
     <p
       role="alert"
       data-testid={`buy-gems-error-${packageId}`}
-      className="m-0 text-sm text-[var(--error)]"
+      className="m-0 text-sm text-[var(--errorFg)]"
     >
       {t(`wallet.checkoutConsent.errors.${errorKey}`)}
     </p>

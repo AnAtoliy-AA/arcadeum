@@ -101,7 +101,7 @@ function SettingsDialogBody() {
                     </span>
                   </div>
                   {locked ? (
-                    <span className="shrink-0 text-xs font-semibold text-[var(--success)]">
+                    <span className="shrink-0 text-xs font-semibold text-[var(--successFg)]">
                       {t('pages.cookieConsent.dialog.alwaysOn')}
                     </span>
                   ) : (
@@ -140,7 +140,7 @@ function SettingsDialogBody() {
           <Link
             href={routes.cookies}
             onClick={close}
-            className="text-sm font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primary)]"
+            className="text-sm font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primaryFg)]"
           >
             {t('pages.cookieConsent.dialog.policyLink')}
           </Link>

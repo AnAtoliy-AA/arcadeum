@@ -189,7 +189,7 @@ export function ModalHeader({
 const MODAL_ACCENT_TEXT_CLASS = {
   cyberpunk: 'text-[#06b6d4]',
   underwater: 'text-[#22d3ee]',
-  crime: 'text-[#ef4444]',
+  crime: 'text-[var(--errorFg)]',
   horror: 'text-[#7c3aed]',
   adventure: 'text-[#10b981]',
   'high-altitude-hike': 'text-[#06b6d4]',

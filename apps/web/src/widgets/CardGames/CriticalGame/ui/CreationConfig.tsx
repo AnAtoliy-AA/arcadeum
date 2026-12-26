@@ -102,7 +102,7 @@ export default function CriticalCreationConfig({
           variant="link"
           size="sm"
           type="button"
-          className="mb-4 text-[var(--accent)]"
+          className="mb-4 text-[var(--primaryFg)]"
           onClick={() => setShowRules(true)}
           data-testid="view-rules-button"
         >

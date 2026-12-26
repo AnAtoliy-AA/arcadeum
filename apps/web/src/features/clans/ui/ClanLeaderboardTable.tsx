@@ -173,7 +173,7 @@ export function ClanLeaderboardTable({
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 font-bold text-[var(--foreground)]">
                             <span className="truncate">{entry.name}</span>
-                            <span className="shrink-0 text-xs text-[var(--primary)] font-mono">
+                            <span className="shrink-0 text-xs text-[var(--primaryFg)] font-mono">
                               [{entry.tag}]
                             </span>
                           </div>
@@ -192,7 +192,7 @@ export function ClanLeaderboardTable({
                       {entry.totalWins.toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center rounded-full bg-[var(--success)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--success)]">
+                      <div className="inline-flex items-center rounded-full bg-[var(--success)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--successFg)]">
                         {entry.winRate}%
                       </div>
                     </td>

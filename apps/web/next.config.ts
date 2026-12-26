@@ -444,7 +444,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   transpilePackages: ['@arcadeum/ui', '@arcadeum/games-core'],
   experimental: {
-    inlineCss: true,
+    inlineCss: false,
     optimizePackageImports: [
       'lucide-react',
       '@arcadeum/ui',

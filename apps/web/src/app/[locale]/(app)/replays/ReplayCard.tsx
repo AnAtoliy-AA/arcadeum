@@ -74,7 +74,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
           <span className="text-[14px] font-semibold text-[rgba(255,255,255,0.9)]">
             {gameName}
           </span>
-          <span className="text-[12px] text-[rgba(255,255,255,0.4)]">
+          <span className="text-[12px] text-[var(--textSecondary)]">
             {dateStr}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
       </p>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[11px] text-[rgba(255,255,255,0.4)]">
+        <div className="flex items-center gap-2 text-[11px] text-[var(--textSecondary)]">
           <span>
             {t('games.replay.card.moves', {
               count: replay.totalMoves,
@@ -96,7 +96,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
           )}
         </div>
         {resultText && (
-          <span className="text-[11px] font-medium text-[var(--success)]">
+          <span className="text-[11px] font-medium text-[var(--successFg)]">
             {resultText}
           </span>
         )}

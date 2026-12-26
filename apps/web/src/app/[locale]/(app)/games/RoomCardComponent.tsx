@@ -201,7 +201,9 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
               </span>
             </span>
             {seatsHint && (
-              <span className="text-xs text-[var(--success)]">{seatsHint}</span>
+              <span className="text-xs text-[var(--successFg)]">
+                {seatsHint}
+              </span>
             )}
           </div>
         </div>

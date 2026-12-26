@@ -106,7 +106,7 @@ export function GameLandingPreview({
             onClick={cycleTheme}
             aria-label={resolvedAria}
             data-testid="current-theme-button"
-            className="box-border truncate cursor-pointer bg-transparent border-none p-0 text-[13px] font-semibold normal-case tracking-normal text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
+            className="box-border truncate cursor-pointer bg-transparent border-none p-0 text-[13px] font-semibold normal-case tracking-normal text-[var(--foreground)] hover:text-[var(--primaryFg)] transition-colors"
           >
             {themeName}
           </button>

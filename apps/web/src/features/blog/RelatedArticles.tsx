@@ -35,7 +35,7 @@ export function RelatedArticles({ locale, posts, gameName }: Props) {
       className="py-10 border-t border-[var(--color-border,rgba(255,255,255,0.08))]"
       aria-labelledby="related-articles-heading"
     >
-      <span className="inline-block text-xs uppercase tracking-[0.12em] font-semibold text-[var(--color-text-muted,rgba(255,255,255,0.6))] mb-2">
+      <span className="inline-block text-xs uppercase tracking-[0.12em] font-semibold text-[var(--textSecondary)] mb-2">
         {labels.relatedKicker}
       </span>
       <h2
@@ -59,10 +59,10 @@ export function RelatedArticles({ locale, posts, gameName }: Props) {
                 <h3 className="text-[1.0625rem] font-bold leading-[1.3] m-0 mb-1">
                   {post.title}
                 </h3>
-                <p className="text-sm leading-[1.55] m-0 mb-[0.65rem] text-[var(--color-text-muted,rgba(255,255,255,0.78))] line-clamp-3 overflow-hidden">
+                <p className="text-sm leading-[1.55] m-0 mb-[0.65rem] text-[var(--textSecondary)] line-clamp-3 overflow-hidden">
                   {post.excerpt}
                 </p>
-                <div className="flex flex-wrap gap-1 text-xs text-[var(--color-text-muted,rgba(255,255,255,0.65))]">
+                <div className="flex flex-wrap gap-1 text-xs text-[var(--textSecondary)]">
                   <time dateTime={post.publishedAt}>
                     {new Date(post.publishedAt).toLocaleDateString(locale, {
                       year: 'numeric',

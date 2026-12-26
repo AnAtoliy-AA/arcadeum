@@ -101,7 +101,7 @@ export const GameRulesModal = memo(function GameRulesModal({
                 {rule.badge || idx + 1}
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <h4 className="text-sm font-bold text-[var(--color)] transition-colors group-hover:text-[var(--primary)]">
+                <h4 className="text-sm font-bold text-[var(--color)] transition-colors group-hover:text-[var(--primaryFg)]">
                   {rule.title}
                 </h4>
                 <p className="text-xs leading-relaxed text-[var(--textSecondary)]">

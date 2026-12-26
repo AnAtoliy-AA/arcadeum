@@ -230,7 +230,7 @@ function ReportFields({
           data-testid="report-reason"
         />
         {reasonError ? (
-          <span role="alert" className="text-xs text-[var(--danger)]">
+          <span role="alert" className="text-xs text-[var(--errorFg)]">
             {t('report.reasonRequired')}
           </span>
         ) : null}

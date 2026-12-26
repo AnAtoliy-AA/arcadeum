@@ -50,7 +50,7 @@ export function HeadToHeadCard({
           <div className="flex flex-col gap-2">
             <div className="flex flex-row items-center justify-between text-[13px]">
               <div className="flex flex-col items-start">
-                <span className="font-semibold text-[var(--primary)]">
+                <span className="font-semibold text-[var(--primaryFg)]">
                   {myDisplayName}
                 </span>
                 <span className="text-[12px] text-[var(--textSecondary)]">
@@ -68,7 +68,7 @@ export function HeadToHeadCard({
                 )}
               </div>
               <div className="flex flex-col items-end">
-                <span className="font-semibold text-[var(--warning)]">
+                <span className="font-semibold text-[var(--warningFg)]">
                   {rivalDisplayName}
                 </span>
                 <span className="text-[12px] text-[var(--textSecondary)]">

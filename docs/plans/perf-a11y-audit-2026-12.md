@@ -168,3 +168,19 @@ Method: `productionBrowserSourceMaps: true` on a throwaway build, then summing `
 LCP improves 4 to 9%. TBT varied between runs on the busy machine (a quiet re-run of the new build gave 31 to 52 ms on terms and home), so treat TBT as unchanged.
 
 Why LCP stays near 4 s: on non-home pages the LCP element is the SSR cookie banner paragraph. In a real (unthrottled) Chromium it is painted at the same time as the first contentful paint (LCP = FCP = 172 ms in a trace with a 4x CPU throttle), so real users do not wait for hydration. Lighthouse's simulated LCP is derived from the request graph and scales with the JS bytes in flight, which is why it still tracks bundle size. The next real cuts are `socket.io-client` (lazy connection after idle) and the home-only components that get hoisted into the shared chunk. INP is a field metric; Vercel Speed Insights collects it.
+
+## Follow-up 5: solo puzzle games
+
+Keyboard and screen reader support for Minesweeper, Sudoku, 2048 and the chess puzzles is described in [puzzle-games-a11y-2026-12.md](./puzzle-games-a11y-2026-12.md).
+
+### Touch targets and 320px reflow
+
+Measured with a Playwright script on a production build (390px and 320px, touch emulation): every visible `a`, `button`, `input` and `[role=tab]` below 44px in either direction. Fixed on phones (`max-sm:` and `@media (pointer: coarse)`, desktop density is unchanged):
+
+- `@arcadeum/ui`: Button `sm` and `auto` (36px -> 44px), chip variant (28px -> 44px), `Select` and `MultiSelectDropdown` `sm`/`md`, `SearchInput` `sm`, `FilterChip` (`min-h-11`), footer social icons (40px -> 44px). Modal close buttons and the chat send button use Button `sm`, so they follow.
+- Header: logo link (32px -> 44px), live pulse badge (36px -> 44px), mobile menu login button (was squeezed to 26px by `flex-col` shrinking; now `shrink-0`).
+- Pages: game card offline badge, games and rooms filter pills, participation menu, shop top-up and rewards CTA, auth password toggle, remember me, forgot password and magic link, daily reward CTA, game landing section nav, breadcrumbs, live stats pills and theme switcher, replay filters, leaderboard scope tabs and climbers rail, legal table of contents rows, pet companion trigger.
+- Reflow: `/en/leaderboards` scrolled horizontally at 320px by 32px (`min-w-[360px]` podium, `min-w-[280px]` rails and a non-wrapping squad row). Those minimum widths now apply from `sm` up, and cards take the full row below it.
+- Not changed: the home carousel position dots (21x4, decorative pagination that is also reachable with the arrows and swipe), the board diagram cells on the chess landing (illustration, not controls) and inline text links inside paragraphs (WCAG 2.5.8 inline exception).
+
+`apps/web/e2e/mobile-layout.spec.ts` gates this: no horizontal scroll at 320px on 13 key pages, no horizontal scroll with text enlarged to 200% on 4 pages, primary controls at least 44px on 7 pages, the mobile menu and a game dialog. Not covered: signed-in chat and room screens (they need a live room), browser zoom at 200% (320px reflow is the stricter check, 400% zoom of a 1280px window is 320 CSS px).

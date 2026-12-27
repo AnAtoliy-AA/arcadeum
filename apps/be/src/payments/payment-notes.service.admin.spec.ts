@@ -1,6 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { getModelToken } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
+import { PaypalGateway } from './lib/paypal.gateway';
 import { PaymentNotesService } from './payment-notes.service';
 import { PaymentNote } from './schemas/payment-note.schema';
 import { User } from '../auth/schemas/user.schema';
@@ -66,6 +67,7 @@ describe('PaymentNotesService.listForAdmin', () => {
         PaymentNotesService,
         { provide: getModelToken(PaymentNote.name), useValue: noteModel },
         { provide: getModelToken(User.name), useValue: userModel },
+        { provide: PaypalGateway, useValue: {} },
       ],
     }).compile();
 

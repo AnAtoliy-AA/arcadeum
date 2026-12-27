@@ -24,6 +24,7 @@ import {
   parseRegionList,
 } from '../geo/geo-block.config';
 import type { Request } from 'express';
+import { extractClientIp } from '../utils/client-ip.util';
 
 /**
  * - `payments`: any real-money payment (PayPal, gems, paid entry). Only the
@@ -47,8 +48,12 @@ export interface GeoBlockResult {
   isVpn?: boolean;
 }
 
-export function clientIp(request: Request): string {
-  return request.ip ?? request.socket?.remoteAddress ?? 'unknown';
+/** Same resolution as rate limiting, so both agree on who the client is. */
+export function clientIp(
+  request: Request,
+  options?: { trustCloudflare?: boolean },
+): string {
+  return extractClientIp(request, options);
 }
 
 @Injectable()
@@ -56,6 +61,7 @@ export class GeoBlockService {
   private readonly logger = new Logger(GeoBlockService.name);
   private readonly sanctionedCountries: ReadonlySet<string>;
   private readonly sanctionedRegions: ReadonlySet<string>;
+  private readonly trustCloudflare: boolean;
 
   constructor(
     private readonly config: ConfigService,
@@ -64,6 +70,7 @@ export class GeoBlockService {
     @InjectModel(GeoBlockedCountry.name)
     private readonly countryModel: Model<GeoBlockedCountryDocument>,
   ) {
+    this.trustCloudflare = this.config.get('TRUST_CF_CONNECTING_IP') === 'true';
     this.sanctionedCountries = new Set(
       parseCountryList(
         this.config.get<string>('SANCTIONED_COUNTRIES'),
@@ -76,6 +83,11 @@ export class GeoBlockService {
         DEFAULT_SANCTIONED_REGIONS,
       ),
     );
+  }
+
+  /** Client address for `request`, honouring the Cloudflare option. */
+  ipOf(request: Request): string {
+    return clientIp(request, { trustCloudflare: this.trustCloudflare });
   }
 
   /** Backwards-compatible alias: the crypto scope (Solana Pay). */
@@ -92,20 +104,24 @@ export class GeoBlockService {
     ]);
     if (!sanctionsOn && !adminListOn && !vpnOn) return { blocked: false };
 
-    const location = await this.geo.lookup(ip);
-    if (!location) {
-      // Lookup failed (provider down, private IP). Fail open by default so
-      // an outage does not stop every payment; owners can opt into
-      // fail-closed via `geo_block_fail_closed`.
-      if (failClosed) {
+    const lookup = await this.geo.lookupDetailed(ip);
+    if (lookup.status === 'skipped') return { blocked: false };
+    if (lookup.status === 'failed') {
+      // Lookup failed (provider down, rate limited, not configured). Real
+      // money must never move on an unverified location, so the payments
+      // scope always fails closed; the crypto scope follows the owner switch
+      // `geo_block_fail_closed`.
+      if (scope === 'payments' || failClosed) {
         return {
           blocked: true,
           code: 'GEO_UNVERIFIED',
-          reason: 'Your location could not be verified',
+          reason:
+            'We could not verify your location right now. Please try again in a minute',
         };
       }
       return { blocked: false };
     }
+    const location = lookup.location;
 
     if (sanctionsOn && this.isSanctioned(location)) {
       return {
@@ -228,7 +244,7 @@ async function enforce(
   scope: GeoBlockScope,
 ): Promise<boolean> {
   const request = context.switchToHttp().getRequest<Request>();
-  const result = await service.check(clientIp(request), scope);
+  const result = await service.check(service.ipOf(request), scope);
   if (result.blocked) {
     throw new ForbiddenException({
       code: result.code ?? 'GEO_SANCTIONED',

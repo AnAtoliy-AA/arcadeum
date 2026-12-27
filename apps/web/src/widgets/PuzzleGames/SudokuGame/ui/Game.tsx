@@ -18,6 +18,8 @@ import { useGameSound } from '@/shared/lib/game-sounds';
 import { SudokuThemeProvider } from '../lib/SudokuThemeContext';
 import { useSudokuStore } from '../store/sudokuStore';
 import { isGiven, type Difficulty } from '../types';
+import { useSudokuAnnouncement } from '../hooks/useSudokuAnnouncement';
+import { LiveRegion } from '@/shared/lib/a11y';
 import { SudokuBoard } from './SudokuBoard';
 import { SudokuHintCallout } from './SudokuHintCallout';
 import { SudokuKeypad } from './SudokuKeypad';
@@ -72,6 +74,7 @@ function SudokuTable() {
 
   const [selected, setSelected] = useState<number | null>(null);
   const [notesMode, setNotesMode] = useState(false);
+  const announcement = useSudokuAnnouncement(game, selected);
   const isRunning = finishedAt === null;
   const pause = useSoloPause(isRunning, finishedAt);
   const timer = useSoloTimer(isRunning, startedAt, pause.isPaused);
@@ -331,11 +334,8 @@ function SudokuTable() {
           onDismiss={clearHint}
         />
 
-        <div
-          onKeyDown={handleKeyDown}
-          tabIndex={0}
-          className="w-full outline-none"
-        >
+        <LiveRegion message={announcement} />
+        <div onKeyDown={handleKeyDown} className="w-full">
           <SudokuBoard
             game={game}
             selected={selected}
@@ -352,7 +352,11 @@ function SudokuTable() {
             activeHint={activeHint}
             highlightErrors={highlightErrors}
             onSelect={handleCellSelect}
+            onFocusCell={setSelected}
           />
+          <p className="mt-2 hidden text-center text-xs text-[var(--textSecondary)] md:block">
+            {t('games.sudoku_v1.a11y.keys')}
+          </p>
         </div>
 
         <SudokuKeypad

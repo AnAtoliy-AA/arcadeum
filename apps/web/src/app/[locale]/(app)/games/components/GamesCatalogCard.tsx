@@ -106,7 +106,7 @@ export function GamesCatalogCard({
           <Link
             href={`/${locale}/offline/${game.offlineSlug}`}
             data-testid={`games-catalog-offline-${game.id}`}
-            className="box-border inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md bg-[var(--primary)]/15 text-[var(--color)] border border-[var(--primary)]/40 hover:bg-[var(--primary)]/25 transition-colors"
+            className="box-border inline-flex min-h-11 items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md sm:min-h-0 bg-[var(--primary)]/15 text-[var(--color)] border border-[var(--primary)]/40 hover:bg-[var(--primary)]/25 transition-colors"
           >
             📶 {offlineBadgeLabel}
           </Link>

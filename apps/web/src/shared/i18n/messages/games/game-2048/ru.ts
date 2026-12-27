@@ -10,6 +10,30 @@ export const ruMessages = {
       controlsHint:
         'Стрелки или WASD на компьютере · свайп или панель ниже на телефоне',
     },
+    a11y: {
+      board:
+        'Поле 2048, 4 на 4. Стрелки или W A S D сдвигают плитки, Control Z отменяет ход.',
+      cellEmpty: 'Строка {{row}}, столбец {{col}}: пусто',
+      cellTile: 'Строка {{row}}, столбец {{col}}: {{value}}',
+      up: 'вверх',
+      down: 'вниз',
+      left: 'влево',
+      right: 'вправо',
+      moveUp: 'Сдвинуть вверх',
+      moveDown: 'Сдвинуть вниз',
+      moveLeft: 'Сдвинуть влево',
+      moveRight: 'Сдвинуть вправо',
+      slid: 'Сдвиг {{direction}}. Счёт {{score}}',
+      merged: 'Объединены {{a}} и {{b}}, счёт {{score}}',
+      mergedMany:
+        'Объединено пар: {{count}}, самая большая {{max}}, счёт {{score}}',
+      blocked: 'Сдвиг {{direction}} невозможен',
+      reached: 'Вы получили {{tile}}! Счёт {{score}}',
+      lost: 'Игра окончена, ходов не осталось. Счёт {{score}}',
+      keys: 'Стрелки или W A S D сдвигают плитки',
+      orWord: 'или',
+      toSlide: 'чтобы сдвинуть',
+    },
     hud: {
       score: 'Счёт',
       best: 'Рекорд',

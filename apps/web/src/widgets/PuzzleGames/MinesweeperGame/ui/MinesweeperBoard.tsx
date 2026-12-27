@@ -2,20 +2,28 @@
 
 import {
   useCallback,
+  useId,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { TranslationKey } from '@/shared/i18n/useTranslation';
+import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
+import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
 import { useSoloFullscreen } from '@/features/games/ui/SoloGameContainer';
 import { useMinesweeperTheme } from '../lib/MinesweeperThemeContext';
 import type { MinesweeperTheme } from '../lib/theme';
 import { neighbors, type Cell, type MinesweeperState } from '../types';
 
-type Translate = (key: TranslationKey) => string;
+type Translate = (
+  key: TranslationKey,
+  params?: Record<string, string | number>,
+) => string;
+type FocusProps = Record<string, unknown>;
 
 interface MinesweeperBoardProps {
   game: MinesweeperState;
@@ -65,6 +73,7 @@ export function MinesweeperBoard({
   onPressingChange,
 }: MinesweeperBoardProps) {
   const { t } = useTranslation();
+  const descriptionId = useId();
   const theme = useMinesweeperTheme();
   const isFullscreen = useSoloFullscreen();
   const [hoveredChordIndex, setHoveredChordIndex] = useState<number | null>(
@@ -72,6 +81,35 @@ export function MinesweeperBoard({
   );
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const suppressClick = useRef(false);
+  const playing = game.status === 'playing';
+  const { gridProps, getCellProps, focused } = useBoardKeyboardNavigation({
+    rows: game.height,
+    cols: game.width,
+    onActivate: ({ row, col }) => {
+      const index = row * game.width + col;
+      if (flagMode) onFlag(index);
+      else onReveal(index);
+    },
+  });
+  const { onKeyDown: navKeyDown, ...gridRest } = gridProps;
+  const handleGridKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (
+      (event.key === 'f' || event.key === 'F') &&
+      focused &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      // The solo container maps F to fullscreen with a `document` listener
+      // (React's root listener is on the same node, so stopPropagation is not
+      // enough). Inside the grid F means flag.
+      event.nativeEvent.stopImmediatePropagation();
+      if (playing) onFlag(focused.row * game.width + focused.col);
+      return;
+    }
+    navKeyDown(event);
+  };
 
   const chordTargets = useMemo(() => {
     if (hoveredChordIndex === null) return null;
@@ -145,7 +183,22 @@ export function MinesweeperBoard({
         )}
         role="grid"
         aria-label={t('games.minesweeper_v1.board.label')}
+        aria-describedby={descriptionId}
+        data-testid="minesweeper-board"
+        {...gridRest}
+        onKeyDown={handleGridKeyDown}
+        onKeyUp={(event) => {
+          // Firefox fires a click on Space keyup; activation is already done.
+          if (event.key === ' ') event.preventDefault();
+        }}
       >
+        <span id={descriptionId} className="sr-only">
+          {t('games.minesweeper_v1.a11y.board', {
+            width: game.width,
+            height: game.height,
+            mines: game.mineCount,
+          })}
+        </span>
         <div className={cx('grid w-max gap-1 p-0.5', gridColsClass)}>
           {Array.from({ length: game.height }, (_, rowIdx) => (
             <div key={rowIdx} role="row" className="contents">
@@ -157,6 +210,9 @@ export function MinesweeperBoard({
                     <MineCell
                       key={`${game.difficulty}-${index}`}
                       cell={cell}
+                      row={rowIdx}
+                      col={colIdx}
+                      focusProps={getCellProps(rowIdx, colIdx)}
                       isBeginner={game.width <= 9}
                       isCompact={game.width > 16}
                       isFullscreen={isFullscreen}
@@ -182,6 +238,9 @@ export function MinesweeperBoard({
 
 function MineCell({
   cell,
+  row,
+  col,
+  focusProps,
   isBeginner,
   isCompact,
   isFullscreen,
@@ -194,6 +253,9 @@ function MineCell({
   onHoverChord,
 }: {
   cell: Cell;
+  row: number;
+  col: number;
+  focusProps: FocusProps;
   isBeginner?: boolean;
   isCompact?: boolean;
   isFullscreen?: boolean;
@@ -213,8 +275,10 @@ function MineCell({
     <button
       type="button"
       role="gridcell"
+      {...focusProps}
       className={cx(
-        'flex aspect-square items-center justify-center font-mono font-extrabold transition-all select-none touch-manipulation',
+        'flex aspect-square items-center justify-center font-mono font-extrabold motion-safe:transition-all select-none touch-manipulation',
+        BOARD_CELL_FOCUS_CLASS,
         isBeginner
           ? isFullscreen
             ? 'h-9 w-9 min-w-[36px] sm:h-11 sm:w-11 sm:min-w-[44px] md:h-12 md:w-12 md:min-w-[48px] lg:h-13 lg:w-13 lg:min-w-[52px] xl:h-14 xl:w-14 xl:min-w-[56px] rounded-xl text-base sm:text-lg lg:text-xl'
@@ -229,8 +293,8 @@ function MineCell({
         revealed
           ? 'cursor-default border border-black/50 border-t-black/70 border-l-black/70 border-b-white/10 border-r-white/10 bg-black/60 text-[var(--color)] shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]'
           : isChordTarget
-            ? 'cursor-pointer border border-cyan-400 bg-cyan-500/25 text-cyan-200 ring-2 ring-cyan-400/80 shadow-[0_0_12px_rgba(34,211,238,0.5)] brightness-125 scale-[1.04] z-10'
-            : 'cursor-pointer border border-white/20 border-t-white/40 border-l-white/30 border-b-black/40 border-r-black/40 bg-gradient-to-b from-white/20 via-white/10 to-black/25 text-[var(--color)] shadow-[0_2px_4px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] hover:border-[var(--ms-flag-color)] hover:bg-[var(--ms-cell-hidden-hover)] active:scale-95 active:shadow-inner active:brightness-90',
+            ? 'cursor-pointer border border-cyan-400 bg-cyan-500/25 text-cyan-200 ring-2 ring-cyan-400/80 shadow-[0_0_12px_rgba(34,211,238,0.5)] brightness-125 motion-safe:scale-[1.04] z-10'
+            : 'cursor-pointer border border-white/20 border-t-white/40 border-l-white/30 border-b-black/40 border-r-black/40 bg-gradient-to-b from-white/20 via-white/10 to-black/25 text-[var(--color)] shadow-[0_2px_4px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] hover:border-[var(--ms-flag-color)] hover:bg-[var(--ms-cell-hidden-hover)] motion-safe:active:scale-95 active:shadow-inner active:brightness-90',
         showMine &&
           lost &&
           'border-red-500 bg-red-600/30 text-red-400 shadow-[0_0_12px_rgba(239,68,68,0.5)]',
@@ -250,7 +314,7 @@ function MineCell({
       onPointerUp={onPressEnd}
       onPointerLeave={onPressEnd}
       onPointerCancel={onPressEnd}
-      aria-label={cellAriaLabel(cell, t)}
+      aria-label={cellAriaLabel(cell, row, col, t)}
     >
       {cell.state === 'flagged' ? (
         <span
@@ -298,13 +362,19 @@ function MineCell({
   );
 }
 
-function cellAriaLabel(cell: Cell, t: Translate): string {
+function cellAriaLabel(
+  cell: Cell,
+  row: number,
+  col: number,
+  t: Translate,
+): string {
+  const at = { row: row + 1, col: col + 1 };
   if (cell.state === 'flagged')
-    return t('games.minesweeper_v1.board.cellFlagged');
+    return t('games.minesweeper_v1.a11y.cellFlagged', at);
   if (cell.state === 'hidden')
-    return t('games.minesweeper_v1.board.cellHidden');
-  if (cell.mine) return t('games.minesweeper_v1.board.cellMine');
+    return t('games.minesweeper_v1.a11y.cellHidden', at);
+  if (cell.mine) return t('games.minesweeper_v1.a11y.cellMine', at);
   return cell.adjacent > 0
-    ? String(cell.adjacent)
-    : t('games.minesweeper_v1.board.cellEmpty');
+    ? t('games.minesweeper_v1.a11y.cellNumber', { ...at, count: cell.adjacent })
+    : t('games.minesweeper_v1.a11y.cellEmpty', at);
 }

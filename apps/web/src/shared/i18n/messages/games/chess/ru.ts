@@ -5,6 +5,7 @@ import { ruTools } from './tools-ru';
 import { ruEndReasons } from './end-reasons-ru';
 import { ruMoveList } from './move-list-ru';
 import { ruPlay } from './play-ru';
+import { ruPuzzleA11y } from './puzzle-a11y-ru';
 import { ruThemes } from './themes-ru';
 
 export const ruMessages = {
@@ -17,6 +18,7 @@ export const ruMessages = {
     tools: ruTools,
     endReason: ruEndReasons,
     play: ruPlay,
+    puzzleA11y: ruPuzzleA11y,
     puzzleThemes: ruThemes,
     name: 'Шахматы',
     description:

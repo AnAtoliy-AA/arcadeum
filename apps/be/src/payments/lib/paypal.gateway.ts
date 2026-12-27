@@ -56,6 +56,7 @@ export interface PayPalGetOrderResponse {
     | 'COMPLETED'
     | 'PAYER_ACTION_REQUIRED';
   intent: 'CAPTURE' | 'AUTHORIZE';
+  purchase_units?: { amount?: { currency_code?: string; value?: string } }[];
 }
 
 export interface CreatePayPalOrderInput {

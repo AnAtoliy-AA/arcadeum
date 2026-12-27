@@ -8,6 +8,7 @@ import { getModelToken } from '@nestjs/mongoose';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { AdminPaymentNotesController } from './admin-payment-notes.controller';
+import { PaypalGateway } from './lib/paypal.gateway';
 import { PaymentNotesService } from './payment-notes.service';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
@@ -50,6 +51,7 @@ describe('AdminPaymentNotesController (integration)', () => {
         PaymentNotesService,
         { provide: getModelToken(PaymentNote.name), useValue: noteModel },
         { provide: getModelToken(User.name), useValue: userModel },
+        { provide: PaypalGateway, useValue: {} },
       ],
     })
       .overrideGuard(JwtAuthGuard)

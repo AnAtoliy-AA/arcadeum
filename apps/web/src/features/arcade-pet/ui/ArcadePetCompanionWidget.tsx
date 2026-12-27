@@ -137,7 +137,7 @@ export const ArcadePetCompanionWidget: React.FC<
           onClick={() => setShowRegisterPrompt((prev) => !prev)}
           title={t('arcadePetCompanion.registerTriggerTitle')}
           aria-expanded={showRegisterPrompt}
-          className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--glassBorderStrong)] bg-[var(--glassBg)] px-3 py-1.5 text-[var(--color)] opacity-80 shadow-lg backdrop-blur-md transition-all hover:border-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--glassBorderStrong)] bg-[var(--glassBg)] px-3 py-1.5 text-[var(--color)] opacity-80 shadow-lg backdrop-blur-md transition-all hover:border-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
         >
           <span aria-hidden="true" className="text-lg">
             🔒

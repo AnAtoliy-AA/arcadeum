@@ -8,6 +8,22 @@ export const byMessages = {
     board: {
       loading: 'Рыхтуем поле…',
     },
+    a11y: {
+      board:
+        'Судоку, сетка 9 на 9. Стрэлкі перамяшчаюць, лічбы ад 1 да 9 уводзяць лік, Backspace або Delete сціраюць, N пераключае нататкі, Control Z адмяняе.',
+      cellEmpty: 'Радок {{row}}, слупок {{col}}: пуста',
+      cellGiven: 'Радок {{row}}, слупок {{col}}: {{value}}, дадзена',
+      cellValue: 'Радок {{row}}, слупок {{col}}: {{value}}',
+      cellNotes: 'Радок {{row}}, слупок {{col}}: пуста, нататкі {{notes}}',
+      conflict: 'канфлікт з іншай клеткай',
+      valueSet: 'Радок {{row}} слупок {{col}}: пастаўлена {{value}}',
+      valueCleared: 'Радок {{row}} слупок {{col}} ачышчана',
+      noteAdded: 'Нататка {{value}} дададзена: радок {{row}} слупок {{col}}',
+      noteRemoved: 'Нататка {{value}} прыбрана: радок {{row}} слупок {{col}}',
+      mistake: 'Няправільна. Памылак: {{count}}',
+      won: 'Галаваломка вырашана! Усе клеткі правільныя',
+      keys: 'Стрэлкі перамяшчаюць, лічбы 1-9 уводзяць, Backspace сціре, N нататкі',
+    },
     hud: {
       time: 'Час',
       mistakes: 'Памылкі',

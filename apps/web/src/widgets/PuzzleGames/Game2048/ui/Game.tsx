@@ -1,7 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import type { TranslationKey } from '@/shared/i18n/useTranslation';
+import { LiveRegion } from '@/shared/lib/a11y';
+import { nextLiveMessage } from '@/shared/lib/liveMessage';
 import { useTrackSoloGameStarted } from '@/shared/analytics/useTrackSoloGameStarted';
 import type { GameResultStats } from '@/features/games/ui/GameResultStatsGrid';
 import {
@@ -15,6 +18,7 @@ import { useSoloTheme } from '@/features/games/store/soloThemeStore';
 import { useGameSound } from '@/shared/lib/game-sounds';
 import { Game2048ThemeProvider } from '../lib/Game2048ThemeContext';
 import { useGame2048Store } from '../store/game2048Store';
+import { describeMove } from '../lib/announcement';
 import type { Direction } from '../types';
 import { Game2048Board } from './Game2048Board';
 import { Game2048MilestoneToast } from './Game2048MilestoneToast';
@@ -51,42 +55,11 @@ function Game2048Table() {
   const activeMilestone = useGame2048Store((state) => state.activeMilestone);
   const dismissMilestone = useGame2048Store((state) => state.dismissMilestone);
 
+  const [announcement, setAnnouncement] = useState('');
   const isRunning = finishedAt === null;
   const pause = useSoloPause(isRunning, finishedAt);
   const timer = useSoloTimer(isRunning, startedAt, pause.isPaused);
   const { play } = useGameSound('game_2048_v1');
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (pause.isPaused || !isRunning) return;
-      const keyMap: Record<string, Direction> = {
-        ArrowUp: 'up',
-        ArrowDown: 'down',
-        ArrowLeft: 'left',
-        ArrowRight: 'right',
-        w: 'up',
-        s: 'down',
-        a: 'left',
-        d: 'right',
-        W: 'up',
-        S: 'down',
-        A: 'left',
-        D: 'right',
-      };
-      const direction = keyMap[event.key];
-      if (!direction) {
-        if (event.key === 'z' && (event.ctrlKey || event.metaKey)) {
-          event.preventDefault();
-          undo();
-        }
-        return;
-      }
-      event.preventDefault();
-      move(direction);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isRunning, move, pause.isPaused, undo]);
 
   const maxTile = useMemo(() => Math.max(0, ...grid), [grid]);
 
@@ -114,10 +87,23 @@ function Game2048Table() {
   const handleMove = useCallback(
     (direction: Direction) => {
       if (pause.isPaused || !isRunning) return;
-      const prevScore = useGame2048Store.getState().score;
-      const prevMilestone = useGame2048Store.getState().activeMilestone;
+      const before = useGame2048Store.getState();
+      const prevScore = before.score;
+      const prevMilestone = before.activeMilestone;
       move(direction);
-      const newScore = useGame2048Store.getState().score;
+      const after = useGame2048Store.getState();
+      const change = describeMove(before, direction, after);
+      const message = t(
+        `games.game_2048_v1.a11y.${change.key}` as TranslationKey,
+        {
+          ...change.vars,
+          direction: t(
+            `games.game_2048_v1.a11y.${change.direction}` as TranslationKey,
+          ),
+        },
+      );
+      setAnnouncement((current) => nextLiveMessage(current, message));
+      const newScore = after.score;
       const newMilestone = useGame2048Store.getState().activeMilestone;
       if (newMilestone !== null && newMilestone !== prevMilestone) {
         if (newMilestone >= 2048) {
@@ -131,8 +117,42 @@ function Game2048Table() {
         play('slide_tile');
       }
     },
-    [isRunning, move, pause.isPaused, play],
+    [isRunning, move, pause.isPaused, play, t],
   );
+
+  useEffect(() => {
+    const keyMap: Record<string, Direction> = {
+      ArrowUp: 'up',
+      ArrowDown: 'down',
+      ArrowLeft: 'left',
+      ArrowRight: 'right',
+      w: 'up',
+      s: 'down',
+      a: 'left',
+      d: 'right',
+      W: 'up',
+      S: 'down',
+      A: 'left',
+      D: 'right',
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (pause.isPaused || !isRunning) return;
+      if (isTextEntryOrPopup(event.target)) return;
+      if (event.key === 'z' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        undo();
+        return;
+      }
+      // Browser and screen reader shortcuts (Ctrl+S, Alt+Left, ...) stay theirs.
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const direction = keyMap[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      handleMove(direction);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleMove, isRunning, pause.isPaused, undo]);
 
   const statsItems = [
     {
@@ -235,6 +255,7 @@ function Game2048Table() {
           milestone={activeMilestone}
           onDismiss={dismissMilestone}
         />
+        <LiveRegion message={announcement} />
         <Game2048Board grid={grid} onMove={handleMove} />
       </div>
 
@@ -245,8 +266,8 @@ function Game2048Table() {
               type="button"
               onClick={() => handleMove('up')}
               data-testid="pad-up"
-              aria-label="Move Up"
-              className="absolute top-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
+              aria-label={t('games.game_2048_v1.a11y.moveUp')}
+              className="absolute top-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md motion-safe:active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] motion-safe:transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
             >
               ▲
             </button>
@@ -254,8 +275,8 @@ function Game2048Table() {
               type="button"
               onClick={() => handleMove('left')}
               data-testid="pad-left"
-              aria-label="Move Left"
-              className="absolute left-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
+              aria-label={t('games.game_2048_v1.a11y.moveLeft')}
+              className="absolute left-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md motion-safe:active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] motion-safe:transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
             >
               ◀
             </button>
@@ -263,8 +284,8 @@ function Game2048Table() {
               type="button"
               onClick={() => handleMove('down')}
               data-testid="pad-down"
-              aria-label="Move Down"
-              className="absolute bottom-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
+              aria-label={t('games.game_2048_v1.a11y.moveDown')}
+              className="absolute bottom-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md motion-safe:active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] motion-safe:transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
             >
               ▼
             </button>
@@ -272,8 +293,8 @@ function Game2048Table() {
               type="button"
               onClick={() => handleMove('right')}
               data-testid="pad-right"
-              aria-label="Move Right"
-              className="absolute right-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
+              aria-label={t('games.game_2048_v1.a11y.moveRight')}
+              className="absolute right-0 h-10 w-10 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] flex items-center justify-center text-sm font-bold shadow-md motion-safe:active:scale-90 active:bg-[var(--primary)]/25 active:border-[var(--primary)] motion-safe:transition-transform text-[var(--color)] hover:border-[var(--primary)]/50 touch-manipulation"
             >
               ▶
             </button>
@@ -298,7 +319,9 @@ function Game2048Table() {
             <kbd className="rounded border border-[var(--glassBorder)] bg-[var(--backgroundHover)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--color)] shadow-sm">
               D
             </kbd>
-            <span className="px-1 text-[var(--textSecondary)]">or</span>
+            <span className="px-1 text-[var(--textSecondary)]">
+              {t('games.game_2048_v1.a11y.orWord')}
+            </span>
             <kbd className="rounded border border-[var(--glassBorder)] bg-[var(--backgroundHover)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--color)] shadow-sm">
               ↑
             </kbd>
@@ -312,9 +335,19 @@ function Game2048Table() {
               →
             </kbd>
           </div>
-          <span>to slide</span>
+          <span>{t('games.game_2048_v1.a11y.toSlide')}</span>
         </div>
       </div>
     </SoloGameContainer>
+  );
+}
+
+/** True when the key press belongs to a text field, listbox, menu or dialog. */
+function isTextEntryOrPopup(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return true;
+  return (
+    target.closest('[role="dialog"], [role="listbox"], [role="menu"]') !== null
   );
 }

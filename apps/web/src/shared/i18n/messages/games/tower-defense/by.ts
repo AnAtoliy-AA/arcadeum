@@ -192,6 +192,18 @@ export const byMessages = {
         yourTurn: 'Ваш ход будаваць',
         waveStarted: 'Пачалася хваля {{wave}}',
         waveCleared: 'Хваля {{wave}} пройдзена',
+        towerBuilt: 'Вежа «{{tower}}» пабудавана на клетцы {{x}}, {{y}}',
+        towerUpgraded: 'Вежа «{{tower}}» палепшана да ўзроўню {{level}}',
+        towerSold: 'Вежа «{{tower}}» прададзена',
+        waveResult:
+          'Хваля {{wave}} пройдзена: знішчана {{killed}} з {{total}}, здароўе базы {{health}}',
+        won: 'База абаронена',
+        lost: 'База ўпала',
+      },
+      stats: {
+        waves: 'Пройдзена хваляў',
+        towers: 'Пабудавана вежаў',
+        kills: 'Знішчана ворагаў',
       },
     },
     towers: {

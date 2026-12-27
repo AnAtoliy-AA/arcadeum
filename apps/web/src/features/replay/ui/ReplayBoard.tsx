@@ -14,6 +14,14 @@ import { SeaBattleReplayBoard } from './boards/SeaBattleReplayBoard';
 import { BackgammonReplayBoard } from './boards/BackgammonReplayBoard';
 import { RaceReplayBoard } from './boards/RaceReplayBoard';
 import { TableReplayBoard } from './boards/TableReplayBoard';
+import { TowerDefenseReplayBoard } from './boards/TowerDefenseReplayBoard';
+
+const TOWER_NAME_KEYS = {
+  arrow: 'games.tower_defense_v1.towers.arrow.name',
+  cannon: 'games.tower_defense_v1.towers.cannon.name',
+  frost: 'games.tower_defense_v1.towers.frost.name',
+  sniper: 'games.tower_defense_v1.towers.sniper.name',
+} as const;
 
 interface ReplayBoardProps {
   replay: ReplayDetail;
@@ -34,6 +42,13 @@ function same<K extends ReplaySnapshot['kind']>(
 export function ReplayBoard({ replay, snapshot, previous }: ReplayBoardProps) {
   const { t } = useTranslation();
   const playerLabel = useReplayPlayerLabel(replay);
+
+  const towerName = (type: string) =>
+    t(
+      type in TOWER_NAME_KEYS
+        ? TOWER_NAME_KEYS[type as keyof typeof TOWER_NAME_KEYS]
+        : TOWER_NAME_KEYS.arrow,
+    );
 
   if (!snapshot) {
     return (
@@ -113,6 +128,40 @@ export function ReplayBoard({ replay, snapshot, previous }: ReplayBoardProps) {
           labels={{
             player: playerLabel,
             stat: (k) => t(`games.replay.viewer.table.${k}`),
+          }}
+        />
+      );
+    case 'tower_defense':
+      return (
+        <TowerDefenseReplayBoard
+          snapshot={snapshot}
+          labels={{
+            player: playerLabel,
+            wave: (wave, total) =>
+              t('games.tower_defense_v1.game.waveLabel', { wave, total }),
+            base: t('games.tower_defense_v1.game.baseLabel'),
+            gold: t('games.tower_defense_v1.game.goldLabel'),
+            kills: t('games.tower_defense_v1.game.killsLabel'),
+            tower: (type) => towerName(type),
+            tile: (x, y) => t('games.tower_defense_v1.game.tileAria', { x, y }),
+            towerAt: (type, level, x, y) =>
+              t('games.tower_defense_v1.game.towerAria', {
+                tower: towerName(type),
+                level,
+                x,
+                y,
+              }),
+            path: (x, y) => t('games.tower_defense_v1.game.pathAria', { x, y }),
+            board: t('games.tower_defense_v1.game.boardAria', {
+              width: snapshot.width,
+              height: snapshot.height,
+            }),
+            outcome: (result) =>
+              t(
+                result === 'victory'
+                  ? 'games.tower_defense_v1.gameOver.won'
+                  : 'games.tower_defense_v1.gameOver.lost',
+              ),
           }}
         />
       );

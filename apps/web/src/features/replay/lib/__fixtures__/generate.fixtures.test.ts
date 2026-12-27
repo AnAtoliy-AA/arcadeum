@@ -5,6 +5,7 @@
  * action log). Run with:
  *
  *   GENERATE_REPLAY_FIXTURES=1 pnpm vitest run src/features/replay/lib/__fixtures__
+ *   (or GENERATE_REPLAY_FIXTURES=tower_defense_v1 to record one game)
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +46,7 @@ const LEGACY_GAMES = new Set([
 ]);
 const CONFIG: Record<string, Record<string, unknown>> = {
   go_v1: { options: { boardSize: 9 } },
+  tower_defense_v1: { options: { mode: 'quick' } },
 };
 
 function ctx(userId: string): GameActionContext {
@@ -180,10 +182,15 @@ async function record(gameId: string): Promise<ReplayFixture> {
   return fixture;
 }
 
+/** `1` records every game; otherwise a comma list of game ids. */
+const ONLY = process.env.GENERATE_REPLAY_FIXTURES;
+const selected = (gameId: string) =>
+  !ONLY || ONLY === '1' || ONLY.split(',').includes(gameId);
+
 describe.skipIf(!process.env.GENERATE_REPLAY_FIXTURES)(
   'record replay fixtures',
   () => {
-    for (const gameId of Object.keys(OFFLINE_GAMES)) {
+    for (const gameId of Object.keys(OFFLINE_GAMES).filter(selected)) {
       it(`records ${gameId}`, async () => {
         const fixture = await record(gameId);
         writeFileSync(

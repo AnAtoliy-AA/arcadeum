@@ -14,6 +14,7 @@ const SNAPSHOT_KINDS = new Set<ReplaySnapshot['kind']>([
   'backgammon',
   'race',
   'table',
+  'tower_defense',
 ]);
 
 function validSnapshot(v: unknown): ReplaySnapshot | null {

@@ -10,7 +10,10 @@ describe('PasswordResetService.consumeReset', () => {
   const userId = new Types.ObjectId();
   const token = 'plain-reset-token';
 
-  function build(claimed: { userId: Types.ObjectId } | null) {
+  function build(
+    claimed: { _id?: Types.ObjectId; userId: Types.ObjectId } | null,
+    opts: { userUpdateError?: Error; releaseError?: Error } = {},
+  ) {
     const calls: string[] = [];
     const findOneAndUpdate = jest.fn(() => ({
       exec: () => {
@@ -21,7 +24,18 @@ describe('PasswordResetService.consumeReset', () => {
     const updateOne = jest.fn(() => ({
       exec: () => {
         calls.push('updatePassword');
-        return Promise.resolve({ modifiedCount: 1 });
+        return opts.userUpdateError
+          ? Promise.reject(opts.userUpdateError)
+          : Promise.resolve({ modifiedCount: 1 });
+      },
+    }));
+    // Releasing a claimed reset token goes through tokenModel.updateOne.
+    const releaseToken = jest.fn(() => ({
+      exec: () => {
+        calls.push('releaseToken');
+        return opts.releaseError
+          ? Promise.reject(opts.releaseError)
+          : Promise.resolve({ modifiedCount: 1 });
       },
     }));
     const onPasswordChanged = jest.fn(() => {
@@ -30,12 +44,19 @@ describe('PasswordResetService.consumeReset', () => {
     });
     const service = new PasswordResetService(
       { updateOne } as never,
-      { findOneAndUpdate } as never,
+      { findOneAndUpdate, updateOne: releaseToken } as never,
       {} as never,
       { get: jest.fn() } as never,
       { onPasswordChanged } as never,
     );
-    return { service, findOneAndUpdate, updateOne, onPasswordChanged, calls };
+    return {
+      service,
+      findOneAndUpdate,
+      updateOne,
+      releaseToken,
+      onPasswordChanged,
+      calls,
+    };
   }
 
   it('claims the token atomically, using only a live and unused token', async () => {
@@ -112,5 +133,42 @@ describe('PasswordResetService.consumeReset', () => {
     expect([first.ok, second.ok].sort()).toEqual([false, true]);
     expect(updateOne).toHaveBeenCalledTimes(1);
     expect(onPasswordChanged).toHaveBeenCalledTimes(1);
+  });
+
+  describe('when the password cannot be saved', () => {
+    const tokenId = new Types.ObjectId();
+
+    it('gives the reset link back so the user can try again', async () => {
+      const failure = new Error('mongo down');
+      const { service, releaseToken, onPasswordChanged, calls } = build(
+        { _id: tokenId, userId },
+        { userUpdateError: failure },
+      );
+
+      await expect(
+        service.consumeReset(token, 'new-password-123'),
+      ).rejects.toBe(failure);
+
+      expect(releaseToken).toHaveBeenCalledWith(
+        { _id: tokenId },
+        { $set: { consumedAt: null } },
+      );
+      expect(calls).toEqual(['claim', 'updatePassword', 'releaseToken']);
+      // The password did not change, so nobody is signed out.
+      expect(onPasswordChanged).not.toHaveBeenCalled();
+    });
+
+    it('still reports the original error if releasing the link also fails', async () => {
+      const failure = new Error('mongo down');
+      const { service, onPasswordChanged } = build(
+        { _id: tokenId, userId },
+        { userUpdateError: failure, releaseError: new Error('release failed') },
+      );
+
+      await expect(
+        service.consumeReset(token, 'new-password-123'),
+      ).rejects.toBe(failure);
+      expect(onPasswordChanged).not.toHaveBeenCalled();
+    });
   });
 });

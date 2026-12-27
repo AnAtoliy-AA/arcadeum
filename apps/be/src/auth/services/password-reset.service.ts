@@ -119,10 +119,25 @@ export class PasswordResetService {
       return { ok: false };
     }
 
-    const passwordHash = await bcrypt.hash(newPassword, PASSWORD_SALT_ROUNDS);
-    await this.userModel
-      .updateOne({ _id: record.userId }, { $set: { passwordHash } })
-      .exec();
+    try {
+      const passwordHash = await bcrypt.hash(newPassword, PASSWORD_SALT_ROUNDS);
+      await this.userModel
+        .updateOne({ _id: record.userId }, { $set: { passwordHash } })
+        .exec();
+    } catch (err) {
+      // The password was not changed, so give the link back: the user can try
+      // again instead of needing a new email. This request holds the claim and
+      // the token's expiry still applies.
+      await this.tokenModel
+        .updateOne({ _id: record._id }, { $set: { consumedAt: null } })
+        .exec()
+        .catch((releaseErr: unknown) =>
+          this.logger.error(
+            `Could not release reset token ${String(record._id)}: ${String(releaseErr)}`,
+          ),
+        );
+      throw err;
+    }
 
     // The owner proved control of the email, so anyone already signed in with
     // the old credentials (for example a thief holding a refresh token) must

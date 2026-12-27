@@ -1,6 +1,22 @@
 export const frMessages = {
   backgammon_v1: {
     name: 'Backgammon',
+    a11y: {
+      board:
+        'Plateau de backgammon. Utilisez les flèches pour passer d’une flèche à l’autre, Entrée ou Espace pour choisir un pion ou une destination.',
+      pointEmpty: 'Point {{n}} : vide',
+      pointMine: 'Point {{n}} : {{count}} de vos pions',
+      pointTheirs: 'Point {{n}} : {{count}} pions adverses',
+      selected: 'sélectionné',
+      legalMove: 'coup légal',
+      legalHit: 'coup légal, frappe un pion',
+      movePlayed: '{{player}} a déplacé un pion de {{from}} à {{to}}',
+      movePlayedHit:
+        '{{player}} a déplacé un pion de {{from}} à {{to}} et frappé un pion',
+      movePlayedOff: '{{player}} a sorti un pion de {{from}}',
+      fromBar: 'la barre',
+      rolled: '{{player}} a fait {{a}} et {{b}}',
+    },
     description:
       'Jeu de plateau classique à 24 flèches avec lancers de dés, sorties et captures à la barre',
     summary:

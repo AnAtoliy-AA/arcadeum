@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { getAllLegalMoves } from '@arcadeum/games-core/games/backgammon/backgammon.utils';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useBackgammonTheme } from '../lib/BackgammonThemeContext';
 import type { BackgammonTheme } from '../lib/theme';
 import { BackgammonHud } from './BackgammonHud';
@@ -70,6 +71,7 @@ export function BackgammonBoard({
   highlightedCells = [],
 }: BackgammonBoardProps) {
   const theme = useBackgammonTheme();
+  const { t } = useTranslation();
   const [selectedFrom, setSelectedFrom] = useState<number | 'bar' | null>(null);
 
   const isLongMode =
@@ -169,6 +171,10 @@ export function BackgammonBoard({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code !== 'Space' && e.key !== ' ') return;
       const target = e.target as HTMLElement | null;
+      // The roving grid and the bar/bear-off zones handle Space themselves.
+      if (target?.closest?.('[data-board-cell], [role="button"], button, a')) {
+        return;
+      }
       if (
         target &&
         (target.tagName === 'INPUT' ||
@@ -203,7 +209,7 @@ export function BackgammonBoard({
   const { gridProps, getCellProps } = useBoardKeyboardNavigation({
     rows: 2,
     cols: 12,
-    disabled: !canMove,
+    // Browsable out of turn; handlePointClick guards moves.
     onActivate: ({ row, col }) =>
       handlePointClick(pointAtNavCoords(row, col, isFlipped)),
     onDeselect: () => setSelectedFrom(null),
@@ -256,9 +262,11 @@ export function BackgammonBoard({
       >
         <div
           className="backgammon-felt flex-1 flex flex-col justify-between h-full relative rounded-xl"
+          role="grid"
+          aria-label={t('games.backgammon_v1.a11y.board')}
           {...gridProps}
         >
-          <div className="flex flex-row h-[42%] w-full">
+          <div role="row" className="flex flex-row h-[42%] w-full">
             <div className="flex-1 flex flex-row">
               {topLeft.map((idx) => (
                 <BackgammonPoint
@@ -314,11 +322,11 @@ export function BackgammonBoard({
               onRoll={onRoll}
               remainingDice={snapshot.dice}
               rolledDice={snapshot.rolledDice}
-              rollLabel="Roll Dice"
+              rollLabel={t('games.backgammon_v1.game.rollDice')}
             />
           </div>
 
-          <div className="flex flex-row h-[42%] w-full">
+          <div role="row" className="flex flex-row h-[42%] w-full">
             <div className="flex-1 flex flex-row">
               {bottomLeft.map((idx) => (
                 <BackgammonPoint

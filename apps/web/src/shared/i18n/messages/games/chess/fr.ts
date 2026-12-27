@@ -5,6 +5,7 @@ import { frTools } from './tools-fr';
 import { frEndReasons } from './end-reasons-fr';
 import { frMoveList } from './move-list-fr';
 import { frPlay } from './play-fr';
+import { frPuzzleA11y } from './puzzle-a11y-fr';
 import { frThemes } from './themes-fr';
 
 export const frMessages = {
@@ -17,6 +18,7 @@ export const frMessages = {
     tools: frTools,
     endReason: frEndReasons,
     play: frPlay,
+    puzzleA11y: frPuzzleA11y,
     puzzleThemes: frThemes,
     name: 'Échecs',
     description:

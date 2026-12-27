@@ -87,6 +87,7 @@ const CROSS_BROWSER_SPECS = [
   'pwa',
   'responsive',
   'sea-battle-tablet',
+  'solitaire-drag-drop',
   'settings',
   'shop-purchase-auth',
   'shorts-factory-anti-white-screen',

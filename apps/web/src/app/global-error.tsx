@@ -1,16 +1,24 @@
 'use client';
 
+import { useEffect } from 'react';
+import { reportClientError } from '@/shared/error-reporting/client';
+
 // NOTE: This component renders outside the normal app tree (it replaces
 // the entire HTML shell when a root-level error occurs). The LanguageProvider,
 // useTranslation(), and getTranslations() are all unavailable here, so
 // user-facing strings are intentionally hardcoded in English.
 
 export default function GlobalError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    reportClientError(error, { tags: { source: 'global-error' } });
+  }, [error]);
+
   const cookieStore = typeof document !== 'undefined' ? document.cookie : '';
   const theme = (cookieStore.match(/app-theme=(light|dark)/)?.[1] || 'dark') as
     'light' | 'dark';

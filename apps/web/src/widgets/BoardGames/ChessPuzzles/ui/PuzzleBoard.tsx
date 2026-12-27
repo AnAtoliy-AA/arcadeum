@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useMemo, useCallback, useState } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { ChessBoard } from '@/widgets/BoardGames/ChessGame/ui/ChessBoard';
 import type { ChessPuzzle } from '@/features/chess/lib/puzzle-api';
 import type {
@@ -49,6 +50,7 @@ function PuzzleBoardImpl({
   kingPosition = null,
   onSelectSquare,
 }: PuzzleBoardProps) {
+  const { t } = useTranslation();
   const [internalSelectedSquare, setInternalSelectedSquare] =
     useState<BoardPosition | null>(null);
 
@@ -238,7 +240,7 @@ function PuzzleBoardImpl({
       hintMove={hintMove}
       isCheck={isCheck}
       kingPosition={kingPosition}
-      ariaLabel="Chess puzzle board"
+      ariaLabel={t('games.chess_v1.puzzleA11y.board')}
       onSquareClick={handleSquareClick}
       onDeselectSquare={handleDeselect}
       onPieceDrop={handlePieceDrop}

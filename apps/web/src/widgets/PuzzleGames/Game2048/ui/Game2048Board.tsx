@@ -1,7 +1,9 @@
 'use client';
 
-import { useRef, type CSSProperties } from 'react';
+import { useId, useRef, type CSSProperties } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
 import { useSoloFullscreen } from '@/features/games/ui/SoloGameContainer';
 import { useGame2048Theme } from '../lib/Game2048ThemeContext';
 import type { Game2048Theme } from '../lib/theme';
@@ -25,9 +27,9 @@ const TILE_STYLE_MAP: Record<number, string> = {
   256: 'bg-[#edcc61] text-[#f9f6f2] shadow-lg shadow-amber-500/40 ring-2 ring-amber-300/50 text-lg sm:text-xl',
   512: 'bg-[#edc850] text-[#f9f6f2] shadow-xl shadow-amber-500/50 ring-2 ring-yellow-300/60 text-lg sm:text-xl',
   1024: 'bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-500 text-white shadow-xl shadow-amber-500/50 ring-2 ring-amber-300/70 text-base sm:text-lg font-black',
-  2048: 'bg-gradient-to-br from-[#edc22e] via-amber-400 to-yellow-300 text-white shadow-[0_0_24px_rgba(251,191,36,0.65)] ring-2 ring-yellow-200 animate-pulse text-base sm:text-lg font-black',
-  4096: 'bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-500 text-white shadow-[0_0_24px_rgba(168,85,247,0.7)] ring-2 ring-purple-300 text-base sm:text-lg animate-pulse font-black',
-  8192: 'bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-400 text-white shadow-[0_0_24px_rgba(20,184,166,0.7)] ring-2 ring-cyan-200 text-sm sm:text-base animate-pulse font-black',
+  2048: 'bg-gradient-to-br from-[#edc22e] via-amber-400 to-yellow-300 text-white shadow-[0_0_24px_rgba(251,191,36,0.65)] ring-2 ring-yellow-200 motion-safe:animate-pulse text-base sm:text-lg font-black',
+  4096: 'bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-500 text-white shadow-[0_0_24px_rgba(168,85,247,0.7)] ring-2 ring-purple-300 text-base sm:text-lg motion-safe:animate-pulse font-black',
+  8192: 'bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-400 text-white shadow-[0_0_24px_rgba(20,184,166,0.7)] ring-2 ring-cyan-200 text-sm sm:text-base motion-safe:animate-pulse font-black',
 };
 
 function getTileClasses(value: number): string {
@@ -36,7 +38,7 @@ function getTileClasses(value: number): string {
   }
   return (
     TILE_STYLE_MAP[value] ??
-    'bg-gradient-to-br from-amber-500 via-rose-500 to-indigo-600 text-white shadow-[0_0_28px_rgba(236,72,153,0.7)] ring-2 ring-white/80 animate-pulse text-base sm:text-lg'
+    'bg-gradient-to-br from-amber-500 via-rose-500 to-indigo-600 text-white shadow-[0_0_28px_rgba(236,72,153,0.7)] ring-2 ring-white/80 motion-safe:animate-pulse text-base sm:text-lg'
   );
 }
 
@@ -50,6 +52,8 @@ function boardVars(theme: Game2048Theme): CSSProperties {
 }
 
 export function Game2048Board({ grid, onMove }: Game2048BoardProps) {
+  const { t } = useTranslation();
+  const descriptionId = useId();
   const theme = useGame2048Theme();
   const isFullscreen = useSoloFullscreen();
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -160,8 +164,16 @@ export function Game2048Board({ grid, onMove }: Game2048BoardProps) {
       <div
         role="grid"
         aria-label="2048 board"
-        className="grid h-full w-full grid-cols-4 grid-rows-4 gap-2 sm:gap-2.5"
+        aria-describedby={descriptionId}
+        tabIndex={0}
+        className={cx(
+          'grid h-full w-full grid-cols-4 grid-rows-4 gap-2 sm:gap-2.5 rounded-xl',
+          BOARD_CELL_FOCUS_CLASS,
+        )}
       >
+        <span id={descriptionId} className="sr-only">
+          {t('games.game_2048_v1.a11y.board')}
+        </span>
         {Array.from({ length: 4 }, (_, rowIdx) => (
           <div key={rowIdx} role="row" className="contents">
             {grid.slice(rowIdx * 4, rowIdx * 4 + 4).map((value, colIdx) => {
@@ -169,14 +181,19 @@ export function Game2048Board({ grid, onMove }: Game2048BoardProps) {
               return (
                 <div
                   key={index}
-                  role={value !== 0 ? 'gridcell' : undefined}
-                  aria-label={value !== 0 ? String(value) : undefined}
+                  role="gridcell"
+                  aria-label={t(
+                    value !== 0
+                      ? 'games.game_2048_v1.a11y.cellTile'
+                      : 'games.game_2048_v1.a11y.cellEmpty',
+                    { row: rowIdx + 1, col: colIdx + 1, value },
+                  )}
                   data-testid={`tile-${index}`}
                   className={cx(
                     'flex select-none items-center justify-center rounded-2xl font-black transform-gpu',
                     value !== 0
-                      ? 'transition-all duration-150 active:scale-95 animate-in zoom-in-90'
-                      : 'transition-colors duration-100',
+                      ? 'motion-safe:transition-all motion-safe:duration-150 motion-safe:active:scale-95 motion-safe:animate-in motion-safe:zoom-in-90'
+                      : 'motion-safe:transition-colors motion-safe:duration-100',
                     getTileClasses(value),
                     isFullscreen &&
                       (value >= 1024

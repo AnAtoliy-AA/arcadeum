@@ -5,6 +5,7 @@ import { enTools } from './tools-en';
 import { enEndReasons } from './end-reasons-en';
 import { enMoveList } from './move-list-en';
 import { enPlay } from './play-en';
+import { enPuzzleA11y } from './puzzle-a11y-en';
 import { enThemes } from './themes-en';
 
 export const enMessages = {
@@ -17,6 +18,7 @@ export const enMessages = {
     tools: enTools,
     endReason: enEndReasons,
     play: enPlay,
+    puzzleA11y: enPuzzleA11y,
     puzzleThemes: enThemes,
     name: 'Chess',
     description:

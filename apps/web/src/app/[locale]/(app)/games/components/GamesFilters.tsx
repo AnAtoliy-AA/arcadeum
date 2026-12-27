@@ -180,7 +180,7 @@ export function GamesFilters({
             aria-label="Toggle AI vs AI mode"
             aria-pressed={aiVsAiFilter === 'ai_vs_ai'}
             className={cx(
-              'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all select-none cursor-pointer',
+              'inline-flex h-11 sm:h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all select-none cursor-pointer',
               aiVsAiFilter === 'ai_vs_ai'
                 ? 'border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--color)] shadow-sm'
                 : 'border-[var(--glassBorder)] bg-[var(--backgroundHover)] text-[var(--textSecondary)] hover:bg-[var(--glassBgHover)] hover:text-[var(--color)]',
@@ -201,7 +201,7 @@ export function GamesFilters({
               onClick={handleClearAll}
               data-testid="rooms-filter-clear-all"
               tabIndex={activeCount > 0 ? 0 : -1}
-              className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-semibold text-rose-500 transition-all hover:bg-rose-500/20 active:scale-95 whitespace-nowrap"
+              className="inline-flex h-11 sm:h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-semibold text-rose-500 transition-all hover:bg-rose-500/20 active:scale-95 whitespace-nowrap"
             >
               <svg
                 className="h-3 w-3 shrink-0"

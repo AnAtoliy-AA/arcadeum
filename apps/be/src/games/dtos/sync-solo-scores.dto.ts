@@ -16,6 +16,8 @@ import type {
   SoloScoreSyncRequest,
 } from '@arcadeum/games-core/contracts';
 
+import { SOLO_MAX_RECORDS_PER_SYNC } from '../solo-score-plausibility';
+
 const SOLO_RESULT_VALUES = ['won', 'lost', 'draw'] as const;
 type SoloResultValue = (typeof SOLO_RESULT_VALUES)[number];
 
@@ -61,7 +63,7 @@ export class SyncSoloScoreRecordDto implements SoloScoreSyncRecord {
 export class SyncSoloScoresDto implements SoloScoreSyncRequest {
   @IsArray()
   @ArrayNotEmpty()
-  @ArrayMaxSize(500)
+  @ArrayMaxSize(SOLO_MAX_RECORDS_PER_SYNC)
   @ValidateNested({ each: true })
   @Type(() => SyncSoloScoreRecordDto)
   records!: SyncSoloScoreRecordDto[];

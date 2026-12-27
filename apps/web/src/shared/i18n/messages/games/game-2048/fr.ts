@@ -10,6 +10,30 @@ export const frMessages = {
       controlsHint:
         'Flèches ou WASD sur ordinateur · balayage ou pavé ci-dessous sur mobile',
     },
+    a11y: {
+      board:
+        'Plateau 2048, 4 sur 4. Les flèches ou W A S D font glisser les tuiles, Contrôle Z annule.',
+      cellEmpty: 'Ligne {{row}}, colonne {{col}} : vide',
+      cellTile: 'Ligne {{row}}, colonne {{col}} : {{value}}',
+      up: 'vers le haut',
+      down: 'vers le bas',
+      left: 'vers la gauche',
+      right: 'vers la droite',
+      moveUp: 'Glisser vers le haut',
+      moveDown: 'Glisser vers le bas',
+      moveLeft: 'Glisser vers la gauche',
+      moveRight: 'Glisser vers la droite',
+      slid: 'Glissé {{direction}}. Score {{score}}',
+      merged: 'Fusion de {{a}} et {{b}}, score {{score}}',
+      mergedMany:
+        '{{count}} paires fusionnées, la plus grande {{max}}, score {{score}}',
+      blocked: 'Rien ne bouge {{direction}}',
+      reached: 'Vous avez atteint {{tile}} ! Score {{score}}',
+      lost: 'Partie terminée, plus aucun mouvement. Score {{score}}',
+      keys: 'Flèches ou W A S D pour faire glisser les tuiles',
+      orWord: 'ou',
+      toSlide: 'pour glisser',
+    },
     hud: {
       score: 'Score',
       best: 'Record',

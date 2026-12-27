@@ -77,7 +77,7 @@ export default function ReplaysClient() {
             key={filter.id}
             type="button"
             onClick={() => handleFilterChange(filter.id)}
-            className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+            className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
               gameFilter === filter.id
                 ? 'bg-[var(--primary)] text-white'
                 : 'bg-[var(--glassBg)] text-[var(--textSecondary)] hover:bg-[var(--glassBgHover)]'

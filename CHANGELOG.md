@@ -7,38 +7,81 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.53] - 2026-12-27
+
+### Fixed
+
+- verify PayPal order before storing a public supporter note (ARC-000) (ARC-000)
+
+## [1.33.52] - 2026-12-27
+
+### Fixed
+
+- 44px touch targets on phones and 320px reflow (ARC-000) (ARC-000)
+
+## [1.33.51] - 2026-12-27
+
+### Fixed
+
+- fail closed on geo lookup failure for payments, configurable HTTPS provider (ARC-000) (ARC-000)
+
+## [1.33.50] - 2026-12-27
+
+### Fixed
+
+- ARC redemption must be bound to the user's Solana Pay session (ARC-000) (ARC-000)
+
+## [1.33.49] - 2026-12-27
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.33.48] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader support for 2048
+- keyboard and screen reader support for Sudoku
+
+## [1.33.47] - 2026-12-27
+
+### Added
+
+- gameplay e2e, screen reader announcements and result stats
+
 ## [1.33.46] - 2026-12-27
 
 ### Fixed
-- add mouse and touch drag and drop
 
+- add mouse and touch drag and drop
 
 ## [1.33.45] - 2026-12-27
 
 ### Added
-- Tower Defense replay projection and viewer board
 
+- Tower Defense replay projection and viewer board
 
 ## [1.33.44] - 2026-12-27
 
 ### Documentation
-- add December 2026 security review
 
+- add December 2026 security review
 
 ## [1.33.43] - 2026-12-27
 
 ### Improved
-- trim shared first-load JS (ARC-000) (ARC-000)
 
+- trim shared first-load JS (ARC-000) (ARC-000)
 
 ## [1.33.42] - 2026-12-27
 
 ### Fixed
+
 - theme-aware wallet history filter chips and borders
 - use theme text tokens for wallet and gem store zinc colours
 - theme-aware muted text and currency colours in wallet, gems and shop
 - close light theme contrast gaps and enforce them in axe
-
 
 ## [1.33.41] - 2026-12-27
 

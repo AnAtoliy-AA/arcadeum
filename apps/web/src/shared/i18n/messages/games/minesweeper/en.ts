@@ -13,6 +13,24 @@ export const enMessages = {
       cellMine: 'Mine',
       cellEmpty: 'Empty cell',
     },
+    a11y: {
+      board:
+        'Minefield {{width}} by {{height}} with {{mines}} mines. Arrow keys move, Enter or Space reveals, F flags or unflags.',
+      cellHidden: 'Row {{row}}, column {{col}}: hidden',
+      cellFlagged: 'Row {{row}}, column {{col}}: flagged',
+      cellMine: 'Row {{row}}, column {{col}}: mine',
+      cellEmpty: 'Row {{row}}, column {{col}}: revealed, no adjacent mines',
+      cellNumber:
+        'Row {{row}}, column {{col}}: revealed, {{count}} adjacent mines',
+      revealedNumber: 'Revealed {{count}}',
+      revealedEmpty: 'Revealed an empty cell',
+      revealedMany: 'Revealed {{count}} cells',
+      flagPlaced: 'Mine flagged. {{left}} mines left',
+      flagRemoved: 'Flag removed. {{left}} mines left',
+      won: 'Puzzle solved! You cleared every safe cell',
+      lost: 'Boom! You hit a mine. Game over',
+      keys: 'Arrows move, Enter or Space reveals, F flags',
+    },
     hud: {
       mines: 'Mines left',
       time: 'Time',

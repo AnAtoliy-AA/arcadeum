@@ -13,6 +13,25 @@ export const esMessages = {
       cellMine: 'Mina',
       cellEmpty: 'Casilla vacía',
     },
+    a11y: {
+      board:
+        'Campo minado de {{width}} por {{height}} con {{mines}} minas. Las flechas mueven, Intro o Espacio descubre, F marca o desmarca.',
+      cellHidden: 'Fila {{row}}, columna {{col}}: oculta',
+      cellFlagged: 'Fila {{row}}, columna {{col}}: marcada',
+      cellMine: 'Fila {{row}}, columna {{col}}: mina',
+      cellEmpty:
+        'Fila {{row}}, columna {{col}}: descubierta, sin minas adyacentes',
+      cellNumber:
+        'Fila {{row}}, columna {{col}}: descubierta, {{count}} minas adyacentes',
+      revealedNumber: 'Descubierto {{count}}',
+      revealedEmpty: 'Casilla vacía descubierta',
+      revealedMany: '{{count}} casillas descubiertas',
+      flagPlaced: 'Mina marcada. Quedan {{left}} minas',
+      flagRemoved: 'Marca quitada. Quedan {{left}} minas',
+      won: '¡Puzle resuelto! Has despejado todas las casillas seguras',
+      lost: '¡Boom! Has pisado una mina. Fin de la partida',
+      keys: 'Flechas mueven, Intro o Espacio descubre, F marca',
+    },
     hud: {
       mines: 'Minas restantes',
       time: 'Tiempo',

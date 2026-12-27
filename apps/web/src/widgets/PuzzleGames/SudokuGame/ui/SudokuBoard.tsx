@@ -1,7 +1,10 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import { useEffect, useId, useRef, type CSSProperties } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import type { TranslationKey } from '@/shared/i18n/useTranslation';
+import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
 import { useSoloFullscreen } from '@/features/games/ui/SoloGameContainer';
 import { useSudokuTheme } from '../lib/SudokuThemeContext';
 import type { SudokuTheme } from '../lib/theme';
@@ -16,6 +19,8 @@ interface SudokuBoardProps {
   activeHint?: SudokuHint | null;
   highlightErrors?: boolean;
   onSelect: (index: number | null) => void;
+  /** Keyboard focus moved onto a cell: select it without entering a digit. */
+  onFocusCell?: (index: number) => void;
 }
 
 function boardVars(theme: SudokuTheme): CSSProperties {
@@ -43,7 +48,11 @@ export function SudokuBoard({
   activeHint,
   highlightErrors = true,
   onSelect,
+  onFocusCell,
 }: SudokuBoardProps) {
+  const { t } = useTranslation();
+  const descriptionId = useId();
+  const gridRef = useRef<HTMLDivElement | null>(null);
   const theme = useSudokuTheme();
   const isFullscreen = useSoloFullscreen();
   const conflicts = new Set(
@@ -59,18 +68,35 @@ export function SudokuBoard({
       ? activeDigit
       : selectedValue;
 
+  // Arrow keys change `selected`; keep DOM focus on it (roving focus), but
+  // only when focus is already inside the board so a click elsewhere or a
+  // programmatic selection never steals it.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (selected === null || !grid?.contains(document.activeElement)) return;
+    const cell = grid.querySelector<HTMLElement>(
+      `[data-testid="sudoku-cell-${selected}"]`,
+    );
+    if (cell && cell !== document.activeElement) cell.focus();
+  }, [selected]);
+
   return (
     <div
+      ref={gridRef}
       role="grid"
       aria-label="Sudoku"
+      aria-describedby={descriptionId}
       style={boardVars(theme)}
       className={cx(
-        'mx-auto grid aspect-square w-full grid-cols-9 rounded-2xl sm:rounded-3xl border-2 border-[var(--sdk-board-border)] bg-[var(--sdk-board-bg)] p-1 sm:p-1.5 shadow-2xl backdrop-blur-2xl select-none transition-all duration-200 ring-1 ring-white/10 overflow-hidden',
+        'mx-auto grid aspect-square w-full grid-cols-9 rounded-2xl sm:rounded-3xl border-2 border-[var(--sdk-board-border)] bg-[var(--sdk-board-bg)] p-1 sm:p-1.5 shadow-2xl backdrop-blur-2xl select-none motion-safe:transition-all motion-safe:duration-200 ring-1 ring-white/10 overflow-hidden',
         isFullscreen
           ? 'max-w-[min(94vw,min(calc(100dvh-14rem),40rem))]'
           : 'max-w-[min(100vw-1rem,min(48vh,24.5rem))] sm:max-w-[min(100vw-2rem,min(50vh,25.5rem))]',
       )}
     >
+      <span id={descriptionId} className="sr-only">
+        {t('games.sudoku_v1.a11y.board')}
+      </span>
       {Array.from({ length: 9 }, (_, rowIdx) => (
         <div key={rowIdx} role="row" className="contents">
           {game.cells.slice(rowIdx * 9, rowIdx * 9 + 9).map((value, colIdx) => {
@@ -99,10 +125,25 @@ export function SudokuBoard({
                 type="button"
                 role="gridcell"
                 aria-selected={isSelected}
+                aria-label={cellLabel(t, {
+                  row,
+                  col,
+                  value,
+                  given,
+                  notes: game.notes[index],
+                  conflict: hasConflict,
+                })}
+                tabIndex={
+                  isSelected || (selected === null && index === 0) ? 0 : -1
+                }
+                onFocus={() => {
+                  if (!isSelected) onFocusCell?.(index);
+                }}
                 data-testid={`sudoku-cell-${index}`}
                 onClick={() => onSelect(index)}
                 className={cx(
-                  'relative flex items-center justify-center font-mono transition-colors select-none',
+                  'relative flex items-center justify-center font-mono motion-safe:transition-colors select-none',
+                  BOARD_CELL_FOCUS_CLASS,
                   col % 3 === 2 && col !== 8
                     ? 'border-r-2 border-r-[var(--sdk-line-thick)]'
                     : 'border-r border-r-[var(--sdk-line-thin)]',
@@ -110,7 +151,7 @@ export function SudokuBoard({
                     ? 'border-b-2 border-b-[var(--sdk-line-thick)]'
                     : 'border-b border-b-[var(--sdk-line-thin)]',
                   isHintTarget
-                    ? 'z-20 bg-amber-500/30 ring-2 ring-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.6)] ring-inset font-black animate-pulse'
+                    ? 'z-20 bg-amber-500/30 ring-2 ring-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.6)] ring-inset font-black motion-safe:animate-pulse'
                     : isHintRelated
                       ? 'bg-amber-400/15'
                       : isSelected
@@ -194,4 +235,38 @@ function NotesGrid({
       ))}
     </span>
   );
+}
+
+interface CellLabelInput {
+  row: number;
+  col: number;
+  value: number;
+  given: boolean;
+  notes: number[];
+  conflict: boolean;
+}
+
+function cellLabel(
+  t: (key: TranslationKey, params?: Record<string, string | number>) => string,
+  { row, col, value, given, notes, conflict }: CellLabelInput,
+): string {
+  const at = { row: row + 1, col: col + 1 };
+  let label: string;
+  if (value === 0) {
+    label =
+      notes.length > 0
+        ? t('games.sudoku_v1.a11y.cellNotes', {
+            ...at,
+            notes: [...notes].sort((a, b) => a - b).join(' '),
+          })
+        : t('games.sudoku_v1.a11y.cellEmpty', at);
+  } else {
+    label = t(
+      given
+        ? 'games.sudoku_v1.a11y.cellGiven'
+        : 'games.sudoku_v1.a11y.cellValue',
+      { ...at, value },
+    );
+  }
+  return conflict ? `${label}, ${t('games.sudoku_v1.a11y.conflict')}` : label;
 }

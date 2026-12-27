@@ -9,7 +9,8 @@ import { AccountStatusService } from './account-status.service';
  * Ends every open session of an account the moment it is banned, suspended,
  * age-locked or removed: refresh tokens are revoked, the status cache flips
  * so access tokens stop working on the next request, and live sockets are
- * closed. Failures are logged, never thrown: a ban must always succeed.
+ * closed. A password reset ends the sessions the same way without blocking.
+ * Failures are logged, never thrown: a ban must always succeed.
  */
 @Injectable()
 export class SessionRevocationService {
@@ -23,6 +24,20 @@ export class SessionRevocationService {
 
   async onAccountBlocked(userId: string): Promise<void> {
     this.status.markBlocked(userId);
+    await this.endSessions(userId);
+  }
+
+  /**
+   * After a password reset: ends every open session, so a thief holding a
+   * stolen refresh token or an open socket is signed out. The account is not
+   * marked blocked, because its owner signs in again with the new password.
+   * Access tokens already issued stay valid until they expire (15 minutes).
+   */
+  async onPasswordChanged(userId: string): Promise<void> {
+    await this.endSessions(userId);
+  }
+
+  private async endSessions(userId: string): Promise<void> {
     if (Types.ObjectId.isValid(userId)) {
       try {
         await this.refreshTokens
@@ -40,7 +55,7 @@ export class SessionRevocationService {
     try {
       const closed = await socketRegistry.disconnectUser(userId, this.logger);
       if (closed > 0) {
-        this.logger.log(`Closed ${closed} socket(s) of blocked user ${userId}`);
+        this.logger.log(`Closed ${closed} socket(s) of user ${userId}`);
       }
     } catch (err) {
       this.logger.error(`Socket sweep failed for ${userId}: ${String(err)}`);

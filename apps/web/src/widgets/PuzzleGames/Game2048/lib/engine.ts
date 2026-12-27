@@ -71,7 +71,7 @@ export function collapseLine(line: number[]): {
  * left/up moves; `false` reverses so collapsing can always push toward
  * the traversal origin.
  */
-function extractLine(
+export function extractLine(
   grid: number[],
   direction: Direction,
   position: number,
@@ -130,16 +130,8 @@ export function hasAvailableMoves(grid: number[]): boolean {
     for (let col = 0; col < SIZE; col += 1) {
       const value = grid[row * SIZE + col];
       if (value === 0) return true;
-      if (
-        col + 1 < SIZE &&
-        grid[row * SIZE + col + 1] === value
-      )
-        return true;
-      if (
-        row + 1 < SIZE &&
-        grid[(row + 1) * SIZE + col] === value
-      )
-        return true;
+      if (col + 1 < SIZE && grid[row * SIZE + col + 1] === value) return true;
+      if (row + 1 < SIZE && grid[(row + 1) * SIZE + col] === value) return true;
     }
   }
   return false;

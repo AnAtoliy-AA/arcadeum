@@ -18,3 +18,21 @@ Shared pieces: `useBoardKeyboardNavigation` and `LiveRegion` (`apps/web/src/shar
 - Reduced motion: cell transitions, the press scale and the chord-target scale are `motion-safe`.
 - Focus ring: `BOARD_CELL_FOCUS_CLASS` (2px solid `--primary`).
 - Spec: `e2e/puzzle-keyboard-minesweeper.spec.ts` (seeded saved game, keyboard only).
+
+## Sudoku
+
+| Key                 | Action                                                        |
+| ------------------- | ------------------------------------------------------------- |
+| Tab                 | Moves focus onto the grid (one tab stop, not 81)              |
+| Arrow keys          | Move between cells; the selection follows the focus           |
+| 1 to 9              | Enter that number (or a pencil mark in notes mode)            |
+| Backspace or Delete | Clear the cell                                                |
+| N                   | Toggle notes mode                                             |
+| Ctrl or Cmd + Z     | Undo                                                          |
+| Enter or Space      | Select the cell (in digit-first mode: place the active digit) |
+
+- Focus lands on a cell instead of a wrapper `div`, so the focus ring is on the cell (`BOARD_CELL_FOCUS_CLASS`). Moving the selection with the arrows moves DOM focus with it (only while focus is already inside the grid).
+- Names are localized and positional: "Row 1, column 3: 4, given", "Row 1, column 1: empty", "Row 1, column 2: empty, notes 3 5", with ", conflicts with another cell" when the error highlight is on. The grid has a description with the key hints, plus a visible hint line on wide screens.
+- Live region (`lib/announcement.ts`, unit tested): "Row 2 column 4 set to 7", "Row 2 column 4 cleared", "Note 5 added at row 2 column 4", "Not correct. Mistakes: 1" (a wrong digit is rejected by the engine, so it is placed at the selected cell), "Puzzle solved! Every cell is correct". A new puzzle and reopening a saved one are silent.
+- Reduced motion: board and cell transitions and the hint pulse are `motion-safe`.
+- Spec: `e2e/puzzle-keyboard-sudoku.spec.ts` (seeded saved puzzle, keyboard only).

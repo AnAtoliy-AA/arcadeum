@@ -1,16 +1,22 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { PaymentNotesService, sanitizeNoteText } from './payment-notes.service';
 
+/** A real Error that still carries Mongo's error code, as the driver throws. */
+const failure = (details: { code?: number }): Error =>
+  Object.assign(new Error('save failed'), details);
+
 function make(opts: {
   order?: Record<string, unknown>;
   captured?: Record<string, unknown>;
   exists?: boolean;
-  saveError?: unknown;
+  saveError?: { code?: number };
 }) {
   const save = jest
     .fn()
     .mockImplementation(() =>
-      opts.saveError ? Promise.reject(opts.saveError) : Promise.resolve(),
+      opts.saveError
+        ? Promise.reject(failure(opts.saveError))
+        : Promise.resolve(),
     );
   const ctor = jest
     .fn()
@@ -47,7 +53,10 @@ describe('PaymentNotesService.createNote', () => {
   it('stores the PayPal amount and currency, not the client claim', async () => {
     const { svc, ctor } = make({ order: completed('5.00') });
     await svc.createNote(dto, '64b000000000000000000001');
-    expect(ctor.mock.calls[0][0]).toMatchObject({ amount: 5, currency: 'USD' });
+    expect((ctor.mock.calls as unknown[][])[0][0]).toMatchObject({
+      amount: 5,
+      currency: 'USD',
+    });
   });
 
   it('rejects an invented transaction id (order not found)', async () => {

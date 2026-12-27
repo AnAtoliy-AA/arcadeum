@@ -70,7 +70,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text-secondary, #a1a1aa)',
+          color: 'var(--textSecondary)',
         }}
       >
         {label}
@@ -103,7 +103,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '12px',
-          color: 'var(--color-text-secondary, #71717a)',
+          color: 'var(--textSecondary)',
           whiteSpace: 'nowrap',
         }}
         title={formatDateTime(createdAt, locale)}

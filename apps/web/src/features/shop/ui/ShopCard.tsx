@@ -375,7 +375,7 @@ export function ShopCard({
               <Typography
                 uiSize="xs"
                 weight="800"
-                color="#22c55e"
+                color="var(--successFg)"
                 tracking="sm"
                 className="uppercase"
               >

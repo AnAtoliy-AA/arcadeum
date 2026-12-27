@@ -92,7 +92,7 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
 
         {mintAddress && (
           <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.08)]">
-            <span className="text-xs text-[#71717a] whitespace-nowrap">
+            <span className="text-xs text-[var(--textSecondary)] whitespace-nowrap">
               {t('wallet.tokenInfo.mint')}:
             </span>
             <code className="text-xs text-[#a1a1aa] font-mono overflow-hidden text-ellipsis flex-1">
@@ -126,7 +126,7 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
         <p
           style={{
             fontSize: '11px',
-            color: '#52525b',
+            color: 'var(--textSecondary)',
             marginTop: '12px',
             lineHeight: 1.5,
             textAlign: 'center',

@@ -54,7 +54,7 @@ export function BalanceChip() {
       data-testid="header-wallet-balance"
     >
       <span
-        className="wallet-balance-pill flex items-center gap-1 font-semibold text-amber-400"
+        className="wallet-balance-pill flex items-center gap-1 font-semibold text-[var(--goldFg)]"
         title="Coins"
       >
         <span>🪙</span>

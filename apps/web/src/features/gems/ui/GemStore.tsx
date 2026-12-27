@@ -26,14 +26,14 @@ export async function GemStore() {
         </h2>
         <p
           data-testid="gem-store-empty"
-          style={{ color: '#71717a', fontSize: '14px' }}
+          style={{ color: 'var(--textSecondary)', fontSize: '14px' }}
         >
           No packages available right now.
         </p>
         <p
           style={{
             fontSize: '12px',
-            color: '#52525b',
+            color: 'var(--textSecondary)',
             marginTop: '8px',
             lineHeight: 1.5,
           }}
@@ -76,7 +76,7 @@ export async function GemStore() {
       <p
         style={{
           fontSize: '12px',
-          color: '#52525b',
+          color: 'var(--textSecondary)',
           marginTop: '16px',
           lineHeight: 1.5,
         }}

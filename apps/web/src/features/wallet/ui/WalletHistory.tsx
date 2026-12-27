@@ -137,7 +137,7 @@ export async function WalletHistory({
           style={{
             textAlign: 'center',
             padding: '64px 16px',
-            color: '#71717a',
+            color: 'var(--textSecondary)',
           }}
         >
           <div style={{ fontSize: '32px', marginBottom: '12px' }}>🪙</div>
@@ -201,7 +201,7 @@ export async function WalletHistory({
                         fontWeight: 600,
                         textTransform: 'uppercase',
                         letterSpacing: '0.06em',
-                        color: '#71717a',
+                        color: 'var(--textSecondary)',
                       }}
                     >
                       {label ?? fallback}

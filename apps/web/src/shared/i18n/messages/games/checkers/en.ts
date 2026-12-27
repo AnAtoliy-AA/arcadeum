@@ -9,6 +9,9 @@ export const enMessages = {
       man: 'man',
       king: 'king',
       selected: 'selected',
+      movePlayed: '{{player}} moved {{from}} to {{to}}',
+      movePlayedCapture:
+        '{{player}} moved {{from}} to {{to}} and captured {{count}}',
     },
     description:
       'Classic 8×8 checkers with forced captures, multi-jump, and king promotion',

@@ -32,6 +32,11 @@ test.describe('2048 keyboard and screen reader play', () => {
   test('slides with arrow keys and WASD and hears the result', async ({
     page,
   }) => {
+    // New tiles are random. Fix the spawn: with 15 empty cells after the first
+    // merge, 0.2333 picks the 4th one (row 2, column 1) and a 2 (below 0.9).
+    await page.addInitScript(() => {
+      Math.random = () => 0.2333;
+    });
     await navigateTo(page, '/en/games/2048/play');
     const board = page.getByRole('grid', { name: '2048 board' });
     const live = page.getByTestId('a11y-live-region');
@@ -56,7 +61,12 @@ test.describe('2048 keyboard and screen reader play', () => {
       'Row 1, column 1: 16',
     );
 
-    // A move that changes nothing is announced too, then WASD works.
+    await expect(page.getByTestId('tile-4')).toHaveAccessibleName(
+      'Row 2, column 1: 2',
+    );
+
+    // 16 over 2 in the left column: sliding left changes nothing, and it is
+    // announced; then WASD works (down slides both tiles).
     await page.keyboard.press('a');
     await expect(live).toHaveText(/^Nothing moved left/);
     await page.keyboard.press('s');

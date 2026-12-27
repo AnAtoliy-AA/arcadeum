@@ -165,7 +165,7 @@ export class UserDataSegregationService {
             deletedAt: null,
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       ),
       this.userProfileModel.findOneAndUpdate(
         { userId: objectId },
@@ -179,7 +179,7 @@ export class UserDataSegregationService {
             countryCode: params.countryCode ?? null,
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       ),
       this.userWalletModel.findOneAndUpdate(
         { userId: objectId },
@@ -193,7 +193,7 @@ export class UserDataSegregationService {
             prestige: 0,
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       ),
     ]);
 

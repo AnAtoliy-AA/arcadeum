@@ -31,6 +31,7 @@ import type {
   ReportOutcome,
 } from '../moderation.types';
 import { generateReportReference } from '../lib/report-reference';
+import { eqString } from '../../common/utils/mongo-eq.util';
 import { ModerationSettingsService } from './moderation-settings.service';
 
 type ResolvedTarget = {
@@ -87,7 +88,7 @@ export class ReportsService {
     const existing = await this.reportModel
       .findOne({
         reporterId: { $eq: reporterId },
-        targetType: { $eq: String(dto.targetType) },
+        targetType: eqString<Report['targetType']>(dto.targetType),
         targetId: { $eq: String(dto.targetId) },
         status: 'open',
       })

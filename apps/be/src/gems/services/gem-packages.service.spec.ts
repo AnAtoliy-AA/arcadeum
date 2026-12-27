@@ -229,7 +229,7 @@ describe('GemPackagesService', () => {
       expect(packageModel.findByIdAndUpdate).toHaveBeenCalledWith(
         new Types.ObjectId(id.toString()),
         expect.objectContaining({ priceUsd: 750 }),
-        { new: true },
+        { returnDocument: 'after' },
       );
     });
   });

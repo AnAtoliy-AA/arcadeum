@@ -177,7 +177,10 @@ describe('UserDataSegregationService', () => {
       expect(firstAuthCall[1].$setOnInsert.userId).toEqual(userId);
       expect(firstAuthCall[1].$setOnInsert.role).toEqual('free');
       expect(firstAuthCall[1].$setOnInsert.encryptedDek).toBeDefined();
-      expect(firstAuthCall[2]).toEqual({ upsert: true, new: true });
+      expect(firstAuthCall[2]).toEqual({
+        upsert: true,
+        returnDocument: 'after',
+      });
 
       expect(result.auth).toBe(mockAuthDoc);
       expect(result.profile).toBe(mockProfileDoc);

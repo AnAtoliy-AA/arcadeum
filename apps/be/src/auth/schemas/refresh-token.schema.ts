@@ -26,7 +26,7 @@ export class RefreshToken {
   rotatedAt?: Date;
 }
 
-export type RefreshTokenDocument = RefreshToken & Document;
+export type RefreshTokenDocument = RefreshToken & Document & { id: string };
 export const RefreshTokenSchema = SchemaFactory.createForClass(RefreshToken);
 RefreshTokenSchema.index(
   { expiresAt: 1 },

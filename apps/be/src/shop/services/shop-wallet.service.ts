@@ -234,7 +234,7 @@ export class ShopWalletService {
         { $set: { [equipKey]: effective.id } },
         {
           session,
-          new: true,
+          returnDocument: 'after',
           projection: {
             equippedAvatarId: 1,
             equippedBadgeId: 1,

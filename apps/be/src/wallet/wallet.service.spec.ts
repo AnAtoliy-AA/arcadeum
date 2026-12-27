@@ -104,7 +104,7 @@ describe('WalletService', () => {
       expect(userModel.findOneAndUpdate).toHaveBeenCalledWith(
         { _id: expect.any(Types.ObjectId) as unknown },
         { $inc: { coins: 100 } },
-        expect.objectContaining({ new: true }) as unknown,
+        expect.objectContaining({ returnDocument: 'after' }) as unknown,
       );
       expect(txModel.create).toHaveBeenCalled();
       expect(result.delta).toBe(100);
@@ -168,7 +168,7 @@ describe('WalletService', () => {
       expect(userModel.findOneAndUpdate).toHaveBeenCalledWith(
         { _id: expect.any(Types.ObjectId) as unknown, coins: { $gte: 50 } },
         { $inc: { coins: -50 } },
-        expect.objectContaining({ new: true }) as unknown,
+        expect.objectContaining({ returnDocument: 'after' }) as unknown,
       );
       expect(result.delta).toBe(-50);
       expect(walletGateway.emitBalance).toHaveBeenCalledWith(

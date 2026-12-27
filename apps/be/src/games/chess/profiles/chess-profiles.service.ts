@@ -7,6 +7,12 @@ import {
 } from './chess-profile.schema';
 import { OCI_CONNECTION } from '../../../common/providers/mongo-connections.provider';
 
+/** The fields the leaderboard query selects from a chess profile. */
+interface LeaderboardRow {
+  userId: string;
+  perGameStats?: Record<string, { elo: number; games: number; wins: number }>;
+}
+
 @Injectable()
 export class ChessProfilesService {
   private readonly logger = new Logger(ChessProfilesService.name);
@@ -38,7 +44,11 @@ export class ChessProfilesService {
       ...(updates.title !== undefined && { title: updates.title }),
     };
     return this.model
-      .findOneAndUpdate({ userId }, { $set: allowedFields }, { new: true })
+      .findOneAndUpdate(
+        { userId },
+        { $set: allowedFields },
+        { returnDocument: 'after' },
+      )
       .exec();
   }
 
@@ -104,7 +114,7 @@ export class ChessProfilesService {
     return this.model
       .findOne({ userId })
       .select('perGameStats puzzleRating totalPuzzlesSolved')
-      .lean()
+      .lean<Record<string, unknown> | null>()
       .exec();
   }
 
@@ -147,18 +157,14 @@ export class ChessProfilesService {
     const results = await this.model
       .find({ [`perGameStats.${gameType}.games`]: { $gt: 0 } })
       .select(`userId perGameStats.${gameType}`)
-      .lean()
+      .lean<LeaderboardRow[]>()
       .exec();
 
     return results
       .map((doc) => {
-        const stats = (doc as Record<string, unknown>).perGameStats as Record<
-          string,
-          { elo: number; games: number; wins: number }
-        >;
-        const gameStats = stats?.[gameType];
+        const gameStats = doc.perGameStats?.[gameType];
         return {
-          userId: (doc as Record<string, unknown>).userId as string,
+          userId: doc.userId,
           elo: gameStats?.elo ?? 1200,
           games: gameStats?.games ?? 0,
           wins: gameStats?.wins ?? 0,

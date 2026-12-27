@@ -1,11 +1,11 @@
-import { FilterQuery } from 'mongoose';
+import { QueryFilter } from 'mongoose';
 import { GameRoomsQueryBuilder } from './game-rooms.query';
 import { GameRoom } from '../schemas/game-room.schema';
 import { ListRoomsFilters } from './game-rooms.types';
 
 type QueryShape = Record<string, unknown>;
 
-const build = (filters: ListRoomsFilters): FilterQuery<GameRoom> & QueryShape =>
+const build = (filters: ListRoomsFilters): QueryFilter<GameRoom> & QueryShape =>
   GameRoomsQueryBuilder.buildListQuery(filters);
 
 describe('GameRoomsQueryBuilder', () => {

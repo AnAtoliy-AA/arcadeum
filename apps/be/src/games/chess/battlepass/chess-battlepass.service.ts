@@ -73,7 +73,7 @@ export class ChessBattlePassService {
     const doc = await this.model.findOneAndUpdate(
       { userId, seasonId: season.id },
       { $inc: { xp: amount } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
 
     const newLevel = Math.floor(doc.xp / XP_PER_LEVEL) + 1;

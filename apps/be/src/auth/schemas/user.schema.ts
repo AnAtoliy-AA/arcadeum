@@ -120,14 +120,13 @@ export class User {
   deletedAt?: Date | null;
 }
 
-export type UserDocument = User & Document;
+export type UserDocument = User & Document & { id: string };
 export const UserSchema = SchemaFactory.createForClass(User);
 
-UserSchema.pre<UserDocument>('save', function setNormalizedUsername(next) {
+UserSchema.pre<UserDocument>('save', function setNormalizedUsername() {
   if (this.isModified('username') && this.username) {
     this.usernameNormalized = this.username.toLowerCase();
   }
-  next();
 });
 
 UserSchema.index({ username: 1 });

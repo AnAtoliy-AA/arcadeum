@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { ActivityFeedService } from '../games/activity-feed/activity-feed.service';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
-import { Connection, FilterQuery, Model, Types } from 'mongoose';
+import { Connection, QueryFilter, Model, Types } from 'mongoose';
 import {
   TOURNAMENT_GAME_TYPES,
   Tournament,
@@ -94,7 +94,7 @@ export class TournamentsService {
     const page = typeof args.page === 'number' ? args.page : 1;
     const pageSize = typeof args.pageSize === 'number' ? args.pageSize : 25;
 
-    const filter: FilterQuery<TournamentDocument> = {};
+    const filter: QueryFilter<TournamentDocument> = {};
     if (isTournamentGameType(args.gameType)) {
       filter.gameType = { $eq: args.gameType };
     }
@@ -142,7 +142,7 @@ export class TournamentsService {
     callerUserId?: string,
     gameType?: TournamentGameType,
   ): Promise<PublicTournamentsListResponse> {
-    const filterQuery: FilterQuery<TournamentDocument> = {
+    const filterQuery: QueryFilter<TournamentDocument> = {
       status: { $ne: 'cancelled' },
     };
     if (isTournamentGameType(gameType)) {
@@ -213,7 +213,7 @@ export class TournamentsService {
     if (body.content !== undefined) $set.content = body.content;
 
     const updated = await this.model
-      .findByIdAndUpdate(id, { $set }, { new: true })
+      .findByIdAndUpdate(id, { $set }, { returnDocument: 'after' })
       .lean<TournamentLean | null>();
     if (!updated) {
       throw new NotFoundException({ code: 'TOURNAMENT_NOT_FOUND' });

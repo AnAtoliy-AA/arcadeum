@@ -162,7 +162,7 @@ describe.each(WEEKLY_CUP_GAMES)(
               updatedBy: expect.any(Types.ObjectId) as Types.ObjectId,
             },
           },
-          { upsert: true, new: true },
+          { upsert: true, returnDocument: 'after' },
         );
         expect(model.updateMany).toHaveBeenCalledWith(
           {

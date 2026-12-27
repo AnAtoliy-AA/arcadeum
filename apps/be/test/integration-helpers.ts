@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 import { readFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -8,11 +9,23 @@ import type { TestingModule } from '@nestjs/testing';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { User } from '../src/auth/schemas/user.schema';
 
-/** File that carries the shared mongod URI from globalSetup to test workers. */
-export const SHARED_MONGO_URI_FILE = join(
-  tmpdir(),
-  'arcadeum-integration-mongo-uri',
-);
+/** Env var that carries the URI file path from globalSetup to test workers. */
+export const MONGO_URI_FILE_ENV = 'ARCADEUM_INTEGRATION_MONGO_URI_FILE';
+
+/**
+ * File that carries the shared mongod URI from globalSetup to test workers.
+ * The name is unique per jest run (pid + random) so concurrent runs from
+ * different worktrees never read or delete each other's URI. globalSetup
+ * publishes the path in `MONGO_URI_FILE_ENV`, which workers inherit.
+ */
+export function sharedMongoUriFile(): string {
+  const fromEnv = process.env[MONGO_URI_FILE_ENV];
+  if (fromEnv) return fromEnv;
+  return join(
+    tmpdir(),
+    `arcadeum-integration-mongo-uri-${process.pid}-${randomBytes(4).toString('hex')}`,
+  );
+}
 
 let sharedReplSet: MongoMemoryReplSet | undefined;
 
@@ -33,7 +46,7 @@ export async function stopSharedMongo(): Promise<void> {
 
 /** URI of the shared mongod started by globalSetup. */
 export function getSharedMongoUri(): string {
-  return readFileSync(SHARED_MONGO_URI_FILE, 'utf8').trim();
+  return readFileSync(sharedMongoUriFile(), 'utf8').trim();
 }
 
 /**

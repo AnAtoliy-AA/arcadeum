@@ -182,6 +182,7 @@ export class GameRoomsService {
     const summaries = await this.gameRoomsMapper.prepareRoomSummaryBatch(
       unique as unknown as GameRoom[],
       viewerId,
+      true,
     );
 
     return {

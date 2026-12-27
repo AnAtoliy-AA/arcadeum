@@ -6,7 +6,7 @@ import {
   ConflictException,
   ForbiddenException,
 } from '@nestjs/common';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import {
   getSharedMongoUri,
   closeTestDatabase,
@@ -198,6 +198,35 @@ describe('AgePolicyService (integration)', () => {
       'public_activity',
     );
     expect([...visible]).toEqual([adult]);
+  });
+
+  it('filterHidden returns real accounts the policy keeps private', async () => {
+    const adult = await makeUser();
+    const undeclared = await makeUser();
+    await policy.declare(adult, { birthYear: 1980, birthMonth: 1 });
+    const botLike = new Types.ObjectId().toHexString(); // no account at all
+    const hidden = await policy.filterHidden([
+      adult,
+      undeclared,
+      botLike,
+      'anon_1234',
+      'bot-1',
+    ]);
+    // Only the existing undeclared account: adults are public, ids without an
+    // account (bots, guests, deleted rows) have no name to protect.
+    expect([...hidden]).toEqual([undeclared]);
+  });
+
+  it('filterHidden and filterVisible never overlap', async () => {
+    const a = await makeUser();
+    const b = await makeUser();
+    await policy.declare(a, { birthYear: 1985, birthMonth: 5 });
+    const [hidden, visible] = await Promise.all([
+      policy.filterHidden([a, b], 'public_profile'),
+      policy.filterVisible([a, b], 'public_profile'),
+    ]);
+    expect([...visible]).toEqual([a]);
+    expect([...hidden]).toEqual([b]);
   });
 
   it('guests: confirm once, under-minimum answer is sticky', async () => {

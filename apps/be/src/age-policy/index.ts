@@ -8,3 +8,4 @@ export {
 } from './age-capability.guard';
 export { AgeRestrictedException } from './age-restricted.exception';
 export * from './lib/age-policy.types';
+export * from './lib/public-identity';

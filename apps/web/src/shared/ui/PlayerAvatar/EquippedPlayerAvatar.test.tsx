@@ -99,4 +99,25 @@ describe('EquippedPlayerAvatar', () => {
     );
     expect(screen.getByRole('img')).toHaveAttribute('src', '/legacy.png');
   });
+
+  it('renders a neutral silhouette for private players, without cosmetics or initials', () => {
+    vi.mocked(hook.useEquippedCosmetics).mockReturnValue({
+      ...allNulls,
+      avatarUrl: '/real-face.png',
+    });
+    render(
+      <EquippedPlayerAvatar
+        name="Real Name"
+        isPrivate
+        size="sm"
+        equippedAvatarId="a-1"
+        equippedBadgeId="b-1"
+        data-testid="epa"
+      />,
+    );
+    expect(screen.getByTestId('epa')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.queryByText('Real Name')).not.toBeInTheDocument();
+    expect(screen.queryByText('RN')).not.toBeInTheDocument();
+  });
 });

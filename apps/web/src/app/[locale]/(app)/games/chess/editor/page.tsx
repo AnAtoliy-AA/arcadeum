@@ -2,7 +2,6 @@
 
 import dynamicImport from 'next/dynamic';
 
-
 const BoardEditor = dynamicImport(
   () =>
     import('@/widgets/BoardGames/ChessGame/ui/BoardEditor').then(

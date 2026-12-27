@@ -1,6 +1,15 @@
 export const ruMessages = {
   checkers_v1: {
     name: 'Шашки',
+    boardA11y: {
+      boardLabel: 'Доска для шашек {{size}}×{{size}}',
+      empty: 'пусто',
+      light: 'светлая',
+      dark: 'тёмная',
+      man: 'шашка',
+      king: 'дамка',
+      selected: 'выбрана',
+    },
     description:
       'Классические шашки 8×8 с обязательными взятиями, прыжками иpromotion королей',
     summary:

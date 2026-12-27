@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.35] - 2026-12-27
+
+### Fixed
+- stop leaking e-mail and mask private players on remaining surfaces
+
+
 ## [1.33.34] - 2026-12-27
 
 ### Fixed

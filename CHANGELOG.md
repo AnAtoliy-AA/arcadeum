@@ -10,32 +10,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.33.53] - 2026-12-27
 
 ### Fixed
-- verify PayPal order before storing a public supporter note (ARC-000) (ARC-000)
 
+- verify PayPal order before storing a public supporter note (ARC-000) (ARC-000)
 
 ## [1.33.52] - 2026-12-27
 
 ### Fixed
-- 44px touch targets on phones and 320px reflow (ARC-000) (ARC-000)
 
+- 44px touch targets on phones and 320px reflow (ARC-000) (ARC-000)
 
 ## [1.33.51] - 2026-12-27
 
 ### Fixed
-- fail closed on geo lookup failure for payments, configurable HTTPS provider (ARC-000) (ARC-000)
 
+- fail closed on geo lookup failure for payments, configurable HTTPS provider (ARC-000) (ARC-000)
 
 ## [1.33.50] - 2026-12-27
 
 ### Fixed
-- ARC redemption must be bound to the user's Solana Pay session (ARC-000) (ARC-000)
 
+- ARC redemption must be bound to the user's Solana Pay session (ARC-000) (ARC-000)
 
 ## [1.33.49] - 2026-12-27
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.33.48] - 2026-12-27
 

@@ -117,6 +117,14 @@ export class PurchaseReceipt {
 
   @Prop({ type: Date, default: null })
   emailedAt!: Date | null;
+
+  /** Set when the provider refunded or reversed the payment. */
+  @Prop({ type: Date, default: null })
+  refundedAt?: Date | null;
+
+  /** `refunded`, `reversed` or `disputed`; null for a normal receipt. */
+  @Prop({ type: String, default: null, maxlength: 16 })
+  refundStatus?: string | null;
 }
 
 export type PurchaseReceiptDocument = HydratedDocument<PurchaseReceipt>;

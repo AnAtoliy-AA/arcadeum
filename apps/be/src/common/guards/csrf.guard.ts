@@ -8,6 +8,12 @@ import type { Request } from 'express';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
+/**
+ * Server-to-server endpoints that cannot send browser headers. Each one
+ * authenticates its payload another way (PayPal webhook: signature check).
+ */
+const CSRF_EXEMPT_PATHS = new Set(['/payments/paypal/webhook']);
+
 @Injectable()
 export class CsrfGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
@@ -16,6 +22,8 @@ export class CsrfGuard implements CanActivate {
     if (SAFE_METHODS.has(req.method)) {
       return true;
     }
+
+    if (CSRF_EXEMPT_PATHS.has(req.path)) return true;
 
     // Primary: X-Requested-With header (blocks simple form submissions)
     const header = req.headers['x-requested-with'];

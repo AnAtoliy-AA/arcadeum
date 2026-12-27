@@ -125,7 +125,7 @@ export function GemPackageCard({
       {/* Package name */}
       <div
         data-testid="package-name"
-        style={{ fontSize: '15px', fontWeight: 700, color: '#e4e4e7' }}
+        style={{ fontSize: '15px', fontWeight: 700, color: 'var(--color)' }}
       >
         {pkg.name}
       </div>
@@ -185,10 +185,16 @@ export function GemPackageCard({
       >
         <div
           data-testid="package-price"
-          style={{ fontSize: '20px', fontWeight: 700, color: '#e4e4e7' }}
+          style={{ fontSize: '20px', fontWeight: 700, color: 'var(--color)' }}
         >
           {priceDisplay}{' '}
-          <span style={{ fontSize: '12px', fontWeight: 500, color: '#a1a1aa' }}>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 500,
+              color: 'var(--textSecondary)',
+            }}
+          >
             USD
           </span>
         </div>

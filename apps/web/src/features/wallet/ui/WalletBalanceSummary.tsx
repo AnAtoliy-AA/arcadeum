@@ -28,7 +28,7 @@ export function WalletBalanceSummary({
           fontSize: '24px',
           fontWeight: 700,
           marginBottom: '4px',
-          color: 'var(--color-text, #e4e4e7)',
+          color: 'var(--color-text, var(--color))',
         }}
       >
         {t('wallet.balance.title')}
@@ -62,7 +62,11 @@ export function WalletBalanceSummary({
           }}
         >
           <div
-            style={{ fontSize: '12px', color: '#a1a1aa', marginBottom: '6px' }}
+            style={{
+              fontSize: '12px',
+              color: 'var(--textSecondary)',
+              marginBottom: '6px',
+            }}
           >
             🪙 {t('wallet.balance.coins')}
           </div>
@@ -95,7 +99,7 @@ export function WalletBalanceSummary({
             <div
               style={{
                 fontSize: '12px',
-                color: '#a1a1aa',
+                color: 'var(--textSecondary)',
                 marginBottom: '6px',
               }}
             >
@@ -156,7 +160,11 @@ export function WalletBalanceSummary({
             ?
           </Link>
           <div
-            style={{ fontSize: '12px', color: '#a1a1aa', marginBottom: '6px' }}
+            style={{
+              fontSize: '12px',
+              color: 'var(--textSecondary)',
+              marginBottom: '6px',
+            }}
           >
             🎮 {t('wallet.balance.arcadeum')}
           </div>

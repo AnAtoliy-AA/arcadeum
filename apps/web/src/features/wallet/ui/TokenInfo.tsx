@@ -61,16 +61,16 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
             </div>
           )}
           <div>
-            <h3 className="text-[22px] font-bold text-[#f4f4f5] m-0 mb-[2px]">
+            <h3 className="text-[22px] font-bold text-[var(--color)] m-0 mb-[2px]">
               {displayName}
             </h3>
-            <span className="inline-block text-sm text-[#34d399] font-semibold bg-[rgba(52,211,153,0.12)] px-2 py-[2px] rounded">
+            <span className="inline-block text-sm text-[var(--successFg)] font-semibold bg-[rgba(52,211,153,0.12)] px-2 py-[2px] rounded">
               {displayTicker}
             </span>
           </div>
         </div>
 
-        <p className="text-sm text-[#a1a1aa] leading-[1.6] m-0 mb-4">
+        <p className="text-sm text-[var(--textSecondary)] leading-[1.6] m-0 mb-4">
           {displayDescription
             .split(
               new RegExp(
@@ -81,7 +81,10 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
             .map((part, i) =>
               part.toLowerCase() === displayName.toLowerCase() ||
               part.toLowerCase() === displayTicker.toLowerCase() ? (
-                <strong key={i} className="text-[#34d399] font-semibold">
+                <strong
+                  key={i}
+                  className="text-[var(--successFg)] font-semibold"
+                >
                   {part}
                 </strong>
               ) : (
@@ -95,14 +98,16 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
             <span className="text-xs text-[var(--textSecondary)] whitespace-nowrap">
               {t('wallet.tokenInfo.mint')}:
             </span>
-            <code className="text-xs text-[#a1a1aa] font-mono overflow-hidden text-ellipsis flex-1">
+            <code className="text-xs text-[var(--textSecondary)] font-mono overflow-hidden text-ellipsis flex-1">
               {mintAddress}
             </code>
             <button
               onClick={handleCopy}
               className={cx(
                 'px-3 py-1 rounded-md border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.06)] text-xs cursor-pointer whitespace-nowrap transition-colors',
-                copied ? 'text-[#34d399]' : 'text-[#a1a1aa]',
+                copied
+                  ? 'text-[var(--successFg)]'
+                  : 'text-[var(--textSecondary)]',
               )}
             >
               {copied
@@ -117,7 +122,7 @@ export function TokenInfo({ mintAddress, metadata }: Props) {
             href={metadata.pumpfunUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-3 text-[13px] font-semibold text-[#34d399] no-underline transition-colors hover:text-[#6ee7b7]"
+            className="inline-block mt-3 text-[13px] font-semibold text-[var(--successFg)] no-underline transition-colors hover:text-[#6ee7b7]"
           >
             View on pump.fun ↗
           </a>

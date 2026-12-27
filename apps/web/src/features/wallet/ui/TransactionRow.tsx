@@ -92,7 +92,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text, #e4e4e7)',
+          color: 'var(--color-text, var(--color))',
           whiteSpace: 'nowrap',
         }}
         data-testid="tx-balance-after"

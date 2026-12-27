@@ -18,7 +18,7 @@ export async function GemStore() {
           style={{
             fontSize: '18px',
             fontWeight: 700,
-            color: '#e4e4e7',
+            color: 'var(--color)',
             marginBottom: '16px',
           }}
         >
@@ -51,7 +51,7 @@ export async function GemStore() {
         style={{
           fontSize: '18px',
           fontWeight: 700,
-          color: '#e4e4e7',
+          color: 'var(--color)',
           marginBottom: '16px',
         }}
       >

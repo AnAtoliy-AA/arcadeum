@@ -40,7 +40,7 @@ const FILTER_INACTIVE: React.CSSProperties = {
   ...PILL_BASE,
   background: 'transparent',
   border: '1px solid rgba(255,255,255,0.08)',
-  color: '#a1a1aa',
+  color: 'var(--textSecondary)',
 };
 
 export async function WalletHistory({
@@ -146,7 +146,7 @@ export async function WalletHistory({
               fontSize: '16px',
               fontWeight: 600,
               marginBottom: '4px',
-              color: '#a1a1aa',
+              color: 'var(--textSecondary)',
             }}
           >
             {history?.emptyTitle ?? 'No transactions yet'}
@@ -237,7 +237,7 @@ export async function WalletHistory({
               borderRadius: '8px',
               background: 'rgba(255,255,255,0.06)',
               border: '1px solid rgba(255,255,255,0.12)',
-              color: '#e4e4e7',
+              color: 'var(--color)',
               fontSize: '13px',
               fontWeight: 600,
               textDecoration: 'none',

@@ -78,7 +78,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
         style={{
           fontSize: '16px',
           fontWeight: 700,
-          color: '#e4e4e7',
+          color: 'var(--color)',
           marginBottom: '4px',
         }}
       >
@@ -101,7 +101,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
             style={{
               display: 'block',
               fontSize: '12px',
-              color: '#a1a1aa',
+              color: 'var(--textSecondary)',
               marginBottom: '4px',
             }}
           >
@@ -125,7 +125,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
               borderRadius: '8px',
               border: '1px solid rgba(255,255,255,0.12)',
               background: 'transparent',
-              color: '#e4e4e7',
+              color: 'var(--color)',
               fontSize: '14px',
               width: '100%',
             }}

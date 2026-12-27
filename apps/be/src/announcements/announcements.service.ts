@@ -8,7 +8,7 @@ import {
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types, FilterQuery } from 'mongoose';
+import { Model, Types, QueryFilter } from 'mongoose';
 import { NotificationDispatcher } from '../notifications/notifications.dispatcher';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
@@ -88,7 +88,7 @@ export class AnnouncementsService {
     const pageSize = args.pageSize ?? 25;
     const now = new Date();
 
-    const filter: FilterQuery<AnnouncementDocument> = {};
+    const filter: QueryFilter<AnnouncementDocument> = {};
     if (args.severity) filter.severity = args.severity;
     if (args.q && args.q.trim()) {
       const escaped = escapeRegExp(args.q.trim());
@@ -128,10 +128,10 @@ export class AnnouncementsService {
     if (cached !== undefined) return cached;
 
     const now = new Date();
-    const audienceFilter = isAuthenticated
+    const audienceFilter: QueryFilter<AnnouncementDocument> = isAuthenticated
       ? { audience: { $in: ['all', 'authenticated'] } }
       : { audience: { $in: ['all', 'anonymous'] } };
-    const filter: FilterQuery<AnnouncementDocument> = {
+    const filter: QueryFilter<AnnouncementDocument> = {
       ...buildActiveFilter(now),
       ...audienceFilter,
     };

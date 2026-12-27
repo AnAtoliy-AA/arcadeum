@@ -61,8 +61,7 @@ export interface ListRoomsFilters {
   search?: string;
   status?: string;
   statuses?: GameRoomStatus[];
-  visibility?:
-    'public' | 'private' | 'friends' | ('public' | 'private' | 'friends')[];
+  visibility?: GameRoom['visibility'] | GameRoom['visibility'][];
   userId?: string;
   participation?:
     'host' | 'participant' | 'any' | 'hosting' | 'joined' | 'not_joined';

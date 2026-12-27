@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types, type FilterQuery } from 'mongoose';
+import { Model, Types, type QueryFilter } from 'mongoose';
 import { User } from '../../auth/schemas/user.schema';
 import { Report } from '../schemas/report.schema';
 import { Sanction } from '../schemas/sanction.schema';
@@ -20,6 +20,7 @@ import type {
 import { SanctionsService, toDecisionView } from './sanctions.service';
 import { ModerationAuditService } from './moderation-audit.service';
 import { ModerationNotifier } from './moderation-notifier.service';
+import { eqString } from '../../common/utils/mongo-eq.util';
 
 type NameLean = {
   _id: Types.ObjectId;
@@ -42,10 +43,12 @@ export class ModerationAdminService {
   async list(dto: ListReportsDto): Promise<AdminReportsPage> {
     const page = dto.page ?? 1;
     const limit = dto.limit ?? 25;
-    const query: FilterQuery<Report> = {};
-    if (dto.status) query.status = { $eq: String(dto.status) };
-    if (dto.targetType) query.targetType = { $eq: String(dto.targetType) };
-    if (dto.reason) query.reason = { $eq: String(dto.reason) };
+    const query: QueryFilter<Report> = {};
+    if (dto.status) query.status = eqString<Report['status']>(dto.status);
+    if (dto.targetType) {
+      query.targetType = eqString<Report['targetType']>(dto.targetType);
+    }
+    if (dto.reason) query.reason = eqString<Report['reason']>(dto.reason);
     if (dto.targetUserId) {
       query.targetUserId = { $eq: String(dto.targetUserId) };
     }
@@ -199,9 +202,11 @@ export class ModerationAdminService {
     appealStatus?: string;
     userId?: string;
   }): Promise<AdminDecisionView[]> {
-    const query: FilterQuery<Sanction> = {};
+    const query: QueryFilter<Sanction> = {};
     if (filter.appealStatus) {
-      query.appealStatus = { $eq: String(filter.appealStatus) };
+      query.appealStatus = eqString<Sanction['appealStatus']>(
+        filter.appealStatus,
+      );
     }
     if (filter.userId) query.userId = { $eq: String(filter.userId) };
     const docs = await this.sanctionModel

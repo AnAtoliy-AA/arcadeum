@@ -107,7 +107,7 @@ export class GameSessionsService {
       roomId,
       gameId,
       engine: gameId, // Engine identifier
-      state: initialState as unknown as Record<string, unknown>,
+      state: initialState,
       options: sessionOptions,
       ...initialReplayFields(gameId, initialState),
       status: 'active',
@@ -125,9 +125,7 @@ export class GameSessionsService {
       .sort({ createdAt: -1 })
       .lean()
       .exec();
-    return session
-      ? this.toSessionSummary(session as unknown as GameSession)
-      : null;
+    return session ? this.toSessionSummary(session) : null;
   }
 
   async findStaleActiveSessions(
@@ -138,7 +136,8 @@ export class GameSessionsService {
     const sessions = await this.ociSessionModel
       .find({
         gameId,
-        status: { $in: ['active', 'inactive'] },
+        // 'inactive' is not a GameSessionStatus; only 'active' sessions can be stale.
+        status: 'active',
         updatedAt: { $lt: new Date(Date.now() - staleThresholdMs) },
       })
       .limit(limit)
@@ -159,7 +158,7 @@ export class GameSessionsService {
       .exec();
     if (!session)
       throw new NotFoundException(`Session not found: ${sessionId}`);
-    return this.toSessionSummary(session as unknown as GameSession);
+    return this.toSessionSummary(session);
   }
 
   async updateSessionState(

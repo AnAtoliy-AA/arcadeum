@@ -11,7 +11,12 @@ import {
 import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Clan, ClanDocument, ClanRole } from './schemas/clan.schema';
+import {
+  Clan,
+  ClanDocument,
+  ClanRole,
+  ClanVisibility,
+} from './schemas/clan.schema';
 import { ClanMember, ClanMemberDocument } from './schemas/clan-member.schema';
 import { User, UserDocument } from '../auth/schemas/user.schema';
 import { ClansGateway } from './clans.gateway';
@@ -93,7 +98,7 @@ export class ClansService {
       name: string;
       tag: string;
       description?: string;
-      visibility?: string;
+      visibility?: ClanVisibility;
     },
   ): Promise<ClanView> {
     const sanitizedName = String(data.name);
@@ -384,7 +389,7 @@ export class ClansService {
   async searchClans(query: string, limit = 20): Promise<ClanView[]> {
     const filter = query
       ? { $text: { $search: query } }
-      : { visibility: 'public' };
+      : { visibility: 'public' as const };
 
     const clans = await this.clanModel
       .find(filter)

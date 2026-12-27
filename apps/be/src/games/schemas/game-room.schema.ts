@@ -63,8 +63,9 @@ export class GameRoom extends Document {
   })
   visibility: GameRoomVisibility;
 
+  // null (or absent) means the table has no seat limit.
   @Prop({ type: Number, min: 2 })
-  maxPlayers?: number;
+  maxPlayers?: number | null;
 
   /** Roster size locked in when the game started (humans + bots). */
   @Prop({ type: Number, min: 1 })

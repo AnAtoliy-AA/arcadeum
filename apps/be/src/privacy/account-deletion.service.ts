@@ -7,7 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model, Types } from 'mongoose';
+import { QueryFilter, Model, Types } from 'mongoose';
 import * as bcrypt from 'bcrypt';
 import { User, UserDocument } from '../auth/schemas/user.schema';
 import {
@@ -168,7 +168,7 @@ export class AccountDeletionService {
     const limit = query.limit ?? 25;
     // `$eq` keeps the (already enum-validated) value from ever being read
     // as a query operator.
-    const filter: FilterQuery<AccountDeletionRequestDocument> = query.status
+    const filter: QueryFilter<AccountDeletionRequestDocument> = query.status
       ? { status: { $eq: query.status } }
       : {};
     const [rows, total] = await Promise.all([

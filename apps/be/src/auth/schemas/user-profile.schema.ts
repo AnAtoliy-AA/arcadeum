@@ -53,10 +53,9 @@ export const UserProfileSchema = SchemaFactory.createForClass(UserProfile);
 
 UserProfileSchema.pre<UserProfileDocument>(
   'save',
-  function setNormalizedUsername(next) {
+  function setNormalizedUsername() {
     if (this.isModified('username') && this.username) {
       this.usernameNormalized = this.username.toLowerCase();
     }
-    next();
   },
 );

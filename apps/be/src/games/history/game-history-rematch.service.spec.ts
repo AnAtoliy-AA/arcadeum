@@ -306,4 +306,40 @@ describe('GameHistoryRematchService', () => {
     ).gameOptions;
     expect(createdOptions.rematchInvitedIds).toEqual([]);
   });
+
+  it('finds a rematch room that has already started instead of creating a duplicate', async () => {
+    (primaryModel.findOneAndUpdate as jest.Mock).mockReturnValue({
+      lean: () => ({ exec: jest.fn().mockResolvedValue(null) }),
+    });
+    (primaryModel.findById as jest.Mock).mockReturnValueOnce({
+      lean: () => ({
+        exec: jest.fn().mockResolvedValue({ _id: 'room-1', gameOptions: {} }),
+      }),
+    });
+
+    const startedRematchRoom = {
+      _id: { toString: () => 'room-started' },
+      status: 'in_progress',
+      participants: [{ userId: 'user-1', joinedAt: new Date() }],
+      gameOptions: { rematchInvitedIds: ['user-2'] },
+    };
+    const sort = jest.fn().mockReturnValue({
+      exec: jest.fn().mockResolvedValue(startedRematchRoom),
+    });
+    (primaryModel.findOne as jest.Mock).mockReturnValueOnce({ sort });
+
+    const result = await service.createRematchFromHistory(
+      { roomId: 'room-1', participantIds: ['user-1'] },
+      'user-2',
+    );
+
+    expect(result.id).toBe('room-started');
+    expect(primaryModel.create).not.toHaveBeenCalled();
+
+    // Rooms are 'lobby' | 'in_progress' | 'completed'; there is no 'active'.
+    const calls = (primaryModel.findOne as jest.Mock).mock.calls as Array<
+      [{ status: { $in: string[] } }]
+    >;
+    expect(calls[0][0].status.$in).toEqual(['lobby', 'in_progress']);
+  });
 });

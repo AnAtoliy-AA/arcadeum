@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.38] - 2026-12-27
+
+### Added
+- keyboard and screen reader play for tic-tac-toe and chess boards
+
+
 ## [1.33.37] - 2026-12-27
 
 ### Fixed

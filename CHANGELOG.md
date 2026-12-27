@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.34] - 2026-12-27
+
+### Fixed
+- desktop header and home contrast, game card link names, axe spec scope (ARC-000) (ARC-000)
+
+### Improved
+- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
+
+
 ## [1.33.33] - 2026-12-27
 
 ### Added

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.37] - 2026-12-27
+
+### Fixed
+- use a per-run Mongo URI file for integration specs
+
+
 ## [1.33.36] - 2026-12-27
 
 ### Improved

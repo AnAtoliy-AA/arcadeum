@@ -151,4 +151,27 @@ describe('useTranslation', () => {
       consoleSpy.mockRestore();
     });
   });
+
+  it('asks the provider for the full bundle when a scoped key is missing', async () => {
+    const ensureFull = vi.fn();
+    mockUseLanguage.mockReturnValue({ locale: 'en', messages: {}, ensureFull });
+    const { useTranslation } = await import('./useTranslation');
+    const { result } = renderHook(() => useTranslation());
+
+    const key = 'games.chess_v1.landing.title' as unknown as TranslationKey;
+    expect(result.current.t(key)).toBe(key);
+    await Promise.resolve();
+    expect(ensureFull).toHaveBeenCalled();
+  });
+
+  it('does not fetch the full bundle for a missing key in another namespace', async () => {
+    const ensureFull = vi.fn();
+    mockUseLanguage.mockReturnValue({ locale: 'en', messages: {}, ensureFull });
+    const { useTranslation } = await import('./useTranslation');
+    const { result } = renderHook(() => useTranslation());
+
+    result.current.t('common.nope' as unknown as TranslationKey);
+    await Promise.resolve();
+    expect(ensureFull).not.toHaveBeenCalled();
+  });
 });

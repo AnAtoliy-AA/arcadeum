@@ -33,7 +33,7 @@ export function FilterChip({
       data-testid={testId}
       className={cx(
         'inline-flex w-auto shrink-0 cursor-pointer select-none items-center justify-center gap-1',
-        'rounded-[16px] border px-4 py-2 text-[14px] font-semibold',
+        'min-h-11 rounded-[16px] border px-4 py-2 text-[14px] font-semibold',
         'transition-[background-color,border-color,box-shadow] duration-150',
         'focus:outline-none',
         active

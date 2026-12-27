@@ -165,7 +165,7 @@ export function LegalDocumentView({
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="block rounded-lg px-2 py-1.5 text-[var(--textSecondary)] no-underline hover:bg-[var(--backgroundHover)] hover:text-[var(--color)]"
+                      className="block rounded-lg px-2 py-1.5 max-sm:py-3 text-[var(--textSecondary)] no-underline hover:bg-[var(--backgroundHover)] hover:text-[var(--color)]"
                     >
                       {s.title}
                     </a>

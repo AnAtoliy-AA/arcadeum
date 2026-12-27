@@ -44,7 +44,7 @@ export function TopPodiumSection({
   if (mythic) {
     return (
       <div className="flex flex-row gap-4 flex-wrap items-stretch">
-        <div className="flex-[2] min-w-[360px] relative">
+        <div className="flex-[2] min-w-full sm:min-w-[360px] relative">
           <MythicBloom />
           <MythicSpotlight
             rank={mythic.rank}
@@ -169,7 +169,7 @@ export function TopPodiumSection({
         className="flex flex-row gap-4 flex-wrap items-stretch"
         aria-hidden="true"
       >
-        <div className="flex-[2] min-w-[360px] h-[340px] rounded-3xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
+        <div className="flex-[2] min-w-full sm:min-w-[360px] h-[340px] rounded-3xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
         <div className="flex flex-col items-stretch flex-1 min-w-[220px] gap-3">
           <div className="h-[164px] rounded-2xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
           <div className="h-[164px] rounded-2xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />

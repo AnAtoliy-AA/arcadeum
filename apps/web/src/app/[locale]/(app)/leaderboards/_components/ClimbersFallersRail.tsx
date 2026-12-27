@@ -48,7 +48,7 @@ function Column({
   return (
     <div
       className={cx(
-        'flex flex-col items-stretch flex-1 min-w-[280px] gap-3 p-4 rounded-2xl border border-t-[2px] border-[var(--borderColor)] bg-[rgba(255,255,255,0.02)]',
+        'flex flex-col items-stretch flex-1 min-w-full sm:min-w-[280px] gap-3 p-4 rounded-2xl border border-t-[2px] border-[var(--borderColor)] bg-[rgba(255,255,255,0.02)]',
         accent === 'var(--success)'
           ? 'border-t-[var(--success)]'
           : 'border-t-[var(--danger)]',
@@ -68,7 +68,7 @@ function Column({
           : rows.map(({ player, fromRank, toRank }) => (
               <button
                 type="button"
-                className="flex flex-row items-center justify-between gap-3 hover:bg-[rgba(255,255,255,0.04)] px-2 py-1 -mx-2 rounded-lg transition-colors text-left cursor-pointer"
+                className="flex min-h-11 flex-row items-center justify-between gap-3 hover:bg-[rgba(255,255,255,0.04)] px-2 py-1 -mx-2 rounded-lg transition-colors text-left cursor-pointer"
                 key={player.id}
                 disabled={player.isPrivate}
                 onClick={() => router.push(routes.playerProfile(player.id))}

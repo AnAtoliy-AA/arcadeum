@@ -22,7 +22,7 @@ export interface SearchInputProps {
 }
 
 const sizeContainerClasses: Record<SearchInputSize, string> = {
-  sm: 'h-9 text-xs',
+  sm: 'h-9 max-sm:h-11 [@media(pointer:coarse)]:h-11 text-xs',
   md: 'h-10 text-sm',
   lg: 'h-12 text-base',
 };

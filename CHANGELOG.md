@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.47] - 2026-12-27
+
+### Added
+- gameplay e2e, screen reader announcements and result stats
+
+
 ## [1.33.46] - 2026-12-27
 
 ### Fixed

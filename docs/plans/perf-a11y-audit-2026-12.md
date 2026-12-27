@@ -105,4 +105,6 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 
 - **Sea battle**: removed the window-level key handler (`useKeyboardNavigation`, arrows/WASD plus Enter on the whole page). It ran next to the grid's own roving focus, so Enter fired twice and Space/Enter on any focused button on your turn fired a shot. The opponent grids now use only the roving focus, stay browsable out of turn, and have localized names ("Bot 1's board", "c3, miss"; `games.sea_battle_v1.a11y`). The live region announces what happened ("Shot at c3 on Bot 1's board: miss. Your turn", "A ship on ... board was sunk") from a snapshot diff (`lib/shotAnnouncement.ts`). Also added the missing `table.lobby.players` key that the shared lobby config reads. Spec: `board-keyboard-sea-battle.spec.ts`.
 
-Not done yet (next PRs): the same pass for go, backgammon, pachisi and the other grid boards.
+- **Go**: intersections had no accessible name and taken points were `disabled` buttons. They now have localized names ("D4: black stone", "ko" points flagged; columns skip I as in the visible labels), `aria-disabled` instead of `disabled`, the board stays browsable out of turn, the "Self-capture!" and "Capture N" hover hints are localized, pulses and transitions are `motion-safe`, and the live region announces the stone placed and any captures ("Bot 1 played white at D4 and captured 2. Your turn"). Spec: `board-keyboard-go.spec.ts`.
+
+Not done yet (next PRs): the same pass for backgammon, pachisi and the other grid boards.

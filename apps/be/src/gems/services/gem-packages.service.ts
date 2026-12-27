@@ -73,14 +73,20 @@ export class GemPackagesService {
       throw new BadRequestException('Invalid package id');
     }
     const updatePayload: Partial<GemPackageLean> = {};
-    if (dto.name !== undefined) updatePayload.name = dto.name;
-    if (dto.gems !== undefined) updatePayload.gems = dto.gems;
-    if (dto.bonusGems !== undefined) updatePayload.bonusGems = dto.bonusGems;
-    if (dto.priceUsdCents !== undefined)
-      updatePayload.priceUsd = dto.priceUsdCents;
-    if (dto.displayOrder !== undefined)
-      updatePayload.displayOrder = dto.displayOrder;
-    if (dto.active !== undefined) updatePayload.active = dto.active;
+    // Coerce to plain scalars so a crafted object can never reach the update
+    // document as a query operator (NoSQL injection).
+    if (dto.name !== undefined) updatePayload.name = String(dto.name);
+    if (dto.gems !== undefined) updatePayload.gems = Number(dto.gems);
+    if (dto.bonusGems !== undefined) {
+      updatePayload.bonusGems = Number(dto.bonusGems);
+    }
+    if (dto.priceUsdCents !== undefined) {
+      updatePayload.priceUsd = Number(dto.priceUsdCents);
+    }
+    if (dto.displayOrder !== undefined) {
+      updatePayload.displayOrder = Number(dto.displayOrder);
+    }
+    if (dto.active !== undefined) updatePayload.active = Boolean(dto.active);
 
     const doc = await this.model
       .findByIdAndUpdate(new Types.ObjectId(id), updatePayload, {

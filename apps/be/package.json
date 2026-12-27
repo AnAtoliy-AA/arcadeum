@@ -17,7 +17,7 @@
     "test:watch": "NODE_OPTIONS='--experimental-vm-modules' jest --watch",
     "test:cov": "NODE_OPTIONS='--max-old-space-size=4096 --experimental-vm-modules' jest --coverage --forceExit --maxWorkers=2",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "NODE_OPTIONS='--experimental-vm-modules' jest --config ./test/jest-e2e.json --forceExit",
+    "test:e2e": "jest --config ./test/jest-e2e.json --forceExit",
     "prune:test-data": "npx ts-node scripts/prune-test-data.ts"
   },
   "dependencies": {

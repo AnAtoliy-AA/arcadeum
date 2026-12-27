@@ -3,15 +3,36 @@ import type { RewardTierItem } from '@/entities/leaderboard/model/types';
 import type { PageTranslations } from '@/shared/i18n/page-translations';
 
 const TIER_CLASSES: Record<string, { border: string; text: string }> = {
-  mythic: { border: 'border-[#ec4899]/30', text: 'text-[#ec4899]' },
-  diamond: { border: 'border-[#22d3ee]/30', text: 'text-[#22d3ee]' },
-  platinum: { border: 'border-[#a78bfa]/30', text: 'text-[#a78bfa]' },
-  gold: { border: 'border-[#facc15]/30', text: 'text-[#facc15]' },
-  silver: { border: 'border-[#94a3b8]/30', text: 'text-[#94a3b8]' },
-  bronze: { border: 'border-[#b45309]/30', text: 'text-[#b45309]' },
+  mythic: {
+    border: 'border-[#ec4899]/30',
+    text: 'text-[color-mix(in_srgb,#ec4899_35%,var(--color))]',
+  },
+  diamond: {
+    border: 'border-[#22d3ee]/30',
+    text: 'text-[color-mix(in_srgb,#22d3ee_35%,var(--color))]',
+  },
+  platinum: {
+    border: 'border-[#a78bfa]/30',
+    text: 'text-[color-mix(in_srgb,#a78bfa_35%,var(--color))]',
+  },
+  gold: {
+    border: 'border-[#facc15]/30',
+    text: 'text-[color-mix(in_srgb,#facc15_35%,var(--color))]',
+  },
+  silver: {
+    border: 'border-[#94a3b8]/30',
+    text: 'text-[color-mix(in_srgb,#94a3b8_35%,var(--color))]',
+  },
+  bronze: {
+    border: 'border-[#b45309]/30',
+    text: 'text-[color-mix(in_srgb,#b45309_35%,var(--color))]',
+  },
 };
 
-const DEFAULT_TIER = { border: 'border-[#94a3b8]/30', text: 'text-[#94a3b8]' };
+const DEFAULT_TIER = {
+  border: 'border-[#94a3b8]/30',
+  text: 'text-[color-mix(in_srgb,#94a3b8_35%,var(--color))]',
+};
 
 export function RewardLadder({
   rewards,

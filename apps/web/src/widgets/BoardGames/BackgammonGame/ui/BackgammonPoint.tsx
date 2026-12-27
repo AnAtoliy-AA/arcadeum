@@ -3,6 +3,7 @@
 import { memo } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { BackgammonPoint as PointType } from '../types';
 
 interface TargetInfo {
@@ -32,11 +33,32 @@ export const BackgammonPoint = memo(function BackgammonPoint({
   isMovable = false,
   isHighlighted = false,
   targetInfo,
-  currentUserId: _currentUserId,
+  currentUserId,
   playerOrder,
   onClick,
   cellFocusProps,
 }: BackgammonPointProps) {
+  const { t } = useTranslation();
+  const label = [
+    point.count === 0 || !point.playerId
+      ? t('games.backgammon_v1.a11y.pointEmpty', { n: pointIndex + 1 })
+      : t(
+          point.playerId === currentUserId
+            ? 'games.backgammon_v1.a11y.pointMine'
+            : 'games.backgammon_v1.a11y.pointTheirs',
+          { n: pointIndex + 1, count: point.count },
+        ),
+    isSelected ? t('games.backgammon_v1.a11y.selected') : null,
+    targetInfo
+      ? t(
+          targetInfo.isHit
+            ? 'games.backgammon_v1.a11y.legalHit'
+            : 'games.backgammon_v1.a11y.legalMove',
+        )
+      : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
   const isEven = pointIndex % 2 === 0;
   const isP0Checker = point.playerId === playerOrder[0];
 
@@ -56,7 +78,7 @@ export const BackgammonPoint = memo(function BackgammonPoint({
   return (
     <div
       className={cx(
-        'relative flex flex-col items-center flex-1 h-full cursor-pointer select-none transition-all duration-200 rounded-sm',
+        'relative flex flex-col items-center flex-1 h-full cursor-pointer select-none motion-safe:transition-all duration-200 rounded-sm',
         BOARD_CELL_FOCUS_CLASS,
         isHitTarget &&
           'bg-rose-500/25 ring-2 ring-rose-400 shadow-[0_0_12px_rgba(244,63,94,0.4)]',
@@ -66,6 +88,9 @@ export const BackgammonPoint = memo(function BackgammonPoint({
         !isHitTarget && !isValidTarget && 'hover:brightness-110',
       )}
       data-testid={`point-${pointIndex}`}
+      role="gridcell"
+      aria-label={label}
+      aria-selected={isSelected}
       onClick={onClick}
       {...cellFocusProps}
     >
@@ -89,7 +114,7 @@ export const BackgammonPoint = memo(function BackgammonPoint({
       {isHighlighted ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[90%] w-[90%] rounded-full border-[3px] border-indigo-400/80 bg-indigo-500/20 z-15 animate-pulse"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[90%] w-[90%] rounded-full border-[3px] border-indigo-400/80 bg-indigo-500/20 z-15 motion-safe:animate-pulse"
         />
       ) : null}
 
@@ -107,12 +132,12 @@ export const BackgammonPoint = memo(function BackgammonPoint({
           return (
             <div
               className={cx(
-                'relative w-5 h-5 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-all duration-150 -my-0.5 sm:-my-1',
+                'relative w-5 h-5 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center motion-safe:transition-all duration-150 -my-0.5 sm:-my-1',
                 isP0Checker ? 'backgammon-checker-p0' : 'backgammon-checker-p1',
                 isHighlighted &&
                   'scale-110 ring-2 ring-purple-400 shadow-lg z-20',
                 showMovableGlow &&
-                  'ring-1 ring-amber-300/80 shadow-[0_0_8px_rgba(251,191,36,0.5)] animate-pulse z-15',
+                  'ring-1 ring-amber-300/80 shadow-[0_0_8px_rgba(251,191,36,0.5)] motion-safe:animate-pulse z-15',
                 !isHighlighted && !showMovableGlow && 'z-10',
               )}
               key={i}

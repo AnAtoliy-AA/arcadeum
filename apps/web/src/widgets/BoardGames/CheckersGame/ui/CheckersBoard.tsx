@@ -58,7 +58,6 @@ export function CheckersBoard({
   const { gridProps, getCellProps } = useBoardKeyboardNavigation({
     rows: boardSize,
     cols: boardSize,
-    disabled,
     onActivate: ({ row, col }) => handleClick(row, col),
     onDeselect,
   });
@@ -144,10 +143,11 @@ export function CheckersBoard({
           return (
             <div
               key={`${row}-${col}`}
-              role="button"
+              role="gridcell"
+              aria-disabled={disabled || undefined}
               aria-label={cellLabel(row, col, piece, isSelected)}
               data-testid={`checkers-cell-${row}-${col}`}
-              className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none touch-manipulation transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
+              className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none touch-manipulation motion-safe:transition-colors duration-150 focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
                 disabled ? 'cursor-default' : 'cursor-pointer'
               }`}
               onClick={() => handleClick(row, col)}
@@ -167,7 +167,7 @@ export function CheckersBoard({
 
               {piece ? (
                 <div
-                  className={`pointer-events-none relative flex flex-col w-[76%] h-[76%] rounded-full items-center justify-center shadow-lg transition-transform active:scale-95 border-2 ${
+                  className={`pointer-events-none relative flex flex-col w-[76%] h-[76%] rounded-full items-center justify-center shadow-lg motion-safe:transition-transform active:scale-95 border-2 ${
                     pieceColor === 'light'
                       ? 'bg-[var(--checkers-piece-light)] border-[var(--checkers-piece-light-border)]'
                       : 'bg-[var(--checkers-piece-dark)] border-[var(--checkers-piece-dark-border)]'

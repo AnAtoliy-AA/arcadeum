@@ -27,6 +27,7 @@
   --gc-text-dim: var(--textSecondary, rgba(180, 180, 200, 0.7));
   --gc-text-faint: var(--textSecondary, #8e9196);
   --gc-accent: var(--goldAccent, #ffd166);
+  --gc-accent-text: var(--goldFg, #ffd166);
   --gc-accent-2: #ff9f4a;
   --gc-accent-violet: #b794ff;
   --gc-accent-cyan: #7dd3fc;
@@ -1599,7 +1600,7 @@
 }
 
 .requiredStar {
-  color: var(--gc-accent);
+  color: var(--gc-accent-text);
   font-weight: 600;
 }
 

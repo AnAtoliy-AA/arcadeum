@@ -392,6 +392,7 @@ export const ruMessages = {
     status: {
       turn: 'Ход {{player}}',
       yourTurn: 'Ваш ход',
+      movePlayed: '{{player}} сыграл {{move}}',
       white: 'Белые',
       black: 'Чёрные',
       toMove: 'ходят',

@@ -30,7 +30,11 @@ export function useGoState({
     ? snapshot.playerOrder[snapshot.currentTurnIndex]
     : null;
 
-  const myTurn = !!(currentPlayerId && currentUserId && currentPlayerId === currentUserId);
+  const myTurn = !!(
+    currentPlayerId &&
+    currentUserId &&
+    currentPlayerId === currentUserId
+  );
 
   const isGameOver = snapshot?.phase === 'game_over';
 

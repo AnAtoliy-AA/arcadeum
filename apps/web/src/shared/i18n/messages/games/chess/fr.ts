@@ -394,6 +394,7 @@ export const frMessages = {
     status: {
       turn: 'Tour de {{player}}',
       yourTurn: 'À votre tour',
+      movePlayed: '{{player}} a joué {{move}}',
       white: 'Blancs',
       black: 'Noirs',
       toMove: 'à jouer',

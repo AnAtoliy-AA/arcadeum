@@ -169,7 +169,7 @@ export function TabCount({
   return (
     <span
       className={cx(
-        'min-w-[18px] rounded-full bg-[var(--backgroundHover)] px-1.5 py-0.5 text-center text-[11px] text-[rgba(180,180,200,0.7)]',
+        'min-w-[18px] rounded-full bg-[var(--backgroundHover)] px-1.5 py-0.5 text-center text-[11px] text-[var(--textSecondary)]',
         className,
       )}
       style={style}
@@ -238,7 +238,7 @@ export function DividerLabel({
   return (
     <span
       className={cx(
-        'px-2.5 text-[9.5px] font-bold uppercase tracking-[1.2px] text-[rgba(180,180,200,0.7)]',
+        'px-2.5 text-[9.5px] font-bold uppercase tracking-[1.2px] text-[var(--textSecondary)]',
         className,
       )}
       style={style}
@@ -369,7 +369,7 @@ export function MetaText({
   return (
     <span
       className={cx(
-        'text-[9.5px] uppercase tracking-[0.8px] text-[rgba(180,180,200,0.7)]',
+        'text-[9.5px] uppercase tracking-[0.8px] text-[var(--textSecondary)]',
         className,
       )}
       style={style}
@@ -409,7 +409,7 @@ export function CollapsedPreview({ className, children }: SpanProps) {
   return (
     <span
       className={cx(
-        'flex-1 truncate text-[12px] text-[rgba(180,180,200,0.7)]',
+        'flex-1 truncate text-[12px] text-[var(--textSecondary)]',
         className,
       )}
     >
@@ -475,7 +475,7 @@ export function SysText({
 
 export function SysTime({ className, children }: SpanProps) {
   return (
-    <span className={cx('text-[10px] text-[rgba(180,180,200,0.7)]', className)}>
+    <span className={cx('text-[10px] text-[var(--textSecondary)]', className)}>
       {children}
     </span>
   );

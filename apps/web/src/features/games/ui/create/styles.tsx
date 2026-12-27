@@ -313,7 +313,7 @@ export function ExpandToggle({
   return (
     <span
       className={cx(
-        'inline-block text-[14px] leading-[18px] text-[rgba(180,180,200,0.7)] transition-transform duration-150',
+        'inline-block text-[14px] leading-[18px] text-[var(--textSecondary)] transition-transform duration-150',
         expanded && 'rotate-180',
         className,
       )}

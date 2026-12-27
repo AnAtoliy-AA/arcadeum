@@ -1,6 +1,20 @@
 export const ruMessages = {
   go_v1: {
     name: 'Го',
+    a11y: {
+      cell: '{{cell}}: {{state}}',
+      empty: 'пусто',
+      black: 'чёрный камень',
+      white: 'белый камень',
+      ko: 'пусто, ко, ходить нельзя',
+      blackName: 'чёрными',
+      whiteName: 'белыми',
+      movePlayed: '{{player}} сыграл {{color}} на {{cell}}',
+      movePlayedCapture:
+        '{{player}} сыграл {{color}} на {{cell}} и взял камней: {{count}}',
+      selfCapture: 'Самоубийство!',
+      capture: 'Взятие: {{count}}',
+    },
     description:
       'Классическое Го на досках 9×9, 13×13 и 19×19 с захватами, правилом ко и подсчётом площади',
     summary:

@@ -390,6 +390,7 @@ export const enMessages = {
     status: {
       turn: "{{player}}'s turn",
       yourTurn: 'Your turn',
+      movePlayed: '{{player}} played {{move}}',
       white: 'White',
       black: 'Black',
       toMove: 'to move',

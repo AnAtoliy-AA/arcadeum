@@ -161,7 +161,7 @@ export function ActionButton({
       data-affordable={dataAffordable}
       style={style}
       className={cx(
-        'flex w-full cursor-pointer flex-row items-center justify-center gap-1.5 rounded-xl border px-4 py-2 transition-colors duration-150 focus:outline-2 focus:outline-[rgba(125,211,252,0.6)] focus:outline-offset-1 focus:outline-solid',
+        'flex w-full cursor-pointer flex-row items-center justify-center gap-1.5 rounded-xl border px-4 py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline focus-visible:outline-[var(--primaryFg)] focus-visible:outline-offset-2',
         ACTION_INTENT_CLASS[intent],
         !affordable && 'opacity-[0.7]',
         pending && 'opacity-[0.55]',

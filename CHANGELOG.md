@@ -7,38 +7,98 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.46] - 2026-12-27
+
+### Fixed
+- add mouse and touch drag and drop
+
+
+## [1.33.45] - 2026-12-27
+
+### Added
+- Tower Defense replay projection and viewer board
+
+
+## [1.33.44] - 2026-12-27
+
+### Documentation
+- add December 2026 security review
+
+
+## [1.33.43] - 2026-12-27
+
+### Improved
+- trim shared first-load JS (ARC-000) (ARC-000)
+
+
+## [1.33.42] - 2026-12-27
+
+### Fixed
+- theme-aware wallet history filter chips and borders
+- use theme text tokens for wallet and gem store zinc colours
+- theme-aware muted text and currency colours in wallet, gems and shop
+- close light theme contrast gaps and enforce them in axe
+
+
+## [1.33.41] - 2026-12-27
+
+### Added
+
+- keyboard focus and Space safety for pachisi
+- keyboard and screen reader play for backgammon
+- keyboard and screen reader play for go
+
+## [1.33.40] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for sea battle
+
+## [1.33.39] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for checkers
+
+## [1.33.38] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for tic-tac-toe and chess boards
+
 ## [1.33.37] - 2026-12-27
 
 ### Fixed
-- use a per-run Mongo URI file for integration specs
 
+- use a per-run Mongo URI file for integration specs
 
 ## [1.33.36] - 2026-12-27
 
 ### Improved
-- ship translations per route instead of the whole bundle
 
+- ship translations per route instead of the whole bundle
 
 ## [1.33.35] - 2026-12-27
 
 ### Fixed
-- stop leaking e-mail and mask private players on remaining surfaces
 
+- stop leaking e-mail and mask private players on remaining surfaces
 
 ## [1.33.34] - 2026-12-27
 
 ### Fixed
+
 - desktop header and home contrast, game card link names, axe spec scope (ARC-000) (ARC-000)
 
 ### Improved
-- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
 
+- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
 
 ## [1.33.33] - 2026-12-27
 
 ### Added
-- opt-in error reporting for backend and web
 
+- opt-in error reporting for backend and web
 
 ## [1.33.32] - 2026-12-27
 

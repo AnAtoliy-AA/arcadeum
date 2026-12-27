@@ -61,7 +61,7 @@ Scope: home, games list, game landing (tic-tac-toe), rooms, shop, activity, repl
 
 ## Known gaps and what is left
 
-- Light themes still fail contrast on: chess landing (pale amber badges), game create (room number badge, required star), shop (inline grey from Typography), replays h1, auth forgot, leaderboards podium, settings (inline `rgba(180,180,200,.7)`), neonLight play panel. The wallet page also fails in the default dark theme in CI (muted text in the wallet and gem store sections once data is loaded); it was not reproducible locally, where the page renders its error state. They are listed in `LIGHT_THEME_GAPS` in the axe spec so CI stays green; remove entries as they are fixed.
+- Light themes: the contrast gaps are closed, see Follow-up 4 below. `LIGHT_THEME_GAPS` no longer exists in the axe spec; every key page is enforced in every theme pair.
 - The i18n payload (134 KB gzip per page) is the largest remaining HTML cost. Fixing it needs per-route namespaces (a scoped provider) so `games` and `pages` are sent only where client components read them. Not attempted: every client `t()` call site would need checking in 5 locales.
 - Mobile LCP is still about 4.5 s in the slow-4G lab profile, bound by hydration of about 1 MB of shared JS. Next candidates: socket registry and `RootModals` hosts on static pages, header notification code.
 - Not measured: INP (needs field data; Vercel Speed Insights is installed), the signed-in game board, keyboard play and `aria-live` move announcements for boards, touch target sizes, 200% zoom.
@@ -85,6 +85,57 @@ Verification: server-rendered text of 65 routes in `en` and `ru` (about 130 page
 | rooms                                        | 161 -> 74 KB              | 1017 -> 850                 | 1953 to 2105 -> 1654 to 1804 | 4734 to 4808 -> 4432 to 4435 |
 
 HTML shrinks by 45 to 55% and first paint improves by about 400 ms. LCP does not move on home and the game landing (within the +-10% noise of single local runs): it is bound by hydration of the shared JS, which this change does not touch.
+
+## Follow-up 4: light theme contrast (LIGHT-THEME)
+
+All entries of `LIGHT_THEME_GAPS` were fixed and the list was removed from `apps/web/e2e/axe-key-pages.spec.ts`, so CI now enforces chess, game create (light and dark), shop, replays, auth forgot, cookies, leaderboards, help, profile, wallet (light and dark), settings and the neonLight game landing.
+
+Causes and fixes (tokens and shared components, no per-page overrides):
+
+| Cause                                                                                                                                                  | Fix                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hard-coded dark-theme text colours (`text-amber-300`, `text-cyan-400`, `#f472b6`, `rgba(180,180,200,.7)`, `rgba(255,255,255,.6)`, `opacity-[.6]` text) | `goldFg`, `primaryFg`, `textSecondary`, `color` tokens. New token `accentFg` (pink, tested at 4.5:1 in every theme) in `themeDefinitions.ts` and `tokens.scss`                                                                                                     |
+| Tier colours (rank badges, reward ladder) used as raw accent hues                                                                                      | Text is `color-mix(in srgb, <accent> 35%, var(--color))`, border and fill keep the pure accent                                                                                                                                                                     |
+| Dark-only shared components: `TableOfContents`, `EnergyBar` value label, `MythicSpotlight`, player avatar disc and card                                | `TableOfContents` uses glass tokens; `EnergyBar` label sits on a pill; `MythicSpotlight` is a dark card that re-scopes its text tokens; avatar disc and card chrome use an opaque slate base instead of 55% alpha (light initials on a light page were unreadable) |
+| neonLight `primary` `#0891b2` with white text (3.7:1)                                                                                                  | `primary` `#0e7490`, gradient `#155e75` to `#0e7490`; tealLight gradient end `#0d9488` to `#0f766e`. New unit test: `primaryText` on the filled colours of all light themes is >= 4.5:1                                                                            |
+| Game create gold accent used as text on light                                                                                                          | `--gc-accent-text` (`goldFg`) for the room badge, change link, disclosure and required star; the scrollable summary rail is focusable and named                                                                                                                    |
+| Disabled catalog cards dimmed with `opacity-70` (text fails)                                                                                           | `saturate-50` instead                                                                                                                                                                                                                                              |
+| Shop hero and stage used 55 to 85% alpha dark panels over a light page                                                                                 | Opaque panels                                                                                                                                                                                                                                                      |
+
+Axe spec changes: results include the failing node's colours and ratio (`failureSummary`), and the scan first waits for finite CSS transitions and animations and, on `/en/games`, scrolls through the page so `content-visibility: auto` cards are rendered. Without that, axe sampled half-faded theme transitions (contrast 1.15) and flaked.
+
+Not covered: the wallet page failure in the default dark theme that the earlier audit saw only in CI could not be reproduced locally with a live backend and mocked session (it passes), and it is now enforced; if it comes back in CI the failing nodes are printed with their colours. The sticky play bar on game landings and the featured game cards on home still need a separate a11y pass (name mismatch and fade-in contrast when scrolling); they were not part of the gap list.
+
+## Follow-up 3: game boards for keyboard and screen readers (PERF-A11Y-3)
+
+Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `apps/web/src/shared/lib/a11y.tsx`, `BOARD_CELL_FOCUS_CLASS`). This pass fixes the gaps found on tic-tac-toe and chess.
+
+- **Tic-tac-toe**
+  - Taken cells were `disabled` buttons, so arrow-key navigation could not move onto or past them and a screen reader skipped their mark. They now use `aria-disabled` and stay focusable; Enter/Space on a taken cell or out of turn does nothing.
+  - The grid is navigable even when it is not your turn (read-only browsing); only activation is guarded.
+  - Cell names are localized (`games.tic_tac_toe_v1.a11y.cellEmpty` / `cellMark`, 1-based "Row 2, column 2: empty"), and the board has a localized description with the key hints.
+  - Cells sit in `role="row"` wrappers (`display: contents`) so the grid has a valid ARIA structure.
+  - The live region now says what happened ("Bot 1 played O on B2. Your turn", "You won!"). The move is derived on the client by diffing the board (`lib/moveAnnouncement.ts`), so engines and the BE are unchanged. Joining a game in progress stays silent, and the infinity board growing is not mistaken for a move.
+  - `prefers-reduced-motion` disables the mark pop, winning pulse and highlight pulse.
+- **Chess** already had roving focus, square labels and reduced-motion handling. Added the move to the live region ("Bot 1 played Nf6. Check"), via `useChessA11yAnnouncement`; the notation is filled in when the server confirms an optimistic move.
+- **Focus ring**: `BOARD_CELL_FOCUS_CLASS` used `outline-solid`, which does not exist in Tailwind 3, so the ring fell back to the browser default style. It is now `outline` (solid, 2px, `--primary`) on tic-tac-toe, chess and checkers.
+- **Tests**: unit tests for the move diffing and phrases, and two Playwright specs with a mocked socket: `board-keyboard-tic-tac-toe.spec.ts` (a full game against a scripted bot using only the keyboard, including arrowing over taken cells and the win announcement) and `board-keyboard-chess.spec.ts` (select, deselect, move e2 to e4, hear the move).
+
+- **Checkers**: cells are `role="gridcell"` (were `button`) with `aria-disabled`, the board stays browsable out of turn, transitions are `motion-safe`, and the live region announces moves ("Bot 1 moved c3 to d4 and captured 1") derived from a board diff (`lib/moveAnnouncement.ts`). Spec: `board-keyboard-checkers.spec.ts` (uses the shared `e2e/fixtures/board-game-room.ts` helper).
+
+- **Sea battle**: removed the window-level key handler (`useKeyboardNavigation`, arrows/WASD plus Enter on the whole page). It ran next to the grid's own roving focus, so Enter fired twice and Space/Enter on any focused button on your turn fired a shot. The opponent grids now use only the roving focus, stay browsable out of turn, and have localized names ("Bot 1's board", "c3, miss"; `games.sea_battle_v1.a11y`). The live region announces what happened ("Shot at c3 on Bot 1's board: miss. Your turn", "A ship on ... board was sunk") from a snapshot diff (`lib/shotAnnouncement.ts`). Also added the missing `table.lobby.players` key that the shared lobby config reads. Spec: `board-keyboard-sea-battle.spec.ts`.
+
+- **Go**: intersections had no accessible name and taken points were `disabled` buttons. They now have localized names ("D4: black stone", "ko" points flagged; columns skip I as in the visible labels), `aria-disabled` instead of `disabled`, the board stays browsable out of turn, the "Self-capture!" and "Capture N" hover hints are localized, pulses and transitions are `motion-safe`, and the live region announces the stone placed and any captures ("Bot 1 played white at D4 and captured 2. Your turn"). Spec: `board-keyboard-go.spec.ts`.
+
+- **Backgammon**: points had no role or name. They are now `gridcell`s in a `grid` with rows, named ("Point 24: 2 of your checkers", plus "selected" and "legal move, hits a checker" while choosing a destination), and the board is browsable out of turn. The global Space shortcut (play the only legal move) no longer fires when focus is on a point, the bar, the bear-off zone or a button, where it used to double-handle. The "Roll Dice" label is localized and animations are `motion-safe`. The live region announces rolls and moves ("Bot 1 rolled 3 and 5", "You moved a checker from 24 to 21 and hit a checker"). Spec: `board-keyboard-backgammon.spec.ts`.
+
+- **Pachisi** already had named token buttons, roll/capture/home announcements and arrow cycling between movable tokens. Fixed the window-level Space shortcut (pass turn, or move the only movable token): it ignored only text inputs, so Space on a focused Leave or Rules button passed the turn instead of pressing the button; it now ignores any focused button, link or select. Token buttons get the shared board focus ring and `motion-safe` transitions. Spec: `board-keyboard-pachisi.spec.ts`.
+
+Not done yet: the solo puzzle boards (minesweeper, sudoku, 2048, solitaire, chess puzzles) and tower defense have grids and labels but no move announcements or keyboard specs yet.
+
+Not done yet (next PRs): the same pass for go, backgammon, pachisi and the other grid boards.
+
+Not done yet (next PRs): the same pass for checkers, go, sea battle, backgammon and the other grid boards; the move announcement for those. Checkers, go and backgammon already use the shared keyboard hook.
 
 ## Follow-up 2: shared JS and mobile layout (PERF-MOBILE)
 

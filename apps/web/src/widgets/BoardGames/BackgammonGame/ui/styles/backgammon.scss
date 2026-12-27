@@ -21,7 +21,12 @@
 }
 
 .backgammon-checker-p0 {
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--checker-p0-bg) 65%, var(--checker-p0-border) 100%);
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    var(--checker-p0-bg) 65%,
+    var(--checker-p0-border) 100%
+  );
   border-color: var(--checker-p0-border);
   color: var(--checker-p0-text);
   box-shadow:
@@ -31,7 +36,12 @@
 }
 
 .backgammon-checker-p1 {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35) 0%, var(--checker-p1-bg) 65%, var(--checker-p1-border) 100%);
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.35) 0%,
+    var(--checker-p1-bg) 65%,
+    var(--checker-p1-border) 100%
+  );
   border-color: var(--checker-p1-border);
   color: var(--checker-p1-text);
   box-shadow:

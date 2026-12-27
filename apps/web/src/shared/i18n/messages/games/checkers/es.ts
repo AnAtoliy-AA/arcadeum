@@ -9,6 +9,9 @@ export const esMessages = {
       man: 'peón',
       king: 'rey',
       selected: 'seleccionada',
+      movePlayed: '{{player}} movió de {{from}} a {{to}}',
+      movePlayedCapture:
+        '{{player}} movió de {{from}} a {{to}} y capturó {{count}}',
     },
     description:
       'Damas clásicas 8×8 con capturas obligatorias, salto múltiple y promoción de rey',

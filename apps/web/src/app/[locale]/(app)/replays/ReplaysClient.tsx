@@ -63,7 +63,7 @@ export default function ReplaysClient() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-bold text-white">
+        <h1 className="text-[22px] font-bold text-[var(--color)]">
           {t('games.replay.list.title')}
         </h1>
         <span className="text-[13px] text-[var(--textSecondary)]">
@@ -80,7 +80,7 @@ export default function ReplaysClient() {
             className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
               gameFilter === filter.id
                 ? 'bg-[var(--primary)] text-white'
-                : 'bg-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.6)] hover:bg-[rgba(255,255,255,0.1)]'
+                : 'bg-[var(--glassBg)] text-[var(--textSecondary)] hover:bg-[var(--glassBgHover)]'
             }`}
           >
             {t(
@@ -97,7 +97,7 @@ export default function ReplaysClient() {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="h-32 animate-pulse rounded-xl bg-[rgba(255,255,255,0.04)]"
+              className="h-32 animate-pulse rounded-xl bg-[var(--glassBorder)]"
             />
           ))}
         </div>
@@ -122,7 +122,7 @@ export default function ReplaysClient() {
             type="button"
             disabled={page === 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
-            className="rounded-lg bg-[rgba(255,255,255,0.06)] px-4 py-2 text-[13px] font-medium text-[rgba(255,255,255,0.7)] transition-colors hover:bg-[rgba(255,255,255,0.1)] disabled:cursor-not-allowed disabled:opacity-30"
+            className="rounded-lg bg-[var(--glassBg)] px-4 py-2 text-[13px] font-medium text-[var(--textSecondary)] transition-colors hover:bg-[var(--glassBgHover)] disabled:cursor-not-allowed disabled:opacity-30"
           >
             ← {t('games.replay.list.prev')}
           </button>
@@ -136,7 +136,7 @@ export default function ReplaysClient() {
             type="button"
             disabled={!hasMore}
             onClick={() => setPage((p) => p + 1)}
-            className="rounded-lg bg-[rgba(255,255,255,0.06)] px-4 py-2 text-[13px] font-medium text-[rgba(255,255,255,0.7)] transition-colors hover:bg-[rgba(255,255,255,0.1)] disabled:cursor-not-allowed disabled:opacity-30"
+            className="rounded-lg bg-[var(--glassBg)] px-4 py-2 text-[13px] font-medium text-[var(--textSecondary)] transition-colors hover:bg-[var(--glassBgHover)] disabled:cursor-not-allowed disabled:opacity-30"
           >
             {t('games.replay.list.next')} →
           </button>

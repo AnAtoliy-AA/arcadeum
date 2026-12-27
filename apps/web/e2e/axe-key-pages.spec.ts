@@ -43,33 +43,6 @@ const EXTRA_THEMES = [
 ] as const;
 const EXTRA_THEME_PAGES = ['/en', '/en/games/tic-tac-toe'];
 
-/**
- * Contrast and focus gaps that are known and tracked in
- * docs/plans/perf-a11y-audit-2026-12.md (hard-coded dark-theme colours on
- * a few pages). Remove an entry when its page is fixed; the default dark
- * theme has no exceptions.
- */
-const LIGHT_THEME_GAPS = new Set([
-  '/en/games/chess|tealLight',
-  '/en/games/create?gameId=tic_tac_toe_v1|tealLight',
-  '/en/games/create?gameId=tic_tac_toe_v1|tealDark',
-  '/en/shop|tealLight',
-  '/en/replays|tealLight',
-  '/en/auth/forgot|tealLight',
-  '/en/cookies|tealLight',
-  '/en/leaderboards|tealLight',
-  '/en/help|tealLight',
-  '/en/profile/me|tealLight',
-  '/en/wallet|tealLight',
-  '/en/wallet|tealDark',
-  '/en/settings|tealLight',
-  '/en/games/tic-tac-toe|neonLight',
-]);
-
-function isKnownGap(path: string, theme: ThemeName): boolean {
-  return LIGHT_THEME_GAPS.has(`${path}|${theme}`);
-}
-
 type ThemeName = (typeof THEMES)[number] | (typeof EXTRA_THEMES)[number];
 
 async function setTheme(page: Page, theme: ThemeName) {
@@ -87,8 +60,40 @@ async function setTheme(page: Page, theme: ThemeName) {
   }, theme);
 }
 
+/**
+ * Wait for finite CSS transitions and animations (theme colour fades, entrance
+ * animations) so axe does not sample half-blended colours.
+ */
+async function settle(page: Page, scrollThrough: boolean) {
+  await page.evaluate(async (scroll) => {
+    const work = async () => {
+      // Catalog cards use content-visibility:auto; scroll through so they
+      // render before axe computes their colours.
+      for (
+        let y = 0, n = 0;
+        scroll && y < document.body.scrollHeight && n < 30;
+        y += 600, n++
+      ) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 30));
+      }
+      window.scrollTo(0, 0);
+      const running = document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.playState === 'running' &&
+            a.effect?.getComputedTiming().iterations !== Infinity,
+        );
+      await Promise.all(running.map((a) => a.finished.catch(() => undefined)));
+    };
+    await Promise.race([work(), new Promise((r) => setTimeout(r, 4000))]);
+  }, scrollThrough);
+}
+
 async function scan(page: Page, path: string) {
   await page.goto(path, { waitUntil: 'networkidle', timeout: 45_000 });
+  await settle(page, path === '/en/games');
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -98,7 +103,12 @@ async function scan(page: Page, path: string) {
       id: v.id,
       impact: v.impact,
       help: v.help,
-      targets: v.nodes.slice(0, 4).map((n) => n.target.join(' ')),
+      targets: v.nodes
+        .slice(0, 12)
+        .map(
+          (n) =>
+            `${n.target.join(' ')} :: ${n.html.slice(0, 60)} :: ${(n.any[0]?.message ?? '').slice(0, 160)}`,
+        ),
     }));
 }
 
@@ -106,7 +116,6 @@ test.describe('axe: key pages have no serious or critical violations', () => {
   for (const theme of THEMES) {
     for (const path of PUBLIC_PAGES) {
       test(`${path} (${theme})`, async ({ page }) => {
-        test.fixme(isKnownGap(path, theme), 'known contrast gap');
         await setTheme(page, theme);
         expect(await scan(page, path)).toEqual([]);
       });
@@ -114,7 +123,6 @@ test.describe('axe: key pages have no serious or critical violations', () => {
 
     for (const path of SESSION_PAGES) {
       test(`${path} signed in (${theme})`, async ({ page }) => {
-        test.fixme(isKnownGap(path, theme), 'known contrast gap');
         await setTheme(page, theme);
         await page.goto('/en', { waitUntil: 'domcontentloaded' });
         await mockSession(page);
@@ -126,7 +134,6 @@ test.describe('axe: key pages have no serious or critical violations', () => {
   for (const theme of EXTRA_THEMES) {
     for (const path of EXTRA_THEME_PAGES) {
       test(`${path} (${theme})`, async ({ page }) => {
-        test.fixme(isKnownGap(path, theme), 'known contrast gap');
         await setTheme(page, theme);
         expect(await scan(page, path)).toEqual([]);
       });

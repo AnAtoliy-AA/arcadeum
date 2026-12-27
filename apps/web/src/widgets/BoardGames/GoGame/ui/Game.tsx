@@ -22,6 +22,7 @@ import type { GoGameProps } from '../types';
 import { useGoState } from '../hooks/useGoState';
 import { useGoActions } from '../hooks/useGoActions';
 import { GoThemeProvider } from '../lib/GoThemeContext';
+import { useGoA11yAnnouncement } from '../lib/moveAnnouncement';
 import { GoLobby } from './GoLobby';
 import { GoBoard } from './GoBoard';
 import { TurnBadge } from './TurnBadge';
@@ -161,16 +162,14 @@ function GoGameImpl({
     [options.variant],
   );
 
-  const a11yAnnouncement = useMemo(() => {
-    if (!snapshot) return undefined;
-    if (isGameOver) {
-      return t(
-        `games.go_v1.gameOver.${result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'draw'}`,
-      );
-    }
-    if (myTurn) return t('games.go_v1.status.yourTurn');
-    return t('games.go_v1.status.waiting');
-  }, [snapshot, isGameOver, result, myTurn, t]);
+  const a11yAnnouncement = useGoA11yAnnouncement({
+    snapshot,
+    isGameOver,
+    myTurn,
+    result,
+    resolveName: resolveDisplayNameBound,
+    t,
+  });
 
   const handlePass = useCallback(() => {
     play('click');

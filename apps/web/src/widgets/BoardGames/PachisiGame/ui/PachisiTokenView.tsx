@@ -1,3 +1,4 @@
+import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
 import type { ReactElement } from 'react';
 
 interface PachisiTokenViewProps {
@@ -124,7 +125,7 @@ export function PachisiTokenView({
         onMouseLeave={onHoverChange ? () => onHoverChange(false) : undefined}
         onFocus={onHoverChange ? () => onHoverChange(true) : undefined}
         onBlur={onHoverChange ? () => onHoverChange(false) : undefined}
-        className={`${baseClasses} pachisi-token-hit transition-transform active:scale-95 ${
+        className={`${baseClasses} pachisi-token-hit motion-safe:transition-transform active:scale-95 ${BOARD_CELL_FOCUS_CLASS} ${
           isMovable
             ? 'motion-safe:animate-bounce cursor-pointer ring-2 ring-white shadow-[0_0_14px_rgba(255,255,255,0.85)] hover:scale-110'
             : ''

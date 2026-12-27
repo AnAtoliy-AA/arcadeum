@@ -1,6 +1,20 @@
 export const frMessages = {
   go_v1: {
     name: 'Go',
+    a11y: {
+      cell: '{{cell}} : {{state}}',
+      empty: 'vide',
+      black: 'pierre noire',
+      white: 'pierre blanche',
+      ko: 'vide, ko, jeu interdit',
+      blackName: 'noir',
+      whiteName: 'blanc',
+      movePlayed: '{{player}} a joué {{color}} en {{cell}}',
+      movePlayedCapture:
+        '{{player}} a joué {{color}} en {{cell}} et capturé {{count}}',
+      selfCapture: 'Auto-capture !',
+      capture: 'Capture {{count}}',
+    },
     description:
       'Go classique sur plateaux de 9×9, 13×13 et 19×19 avec captures, règle du ko et comptage par aire',
     summary:

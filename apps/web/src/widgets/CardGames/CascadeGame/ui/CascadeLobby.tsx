@@ -87,6 +87,9 @@ export function CascadeLobby({
           variant={options.variant}
         />
       }
+      howToPlaySlot={
+        <RulesModal open onClose={() => {}} panel variant={options.variant} />
+      }
       onStartGame={onStartGame}
       onReorderPlayers={onReorderPlayers}
       onLeaveRoom={onLeaveRoom}

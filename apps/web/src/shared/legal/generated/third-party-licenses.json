@@ -906,6 +906,12 @@
   },
   {
     "name": "@types/estree",
+    "version": "1.0.11",
+    "license": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree"
+  },
+  {
+    "name": "@types/estree",
     "version": "1.0.9",
     "license": "MIT",
     "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree"

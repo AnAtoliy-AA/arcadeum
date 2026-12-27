@@ -55,7 +55,7 @@ export function VerifyGemPurchaseButton({
     return (
       <span
         data-testid={`verify-success-${orderId}`}
-        style={{ fontSize: '13px', color: '#22c55e', fontWeight: 600 }}
+        style={{ fontSize: '13px', color: 'var(--successFg)', fontWeight: 600 }}
       >
         {success}
       </span>
@@ -76,7 +76,7 @@ export function VerifyGemPurchaseButton({
           borderRadius: '6px',
           border: '1px solid rgba(124,58,237,0.4)',
           background: isPending ? 'transparent' : 'rgba(124,58,237,0.1)',
-          color: isPending ? '#71717a' : '#a78bfa',
+          color: isPending ? 'var(--textSecondary)' : 'var(--primaryFg)',
           cursor: isPending ? 'not-allowed' : 'pointer',
           fontSize: '13px',
           fontWeight: 600,

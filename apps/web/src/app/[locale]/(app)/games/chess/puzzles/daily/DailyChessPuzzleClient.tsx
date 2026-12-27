@@ -124,7 +124,7 @@ export function DailyChessPuzzleClient({
       <div className="w-full max-w-[900px] px-4">
         <div className="flex flex-col items-center text-center mb-6">
           <div className="flex items-center gap-2 mb-3 flex-wrap justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[var(--goldFg)] text-xs font-semibold">
               <span>📅</span> Daily Challenge
             </span>
             <DailyStreakBadge
@@ -188,7 +188,7 @@ export function DailyChessPuzzleClient({
             <span>Next daily puzzle in:</span>
             <span
               data-testid="countdown-timer"
-              className="font-mono font-bold text-[var(--accent)] bg-[var(--glassBg)] border border-[var(--glassBorder)] px-2.5 py-0.5 rounded-md"
+              className="font-mono font-bold text-[var(--primaryFg)] bg-[var(--glassBg)] border border-[var(--glassBorder)] px-2.5 py-0.5 rounded-md"
             >
               {countdown}
             </span>

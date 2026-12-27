@@ -92,7 +92,7 @@ export function ComboCard({
           {label}
         </span>
         {isInvalid && onClearSelection && (
-          <span className="text-[10px] font-bold text-[#ef4444] uppercase tracking-[0.4px] bg-[rgba(239,68,68,0.2)] px-1.5 py-0.5 rounded-[4px]">
+          <span className="text-[10px] font-bold text-[var(--errorFg)] uppercase tracking-[0.4px] bg-[rgba(239,68,68,0.2)] px-1.5 py-0.5 rounded-[4px]">
             ✕ {t('games.table.mobile.cancel')}
           </span>
         )}

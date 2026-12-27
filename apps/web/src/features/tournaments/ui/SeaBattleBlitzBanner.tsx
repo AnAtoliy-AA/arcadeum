@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button, CountdownClock } from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { useLanguage } from '@/shared/i18n';
+import { usePrivatePlayerLabel } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import { useSessionStore } from '@/entities/session/store/sessionStore';
 import {
   useWeeklyCup,
@@ -147,6 +148,7 @@ export function SeaBattleBlitzBanner({
   className,
 }: SeaBattleBlitzBannerProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const privateLabel = usePrivatePlayerLabel();
   const { locale, messages } = useLanguage();
   const tournamentsMessages = messages?.pages?.tournaments as
     | {
@@ -317,9 +319,13 @@ export function SeaBattleBlitzBanner({
                       <span
                         key={c.userId}
                         className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-950 text-[10px] font-bold text-cyan-300"
-                        title={c.displayName ?? `Commander #${c.seed}`}
+                        title={
+                          c.isPrivate
+                            ? privateLabel
+                            : (c.displayName ?? `Commander #${c.seed}`)
+                        }
                       >
-                        {c.displayName
+                        {c.displayName && !c.isPrivate
                           ? c.displayName.slice(0, 1).toUpperCase()
                           : t.iconRoster}
                       </span>

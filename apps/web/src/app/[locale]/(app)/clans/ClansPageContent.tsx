@@ -231,7 +231,7 @@ export default function ClansPageContent({
           onClick={() => setActiveTab('overview')}
           className={`px-4 py-2 text-sm font-semibold transition-colors border-b-2 -mb-2.5 ${
             activeTab === 'overview'
-              ? 'border-[var(--primary)] text-[var(--primary)]'
+              ? 'border-[var(--primary)] text-[var(--primaryFg)]'
               : 'border-transparent text-[var(--foreground)]/60 hover:text-[var(--foreground)]'
           }`}
         >
@@ -245,7 +245,7 @@ export default function ClansPageContent({
           onClick={() => setActiveTab('leaderboard')}
           className={`px-4 py-2 text-sm font-semibold transition-colors border-b-2 -mb-2.5 ${
             activeTab === 'leaderboard'
-              ? 'border-[var(--primary)] text-[var(--primary)]'
+              ? 'border-[var(--primary)] text-[var(--primaryFg)]'
               : 'border-transparent text-[var(--foreground)]/60 hover:text-[var(--foreground)]'
           }`}
         >
@@ -259,7 +259,7 @@ export default function ClansPageContent({
           onClick={() => setActiveTab('challenges')}
           className={`px-4 py-2 text-sm font-semibold transition-colors border-b-2 -mb-2.5 ${
             activeTab === 'challenges'
-              ? 'border-[var(--primary)] text-[var(--primary)]'
+              ? 'border-[var(--primary)] text-[var(--primaryFg)]'
               : 'border-transparent text-[var(--foreground)]/60 hover:text-[var(--foreground)]'
           }`}
         >
@@ -273,7 +273,7 @@ export default function ClansPageContent({
           onClick={() => setActiveTab('wars')}
           className={`px-4 py-2 text-sm font-semibold transition-colors border-b-2 -mb-2.5 ${
             activeTab === 'wars'
-              ? 'border-[var(--primary)] text-[var(--primary)]'
+              ? 'border-[var(--primary)] text-[var(--primaryFg)]'
               : 'border-transparent text-[var(--foreground)]/60 hover:text-[var(--foreground)]'
           }`}
         >

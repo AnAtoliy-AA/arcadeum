@@ -139,6 +139,12 @@ export function AgeDeclarationModal({
                 <p className="m-0 text-sm leading-relaxed text-[var(--textSecondary)]">
                   {t('auth.ageGate.promptBody', { appName })}
                 </p>
+                <p
+                  className="m-0 rounded-lg border border-[var(--glassBorder)] bg-[var(--backgroundHover)] px-3 py-2 text-xs leading-snug text-[var(--color)]"
+                  data-testid="age-prompt-visibility"
+                >
+                  {t('auth.ageGate.promptVisibility')}
+                </p>
               </div>
               <BirthMonthYearFields
                 value={value}

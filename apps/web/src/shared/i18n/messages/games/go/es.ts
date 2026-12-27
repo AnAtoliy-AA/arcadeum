@@ -1,6 +1,20 @@
 export const esMessages = {
   go_v1: {
     name: 'Go',
+    a11y: {
+      cell: '{{cell}}: {{state}}',
+      empty: 'vacía',
+      black: 'piedra negra',
+      white: 'piedra blanca',
+      ko: 'vacía, ko, no se puede jugar',
+      blackName: 'negras',
+      whiteName: 'blancas',
+      movePlayed: '{{player}} jugó con {{color}} en {{cell}}',
+      movePlayedCapture:
+        '{{player}} jugó con {{color}} en {{cell}} y capturó {{count}}',
+      selfCapture: '¡Autocaptura!',
+      capture: 'Captura {{count}}',
+    },
     description:
       'Go clásico en tableros de 9×9, 13×13 y 19×19 con capturas, regla de ko y puntuación por área',
     summary:

@@ -2,12 +2,15 @@ import { Types } from 'mongoose';
 import { DailyRewardsNotificationCron } from './daily-rewards.notification.cron';
 import type { NotificationDispatcher } from '../notifications/notifications.dispatcher';
 import type { NotificationsService } from '../notifications/notifications.service';
+import type { MarketingConsentService } from '../privacy/marketing/marketing-consent.service';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
 function buildCron(overrides: {
   optedIn: Types.ObjectId[];
   matchingDocs: Array<{ userId: Types.ObjectId; updatedAt: Date }>;
+  /** Hex ids with push marketing consent; defaults to every matching doc. */
+  consented?: string[];
 }) {
   const findExec = jest.fn().mockResolvedValue(overrides.matchingDocs);
   const modelFind = jest.fn().mockReturnValue({
@@ -28,12 +31,24 @@ function buildCron(overrides: {
     getTimezones: jest.fn().mockResolvedValue(new Map()),
   } as unknown as NotificationsService;
 
+  const consented =
+    overrides.consented ??
+    overrides.matchingDocs.map((d) => d.userId.toHexString());
+  const marketing = {
+    consentedUserIds: jest
+      .fn()
+      .mockImplementation((ids: string[]) =>
+        Promise.resolve(new Set(ids.filter((id) => consented.includes(id)))),
+      ),
+  } as unknown as MarketingConsentService;
+
   const cron = new DailyRewardsNotificationCron(
     model,
     dispatcher,
     notifications,
+    marketing,
   );
-  return { cron, dispatcher, notifications, modelFind };
+  return { cron, dispatcher, notifications, modelFind, marketing };
 }
 
 describe('DailyRewardsNotificationCron', () => {
@@ -68,6 +83,42 @@ describe('DailyRewardsNotificationCron', () => {
         skipCategoryCheck: true,
       }),
     );
+  });
+
+  it('never sends the reminder to users without push marketing consent', async () => {
+    const a = new Types.ObjectId();
+    const b = new Types.ObjectId();
+    const { cron, dispatcher, marketing } = buildCron({
+      optedIn: [a, b],
+      consented: [b.toHexString()],
+      matchingDocs: [
+        { userId: a, updatedAt: new Date(Date.now() - 24 * ONE_HOUR_MS) },
+        { userId: b, updatedAt: new Date(Date.now() - 24 * ONE_HOUR_MS) },
+      ],
+    });
+    const sent = await cron.notifyDueUsers([a, b]);
+    expect(sent).toBe(1);
+    expect(marketing.consentedUserIds).toHaveBeenCalledWith(
+      [a.toHexString(), b.toHexString()],
+      'push',
+    );
+    expect(dispatcher.dispatchMany).toHaveBeenCalledWith(
+      [b.toHexString()],
+      expect.any(Object),
+    );
+  });
+
+  it('sends nothing when nobody consented', async () => {
+    const a = new Types.ObjectId();
+    const { cron, dispatcher } = buildCron({
+      optedIn: [a],
+      consented: [],
+      matchingDocs: [
+        { userId: a, updatedAt: new Date(Date.now() - 24 * ONE_HOUR_MS) },
+      ],
+    });
+    expect(await cron.notifyDueUsers([a])).toBe(0);
+    expect(dispatcher.dispatchMany).not.toHaveBeenCalled();
   });
 
   it('queries between 23 and 25 hours ago and only for opted-in users', async () => {

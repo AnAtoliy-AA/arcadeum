@@ -27,6 +27,13 @@ export const ruMessages = {
       hintHint: 'Показать лучший ход',
       applyHint: 'Применить',
       dismissHint: 'Закрыть',
+      daily: 'Расклад дня',
+      drawModeLocked: 'Начните новую игру, чтобы сменить режим раздачи',
+    },
+    mode: {
+      draw3: 'По 3 карты',
+      daily: 'Ежедневный {{date}}',
+      dailyDraw3: 'Ежедневный {{date}}, по 3 карты',
     },
     hint: {
       wasteToFoundation: 'Переместите карту из сброса в дом',

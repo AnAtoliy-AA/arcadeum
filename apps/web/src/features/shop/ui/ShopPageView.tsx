@@ -30,6 +30,7 @@ import {
 } from './ShopCatalogEmpty';
 import type { ShopCardLabels } from './ShopCard';
 import { ShopResumeCheckout } from './ShopResumeCheckout';
+import { ReceiptsLink } from '@/features/receipts/ui/ReceiptsLink';
 import type {
   EffectiveShopItem,
   FeaturedDropView,
@@ -261,10 +262,10 @@ export function ShopPageView({
                   💎
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-bold text-amber-300">
+                  <span className="text-sm font-bold text-[var(--goldFg)]">
                     {labels.freeRewardsBanner?.title ?? 'Free Rewards & Quests'}
                   </span>
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-[var(--textSecondary)]">
                     {labels.freeRewardsBanner?.subtitle ??
                       'Subscribe to our official social networks to earn free gems and bonus coins!'}
                   </span>
@@ -399,6 +400,8 @@ export function ShopPageView({
             />
           </div>
         </div>
+
+        {isAuthenticated && <ReceiptsLink />}
 
         <PurchaseConfirmDialog
           item={purchaseTarget}

@@ -173,11 +173,13 @@ export class GameHistoryService {
       entries = await this.builder.buildGroupedHistory(
         rooms as unknown as GameRoom[],
         sessions as unknown as GameSession[],
+        userId,
       );
     } else {
       entries = await this.builder.buildHistoryList(
         rooms as unknown as GameRoom[],
         sessions as unknown as GameSession[],
+        userId,
       );
     }
     return {
@@ -250,6 +252,7 @@ export class GameHistoryService {
     // Get participant summaries
     const participants = await this.builder.getParticipantSummaries(
       room as unknown as GameRoom,
+      userId,
     );
 
     // Find the latest session for this room

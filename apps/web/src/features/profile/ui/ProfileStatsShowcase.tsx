@@ -46,9 +46,9 @@ export function ProfileStatsShowcase({
               {t('games.common.profile.wins')} /{' '}
               {t('games.common.profile.losses')}
             </span>
-            <span className="text-2xl font-extrabold tabular-nums text-[var(--success)]">
+            <span className="text-2xl font-extrabold tabular-nums text-[var(--successFg)]">
               {stats.wins}{' '}
-              <span className="text-[13px] text-[var(--error)]">
+              <span className="text-[13px] text-[var(--errorFg)]">
                 / {stats.losses}
               </span>
             </span>
@@ -74,7 +74,7 @@ export function ProfileStatsShowcase({
             <span className="text-[11px] uppercase tracking-wider text-[var(--textSecondary)]">
               {t('games.common.profile.bestStreak')}
             </span>
-            <span className="text-2xl font-extrabold tabular-nums text-[var(--warning)]">
+            <span className="text-2xl font-extrabold tabular-nums text-[var(--warningFg)]">
               🔥 {stats.bestWinStreak}
             </span>
           </div>

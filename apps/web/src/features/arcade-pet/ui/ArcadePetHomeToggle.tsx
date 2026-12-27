@@ -61,7 +61,7 @@ export const ArcadePetHomeToggle: React.FC<ArcadePetHomeToggleProps> = ({
       {isAtHome && (
         <span
           data-testid="arcade-pet-home-toggle-action"
-          className="shrink-0 self-center rounded-full border border-[var(--primary)] px-2.5 py-1 text-xs font-bold text-[var(--primary)]"
+          className="shrink-0 self-center rounded-full border border-[var(--primary)] px-2.5 py-1 text-xs font-bold text-[var(--primaryFg)]"
         >
           ☀️ {t('arcadePetCompanion.homeWake')}
         </span>

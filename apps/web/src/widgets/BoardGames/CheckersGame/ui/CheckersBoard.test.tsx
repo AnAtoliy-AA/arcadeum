@@ -69,4 +69,31 @@ describe('CheckersBoard', () => {
 
     expect(screen.getByText('👑')).toBeInTheDocument();
   });
+
+  it('gives every square a readable label with piece, colour and selection', () => {
+    const board: Board = emptyBoard.map((row) => [...row]);
+    board[5][0] = { playerId: 'p1', type: 'man' };
+    board[2][1] = { playerId: 'p2', type: 'king' };
+    render(
+      <CheckersBoard
+        board={board}
+        players={players}
+        selectedPiece={{ row: 5, col: 0 }}
+        disabled={false}
+        ariaLabel="Checkers board"
+        onCellClick={vi.fn()}
+      />,
+    );
+    const label = (id: string) =>
+      screen.getByTestId(id).getAttribute('aria-label') ?? '';
+    // Any text works without a provider as long as nothing says "undefined".
+    expect(label('checkers-cell-5-0')).toContain('a3');
+    expect(label('checkers-cell-5-0')).not.toContain('undefined');
+    expect(label('checkers-cell-5-0')).not.toBe(label('checkers-cell-5-2'));
+    expect(label('checkers-cell-2-1')).toContain('b6');
+    expect(label('checkers-cell-0-1')).toContain('b8');
+    // Only the selected square is announced as selected.
+    expect(label('checkers-cell-5-0')).toMatch(/selected/i);
+    expect(label('checkers-cell-2-1')).not.toMatch(/selected/i);
+  });
 });

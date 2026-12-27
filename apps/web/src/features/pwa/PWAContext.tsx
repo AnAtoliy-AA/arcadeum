@@ -6,9 +6,25 @@ import {
   PWAContextValue,
   PWAContext,
 } from './context';
-import { InstallPWAModal } from './InstallPWA';
-import { InstallPWABanner } from './InstallPWABanner';
-import { OfflineGamesPrompt } from '@/features/offline-download/ui/OfflineGamesPrompt';
+import dynamic from 'next/dynamic';
+
+// Install and offline prompts only appear after hydration and a trigger, so
+// they stay out of the shared first-load JS.
+const InstallPWAModal = dynamic(
+  () => import('./InstallPWA').then((m) => m.InstallPWAModal),
+  { ssr: false },
+);
+const InstallPWABanner = dynamic(
+  () => import('./InstallPWABanner').then((m) => m.InstallPWABanner),
+  { ssr: false },
+);
+const OfflineGamesPrompt = dynamic(
+  () =>
+    import('@/features/offline-download/ui/OfflineGamesPrompt').then(
+      (m) => m.OfflineGamesPrompt,
+    ),
+  { ssr: false },
+);
 
 interface PWAProviderProps {
   children: ReactNode;

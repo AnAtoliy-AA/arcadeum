@@ -149,7 +149,7 @@ export default function RewardsPageContent({
                         className={cx(
                           'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
                           isClaimed
-                            ? 'bg-[var(--success)]/20 text-[var(--success)]'
+                            ? 'bg-[var(--success)]/20 text-[var(--successFg)]'
                             : isActive
                               ? 'bg-[var(--primary)] text-white'
                               : 'bg-white/5 text-[var(--colorMuted)]',
@@ -288,7 +288,7 @@ export default function RewardsPageContent({
                         className={cx(
                           'font-bold',
                           quest?.completed
-                            ? 'text-[var(--success)]'
+                            ? 'text-[var(--successFg)]'
                             : 'text-[var(--color)]',
                         )}
                       >
@@ -333,7 +333,7 @@ export default function RewardsPageContent({
                     <ul className="flex flex-col gap-2 border-t border-[var(--borderColor)] pt-3 text-xs text-[var(--colorMuted)]">
                       {(lvl?.perks ?? []).map((perk, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <span className="text-[var(--primary)]">✓</span>
+                          <span className="text-[var(--primaryFg)]">✓</span>
                           <span>{perk}</span>
                         </li>
                       ))}

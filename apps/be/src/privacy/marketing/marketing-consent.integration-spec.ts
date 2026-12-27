@@ -66,6 +66,19 @@ describe('MarketingConsentService (integration)', () => {
     expect(await service.canSend(userId, 'push')).toBe(false);
   });
 
+  it('consentedUserIds returns only users who granted that channel', async () => {
+    const a = new Types.ObjectId().toHexString();
+    const b = new Types.ObjectId().toHexString();
+    const c = new Types.ObjectId().toHexString();
+    await service.update(a, { pushPromotions: true });
+    await service.update(b, { emailMarketing: true });
+    const push = await service.consentedUserIds([a, b, c, 'not-an-id'], 'push');
+    expect([...push]).toEqual([a]);
+    const email = await service.consentedUserIds([a, b, c], 'email');
+    expect([...email]).toEqual([b]);
+    expect((await service.consentedUserIds([], 'push')).size).toBe(0);
+  });
+
   it('stores each channel separately with a timestamp and history', async () => {
     const view = await service.update(userId, { emailMarketing: true });
     expect(view.emailMarketing).toBe(true);

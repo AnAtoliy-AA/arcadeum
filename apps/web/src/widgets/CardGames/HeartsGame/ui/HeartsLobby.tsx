@@ -88,6 +88,7 @@ export function HeartsLobby({
           onClose={onShowRulesClose ?? (() => {})}
         />
       }
+      howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
       onStartGame={onStartGame}
       onReorderPlayers={handleReorder}
       onLeaveRoom={onLeaveRoom}

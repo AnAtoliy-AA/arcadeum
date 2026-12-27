@@ -7,138 +7,381 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.43] - 2026-12-27
+
+### Improved
+- trim shared first-load JS (ARC-000) (ARC-000)
+
+
+## [1.33.42] - 2026-12-27
+
+### Fixed
+- theme-aware wallet history filter chips and borders
+- use theme text tokens for wallet and gem store zinc colours
+- theme-aware muted text and currency colours in wallet, gems and shop
+- close light theme contrast gaps and enforce them in axe
+
+
+## [1.33.41] - 2026-12-27
+
+### Added
+
+- keyboard focus and Space safety for pachisi
+- keyboard and screen reader play for backgammon
+- keyboard and screen reader play for go
+
+## [1.33.40] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for sea battle
+
+## [1.33.39] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for checkers
+
+## [1.33.38] - 2026-12-27
+
+### Added
+
+- keyboard and screen reader play for tic-tac-toe and chess boards
+
+## [1.33.37] - 2026-12-27
+
+### Fixed
+
+- use a per-run Mongo URI file for integration specs
+
+## [1.33.36] - 2026-12-27
+
+### Improved
+
+- ship translations per route instead of the whole bundle
+
+## [1.33.35] - 2026-12-27
+
+### Fixed
+
+- stop leaking e-mail and mask private players on remaining surfaces
+
+## [1.33.34] - 2026-12-27
+
+### Fixed
+
+- desktop header and home contrast, game card link names, axe spec scope (ARC-000) (ARC-000)
+
+### Improved
+
+- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
+
+## [1.33.33] - 2026-12-27
+
+### Added
+
+- opt-in error reporting for backend and web
+
+## [1.33.32] - 2026-12-27
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.33.31] - 2026-12-27
+
+### Fixed
+
+- show private players as 'Private player' on public lists
+
+## [1.33.30] - 2026-12-27
+
+### Added
+
+- collapsible how to play panel and bot level hints in the lobby
+
+## [1.33.29] - 2026-12-26
+
+### Fixed
+
+- end sessions only when an age lock is applied
+- bans end open sessions
+
+## [1.33.28] - 2026-12-26
+
+### Added
+
+- add 721 lichess puzzles as a lazy offline bank and localize theme chips
+
+## [1.33.27] - 2026-12-26
+
+### Fixed
+
+- close account erasure gaps (Redis, chess clubs, clan wars, OCI)
+
+## [1.33.26] - 2026-12-26
+
+### Fixed
+
+- use {{placeholder}} syntax in privacy copy
+
+## [1.33.25] - 2026-12-26
+
+### Added
+
+- home today card, streak shield copy and consented daily reminder
+
+## [1.33.24] - 2026-12-26
+
+### Added
+
+- consent-gated funnel milestones and admin challenge funnel
+
+## [1.33.23] - 2026-12-26
+
+### Added
+
+- gold play button and IAP design doc
+
+## [1.33.22] - 2026-12-26
+
+### Fixed
+
+- list Tower Defense and Arcade Pet landings in the sitemap
+
+## [1.33.21] - 2026-12-26
+
+### Fixed
+
+- friendly messages for age policy errors
+
+## [1.33.20] - 2026-12-26
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.33.19] - 2026-12-26
+
+### Added
+
+- purchases and receipts pages with print and help action (ARC-000) (ARC-000)
+
+## [1.33.18] - 2026-12-26
+
+### Added
+
+- report content, block users, legal links and licences screen
+
+## [1.33.17] - 2026-12-26
+
+### Fixed
+
+- patch mongodb, axios, vite, es-toolkit, parse5 and tar (ARC-000) (ARC-000)
+
+## [1.33.16] - 2026-12-26
+
+### Added
+
+- daily deal and separate leaderboards per draw mode (ARC-000) (ARC-000)
+
+## [1.33.15] - 2026-12-20
+
+### Refactored
+
+- split github.service.ts and enforce file length everywhere (ARC-000) (ARC-000)
+
+## [1.33.14] - 2026-12-20
+
+### Refactored
+
+- split chess.engine.ts into focused modules (ARC-000) (ARC-000)
+
+## [1.33.13] - 2026-12-19
+
+### Documentation
+
+- correct the games count to the 22 registry entries (ARC-000) (ARC-000)
+- add Tower Defense to features and update the games count (ARC-000) (ARC-000)
+
+## [1.33.12] - 2026-12-19
+
+### Documentation
+
+- use the standard exemption marker in IpBlockGuard (ARC-000) (ARC-000)
+- document process.env exemptions and migrate the socket adapter (ARC-000) (ARC-000)
+
+## [1.33.11] - 2026-12-19
+
+### Refactored
+
+- migrate support origin guard and critical actions env reads (ARC-000) (ARC-000)
+
+## [1.33.10] - 2026-12-19
+
+### Refactored
+
+- migrate leaderboards, Stockfish and event loop monitor env reads (ARC-000) (ARC-000)
+
+## [1.33.9] - 2026-12-19
+
+### Refactored
+
+- import ioredis statically in the health check (ARC-000) (ARC-000)
+- split bot personalities into focused modules (ARC-000) (ARC-000)
+- read Redis and payments config through ConfigService (ARC-000) (ARC-000)
+
+## [1.33.8] - 2026-12-19
+
+### Refactored
+
+- split Icons module, remove explicit any, refresh roadmap (ARC-000) (ARC-000)
+
+## [1.33.7] - 2026-12-19
+
+### Fixed
+
+- puzzle castling and en passant, silent-by-default tones, robust stats
+
+## [1.33.6] - 2026-12-19
+
+### Fixed
+
+- board editor writes valid FEN, trainer can't be farmed, tools translated
+
 ## [1.33.5] - 2026-12-19
 
 ### Fixed
+
 - make PGN import actually work and open it for analysis
 - accurate captures, accessible HUD and translated in-game UI
-
 
 ## [1.33.4] - 2026-12-13
 
 ### Added
+
 - add tower defense game, landing page and wiring
 - add tower defense engine, backend service, bot and gateway
-
 
 ## [1.33.3] - 2026-12-13
 
 ### Fixed
-- show real level from xp on the player page
 
+- show real level from xp on the player page
 
 ## [1.33.2] - 2026-12-13
 
 ### Added
-- block repeat draw offers until a move is played
 
+- block repeat draw offers until a move is played
 
 ## [1.33.1] - 2026-12-13
 
 ### Fixed
-- keep 2s increment, skip idle engine analysis, animate piece moves
 
+- keep 2s increment, skip idle engine analysis, animate piece moves
 
 ## [1.33.0] - 2026-12-06
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.79] - 2026-12-06
 
 ### Documentation
-- add admin guide and wiki pages (ARC-000) (ARC-000)
 
+- add admin guide and wiki pages (ARC-000) (ARC-000)
 
 ## [1.32.78] - 2026-12-06
 
 ### Documentation
-- update architecture, payments, deploy status, features and roadmap (ARC-000) (ARC-000)
 
+- update architecture, payments, deploy status, features and roadmap (ARC-000) (ARC-000)
 
 ## [1.32.77] - 2026-12-06
 
 ### Documentation
-- refresh README, add docs index and environment reference, fix contributor docs (ARC-000) (ARC-000)
 
+- refresh README, add docs index and environment reference, fix contributor docs (ARC-000) (ARC-000)
 
 ## [1.32.76] - 2026-12-06
 
 ### Fixed
-- accept usedUndo in sync DTO, stop retry loop on permanent 4xx, add install banner
 
+- accept usedUndo in sync DTO, stop retry loop on permanent 4xx, add install banner
 
 ## [1.32.75] - 2026-12-06
 
 ### Fixed
-- show real roster for started rooms and lock capacity at start (ARC-000) (ARC-000)
 
+- show real roster for started rooms and lock capacity at start (ARC-000) (ARC-000)
 
 ## [1.32.74] - 2026-12-06
 
 ### Fixed
-- clearer home toggle, away report and stat bars, rotating close icon
 
+- clearer home toggle, away report and stat bars, rotating close icon
 
 ## [1.32.73] - 2026-12-06
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.32.72] - 2026-12-06
 
 ### Fixed
-- compact room card actions, gold Join, View result for completed (ARC-000) (ARC-000)
 
+- compact room card actions, gold Join, View result for completed (ARC-000) (ARC-000)
 
 ## [1.32.71] - 2026-12-06
 
 ### Fixed
-- never-negative elapsed timer and shared gold play button (ARC-000) (ARC-000)
 
+- never-negative elapsed timer and shared gold play button (ARC-000) (ARC-000)
 
 ## [1.32.70] - 2026-12-05
 
 ### Added
+
 - combine live and recent activity into one Activity section
 - rework Live Platform Activity into rooms and games panels
 
 ### Fixed
+
 - avoid extra header elements in Activity panels
 - keep Quick Match the only primary action in Play now
-
 
 ## [1.32.69] - 2026-12-05
 
 ### Fixed
-- run post-match on leave/abandon, bot XP rate, idempotent stats
 
+- run post-match on leave/abandon, bot XP rate, idempotent stats
 
 ## [1.32.68] - 2026-12-05
 
 ### Fixed
-- step through every recorded move for all games
 
+- step through every recorded move for all games
 
 ## [1.32.67] - 2026-12-05
 
 ### Fixed
-- require sign-in before any purchase starts (ARC-000) (ARC-000)
 
+- require sign-in before any purchase starts (ARC-000) (ARC-000)
 
 ## [1.32.66] - 2026-12-05
 
 ### Fixed
-- friendlier age and terms prompts, wider activity feed
 
+- friendlier age and terms prompts, wider activity feed
 
 ## [1.32.65] - 2026-12-05
 
 ### Added
-- credit unrewarded live games in the admin XP backfill
 
+- credit unrewarded live games in the admin XP backfill
 
 ## [1.32.64] - 2026-12-05
 

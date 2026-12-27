@@ -119,7 +119,7 @@ export default function EventsPageContent({
             className={`px-4 py-2 text-sm font-semibold rounded-xl flex items-center gap-2 transition-all ${
               activeTab === 'active'
                 ? 'bg-[var(--danger)] text-white shadow-md shadow-[var(--danger)]/20'
-                : 'text-[var(--danger)] hover:bg-[var(--danger)]/10'
+                : 'text-[var(--errorFg)] hover:bg-[var(--danger)]/10'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-current animate-pulse" />

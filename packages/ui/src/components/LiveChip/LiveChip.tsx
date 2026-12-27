@@ -31,7 +31,7 @@ export function LiveChip({ label = 'Live', testID, className }: LiveChipProps) {
       )}
     >
       <div className="h-2 w-2 animate-[arcadeum-live-pulse_1.6s_ease-in-out_infinite] rounded bg-[#ef4444]" />
-      <span className="text-[12px] font-bold tracking-[1px] text-[#ef4444]">
+      <span className="text-[12px] font-bold tracking-[1px] text-[var(--errorFg)]">
         {label.toUpperCase()}
       </span>
     </div>

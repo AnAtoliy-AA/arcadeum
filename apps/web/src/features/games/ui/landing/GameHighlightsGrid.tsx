@@ -36,7 +36,7 @@ export function GameHighlightsGrid({
             >
               {item.icon ? (
                 <div
-                  className={`box-border flex items-center justify-center rounded-2xl bg-[var(--primary)]/12 text-[var(--primary)] font-bold ${
+                  className={`box-border flex items-center justify-center rounded-2xl bg-[var(--primary)]/12 text-[var(--primaryFg)] font-bold ${
                     featured ? 'w-14 h-14 text-3xl' : 'w-11 h-11 text-xl'
                   }`}
                 >

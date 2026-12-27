@@ -106,7 +106,7 @@ export function CreateClanModal({ open, onClose }: CreateClanModalProps) {
           </div>
         </div>
 
-        {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+        {error && <p className="text-sm text-[var(--errorFg)]">{error}</p>}
 
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>

@@ -115,7 +115,7 @@ export function RematchInvitationModal({
             <span
               className={cx(
                 'text-[40px] font-bold',
-                timeLeft <= 10 ? 'text-[#ef4444]' : 'text-[#6366f1]',
+                timeLeft <= 10 ? 'text-[var(--errorFg)]' : 'text-[#6366f1]',
               )}
             >
               {timeLeft}s
@@ -152,7 +152,7 @@ export function RematchInvitationModal({
             {onBlockRematch && roomId && (
               <button
                 type="button"
-                className="mt-4 cursor-pointer p-2 text-[16px] underline hover:text-[#ef4444] disabled:cursor-default disabled:opacity-[0.5]"
+                className="mt-4 cursor-pointer p-2 text-[16px] underline hover:text-[var(--errorFg)] disabled:cursor-default disabled:opacity-[0.5]"
                 onClick={() => onBlockRematch(roomId)}
                 disabled={accepting}
               >
@@ -164,7 +164,7 @@ export function RematchInvitationModal({
             {onBlockUser && hostId && (
               <button
                 type="button"
-                className="mt-4 cursor-pointer p-2 text-[16px] underline hover:text-[#ef4444] disabled:cursor-default disabled:opacity-[0.5]"
+                className="mt-4 cursor-pointer p-2 text-[16px] underline hover:text-[var(--errorFg)] disabled:cursor-default disabled:opacity-[0.5]"
                 onClick={() => onBlockUser(hostId)}
                 disabled={accepting}
               >

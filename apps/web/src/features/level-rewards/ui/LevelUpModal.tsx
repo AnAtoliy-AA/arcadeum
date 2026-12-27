@@ -156,7 +156,7 @@ export function LevelUpModal() {
               <p
                 role="alert"
                 data-testid="level-up-claim-error"
-                className="text-center text-sm text-[var(--error)]"
+                className="text-center text-sm text-[var(--errorFg)]"
               >
                 {t('stats.claimRewardFailed' as TranslationKey)}
               </p>

@@ -8,6 +8,7 @@ vi.mock('@/shared/i18n/useTranslation', () => ({
 }));
 vi.mock('next/navigation', () => ({
   useParams: () => ({ locale: 'en' }),
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
 }));
 
 const session = vi.hoisted(() => ({
@@ -122,5 +123,21 @@ describe('ModerationCenterView', () => {
       screen.getByText('Sign in to see your reports and moderation decisions.'),
     ).toBeTruthy();
     expect(api.listMyReports).not.toHaveBeenCalled();
+  });
+
+  it('shows the restricted notice, the reasons and the appeal for a banned account', async () => {
+    api.listMyReports.mockResolvedValue([]);
+    api.listMyDecisions.mockResolvedValue([decision]);
+    render(<ModerationCenterView restricted />);
+    expect(await screen.findByTestId('restricted-banner')).toBeTruthy();
+    expect(screen.getByText('Terms 5.2', { exact: false })).toBeTruthy();
+  });
+
+  it('does not show the restricted notice to other accounts', async () => {
+    api.listMyReports.mockResolvedValue([]);
+    api.listMyDecisions.mockResolvedValue([]);
+    render(<ModerationCenterView />);
+    await waitFor(() => expect(api.listMyDecisions).toHaveBeenCalled());
+    expect(screen.queryByTestId('restricted-banner')).toBeNull();
   });
 });

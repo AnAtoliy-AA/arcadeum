@@ -4,6 +4,10 @@ import { CELL_STATE } from '../../types';
 import { BoardCell } from '../styles';
 import type { SeaBattleTheme } from '../../lib/theme';
 import { BOARD_CELL_FOCUS_CLASS } from '@/shared/lib/keyboard-navigation';
+import {
+  useTranslation,
+  type TranslationKey,
+} from '@/shared/i18n/useTranslation';
 import { getCellBg, getCellIcon, getCellAnimClass } from './cell-helpers';
 
 interface AttackBoardCellProps {
@@ -49,17 +53,23 @@ export const AttackBoardCell = memo(function AttackBoardCell({
   const icon = getCellIcon(isSunk, displayState);
   const animClass = getCellAnimClass(isSunk, displayState);
 
+  const { t } = useTranslation();
   const cellLabel = (() => {
     const coord = `${String.fromCharCode(97 + cIndex)}${rIndex + 1}`;
-    const stateLabel =
+    const state =
       displayState === CELL_STATE.HIT
-        ? 'hit'
+        ? isSunk
+          ? 'sunk'
+          : 'hit'
         : displayState === CELL_STATE.MISS
           ? 'miss'
-          : isSunk
-            ? 'sunk'
+          : displayState === CELL_STATE.SHIP
+            ? 'ship'
             : 'empty';
-    return `${coord} ${stateLabel}`;
+    return t('games.sea_battle_v1.a11y.cell', {
+      cell: coord,
+      state: t(`games.sea_battle_v1.a11y.${state}` as TranslationKey),
+    });
   })();
 
   const isShip = highlightCellState === 1; // CellState.SHIP
@@ -184,6 +194,9 @@ export const AttackBoardCell = memo(function AttackBoardCell({
       }}
       role="gridcell"
       aria-label={cellLabel}
+      aria-disabled={
+        !isMe && !isAttackable && !isWeaponClickable ? true : undefined
+      }
       data-row={!isMe ? rIndex : undefined}
       data-col={!isMe ? cIndex : undefined}
       {...cellFocusProps}

@@ -1,6 +1,8 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Bootstrap code: most reads happen before the Nest container exists.
 import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -14,6 +16,10 @@ import { CsrfGuard } from './common/guards/csrf.guard';
 import { RequestIdInterceptor } from './common/interceptors/request-id.interceptor';
 import { CompressedIoAdapter } from './common/adapters/compressed-io.adapter';
 import { validateEnv } from './common/config/env-validator';
+import {
+  initErrorReporting,
+  installProcessErrorHandlers,
+} from './common/error-reporting/error-reporting';
 
 /**
  * Maximum request body size: 1 MB. Prevents abuse via oversized payloads.
@@ -62,6 +68,17 @@ async function bootstrap() {
   logger.setLogLevels(['error', 'warn', 'log']);
   const app = await NestFactory.create(AppModule, { logger });
   app.useWebSocketAdapter(new CompressedIoAdapter(app));
+
+  // Optional error reporting: off unless SENTRY_DSN is set (see docs).
+  const config = app.get(ConfigService);
+  initErrorReporting({
+    dsn: config.get<string>('SENTRY_DSN'),
+    environment:
+      config.get<string>('SENTRY_ENVIRONMENT') ??
+      config.get<string>('NODE_ENV'),
+    release: config.get<string>('SENTRY_RELEASE'),
+  });
+  installProcessErrorHandlers();
 
   app.use(
     helmet({

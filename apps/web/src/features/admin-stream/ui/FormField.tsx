@@ -44,7 +44,7 @@ export function FieldShell({
         {error ? (
           <span
             role="alert"
-            className="text-xs font-semibold text-[var(--danger)]"
+            className="text-xs font-semibold text-[var(--errorFg)]"
           >
             {error}
           </span>

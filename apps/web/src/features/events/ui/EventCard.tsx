@@ -37,7 +37,7 @@ export const EventCard = ({
     switch (event.status) {
       case 'active':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--danger)]/15 text-[var(--danger)] border border-[var(--danger)]/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--danger)]/15 text-[var(--errorFg)] border border-[var(--danger)]/30">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--danger)] animate-pulse" />
             {translations.liveBadge ?? 'LIVE NOW'}
           </span>
@@ -110,7 +110,7 @@ export const EventCard = ({
         </div>
 
         {event.status === 'active' && event.activeGamesCount > 0 && (
-          <div className="flex items-center justify-between text-xs text-[var(--accent)] bg-[var(--accent)]/10 px-2.5 py-1 rounded-lg">
+          <div className="flex items-center justify-between text-xs text-[var(--primaryFg)] bg-[var(--accent)]/10 px-2.5 py-1 rounded-lg">
             <span>{translations.activeGames ?? 'active games'}</span>
             <span className="font-bold">{event.activeGamesCount}</span>
           </div>

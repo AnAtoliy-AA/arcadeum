@@ -2,9 +2,9 @@ import { memo } from 'react';
 import { cx } from '../../utils/cx';
 
 const idleBadgeClasses: Record<'idle' | 'offline', string> = {
-  idle: 'bg-[rgba(146,64,14,0.1)] text-[var(--warning)] border-[rgba(146,64,14,0.4)]',
+  idle: 'bg-[rgba(146,64,14,0.1)] text-[var(--warningFg)] border-[rgba(146,64,14,0.4)]',
   offline:
-    'bg-[rgba(185,28,28,0.1)] text-[var(--danger)] border-[rgba(185,28,28,0.4)]',
+    'bg-[rgba(185,28,28,0.1)] text-[var(--errorFg)] border-[rgba(185,28,28,0.4)]',
 };
 
 export type IdleBadgeProps = {

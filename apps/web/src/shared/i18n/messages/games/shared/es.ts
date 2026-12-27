@@ -143,6 +143,10 @@ export const esMessages = {
       rewardsClaim: 'Reclamar',
       addFriend: 'Agregar amigo',
       friendAdded: 'Solicitud enviada',
+      saveResultsTitle: 'Guarda tus resultados',
+      saveResultsBody:
+        'Crea una cuenta gratis para conservar tus estadísticas, clasificación y recompensas.',
+      saveResultsCta: 'Registrarse gratis',
     },
     lobbyRefreshRoom: 'Actualizar sala',
     lobbyWaiting: 'Esperando...',
@@ -301,6 +305,9 @@ export const esMessages = {
   lobby: {
     gameSettings: 'Ajustes de la partida',
     advancedSettings: 'Ajustes avanzados',
+    howToPlayTitle: 'Cómo jugar',
+    howToPlayHint:
+      '¿Primera vez? Una lectura rápida antes de tu primera jugada. Toca para ocultar o mostrar.',
     botsTitle: 'Bots',
     botsHint: 'Rellena los asientos libres con jugadores de IA',
     roomCode: 'Código de sala',
@@ -371,6 +378,14 @@ export const esMessages = {
     difficultyMediumDesc: 'Apuntado inteligente con estrategia de bloqueo',
     difficultyHardDesc: 'Apuntado de precisión basado en probabilidad',
     difficultyExpertDesc: 'Búsqueda de profundidad máxima, sin errores',
+    difficultyHintEasy:
+      'Rival tranquilo. Suele pasar por alto buenas jugadas, ideal para aprender.',
+    difficultyHintMedium:
+      'Rival equilibrado. Juega con sentido, pero a veces se equivoca.',
+    difficultyHintHard:
+      'Rival fuerte. Rara vez comete errores y planea varias jugadas por delante.',
+    difficultyHintExpert:
+      'Juega a máxima fuerza y casi sin errores. Prepárate para un reto de verdad.',
     difficultyBeginner: 'Principiante',
     difficultyIntermediate: 'Intermedio',
     difficultyAdvanced: 'Avanzado',

@@ -64,30 +64,33 @@ The backend validates its required variables at startup (`apps/be/src/common/con
 
 Every economy value has an environment fallback and an admin override at `/admin/economy` (stored in MongoDB, cached for `ECONOMY_CACHE_TTL_SECONDS`). Removing the override restores the environment value, then the code default. The full key list with defaults is `apps/be/src/economy/economy-keys.ts`.
 
-| Variable                                    | Purpose                 | Default             |
-| ------------------------------------------- | ----------------------- | ------------------- |
-| `GAME_WIN_COIN_REWARD`                      | Coins per game win      | `50`                |
-| `GEM_TO_COIN_RATE`                          | Coins per gem           | `100`               |
-| `REFERRAL_REWARD_COINS_PER`                 | Coins per referral      | `50`                |
-| `REFERRAL_TIER_1_BONUS_COINS`, `_2_`, `_3_` | Bonus at 3/5/10 invites | `100`, `200`, `500` |
+| Variable                                    | Purpose                                                                            | Default             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------- |
+| `GAME_WIN_COIN_REWARD`                      | Coins per game win                                                                 | `50`                |
+| `GEM_TO_COIN_RATE`                          | Coins per gem                                                                      | `100`               |
+| `REFERRAL_REWARD_COINS_PER`                 | Coins per referral                                                                 | `50`                |
+| `CHALLENGE_INVITER_REWARD_COINS`            | Coins the inviter earns once when a challenged friend finishes a game (0 disables) | `20`                |
+| `CHALLENGE_INVITER_DAILY_CAP_COINS`         | Max challenge reward coins per inviter per UTC day                                 | `100`               |
+| `REFERRAL_TIER_1_BONUS_COINS`, `_2_`, `_3_` | Bonus at 3/5/10 invites                                                            | `100`, `200`, `500` |
 
 ### Payments, ARC, receipts
 
-| Variable                                                                                                                      | Purpose                                                                       | Default        | Required                   |
-| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------- | -------------------------- |
-| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_API_BASE_URL`                                                             | PayPal gem packs (sandbox URL by default)                                     | none           | for PayPal                 |
-| `PAYPAL_RETURN_URL`, `PAYPAL_CANCEL_URL`, `PAYPAL_GEM_RETURN_URL`, `PAYPAL_GEM_CANCEL_URL`, `PAYPAL_BRAND_NAME`, `APP_NAME`   | Checkout redirects and brand                                                  | localhost      | for PayPal                 |
-| `ARCADEUM_MINT_ADDRESS`                                                                                                       | ARC mint; missing or invalid disables ARC payments                            | none           | for ARC                    |
-| `SOLANA_TREASURY_ADDRESS`                                                                                                     | Must equal the public key of `SOLANA_PRIVATE_KEY`                             | none           | for ARC                    |
-| `SOLANA_PRIVATE_KEY`                                                                                                          | Platform wallet secret (JSON array)                                           | none           | for ARC                    |
-| `SOLANA_RPC_URL`, `SOLANA_RPC_FALLBACK_URLS`                                                                                  | RPC endpoints; use a paid RPC in staging and production                       | public mainnet | no                         |
-| `ARCADEUM_POOL_ADDRESS`                                                                                                       | Pool override for price charts                                                | built in       | no                         |
-| `ARC_TX_MAX_AGE_SECONDS`                                                                                                      | Reject older deposits (0 disables)                                            | `1800`         | no                         |
-| `ARC_PAYMENT_TOLERANCE_PERCENT`                                                                                               | Accept payments up to this percent below quote (0-10)                         | `0`            | no                         |
-| `RECEIPT_RETENTION_YEARS`                                                                                                     | Years a purchase receipt is kept, also after account deletion                 | `10`           | no                         |
-| `RECEIPT_PSEUDONYM_SECRET`                                                                                                    | Keyed pseudonym on receipts of deleted accounts                               | none           | production                 |
-| `LEGAL_ENTITY_NAME`, `LEGAL_ENTITY_ADDRESS`, `LEGAL_ENTITY_REGISTRATION_NUMBER`, `LEGAL_ENTITY_TAX_ID`, `LEGAL_CONTACT_EMAIL` | Seller identity printed on receipts (placeholders until the owner fills them) | placeholder    | before launch              |
-| `COMPANY_POSTAL_ADDRESS`                                                                                                      | Postal address in marketing emails                                            | unset          | if marketing email is sent |
+| Variable                                                                                                                      | Purpose                                                                                                  | Default        | Required                   |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------- | -------------------------- |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_API_BASE_URL`                                                             | PayPal gem packs (sandbox URL by default)                                                                | none           | for PayPal                 |
+| `PAYPAL_RETURN_URL`, `PAYPAL_CANCEL_URL`, `PAYPAL_GEM_RETURN_URL`, `PAYPAL_GEM_CANCEL_URL`, `PAYPAL_BRAND_NAME`, `APP_NAME`   | Checkout redirects and brand                                                                             | localhost      | for PayPal                 |
+| `ARCADEUM_MINT_ADDRESS`                                                                                                       | ARC mint; missing or invalid disables ARC payments                                                       | none           | for ARC                    |
+| `SOLANA_TREASURY_ADDRESS`                                                                                                     | Must equal the public key of `SOLANA_PRIVATE_KEY`                                                        | none           | for ARC                    |
+| `SOLANA_PRIVATE_KEY`                                                                                                          | Platform wallet secret (JSON array)                                                                      | none           | for ARC                    |
+| `SOLANA_RPC_URL`, `SOLANA_RPC_FALLBACK_URLS`                                                                                  | RPC endpoints; use a paid RPC in staging and production                                                  | public mainnet | no                         |
+| `SOLANA_CLUSTER`                                                                                                              | Explorer cluster for receipt links: `mainnet-beta` or `devnet` (default: inferred from `SOLANA_RPC_URL`) | mainnet        | no                         |
+| `ARCADEUM_POOL_ADDRESS`                                                                                                       | Pool override for price charts                                                                           | built in       | no                         |
+| `ARC_TX_MAX_AGE_SECONDS`                                                                                                      | Reject older deposits (0 disables)                                                                       | `1800`         | no                         |
+| `ARC_PAYMENT_TOLERANCE_PERCENT`                                                                                               | Accept payments up to this percent below quote (0-10)                                                    | `0`            | no                         |
+| `RECEIPT_RETENTION_YEARS`                                                                                                     | Years a purchase receipt is kept, also after account deletion                                            | `10`           | no                         |
+| `RECEIPT_PSEUDONYM_SECRET`                                                                                                    | Keyed pseudonym on receipts of deleted accounts                                                          | none           | production                 |
+| `LEGAL_ENTITY_NAME`, `LEGAL_ENTITY_ADDRESS`, `LEGAL_ENTITY_REGISTRATION_NUMBER`, `LEGAL_ENTITY_TAX_ID`, `LEGAL_CONTACT_EMAIL` | Seller identity printed on receipts (placeholders until the owner fills them)                            | placeholder    | before launch              |
+| `COMPANY_POSTAL_ADDRESS`                                                                                                      | Postal address in marketing emails                                                                       | unset          | if marketing email is sent |
 
 ARC checkout is switched on with the economy settings `gems_allow_arcadeum` and `shop_allow_arcadeum`. See [ARC_PAYMENTS.md](ARC_PAYMENTS.md).
 

@@ -125,17 +125,23 @@ export function GemPackageCard({
       {/* Package name */}
       <div
         data-testid="package-name"
-        style={{ fontSize: '15px', fontWeight: 700, color: '#e4e4e7' }}
+        style={{ fontSize: '15px', fontWeight: 700, color: 'var(--color)' }}
       >
         {pkg.name}
       </div>
 
       {/* Gems count */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span style={{ fontSize: '28px', fontWeight: 700, color: '#a78bfa' }}>
+        <span
+          style={{
+            fontSize: '28px',
+            fontWeight: 700,
+            color: 'var(--primaryFg)',
+          }}
+        >
           {fmt(pkg['gems'])}
         </span>
-        <span style={{ fontSize: '13px', color: '#71717a' }}>
+        <span style={{ fontSize: '13px', color: 'var(--textSecondary)' }}>
           {t('wallet.checkoutConsent.card.gems')}
         </span>
 
@@ -147,7 +153,7 @@ export function GemPackageCard({
               padding: '2px 8px',
               borderRadius: '999px',
               background: 'rgba(251,191,36,0.15)',
-              color: '#fbbf24',
+              color: 'var(--goldFg)',
               fontSize: '12px',
               fontWeight: 600,
             }}
@@ -161,7 +167,7 @@ export function GemPackageCard({
 
       {/* Total (if bonus) */}
       {pkg.bonusGems > 0 && (
-        <div style={{ fontSize: '12px', color: '#71717a' }}>
+        <div style={{ fontSize: '12px', color: 'var(--textSecondary)' }}>
           {t('wallet.checkoutConsent.card.totalGems', {
             count: fmt(totalGems),
           })}
@@ -179,10 +185,16 @@ export function GemPackageCard({
       >
         <div
           data-testid="package-price"
-          style={{ fontSize: '20px', fontWeight: 700, color: '#e4e4e7' }}
+          style={{ fontSize: '20px', fontWeight: 700, color: 'var(--color)' }}
         >
           {priceDisplay}{' '}
-          <span style={{ fontSize: '12px', fontWeight: 500, color: '#a1a1aa' }}>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 500,
+              color: 'var(--textSecondary)',
+            }}
+          >
             USD
           </span>
         </div>
@@ -192,7 +204,7 @@ export function GemPackageCard({
             data-testid="arc-price"
             style={{
               fontSize: '14px',
-              color: '#22c55e',
+              color: 'var(--successFg)',
               display: 'flex',
               flexDirection: 'column',
               gap: '2px',
@@ -204,7 +216,7 @@ export function GemPackageCard({
               })}
             </span>
             {arcUsdEquivalent < priceUsd && (
-              <span style={{ fontSize: '11px', color: '#71717a' }}>
+              <span style={{ fontSize: '11px', color: 'var(--textSecondary)' }}>
                 ~{arcUsdEquivalent.toFixed(2)} USDC
               </span>
             )}

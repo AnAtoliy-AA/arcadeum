@@ -88,6 +88,7 @@ export function SpadesLobby({
           onClose={onShowRulesClose ?? (() => {})}
         />
       }
+      howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
       onStartGame={onStartGame}
       onReorderPlayers={handleReorder}
       onLeaveRoom={onLeaveRoom}

@@ -30,14 +30,15 @@ Comprehensive list of all implemented features across the platform.
 
 ### Multiplayer Action Games
 
-| Game     | Players | Modes                         |
-| -------- | ------- | ----------------------------- |
-| Glimworm | 2-10    | Classic, Battle Royale, Speed |
-| Cat Dash | 2-4     | Standard                      |
+| Game          | Players | Modes                          |
+| ------------- | ------- | ------------------------------ |
+| Glimworm      | 2-10    | Classic, Battle Royale, Speed  |
+| Cat Dash      | 2-4     | Standard                       |
+| Tower Defense | 1-4     | Co-op, turn-based waves (beta) |
 
 ### Single-Player Puzzle Games
 
-- Solitaire (Klondike)
+- Solitaire (Klondike): Turn 1 or Turn 3, a daily deal that is the same for every player each UTC day, and a separate leaderboard for each mode and each daily deal
 - Minesweeper (Beginner/Intermediate/Expert)
 - Sudoku (Easy/Medium/Hard)
 - 2048
@@ -61,6 +62,7 @@ Comprehensive list of all implemented features across the platform.
 - Quickplay matchmaking (bot matches)
 - Matchmaking queue for human opponents
 - Room invite codes
+- Challenge a friend: opaque, expiring (7 days) share links from the post-game screen that open a landing page (`/{locale}/challenge/{token}`); the friend joins as a guest with one tap, no sign-up; guests are offered sign-up to save results; the registered inviter earns a small, capped coin reward (Admin > Economy) when the friend finishes a game
 - Room kick player
 - Room spectator/watch mode
 - Room leave
@@ -96,6 +98,7 @@ Comprehensive list of all implemented features across the platform.
 - **Battle Pass** — seasonal tiered reward progression
 - **Daily Challenges** — gameplay challenges with completion tracking
 - **Daily Rewards** — streak-based login rewards
+- **Today card (home)** — one "what to do today" card: streak counter with a shield explanation (a streak freeze protects the streak once), daily challenge progress with inline claim, a gold Play now button pointing at the next unfinished challenge, and an opt-in daily reminder. The reminder is a promotional push, so enabling it records explicit push marketing consent (Privacy settings) and the `daily_reward_ready` category; the reminder cron skips every user without push consent. Off by default, never pre-checked.
 - **Seasons** — time-limited competitive seasons with automated rollover
 - **Rewards Hub** — centralized rewards page
 
@@ -420,6 +423,8 @@ Dedicated rules for each AI crawler, allowing public content:
 ## 23. Recent additions (November to December 2026)
 
 - **Chess**: server-authoritative clocks with millisecond precision, FIDE-correct draws, castling, SAN, takebacks and timeouts, resign confirmation, draw decline, early abort, real game-over reason, history navigation with keyboard, engine aids hidden from seated players, bot search in worker threads, server-validated puzzles, localized square labels and coordinate toggle
+- **Tower Defense** (beta): co-op turn-based waves for 1-4 players with bot support, server-authoritative engine, deterministic wave replay on the client, landing page with SEO and OG image, offline entry, leaderboard and stream lists, i18n in all five locales
+- **Game quality** (December 2026): collapsible How to play panel in every lobby and solo game (5 locales, remembered per device), a one-line hint for each bot level (Easy to Expert), level behaviour tests for Checkers, Sea Battle and Backgammon, 721 offline Lichess (CC0) chess puzzles loaded lazily, localized Checkers board labels, and the promotion checklist in [plans/game-promotion-2026-12.md](plans/game-promotion-2026-12.md)
 - **Pachisi**: 2v2 team play, 4th player fix, hints, accessibility and animation polish
 - **Arcade Pet**: backend hardening, home booth, away report, accessible modals
 - **Home Activity section**: live and recent activity in one feed

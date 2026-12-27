@@ -55,7 +55,7 @@ export function GameHowToPlay({
 
             {step.tip ? (
               <div className="box-border mt-1 p-3 rounded-xl bg-[var(--primary)]/8 border border-[var(--primary)]/20 text-xs sm:text-sm text-[var(--foreground)]">
-                <span className="font-semibold text-[var(--primary)]">
+                <span className="font-semibold text-[var(--primaryFg)]">
                   {t('games.landing.proTip')}:{' '}
                 </span>
                 {step.tip}

@@ -8,6 +8,8 @@ interface RulesModalProps {
   open: boolean;
   onClose: () => void;
   mode?: BackgammonMode;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
 const MODE_BADGES: Record<BackgammonMode, string> = {
@@ -23,6 +25,7 @@ export function RulesModal({
   open,
   onClose,
   mode = 'standard',
+  panel,
 }: RulesModalProps) {
   const { t } = useTranslation();
 
@@ -58,6 +61,7 @@ export function RulesModal({
       title={t('games.backgammon_v1.rules.title')}
       icon="🎲"
       rules={rules}
+      panel={panel}
     />
   );
 }

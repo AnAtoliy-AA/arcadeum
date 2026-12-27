@@ -32,6 +32,18 @@ export interface LobbySetupSectionProps {
   difficultyExpertLabel: string;
 }
 
+const HINT_KEY = {
+  beginner: 'games.lobby.difficultyHintEasy',
+  easy: 'games.lobby.difficultyHintEasy',
+  intermediate: 'games.lobby.difficultyHintMedium',
+  medium: 'games.lobby.difficultyHintMedium',
+  advanced: 'games.lobby.difficultyHintHard',
+  strong: 'games.lobby.difficultyHintHard',
+  hard: 'games.lobby.difficultyHintHard',
+  master: 'games.lobby.difficultyHintExpert',
+  expert: 'games.lobby.difficultyHintExpert',
+} as const;
+
 export function LobbySetupSection({
   room,
   isHost,
@@ -152,6 +164,12 @@ export function LobbySetupSection({
                   onChange={(id) => setDifficulty(id as LobbyBotDifficulty)}
                 />
               )}
+              <p
+                data-testid="difficulty-hint"
+                className="text-xs leading-relaxed text-[var(--textSecondary)]"
+              >
+                {t(HINT_KEY[difficulty] ?? HINT_KEY.medium)}
+              </p>
             </div>
           )}
         </LobbyCardShell>

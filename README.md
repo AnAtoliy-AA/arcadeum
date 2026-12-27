@@ -92,6 +92,8 @@ pnpm stream:dry-run           # stream director against stubs, no platform neede
 - Backend: `pnpm --filter be test` (Jest), `pnpm --filter be test:e2e`
 - Mobile: `pnpm --filter mobile test` (Jest)
 - Stream director: `pnpm stream:test`
+- Staging smoke suite (runs after each staging deploy): `pnpm --filter web smoke`, see [docs/TESTING_AND_MONITORING.md](docs/TESTING_AND_MONITORING.md)
+- Web/backend contract audit: `pnpm audit:dto` (see [docs/TESTING_AND_MONITORING.md](docs/TESTING_AND_MONITORING.md))
 - Rules: no timeouts or delays in tests (use `waitFor`, `expect.poll` or fake timers), no `any`.
 
 ## Commits, branches, PRs, hooks

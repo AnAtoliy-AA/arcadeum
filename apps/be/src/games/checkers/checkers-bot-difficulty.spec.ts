@@ -71,4 +71,40 @@ describe('CheckersBotService difficulty tiers', () => {
       expect(move.steps.length).toBe(2);
     }
   });
+
+  describe('mistake rate by level', () => {
+    // bot-1 man at (5,2) may step to (4,1) or (4,3). The opponent man at (3,0)
+    // jumps a man on (4,1), so (4,1) is a blunder and (4,3) is safe.
+    function blunderPosition(
+      level: CheckersState['options']['botDifficulty'],
+    ): CheckersState {
+      const state = openingState(level);
+      clearBoard(state);
+      state.board[5][2] = { playerId: 'bot-1', type: 'man' };
+      state.board[3][0] = { playerId: 'b', type: 'man' };
+      return state;
+    }
+    afterEach(() => jest.restoreAllMocks());
+
+    it('easy sometimes plays a random move instead of searching', () => {
+      jest.spyOn(Math, 'random').mockReturnValue(0);
+      const move = bot.pickMove(blunderPosition('easy'), 'bot-1');
+      expect(move?.steps[0]).toMatchObject({ toRow: 4, toCol: 1 });
+    });
+
+    it('medium searches when the dice say so and avoids the blunder', () => {
+      jest.spyOn(Math, 'random').mockReturnValue(0.99);
+      const move = bot.pickMove(blunderPosition('medium'), 'bot-1');
+      expect(move?.steps[0]).toMatchObject({ toRow: 4, toCol: 3 });
+    });
+
+    it.each(['hard', 'expert'] as const)(
+      '%s never plays a random move, even when the dice are at their lowest',
+      (level) => {
+        jest.spyOn(Math, 'random').mockReturnValue(0);
+        const move = bot.pickMove(blunderPosition(level), 'bot-1');
+        expect(move?.steps[0]).toMatchObject({ toRow: 4, toCol: 3 });
+      },
+    );
+  });
 });

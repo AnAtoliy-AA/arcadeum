@@ -12,7 +12,7 @@ const variantClasses: Record<CardVariant, string> = {
   outlined: 'border border-dashed border-[var(--borderColor)] bg-transparent',
   glass: 'border border-[var(--glassBorder)] bg-[var(--glassBg)]',
   error:
-    'border border-[rgba(185,28,28,0.4)] bg-[rgba(185,28,28,0.1)] text-[var(--danger)]',
+    'border border-[rgba(185,28,28,0.4)] bg-[rgba(185,28,28,0.1)] text-[var(--errorFg)]',
 };
 
 const paddingClasses: Record<CardPadding, string> = {

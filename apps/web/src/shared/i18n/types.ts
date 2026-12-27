@@ -127,4 +127,5 @@ export type TranslationBundle = {
   createRoom?: import('./messages/create-room').CreateRoomBundle;
   roomsBrowser?: DeepPartial<typeof import('./messages/roomsBrowser').en>;
   privacy?: import('./messages/privacy').PrivacyMessages;
+  receipts?: import('./messages/receipts').ReceiptsMessages;
 };

@@ -144,7 +144,7 @@ export default function HelpPageContent({ t: initialT }: HelpPageContentProps) {
             <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-[var(--accent)] opacity-10 blur-3xl" />
 
             <div className="relative z-10 flex flex-col items-start gap-4 md:max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent,#38bdf8)]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--primaryFg)]">
                 🛡️ {help?.subtitle ?? 'Guides & Knowledge Base'}
               </span>
               <PageTitle size="xl" gradient>
@@ -255,7 +255,7 @@ export default function HelpPageContent({ t: initialT }: HelpPageContentProps) {
                             variant="heading"
                             uiSize="md"
                             weight="700"
-                            className="text-[var(--color)] group-hover:text-[var(--primary)] transition-colors"
+                            className="text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors"
                           >
                             {category?.title}
                           </Typography>
@@ -334,7 +334,7 @@ export default function HelpPageContent({ t: initialT }: HelpPageContentProps) {
                           </span>
                           <span
                             className={cx(
-                              'text-lg text-[var(--primary)] transition-transform duration-200',
+                              'text-lg text-[var(--primaryFg)] transition-transform duration-200',
                               isOpen ? 'rotate-180' : 'rotate-0',
                             )}
                           >

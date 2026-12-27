@@ -116,7 +116,7 @@ export function GamePickerCard({
 
       <div className="box-border p-4 flex flex-col flex-1 justify-between gap-3">
         <div className="box-border flex flex-col gap-1">
-          <h3 className="box-border m-0 text-base font-bold text-[var(--color)] group-hover:text-[var(--primary)] transition-colors truncate">
+          <h3 className="box-border m-0 text-base font-bold text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors truncate">
             {game.name}
           </h3>
           <p className="box-border m-0 text-xs text-[var(--color)] opacity-75 line-clamp-2 leading-relaxed min-h-[2rem]">

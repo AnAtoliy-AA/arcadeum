@@ -32,7 +32,7 @@ export function CapacityCard({ capacity }: { capacity: CapacityData | null }) {
           <span className="text-xs text-[var(--text-secondary)]">
             Peak Online
           </span>
-          <p className="text-2xl font-bold text-[var(--success)]">
+          <p className="text-2xl font-bold text-[var(--successFg)]">
             {capacity?.peaks.peakOnlineUsers.toLocaleString() ?? '0'}
           </p>
           <span className="text-xs text-[var(--text-secondary)]">
@@ -53,7 +53,7 @@ export function CapacityCard({ capacity }: { capacity: CapacityData | null }) {
           <span className="text-xs text-[var(--text-secondary)]">
             Peak Rooms
           </span>
-          <p className="text-2xl font-bold text-[var(--success)]">
+          <p className="text-2xl font-bold text-[var(--successFg)]">
             {capacity?.peaks.peakActiveRooms.toLocaleString() ?? '0'}
           </p>
           <span className="text-xs text-[var(--text-secondary)]">

@@ -11,7 +11,6 @@ import { AttackBoard } from './AttackBoard';
 import { TurnTimer } from './TurnTimer';
 import { ShipAbilitiesPanel } from './ShipAbilitiesPanel';
 import { SeaBattleWeaponsBar, type WeaponMode } from './SeaBattleWeaponsBar';
-import { useKeyboardNavigation } from '../hooks/useKeyboardNavigation';
 import type {
   SeaBattlePlayerState,
   SeaBattleSnapshot,
@@ -285,23 +284,6 @@ export function SeaBattleBoards({
     });
   }, [isRadarDisabled, opponents, weaponMode?.radarAxis]);
 
-  const handleKeyboardFire = useCallback(
-    (row: number, col: number) => {
-      if (!isMyTurn || isGameOver) return;
-      const targetId = opponents?.[0]?.playerId;
-      if (targetId) {
-        attack(targetId, row, col);
-      }
-    },
-    [isMyTurn, isGameOver, opponents, attack],
-  );
-
-  const { cursor } = useKeyboardNavigation({
-    gridSize: snapshot?.gridSize ?? 10,
-    enabled: isMyTurn && !isGameOver && !isWeaponMode,
-    onFire: handleKeyboardFire,
-  });
-
   return (
     <>
       {isPlacementPhase && (
@@ -413,7 +395,6 @@ export function SeaBattleBoards({
             onCellHover={isWeaponMode ? handleCellHover : undefined}
             onCellHoverEnd={isWeaponMode ? handleCellHoverEnd : undefined}
             weaponMode={isWeaponMode}
-            keyboardCursor={cursor}
             highlightedCells={highlightedCells}
           />
         </>

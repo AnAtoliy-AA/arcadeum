@@ -6,6 +6,8 @@ export interface HistoryParticipant {
   displayName?: string | null;
   email: string | null;
   isHost: boolean;
+  /** Age policy keeps this player private: show the neutral label. */
+  isPrivate?: boolean;
   equippedAvatarId?: string | null;
   equippedBadgeId?: string | null;
   equippedNameColorId?: string | null;

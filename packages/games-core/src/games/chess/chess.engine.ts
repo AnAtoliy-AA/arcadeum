@@ -5,36 +5,12 @@ import type {
   GameActionResult,
   GameMetadata,
 } from '../../base/game-engine.interface';
-import {
-  FILES,
-  INITIAL_BOARD_FEN,
-  INITIAL_CASTLING_RIGHTS,
-} from './chess.constants';
-import type { PieceType } from './chess.constants';
+
 import { canOfferDrawNow } from './chess.types';
-import type {
-  ChessEngineConfig,
-  ChessMove,
-  ChessPlayer,
-  ChessState,
-  MovePayload,
-  Rank,
-} from './chess.types';
-import {
-  parseFen,
-  boardCoordsToPos,
-  oppositeColor,
-  isThreefoldRepetition,
-  isInsufficientMaterial,
-  hasMatingMaterial,
-  generateChess960BackRank,
-} from './chess.board';
-import { getLegalMoves, simulateMove } from './chess.move-generator';
-import { isInCheck } from './chess.attacks';
-import {
-  updateCastlingRights,
-  deriveCastlingRookFiles,
-} from './chess.castling';
+import type { ChessEngineConfig, ChessState, MovePayload } from './chess.types';
+import { oppositeColor, hasMatingMaterial } from './chess.board';
+import { getLegalMoves } from './chess.move-generator';
+
 import {
   canAbort,
   insufficientMaterialApplies,
@@ -45,27 +21,12 @@ import {
   setEndReason,
   toLegalMoveList,
 } from './chess-engine-rules';
-import {
-  applyMoveClock,
-  isFlagged,
-  restartTurnClock,
-  zeroClock,
-} from './chess-clock';
-import { toFen } from './chess-fen';
-import { checkKingOfTheHillWin } from './chess-variants/king-of-the-hill';
-import {
-  createThreeCheckState,
-  recordCheck,
-  checkThreeCheckWin,
-  type ThreeCheckState,
-} from './chess-variants/three-check';
-import { applyExplosion, isKingCaptured } from './chess-variants/atomic';
-import {
-  createCrazyhouseState,
-  recordCapture,
-  canDrop,
-  type CrazyhouseState,
-} from './chess-variants/crazyhouse';
+import { isFlagged, restartTurnClock, zeroClock } from './chess-clock';
+
+import { buildInitialChessState } from './chess-engine-init';
+import { executeChessMove } from './chess-engine-move';
+import { finishGame, markDraw } from './chess-engine-variants';
+import type { ChessEngineOps } from './chess-engine-ops';
 
 const ACTION = {
   MOVE: 'move',
@@ -83,6 +44,14 @@ const ACTION = {
 export class ChessEngine extends BaseGameEngine<ChessState> {
   private readonly logger = createLogger('ChessEngine');
 
+  private readonly ops: ChessEngineOps = {
+    createLogEntry: (type, message, options) =>
+      this.createLogEntry(type, message, options),
+    cloneState: (state) => this.cloneState(state),
+    successResult: (state, logs) => this.successResult(state, logs),
+    errorResult: (error) => this.errorResult(error),
+  };
+
   getMetadata(): GameMetadata {
     return {
       gameId: 'chess_v1',
@@ -97,117 +66,7 @@ export class ChessEngine extends BaseGameEngine<ChessState> {
   }
 
   initializeState(playerIds: string[], config?: ChessEngineConfig): ChessState {
-    if (playerIds.length !== 2)
-      throw new Error('Chess requires exactly 2 players');
-
-    const shouldRandomize =
-      (config as Record<string, unknown>)?.firstPlayer === 'random';
-    const orderedIds = shouldRandomize
-      ? [...playerIds].sort(() => Math.random() - 0.5)
-      : [...playerIds];
-
-    const players: ChessPlayer[] = orderedIds.map((id, idx) => ({
-      playerId: id,
-      color: idx === 0 ? 'white' : ('black' as const),
-      isBot: id.startsWith('bot-'),
-    }));
-    const opts =
-      config && typeof config === 'object' && 'options' in config
-        ? (config.options as ChessEngineConfig)
-        : config;
-    const timeControl = opts?.timeControl ?? null;
-    const botDifficulty = opts?.botDifficulty ?? opts?.aiDifficulty ?? 'medium';
-    const clocks = timeControl
-      ? ({
-          white: {
-            remainingSeconds:
-              timeControl.type === 'daily'
-                ? (timeControl.daysPerMove ?? 1) * 86400
-                : timeControl.initialSeconds,
-            lastMoveTimestamp: 0,
-          },
-          black: {
-            remainingSeconds:
-              timeControl.type === 'daily'
-                ? (timeControl.daysPerMove ?? 1) * 86400
-                : timeControl.initialSeconds,
-            lastMoveTimestamp: 0,
-          },
-        } as const)
-      : null;
-    const variant = opts?.variant ?? 'standard';
-    const initialBoard =
-      variant === 'chess960'
-        ? (() => {
-            const backRank = generateChess960BackRank();
-            const board = parseFen(INITIAL_BOARD_FEN);
-            board[7] = backRank;
-            board[0] = backRank.map((p) =>
-              p ? { ...p, color: 'black' } : null,
-            );
-            return board;
-          })()
-        : parseFen(INITIAL_BOARD_FEN);
-    const baseState: ChessState = {
-      variant,
-      timeControl,
-      botDifficulty,
-      board: initialBoard,
-      currentTurnColor: 'white',
-      gameCreatedAt: Date.now(),
-      castlingRights: { ...INITIAL_CASTLING_RIGHTS },
-      castlingRookFiles: deriveCastlingRookFiles(initialBoard),
-      enPassantTarget: null,
-      halfMoveClock: 0,
-      fullMoveNumber: 1,
-      moveHistory: [],
-      players,
-      winnerColor: null,
-      isCheck: false,
-      isCheckmate: false,
-      isStalemate: false,
-      isDrawByRepetition: false,
-      isDrawByFiftyMoveRule: false,
-      isInsufficientMaterial: false,
-      isDrawByAgreement: false,
-      drawOfferedBy: null,
-      takebackOfferedBy: null,
-      takebackMoveIndex: null,
-      clocks,
-      positionHistory: [
-        toFen({
-          variant,
-          board: initialBoard,
-          currentTurnColor: 'white',
-          castlingRights: { ...INITIAL_CASTLING_RIGHTS },
-          enPassantTarget: null,
-          halfMoveClock: 0,
-          fullMoveNumber: 1,
-        } as ChessState),
-      ],
-      currentTurnIndex: 0,
-      logs: [
-        this.createLogEntry('system', 'Chess game started. White moves first.'),
-      ],
-      legalMovesForCurrentPlayer: getLegalMoves(
-        {
-          variant,
-          board: initialBoard,
-          currentTurnColor: 'white',
-          castlingRights: { ...INITIAL_CASTLING_RIGHTS },
-          enPassantTarget: null,
-        } as ChessState,
-        'white',
-      ).map((m) => ({ from: m.from, to: m.to, promotion: m.promotion })),
-    };
-
-    if (variant === 'three_check') {
-      return createThreeCheckState(baseState);
-    }
-    if (variant === 'crazyhouse') {
-      return createCrazyhouseState(baseState);
-    }
-    return baseState;
+    return buildInitialChessState(playerIds, config, this.ops);
   }
 
   validateAction(
@@ -368,259 +227,24 @@ export class ChessEngine extends BaseGameEngine<ChessState> {
     );
   }
 
-  private findLegalMove(
-    state: ChessState,
-    fromRank: number,
-    fromFile: number,
-    toRank: number,
-    toFile: number,
-    promotion?: PieceType,
-  ): ChessMove | undefined {
-    const legalMoves = getLegalMoves(state, state.currentTurnColor);
-    return legalMoves.find(
-      (m) =>
-        m.from.file === FILES[fromFile] &&
-        m.from.rank === ((8 - fromRank) as Rank) &&
-        m.to.file === FILES[toFile] &&
-        m.to.rank === ((8 - toRank) as Rank) &&
-        (!promotion || m.promotion === promotion),
-    );
-  }
-
   private executeMove(
     state: ChessState,
     context: GameActionContext,
     payload: MovePayload,
   ): GameActionResult<ChessState> {
-    const fromFile = payload.fromFile.charCodeAt(0) - 97;
-    const fromRank = 8 - payload.fromRank;
-    const toFile = payload.toFile.charCodeAt(0) - 97;
-    const toRank = 8 - payload.toRank;
-
-    const move = this.findLegalMove(
-      state,
-      fromRank,
-      fromFile,
-      toRank,
-      toFile,
-      payload.promotion,
-    );
-    if (!move) return this.errorResult('Invalid move');
-    // Server-authoritative clock: no moves once the flag has fallen.
-    if (isFlagged(state)) return this.errorResult('Time expired');
-
-    const newState = this.cloneState(state);
-    if (!newState.castlingRookFiles) {
-      // Legacy sessions: pin the rook files before the board changes.
-      newState.castlingRookFiles =
-        state.variant === 'chess960'
-          ? deriveCastlingRookFiles(state.board)
-          : deriveCastlingRookFiles(parseFen(INITIAL_BOARD_FEN));
-    }
-    newState.board = simulateMove(state, move);
-
-    newState.halfMoveClock =
-      move.captured || move.piece.type === 'pawn' ? 0 : state.halfMoveClock + 1;
-
-    newState.enPassantTarget =
-      move.piece.type === 'pawn' && Math.abs(toRank - fromRank) === 2
-        ? boardCoordsToPos((fromRank + toRank) / 2, fromFile)
-        : null;
-
-    updateCastlingRights(newState, move);
-
-    newState.currentTurnColor = oppositeColor(state.currentTurnColor);
-    if (state.currentTurnColor === 'black') {
-      newState.fullMoveNumber++;
-    }
-
-    // A move answers any pending offer from the opponent (FIDE 9.1.2.3) and
-    // invalidates any takeback request.
-    if (newState.drawOfferedBy && newState.drawOfferedBy !== context.userId) {
-      newState.drawOfferedBy = null;
-    }
-    newState.takebackOfferedBy = null;
-    newState.takebackMoveIndex = null;
-
-    applyMoveClock(newState, state.currentTurnColor);
-
-    // Atomic explosions change the board before check / mate detection.
-    if (newState.variant === 'atomic' && move.captured) {
-      newState.board = applyExplosion(newState, move.to).board;
-    }
-
-    const opponentInCheck = isInCheck(
-      newState.board,
-      newState.currentTurnColor,
-    );
-    newState.isCheck = opponentInCheck;
-
-    const legalMoves = getLegalMoves(newState, newState.currentTurnColor);
-    const hasLegalMoves = legalMoves.length > 0;
-
-    let notation = move.notation;
-    if (opponentInCheck && !hasLegalMoves) {
-      notation += '#';
-    } else if (opponentInCheck) {
-      notation += '+';
-    }
-    newState.moveHistory = [...state.moveHistory, { ...move, notation }];
-    newState.positionHistory = [...state.positionHistory, toFen(newState)];
-
-    const fromRow = 8 - move.from.rank;
-    const fromCol = move.from.file.charCodeAt(0) - 97;
-    const toRow = 8 - move.to.rank;
-    const toCol = move.to.file.charCodeAt(0) - 97;
-    const moveLog = `${notation} Move from (${fromRow}, ${fromCol}) to (${toRow}, ${toCol})`;
-
-    newState.logs = [
-      ...state.logs,
-      this.createLogEntry('action', moveLog, { senderId: context.userId }),
-    ];
-
-    this.applyVariantRules(newState, state, move, opponentInCheck);
-    if (newState.winnerColor) {
-      newState.legalMovesForCurrentPlayer = [];
-      return this.successResult(newState);
-    }
-
-    if (!hasLegalMoves) {
-      if (opponentInCheck) {
-        newState.isCheckmate = true;
-        newState.winnerColor = state.currentTurnColor;
-        setEndReason(newState, 'checkmate');
-        newState.logs.push(
-          this.createLogEntry(
-            'system',
-            `Checkmate! ${state.currentTurnColor} wins!`,
-          ),
-        );
-      } else {
-        newState.isStalemate = true;
-        setEndReason(newState, 'stalemate');
-        newState.logs.push(this.createLogEntry('system', 'Stalemate! Draw.'));
-      }
-    } else {
-      // Checkmate takes precedence over the automatic draw rules (FIDE 9.6).
-      if (
-        insufficientMaterialApplies(newState) &&
-        isInsufficientMaterial(newState.board)
-      ) {
-        this.markDraw(
-          newState,
-          'isInsufficientMaterial',
-          'Draw by insufficient material.',
-        );
-      } else if (isThreefoldRepetition(newState.positionHistory)) {
-        this.markDraw(
-          newState,
-          'isDrawByRepetition',
-          'Draw by threefold repetition.',
-        );
-      } else if (newState.halfMoveClock >= 100) {
-        this.markDraw(
-          newState,
-          'isDrawByFiftyMoveRule',
-          'Draw by 50-move rule.',
-        );
-      }
-    }
-
-    newState.legalMovesForCurrentPlayer = isChessGameOver(newState)
-      ? []
-      : toLegalMoveList(newState);
-
-    return this.successResult(newState);
-  }
-
-  private applyVariantRules(
-    newState: ChessState,
-    prevState: ChessState,
-    move: ChessMove,
-    opponentInCheck: boolean,
-  ): void {
-    const declare = (
-      winner: ChessState['currentTurnColor'],
-      message: string,
-    ) => {
-      newState.winnerColor = winner;
-      setEndReason(newState, 'variant_win');
-      newState.logs.push(this.createLogEntry('system', message));
-    };
-
-    if (newState.variant === 'king_of_the_hill') {
-      const kothWinner = checkKingOfTheHillWin(newState);
-      if (kothWinner)
-        declare(kothWinner, `${kothWinner} wins by King of the Hill!`);
-    }
-
-    if (newState.variant === 'three_check') {
-      const tcState = newState as ThreeCheckState;
-      if (!tcState.checkCount) tcState.checkCount = { white: 0, black: 0 };
-      if (opponentInCheck) {
-        tcState.checkCount = recordCheck(
-          tcState,
-          newState.currentTurnColor,
-        ).checkCount;
-        const winner = checkThreeCheckWin(tcState);
-        if (winner) declare(winner, `${winner} wins by Three-Check!`);
-      }
-    }
-
-    if (newState.variant === 'atomic' && move.captured) {
-      if (isKingCaptured(newState, 'white')) {
-        declare(
-          'black',
-          'Black wins! White king was destroyed in the explosion!',
-        );
-      } else if (isKingCaptured(newState, 'black')) {
-        declare(
-          'white',
-          'White wins! Black king was destroyed in the explosion!',
-        );
-      }
-    }
-
-    if (newState.variant === 'crazyhouse') {
-      const czState = newState as CrazyhouseState;
-      if (!czState.capturedPieces) {
-        czState.capturedPieces = { white: [], black: [] };
-      }
-      if (move.captured) {
-        czState.capturedPieces = recordCapture(
-          czState,
-          move.captured,
-          prevState.currentTurnColor,
-        ).capturedPieces;
-      }
-    }
+    return executeChessMove(state, context, payload, this.ops);
   }
 
   private markDraw(
     state: ChessState,
-    key:
-      'isDrawByFiftyMoveRule' | 'isInsufficientMaterial' | 'isDrawByRepetition',
+    key: Parameters<typeof markDraw>[1],
     message: string,
   ): void {
-    state[key] = true;
-    setEndReason(
-      state,
-      key === 'isDrawByFiftyMoveRule'
-        ? 'fifty_move'
-        : key === 'isInsufficientMaterial'
-          ? 'insufficient_material'
-          : 'repetition',
-    );
-    state.legalMovesForCurrentPlayer = [];
-    state.logs.push(this.createLogEntry('system', message));
+    markDraw(state, key, message, this.ops);
   }
 
   private finish(state: ChessState): ChessState {
-    state.drawOfferedBy = null;
-    state.takebackOfferedBy = null;
-    state.takebackMoveIndex = null;
-    state.legalMovesForCurrentPlayer = [];
-    return state;
+    return finishGame(state);
   }
 
   private executeResign(

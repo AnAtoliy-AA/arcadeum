@@ -24,6 +24,15 @@ export const ECONOMY_KEYS_CONFIG = {
     env: 'REFERRAL_TIER_3_BONUS_COINS',
     default: 500,
   },
+  // Growth: small inviter reward when a challenged friend finishes a game.
+  challenge_inviter_reward_coins: {
+    env: 'CHALLENGE_INVITER_REWARD_COINS',
+    default: 20,
+  },
+  challenge_inviter_daily_cap_coins: {
+    env: 'CHALLENGE_INVITER_DAILY_CAP_COINS',
+    default: 100,
+  },
   daily_reward_day_1: { env: 'DAILY_REWARD_DAY_1', default: 10 },
   daily_reward_day_2: { env: 'DAILY_REWARD_DAY_2', default: 20 },
   daily_reward_day_3: { env: 'DAILY_REWARD_DAY_3', default: 35 },

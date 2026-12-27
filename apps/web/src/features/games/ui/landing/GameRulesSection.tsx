@@ -32,7 +32,7 @@ export function GameRulesSection({
           >
             <span
               aria-hidden="true"
-              className="box-border shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] text-sm font-extrabold"
+              className="box-border shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--primary)]/12 text-[var(--primaryFg)] text-sm font-extrabold"
             >
               {index + 1}
             </span>
@@ -50,7 +50,7 @@ export function GameRulesSection({
 
       {note ? (
         <div className="box-border p-4 rounded-2xl bg-[var(--primary)]/8 border border-[var(--primary)]/20 text-sm text-[var(--foreground)]">
-          <span className="font-semibold text-[var(--primary)]">
+          <span className="font-semibold text-[var(--primaryFg)]">
             {t('games.landing.ruleNote')}:{' '}
           </span>
           {note}

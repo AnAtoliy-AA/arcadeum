@@ -10,7 +10,8 @@ export interface AdminDataTableColumn<T> {
   className?: string;
 }
 
-export type AdminDataTableColumns<T> = AdminDataTableColumn<T> | AdminDataTableColumn<T>[];
+export type AdminDataTableColumns<T> =
+  AdminDataTableColumn<T> | AdminDataTableColumn<T>[];
 
 export interface AdminDataTableProps<T> {
   items: T[];
@@ -105,7 +106,7 @@ export function AdminDataTable<T>({
     return (
       <GlassCard className="p-8">
         <div className="flex flex-col items-center gap-4">
-          <Typography variant="body" className="text-[var(--error)]">
+          <Typography variant="body" className="text-[var(--errorFg)]">
             {labels.error || errorMessage}
           </Typography>
           {onRetry && (

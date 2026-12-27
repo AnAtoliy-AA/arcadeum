@@ -3,11 +3,13 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { GO_COLUMN_LABELS, goCellName } from '../lib/moveAnnouncement';
 import { STAR_POINTS, type Cell, type Point, type StoneColor } from '../types';
 import { previewMove, type MovePreview } from '../lib/movePreview';
 import { computeTerritory, type TerritoryPoint } from '../lib/territory';
 
-const COLUMN_LABELS = 'ABCDEFGHJKLMNOPQRSTUVWXYZ';
+const COLUMN_LABELS = GO_COLUMN_LABELS;
 
 interface GoBoardProps {
   board: Cell[][];
@@ -61,6 +63,15 @@ const CellRenderer = memo(function CellRenderer({
   territory,
   isCaptured,
 }: CellProps) {
+  const { t } = useTranslation();
+  const cellName = goCellName(row, col, size);
+  const stateLabel = t(
+    cell
+      ? `games.go_v1.a11y.${cell}`
+      : isKo
+        ? 'games.go_v1.a11y.ko'
+        : 'games.go_v1.a11y.empty',
+  );
   const handleClick = useCallback(() => {
     if (!disabled && cell === null) onCellClick(row, col);
   }, [disabled, cell, onCellClick, row, col]);
@@ -81,9 +92,9 @@ const CellRenderer = memo(function CellRenderer({
   const showWarning = preview && !disabled && cell === null && !isKo && myColor;
   const warningText = showWarning
     ? preview.isSelfCapture
-      ? 'Self-capture!'
+      ? t('games.go_v1.a11y.selfCapture')
       : preview.capturedStones > 0
-        ? `Capture ${preview.capturedStones}`
+        ? t('games.go_v1.a11y.capture', { count: preview.capturedStones })
         : null
     : null;
 
@@ -97,7 +108,12 @@ const CellRenderer = memo(function CellRenderer({
       role="gridcell"
       data-testid={`go-cell-${row}-${col}`}
       data-board-cell={`${row}:${col}`}
-      disabled={disabled || cell !== null}
+      // aria-disabled keeps taken points focusable for arrow-key browsing.
+      aria-disabled={disabled || cell !== null ? true : undefined}
+      aria-label={t('games.go_v1.a11y.cell', {
+        cell: cellName,
+        state: stateLabel,
+      })}
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -154,7 +170,7 @@ const CellRenderer = memo(function CellRenderer({
         <span
           aria-hidden="true"
           className={cx(
-            'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[82%] w-[82%] rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-40 z-10',
+            'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[82%] w-[82%] rounded-full opacity-0 motion-safe:transition-opacity duration-150 group-hover:opacity-40 z-10',
             myColor === 'black'
               ? 'bg-black shadow-md'
               : 'bg-white shadow-md border border-slate-300',
@@ -168,8 +184,8 @@ const CellRenderer = memo(function CellRenderer({
           className={cx(
             'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[84%] w-[84%] rounded-full z-10',
             isCaptured
-              ? 'animate-capture-remove'
-              : 'transition-transform duration-100',
+              ? 'motion-safe:animate-capture-remove'
+              : 'motion-safe:transition-transform duration-100',
             cell === 'black'
               ? 'bg-gradient-to-br from-[#3a3d40] via-[#1c1d1f] to-[#0a0a0b] shadow-[0_4px_8px_rgba(0,0,0,0.7),inset_0_2px_4px_rgba(255,255,255,0.3)] border border-black/40'
               : 'bg-gradient-to-br from-[#ffffff] via-[#f0f3f6] to-[#d6dce3] shadow-[0_4px_8px_rgba(0,0,0,0.4),inset_0_2px_4px_rgba(255,255,255,0.9)] border border-slate-300',
@@ -196,7 +212,7 @@ const CellRenderer = memo(function CellRenderer({
       {isHighlighted ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[90%] w-[90%] rounded-full border-[3px] border-indigo-400/80 bg-indigo-500/20 z-15 animate-pulse"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[90%] w-[90%] rounded-full border-[3px] border-indigo-400/80 bg-indigo-500/20 z-15 motion-safe:animate-pulse"
         />
       ) : null}
 
@@ -268,7 +284,6 @@ function GoBoardImpl({
   const { gridProps, getCellProps } = useBoardKeyboardNavigation({
     rows: size,
     cols: size,
-    disabled,
     onActivate: handleActivate,
   });
 

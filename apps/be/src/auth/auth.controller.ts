@@ -13,6 +13,7 @@ import {
   Headers,
   HttpCode,
 } from '@nestjs/common';
+import { AllowBlocked } from '../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import {
@@ -24,6 +25,8 @@ import { TokenExchangeDto } from './dtos/token-exchange.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { LoginDto } from './dtos/login.dto';
 import { JwtAuthGuard } from './jwt/jwt.guard';
+import { RolesGuard } from './guards/roles.guard';
+import { Roles } from './guards/roles.decorator';
 import { AuthenticatedUser } from './jwt/jwt.strategy';
 import { OAuthLoginDto } from './dtos/oauth-login.dto';
 import { RefreshTokenRequestDto } from './dtos/refresh-token-request.dto';
@@ -82,6 +85,14 @@ function setTokenCookies(
     path: '/',
     maxAge: Math.max(maxAgeAccess, 0),
   });
+  // Restricted (banned) sessions have no refresh token: drop any old one.
+  if (!refreshToken) {
+    res.clearCookie(names.refresh, {
+      ...(domain ? { domain } : {}),
+      path: '/',
+    });
+    return;
+  }
   res.cookie(names.refresh, encryptTokenCookie(refreshToken, cookieKey), {
     httpOnly: true,
     secure: true,
@@ -317,6 +328,7 @@ export class AuthController {
     return { ok: true };
   }
 
+  @AllowBlocked()
   @Get('me')
   @UseGuards(JwtAuthGuard)
   async me(@Req() req: Request) {
@@ -374,6 +386,28 @@ export class AuthController {
       query: query ?? '',
       requestingUserId: user.userId,
       includeSelf: includeSelf === 'true',
+    });
+  }
+
+  /** Admin-only lookup: also matches on and returns e-mail and role. */
+  @Get('users/admin-search')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  async adminSearchUsers(
+    @Req() req: Request,
+    @Query('q') query?: string,
+    @Query('includeSelf') includeSelf?: string,
+  ) {
+    const user = req.user as AuthenticatedUser | undefined;
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+    return this.authService.searchUsers({
+      query: query ?? '',
+      requestingUserId: user.userId,
+      includeSelf: includeSelf === 'true',
+      adminLookup: true,
     });
   }
 

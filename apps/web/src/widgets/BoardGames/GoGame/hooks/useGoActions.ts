@@ -9,7 +9,11 @@ interface UseGoActionsOptions {
   onActionStart?: (action: string) => void;
 }
 
-export function useGoActions({ roomId, userId, onActionStart }: UseGoActionsOptions) {
+export function useGoActions({
+  roomId,
+  userId,
+  onActionStart,
+}: UseGoActionsOptions) {
   const startSession = useCallback(
     (startOptions?: { withBots?: boolean; botCount?: number }) => {
       if (!userId) return;

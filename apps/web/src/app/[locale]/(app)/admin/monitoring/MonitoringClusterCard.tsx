@@ -150,8 +150,8 @@ export function MonitoringClusterCard({
                       <span
                         className={
                           isHealthy
-                            ? 'text-[var(--success)]'
-                            : 'text-[var(--error)]'
+                            ? 'text-[var(--successFg)]'
+                            : 'text-[var(--errorFg)]'
                         }
                       >
                         {worker.status}

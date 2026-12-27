@@ -1,6 +1,18 @@
 export const frMessages = {
   checkers_v1: {
     name: 'Dames',
+    boardA11y: {
+      boardLabel: 'Plateau de dames {{size}}×{{size}}',
+      empty: 'vide',
+      light: 'claire',
+      dark: 'foncée',
+      man: 'pion',
+      king: 'dame',
+      selected: 'sélectionnée',
+      movePlayed: '{{player}} a déplacé de {{from}} à {{to}}',
+      movePlayedCapture:
+        '{{player}} a déplacé de {{from}} à {{to}} et capturé {{count}}',
+    },
     description:
       'Dames classiques 8×8 avec captures forcées, sauts multiples et promotion de roi',
     summary:

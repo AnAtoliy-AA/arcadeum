@@ -133,7 +133,7 @@ export function ClaimButton({
         <div
           role="alert"
           data-testid="daily-reward-error"
-          className="rounded-[6px] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[13px] text-[#ef4444]"
+          className="rounded-[6px] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[13px] text-[var(--errorFg)]"
         >
           {feedback.message}
         </div>

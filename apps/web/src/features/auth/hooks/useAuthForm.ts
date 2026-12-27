@@ -20,6 +20,7 @@ import {
 } from '@/entities/session/api/authApi';
 import { sanitizeUsername, scheduleStateUpdate } from '../lib/utils';
 import { useRegisterAge } from '@/features/age-gate/model/useRegisterAge';
+import { trackSignupCompleted } from '@/shared/analytics/funnel';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -255,6 +256,9 @@ export function useAuthForm() {
           finishAcceptance(
             Boolean(useSessionStore.getState().snapshot.accessToken),
           );
+        }
+        if (useSessionStore.getState().snapshot.accessToken) {
+          trackSignupCompleted('email');
         }
         return;
       }

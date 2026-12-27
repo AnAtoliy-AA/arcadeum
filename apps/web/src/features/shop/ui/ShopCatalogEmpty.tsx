@@ -18,7 +18,7 @@ export function ShopCatalogEmpty({
       <Typography uiSize="xl" weight="700">
         {labels.title}
       </Typography>
-      <Typography uiSize="md" color="#94a3b8">
+      <Typography uiSize="md" color="var(--textSecondary)">
         {labels.body}
       </Typography>
     </div>

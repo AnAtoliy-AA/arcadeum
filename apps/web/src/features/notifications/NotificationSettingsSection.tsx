@@ -66,7 +66,7 @@ export function NotificationSettingsSection() {
       data-testid="notifications-settings-section"
     >
       <div className="flex flex-col items-stretch gap-3">
-        <span className="text-[rgba(180,180,200,0.7)] text-[16px]">
+        <span className="text-[var(--textSecondary)] text-[16px]">
           {t('notifications.settings.description')}
         </span>
 
@@ -80,7 +80,7 @@ export function NotificationSettingsSection() {
           <div className="flex flex-row p-3 rounded-lg bg-[var(--backgroundHover)] border-[var(--borderColor)] border items-center justify-between">
             <span className="text-[16px]">{permissionLabel}</span>
             {permission === 'denied' && error && (
-              <span className="text-[14px] text-[var(--error)]">{error}</span>
+              <span className="text-[14px] text-[var(--errorFg)]">{error}</span>
             )}
           </div>
         )}
@@ -126,7 +126,7 @@ function CategoryToggle({
     <ToggleRow data-testid={`notification-toggle-${category}`}>
       <div className="flex flex-col items-stretch flex-1 gap-1">
         <ToggleLabel>{t(labelKey)}</ToggleLabel>
-        <span className="text-[rgba(180,180,200,0.7)] text-[14px]">
+        <span className="text-[var(--textSecondary)] text-[14px]">
           {t(descKey)}
         </span>
       </div>

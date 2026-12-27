@@ -6,6 +6,7 @@ import { getFriends, type Friend } from '@/shared/api/friends';
 import { gamesApi } from '@/features/games/api';
 import { Button, Spinner, Input } from '@arcadeum/ui';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar/EquippedPlayerAvatar';
+import { usePlayerName } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 
 interface InviteFriendPickerProps {
   roomId: string;
@@ -17,6 +18,7 @@ export function InviteFriendPicker({
   onInvited,
 }: InviteFriendPickerProps) {
   const { snapshot } = useSessionTokens();
+  const playerName = usePlayerName();
   const [friends, setFriends] = useState<Friend[]>([]);
   const [loading, setLoading] = useState(true);
   const [inviting, setInviting] = useState(false);
@@ -203,16 +205,23 @@ export function InviteFriendPicker({
                       {isSelected ? '✓' : ''}
                     </span>
                     <EquippedPlayerAvatar
-                      name={friend.displayName || friend.username}
+                      name={playerName(
+                        friend.displayName || friend.username,
+                        friend.isPrivate,
+                      )}
                       equippedAvatarId={friend.equippedAvatarId}
                       equippedBadgeId={null}
+                      isPrivate={friend.isPrivate}
                       size="sm"
                     />
                     <span className="text-[13px] flex-1 truncate">
-                      {friend.displayName || friend.username}
+                      {playerName(
+                        friend.displayName || friend.username,
+                        friend.isPrivate,
+                      )}
                     </span>
                     {isInvited && (
-                      <span className="text-[11px] text-[var(--success)]">
+                      <span className="text-[11px] text-[var(--successFg)]">
                         ✓ Sent
                       </span>
                     )}

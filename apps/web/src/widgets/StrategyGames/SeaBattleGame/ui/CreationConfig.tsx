@@ -90,7 +90,7 @@ export default function SeaBattleCreationConfig({
           variant="link"
           size="sm"
           type="button"
-          className="mb-4 text-[var(--accent)]"
+          className="mb-4 text-[var(--primaryFg)]"
           onClick={() => setShowRules(true)}
         >
           📖 {t('games.rules.button') || 'View Game Rules'}

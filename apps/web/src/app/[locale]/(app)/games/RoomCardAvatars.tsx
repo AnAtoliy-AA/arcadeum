@@ -38,6 +38,7 @@ export function RoomCardAvatars({
         >
           <EquippedPlayerAvatar
             name={labelFor(member)}
+            isPrivate={member.isPrivate}
             size="icon"
             equippedAvatarId={member.equippedAvatarId ?? null}
             equippedBadgeId={member.equippedBadgeId ?? null}

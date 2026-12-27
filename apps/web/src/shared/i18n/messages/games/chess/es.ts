@@ -5,6 +5,7 @@ import { esTools } from './tools-es';
 import { esEndReasons } from './end-reasons-es';
 import { esMoveList } from './move-list-es';
 import { esPlay } from './play-es';
+import { esThemes } from './themes-es';
 
 export const esMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const esMessages = {
     tools: esTools,
     endReason: esEndReasons,
     play: esPlay,
+    puzzleThemes: esThemes,
     name: 'Ajedrez',
     description:
       'El clásico juego de tablero de estrategia con reglas completas incluyendo enroque, captura al paso y promoción',
@@ -285,6 +287,8 @@ export const esMessages = {
     rules: {
       title: 'Reglas del Ajedrez',
       objective: 'Objetivo',
+      piecesText:
+        '♔ Rey: una casilla en cualquier dirección. ♕ Dama: cualquier distancia, recta o en diagonal. ♖ Torre: en línea recta. ♗ Alfil: en diagonal. ♘ Caballo: salto en L. ♙ Peón: un paso adelante (dos desde su casilla inicial) y captura en diagonal.',
       objectiveText:
         'Jaque mate al rey de tu oponente. El rey está en jaque mate cuando está en jaque y no hay movimiento legal para escapar.',
       pieces: 'Piezas',
@@ -390,6 +394,7 @@ export const esMessages = {
     status: {
       turn: 'Turno de {{player}}',
       yourTurn: 'Tu turno',
+      movePlayed: '{{player}} jugó {{move}}',
       white: 'Blancas',
       black: 'Negras',
       toMove: 'a mover',

@@ -104,7 +104,7 @@ export function LeaderboardControls({
               className={cx(
                 'text-[14px]',
                 scope === s
-                  ? 'font-bold text-[var(--mythicAccent)]'
+                  ? 'font-bold text-[var(--accentFg)]'
                   : 'font-medium',
               )}
             >

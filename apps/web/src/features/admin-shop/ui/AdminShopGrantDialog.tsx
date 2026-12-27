@@ -380,7 +380,7 @@ function AdminShopGrantDialogInner({
 
         {error ? (
           <span
-            className="text-[var(--danger)] text-[14px]"
+            className="text-[var(--errorFg)] text-[14px]"
             data-testid="admin-shop-grant-error"
           >
             {error}

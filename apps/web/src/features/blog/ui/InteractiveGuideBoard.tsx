@@ -143,10 +143,10 @@ export function InteractiveGuideBoard({
     >
       <div className="w-full mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--glassBorder)] pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)] uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--primaryFg)] uppercase tracking-wider">
             <span>⚡</span> {labels.interactiveChallenge}
           </span>
-          <h3 className="mt-1.5 text-lg font-bold text-[var(--accent)]">
+          <h3 className="mt-1.5 text-lg font-bold text-[var(--primaryFg)]">
             {title}
           </h3>
         </div>

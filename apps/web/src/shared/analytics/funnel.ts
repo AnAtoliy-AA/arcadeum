@@ -5,6 +5,7 @@
 
 import { track, type AnalyticsPayload } from '@/shared/lib/analytics';
 import { attributionEventProps } from './attribution';
+import { trackMilestoneOnce } from './milestones';
 
 export type FunnelPath = 'solo' | 'social';
 
@@ -41,6 +42,7 @@ function trackFunnel(
 
 export function trackSoloGameStarted(gameId: string): void {
   trackFunnel('solo', FUNNEL_EVENTS.soloGameStarted, { gameId });
+  trackMilestoneOnce('firstGameStarted', { gameId, funnelPath: 'solo' });
 }
 
 /** Single chokepoint for all game completions: statsStore.recordGameResult. */
@@ -58,6 +60,11 @@ export function trackGameCompleted(
     result,
     ...(isSocial ? { sessionId } : {}),
   });
+  trackMilestoneOnce('firstGameFinished', {
+    gameId,
+    result,
+    funnelPath: isSocial ? 'social' : 'solo',
+  });
 }
 
 export function trackSocialRoomCreated(gameId: string): void {
@@ -69,6 +76,7 @@ export function trackSocialQuickplayStarted(
   mode: 'ai' | 'human',
 ): void {
   trackFunnel('social', FUNNEL_EVENTS.socialQuickplayStarted, { gameId, mode });
+  trackMilestoneOnce('firstGameStarted', { gameId, funnelPath: 'social' });
 }
 
 export function trackSocialMatchmakingJoined(gameId: string): void {
@@ -83,6 +91,7 @@ export function trackSocialMatchmakingMatched(
     gameId,
     roomId,
   });
+  trackMilestoneOnce('firstGameStarted', { gameId, funnelPath: 'social' });
 }
 
 /** Visitor opened an invite link (K-factor numerator candidate). */
@@ -98,6 +107,10 @@ export function trackSocialInviteAccepted(
   trackFunnel('social', FUNNEL_EVENTS.socialInviteAccepted, {
     roomId,
     gameId: gameId ?? null,
+  });
+  trackMilestoneOnce('firstGameStarted', {
+    gameId: gameId ?? null,
+    funnelPath: 'social',
   });
 }
 
@@ -130,4 +143,9 @@ export function trackShareConversionTracked(referralCode: string): void {
   trackFunnel('social', FUNNEL_EVENTS.shareConversionTracked, {
     referralCode,
   });
+}
+
+/** Account created (email or OAuth). Reported once per browser. */
+export function trackSignupCompleted(method: 'email' | 'oauth'): void {
+  trackMilestoneOnce('signupCompleted', { method });
 }

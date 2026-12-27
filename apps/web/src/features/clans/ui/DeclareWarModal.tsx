@@ -137,7 +137,7 @@ export function DeclareWarModal({
         </div>
 
         {error && (
-          <p className="text-sm text-[var(--danger)]" role="alert">
+          <p className="text-sm text-[var(--errorFg)]" role="alert">
             {error}
           </p>
         )}

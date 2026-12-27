@@ -156,7 +156,7 @@ export function CustomPuzzleList({
             data-testid="import-json-textarea"
           />
           {importStatus && (
-            <div className="text-xs font-medium text-[var(--accent)]">
+            <div className="text-xs font-medium text-[var(--primaryFg)]">
               {importStatus}
             </div>
           )}
@@ -227,7 +227,7 @@ export function CustomPuzzleList({
                   {puzzle.themes.slice(0, 2).map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded text-[10px] bg-[var(--primary)]/15 text-[var(--primary)] font-medium"
+                      className="px-2 py-0.5 rounded text-[10px] bg-[var(--primary)]/15 text-[var(--primaryFg)] font-medium"
                     >
                       {t}
                     </span>

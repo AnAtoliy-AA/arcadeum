@@ -21,6 +21,7 @@ import type {
   BackgammonOptions,
   BackgammonTheme,
 } from '../types';
+import { useBackgammonA11yAnnouncement } from '../lib/moveAnnouncement';
 import { useBackgammonState } from '../hooks/useBackgammonState';
 import { useBackgammonActions } from '../hooks/useBackgammonActions';
 import { BackgammonThemeProvider } from '../lib/BackgammonThemeContext';
@@ -161,6 +162,15 @@ function BackgammonGameImpl({
     resultMessages,
   });
 
+  const a11yAnnouncement = useBackgammonA11yAnnouncement({
+    snapshot,
+    isGameOver,
+    myTurn,
+    result,
+    resolveName: resolveDisplayNameBound,
+    t,
+  });
+
   const opponentId =
     snapshot?.players && currentUserId
       ? (snapshot.players.find((p) => p.playerId !== currentUserId)?.playerId ??
@@ -291,6 +301,7 @@ function BackgammonGameImpl({
       <GameWidgetContainer
         bgImage={sharedTheme?.bgImage}
         board={board}
+        a11yAnnouncement={a11yAnnouncement}
         headerProps={{
           variantEmoji: variantTokens.emoji,
           title: t('games.backgammon_v1.name'),

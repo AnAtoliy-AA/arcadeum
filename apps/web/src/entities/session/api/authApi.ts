@@ -27,6 +27,8 @@ export type LoginResponse = {
   refreshToken?: string | null;
   refreshTokenExpiresAt?: string | Date | null;
   user: AuthUserProfile;
+  /** Banned account: appeal-only session. */
+  restricted?: boolean;
 };
 
 type TokenExchangeResponse = {

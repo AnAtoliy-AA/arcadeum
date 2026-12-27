@@ -64,7 +64,7 @@ export function LicensesView({
           {hasFullText ? (
             <a
               href="/third-party-notices.txt"
-              className="font-semibold text-[var(--accent)] underline underline-offset-2"
+              className="font-semibold text-[var(--primaryFg)] underline underline-offset-2"
               data-testid="licenses-full-text-link"
             >
               {t?.fullText ?? 'Full licence texts and notices'}
@@ -133,7 +133,7 @@ export function LicensesView({
                             href={p.homepage}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[var(--accent)] underline-offset-2 hover:underline"
+                            className="text-[var(--primaryFg)] underline-offset-2 hover:underline"
                           >
                             {p.name}
                           </a>

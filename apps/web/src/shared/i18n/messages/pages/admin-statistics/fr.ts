@@ -96,4 +96,15 @@ export const adminStatisticsFr = {
     totalParticipants: 'Inscriptions',
     noCountries: 'Aucune donnée géographique',
   },
+  challenges: {
+    title: "Entonnoir des défis d'amis (30 jours)",
+    subtitle: "Du lien de défi à la récompense de l'invitant",
+    created: 'Liens créés',
+    accepted: 'Ouverts par un ami',
+    completed: 'Un ami a terminé une partie',
+    rewarded: 'Invitant récompensé',
+    payoutLabel: 'Pièces versées aux invitants',
+    empty: 'Aucun lien de défi créé ces 30 derniers jours.',
+    error: 'Les statistiques de défis sont indisponibles pour le moment.',
+  },
 };

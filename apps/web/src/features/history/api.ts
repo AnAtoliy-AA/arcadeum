@@ -1,6 +1,12 @@
 import { apiClient, ApiClientOptions } from '@/shared/lib/api-client';
 import { HttpStatus } from '@/shared/lib/http-status';
 import { PAGINATION } from '@/shared/config/constants';
+import {
+  buildStatsSyncRequest,
+  type StatsSyncRecord,
+  type StatsSyncRequest,
+  type SyncResponse,
+} from '@arcadeum/games-core/contracts';
 import type {
   HistorySummary,
   HistoryDetail,
@@ -193,19 +199,11 @@ export const historyApi = {
   },
 
   syncStats: async (
-    records: Array<{
-      gameId: string;
-      result: 'won' | 'lost' | 'draw';
-      timestamp: number;
-      sessionId: string;
-    }>,
+    records: StatsSyncRecord[],
     options?: ApiClientOptions,
-  ): Promise<{ synced: number; duplicates: number }> => {
-    return apiClient.post<{ synced: number; duplicates: number }>(
-      '/games/stats',
-      { records },
-      options,
-    );
+  ): Promise<SyncResponse> => {
+    const body: StatsSyncRequest = buildStatsSyncRequest(records);
+    return apiClient.post<SyncResponse>('/games/stats', body, options);
   },
 
   getHeadToHead: async (

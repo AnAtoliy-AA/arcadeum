@@ -1,3 +1,4 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Runs at startup before the Nest container exists, so ConfigService is not available.
 // Lightweight runtime validation for critical OAuth environment variables.
 // In production we throw if required variables are missing; in development we only warn.
 

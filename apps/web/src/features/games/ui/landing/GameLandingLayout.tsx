@@ -49,7 +49,7 @@ export function GameLandingLayout({
                         {crumb.href && !isLast ? (
                           <Link
                             href={crumb.href}
-                            className="box-border hover:text-[var(--primary)] hover:underline motion-safe:transition-colors"
+                            className="box-border hover:text-[var(--primaryFg)] hover:underline motion-safe:transition-colors"
                           >
                             {crumb.label}
                           </Link>

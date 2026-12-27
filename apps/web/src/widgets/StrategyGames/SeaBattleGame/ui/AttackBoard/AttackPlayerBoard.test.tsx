@@ -3,10 +3,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { AttackPlayerBoard } from './AttackPlayerBoard';
 import { getTheme } from '../../lib/theme';
 import { CELL_STATE } from '../../types';
-import type {
-  CellState,
-  SeaBattlePlayerState,
-} from '../../types';
+import type { CellState, SeaBattlePlayerState } from '../../types';
 
 const theme = getTheme('cyberpunk');
 

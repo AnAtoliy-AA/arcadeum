@@ -118,7 +118,7 @@ export default function EventDetailPageContent({
       <div>
         <Link
           href={routes.events}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--textSecondary)] hover:text-[var(--primary)] transition-colors mb-4"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--textSecondary)] hover:text-[var(--primaryFg)] transition-colors mb-4"
         >
           ← {tt.backToEvents ?? 'Back to Events'}
         </Link>
@@ -129,7 +129,7 @@ export default function EventDetailPageContent({
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               {isLive ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--errorBgSoft)] text-[var(--danger)] border border-[var(--errorBorder)] animate-pulse">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--errorBgSoft)] text-[var(--errorFg)] border border-[var(--errorBorder)] animate-pulse">
                   <span className="w-2 h-2 rounded-full bg-[var(--danger)]" />
                   {tt.liveBadge ?? 'LIVE NOW'}
                 </span>
@@ -274,7 +274,7 @@ export default function EventDetailPageContent({
               {tt.rulesDescription ??
                 'Queue for the featured game during the event window. Each match win awards 3 points, participation awards 1 point.'}
             </p>
-            <div className="mt-2 p-3 rounded-xl bg-[var(--surface)] border border-[var(--glassBorder)] text-xs font-medium text-[var(--accent)]">
+            <div className="mt-2 p-3 rounded-xl bg-[var(--surface)] border border-[var(--glassBorder)] text-xs font-medium text-[var(--primaryFg)]">
               {tt.badgeEarned ?? 'Reward: Exclusive Profile Badge'}
             </div>
           </GlassCard>

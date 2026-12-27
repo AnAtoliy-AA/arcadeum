@@ -57,7 +57,7 @@ export function RatingBadge({
           data-testid="rating-delta"
           className={cx(
             'font-bold',
-            delta > 0 ? 'text-[var(--success)]' : 'text-[var(--danger)]',
+            delta > 0 ? 'text-[var(--successFg)]' : 'text-[var(--errorFg)]',
           )}
         >
           {delta > 0 ? `+${delta}` : delta}

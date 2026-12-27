@@ -72,3 +72,66 @@ describe('puzzle-analytics', () => {
     expect(loadMistakesQueue().length).toBe(0);
   });
 });
+
+describe('puzzle-analytics: damaged saved data', () => {
+  const ANALYTICS_KEY = 'arcadeum_puzzle_analytics_stats';
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('survives a record that is missing themeStats', () => {
+    localStorage.setItem(
+      ANALYTICS_KEY,
+      JSON.stringify({ totalAttempts: 4, totalSolved: 2 }),
+    );
+    expect(() => recordPuzzleResult(samplePuzzle, true)).not.toThrow();
+    const { overall } = getPuzzleAnalytics();
+    expect(overall.totalAttempts).toBe(5);
+    expect(overall.totalSolved).toBe(3);
+    expect(overall.themeStats.fork).toEqual({ attempts: 1, solved: 1 });
+  });
+
+  it.each([
+    ['null', 'null'],
+    ['a string', '"hi"'],
+    ['an array', '[1,2]'],
+    ['not JSON', '{oops'],
+  ])('falls back to empty stats when the record is %s', (_n, raw) => {
+    localStorage.setItem(ANALYTICS_KEY, raw);
+    expect(getPuzzleAnalytics().overall).toEqual({
+      totalAttempts: 0,
+      totalSolved: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+      themeStats: {},
+    });
+    expect(() => recordPuzzleResult(samplePuzzle, false)).not.toThrow();
+  });
+
+  it('drops nonsense numbers and impossible theme counts', () => {
+    localStorage.setItem(
+      ANALYTICS_KEY,
+      JSON.stringify({
+        totalAttempts: 'many',
+        totalSolved: -3,
+        currentStreak: 2.9,
+        bestStreak: null,
+        themeStats: {
+          fork: { attempts: 3, solved: 9 },
+          broken: 'x',
+          pin: { attempts: 'a', solved: 1 },
+        },
+      }),
+    );
+    const { overall } = getPuzzleAnalytics();
+    expect(overall.totalAttempts).toBe(0);
+    expect(overall.totalSolved).toBe(0);
+    expect(overall.currentStreak).toBe(2);
+    expect(overall.bestStreak).toBe(0);
+    // Solved can never exceed attempts.
+    expect(overall.themeStats.fork).toEqual({ attempts: 3, solved: 3 });
+    expect(overall.themeStats.broken).toBeUndefined();
+    expect(overall.themeStats.pin).toEqual({ attempts: 0, solved: 0 });
+  });
+});

@@ -1,4 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Server, Socket } from 'socket.io';
 import Redis from 'ioredis';
 import type { GameRoomSummary, GameSessionSummary } from './games.types';
@@ -30,8 +31,8 @@ export class GamesRealtimeService implements OnModuleDestroy {
   private redis: Redis | null = null;
   private readonly peakTracker: PeakTracker;
 
-  constructor() {
-    const redisUrl = process.env.REDIS_URL;
+  constructor(private readonly configService: ConfigService) {
+    const redisUrl = this.configService.get<string>('REDIS_URL');
     if (redisUrl) {
       this.redis = new Redis(redisUrl, {
         maxRetriesPerRequest: 3,

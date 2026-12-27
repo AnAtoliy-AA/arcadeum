@@ -23,6 +23,7 @@ export const buildRoutes = (locale: Locale) => {
     rooms: `/${locale}/${s('rooms')}`,
     gameDetail: (id: string) => `/${locale}/${s('games')}/${id}`,
     gameCreate: `/${locale}/${s('games')}/create`,
+    challenge: (token: string) => `/${locale}/challenge/${token}`,
     gameRoom: (id: string) => `/${locale}/${s('rooms')}/${id}`,
     arcadePet: `/${locale}/${s('games')}/arcade-pet`,
     arcadePetLanding: `/${locale}/${s('games')}/arcade-pet`,
@@ -97,6 +98,10 @@ export const buildRoutes = (locale: Locale) => {
     paymentSuccess: `/${locale}/${s('payment')}/success`,
     paymentCancel: `/${locale}/${s('payment')}/cancel`,
     notes: `/${locale}/${s('notes')}`,
+    // Literal segments (no localized slug): purchase history and receipts.
+    receipts: `/${locale}/account/receipts`,
+    receiptDetail: (receiptNumber: string) =>
+      `/${locale}/account/receipts/${encodeURIComponent(receiptNumber)}`,
 
     // Legal
     terms: `/${locale}/${s('terms')}`,

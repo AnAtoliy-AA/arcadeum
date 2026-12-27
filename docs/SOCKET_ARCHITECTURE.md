@@ -41,6 +41,10 @@ connectSocketsAnonymous(userId);
 - `connectSocketsAnonymous(userId)` — clears auth, passes `anonId` as a query param, connects games socket only.
 - Both are idempotent: calling them when already connected with the same token is a no-op.
 
+### Blocked accounts
+
+`CompressedIoAdapter.bindClientConnect` registers every gateway namespace and adds a handshake middleware that rejects tokens of blocked accounts with `account_blocked`. When an account is banned the server emits `session:revoked` (`{ reason: 'account_blocked' }`) to each of its sockets and disconnects them, across all namespaces and, with the Redis adapter, all backend instances.
+
 ## Connection Status
 
 `apps/web/src/shared/lib/socket-status.ts` exposes `useSocketStatus`:

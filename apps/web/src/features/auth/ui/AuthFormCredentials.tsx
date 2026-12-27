@@ -145,7 +145,7 @@ export function AuthFormCredentials({
             data-testid="auth-password-input"
           />
           <button
-            className="auth-pw-toggle absolute top-1/2 right-2.5 -translate-y-1/2 bg-transparent border-0 text-[var(--color-muted,#94a3b8)] text-xs font-semibold cursor-pointer px-2.5 py-2 rounded-[10px] transition-colors hover:text-white"
+            className="auth-pw-toggle absolute top-1/2 right-2.5 -translate-y-1/2 bg-transparent border-0 text-[var(--textSecondary)] text-xs font-semibold cursor-pointer px-2.5 py-2 rounded-[10px] transition-colors hover:text-white"
             type="button"
             onClick={() => setShowPassword((s) => !s)}
             aria-label={showPassword ? form.hidePassword : form.showPassword}
@@ -197,7 +197,7 @@ export function AuthFormCredentials({
               <Typography
                 variant="body"
                 uiSize="sm"
-                color="var(--accent)"
+                color="var(--primaryFg)"
                 weight="600"
               >
                 {form.forgotPassword}

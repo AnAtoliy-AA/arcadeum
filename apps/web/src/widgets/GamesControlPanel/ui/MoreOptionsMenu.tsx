@@ -52,7 +52,7 @@ function MenuItem({
         'flex w-full items-center gap-3 rounded-lg px-3 py-2 min-h-11 text-left transition-colors',
         'hover:bg-[var(--surfaceHover)] focus-visible:bg-[var(--surfaceHover)] focus-visible:outline-none',
         'disabled:cursor-not-allowed disabled:opacity-50',
-        danger ? 'text-[var(--error)]' : 'text-[var(--textPrimary)]',
+        danger ? 'text-[var(--errorFg)]' : 'text-[var(--textPrimary)]',
       )}
     >
       <span aria-hidden className="flex w-5 shrink-0 justify-center text-base">

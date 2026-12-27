@@ -117,6 +117,21 @@ describe('SoloRatingService', () => {
       expect(result.delta).toBe(-16);
     });
 
+    it.each([
+      ['draw3', 16],
+      ['daily-2026-12-26', 10],
+      ['daily-2026-12-26-draw3', 16],
+      ['some-unknown-board', 10],
+    ])('uses the right rating base for %s boards', async (difficulty, base) => {
+      const result = await service.recordResult({
+        userId: 'user1',
+        difficulty,
+        won: true,
+        usedUndo: false,
+      });
+      expect(result.delta).toBe(base);
+    });
+
     it('should use difficulty-based scaling', async () => {
       const easy = await service.recordResult({
         userId: 'user1',

@@ -6,6 +6,12 @@ import {
   type AuthUserProfile,
 } from '../api/authApi';
 import { resolveApiBase } from '@/lib/apiBase';
+import { useTranslation } from '@/lib/i18n';
+import {
+  AgeApiError,
+  ageErrorTranslation,
+} from '@/features/age-gate/lib/ageErrors';
+import { DEFAULT_MINIMUM_AGE } from '@/features/age-gate/lib/age';
 import { SecureStoreShim } from '@/lib/secureStore';
 import {
   useSessionTokens,
@@ -33,6 +39,7 @@ async function persist(key: string, value: string | null) {
 }
 
 export function useLocalAuth() {
+  const { t } = useTranslation();
   const [state, setState] = useState<LocalAuthState>({
     accessToken: null,
     refreshToken: null,
@@ -108,14 +115,18 @@ export function useLocalAuth() {
         // Auto-switch to login mode after success
         setState((s) => ({ ...s, mode: 'login', loading: false }));
       } catch (e) {
-        setState((s) => ({
-          ...s,
-          loading: false,
-          error: e instanceof Error ? e.message : String(e),
-        }));
+        let error = e instanceof Error ? e.message : String(e);
+        if (e instanceof AgeApiError) {
+          const { key, replacements } = ageErrorTranslation(
+            e.ageError,
+            DEFAULT_MINIMUM_AGE,
+          );
+          error = t(key, replacements);
+        }
+        setState((s) => ({ ...s, loading: false, error }));
       }
     },
-    [],
+    [t],
   );
 
   const login = useCallback(

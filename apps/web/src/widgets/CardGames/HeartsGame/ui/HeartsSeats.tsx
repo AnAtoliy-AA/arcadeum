@@ -20,7 +20,7 @@ export function Chip({
         tone === 'danger' &&
           'border-[rgba(220,38,38,0.4)] bg-[rgba(220,38,38,0.15)] text-[var(--heartColor)]',
         tone === 'accent' &&
-          'border-[rgba(var(--accentRGB),0.4)] bg-[rgba(var(--accentRGB),0.2)] text-[var(--accent)]',
+          'border-[rgba(var(--accentRGB),0.4)] bg-[rgba(var(--accentRGB),0.2)] text-[var(--primaryFg)]',
       )}
     >
       {children}
@@ -105,7 +105,7 @@ export const SeatPanel = memo(function SeatPanel({
       )}
 
       {passing && seat.hasPassed && (
-        <span className="rounded-full border border-[var(--success)]/50 bg-[var(--success)]/25 px-1.5 py-0.5 text-[10px] font-bold text-[var(--success)]">
+        <span className="rounded-full border border-[var(--success)]/50 bg-[var(--success)]/25 px-1.5 py-0.5 text-[10px] font-bold text-[var(--successFg)]">
           ✓
         </span>
       )}

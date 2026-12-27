@@ -15,42 +15,42 @@ export const RANKING_TIERS: RankingTierMeta[] = [
     min: 2000,
     label: 'Master',
     badge:
-      'bg-[rgba(250,204,21,0.18)] text-[#ffd700] border-[#ffd700] shadow-[0_0_12px_rgba(255,215,0,0.35)]',
+      'bg-[rgba(250,204,21,0.18)] text-[color-mix(in_srgb,#ffd700_35%,var(--color))] border-[#ffd700] shadow-[0_0_12px_rgba(255,215,0,0.35)]',
   },
   {
     tier: 'diamond',
     min: 1800,
     label: 'Diamond',
     badge:
-      'bg-[rgba(34,211,238,0.16)] text-[var(--diamondAccent)] border-[var(--diamondAccent)]',
+      'bg-[rgba(34,211,238,0.16)] text-[color-mix(in_srgb,var(--diamondAccent)_35%,var(--color))] border-[var(--diamondAccent)]',
   },
   {
     tier: 'platinum',
     min: 1600,
     label: 'Platinum',
     badge:
-      'bg-[rgba(167,139,250,0.16)] text-[var(--platinumAccent)] border-[var(--platinumAccent)]',
+      'bg-[rgba(167,139,250,0.16)] text-[color-mix(in_srgb,var(--platinumAccent)_35%,var(--color))] border-[var(--platinumAccent)]',
   },
   {
     tier: 'gold',
     min: 1400,
     label: 'Gold',
     badge:
-      'bg-[rgba(250,204,21,0.16)] text-[var(--goldAccent)] border-[var(--goldAccent)]',
+      'bg-[rgba(250,204,21,0.16)] text-[color-mix(in_srgb,var(--goldAccent)_35%,var(--color))] border-[var(--goldAccent)]',
   },
   {
     tier: 'silver',
     min: 1200,
     label: 'Silver',
     badge:
-      'bg-[rgba(148,163,184,0.16)] text-[var(--silverAccent)] border-[var(--silverAccent)]',
+      'bg-[rgba(148,163,184,0.16)] text-[color-mix(in_srgb,var(--silverAccent)_35%,var(--color))] border-[var(--silverAccent)]',
   },
   {
     tier: 'bronze',
     min: 0,
     label: 'Bronze',
     badge:
-      'bg-[rgba(180,83,9,0.16)] text-[var(--bronzeAccent)] border-[var(--bronzeAccent)]',
+      'bg-[rgba(180,83,9,0.16)] text-[color-mix(in_srgb,var(--bronzeAccent)_35%,var(--color))] border-[var(--bronzeAccent)]',
   },
 ];
 

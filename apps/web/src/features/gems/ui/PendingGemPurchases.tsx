@@ -40,7 +40,7 @@ export async function PendingGemPurchases() {
         style={{
           fontSize: '14px',
           fontWeight: 600,
-          color: '#fbbf24',
+          color: 'var(--goldFg)',
           marginBottom: '12px',
         }}
       >
@@ -68,13 +68,13 @@ export async function PendingGemPurchases() {
               }}
             >
               <div style={{ flex: 1, minWidth: '200px' }}>
-                <span style={{ fontSize: '14px', color: '#e4e4e7' }}>
+                <span style={{ fontSize: '14px', color: 'var(--color)' }}>
                   {formatNumber(purchase['gems'], locale)} gems
                 </span>
                 <span
                   style={{
                     fontSize: '12px',
-                    color: '#71717a',
+                    color: 'var(--textSecondary)',
                     marginLeft: '8px',
                   }}
                 >

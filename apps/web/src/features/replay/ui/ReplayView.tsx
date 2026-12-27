@@ -50,7 +50,7 @@ export function ReplayView({ replay }: { replay: ReplayDetail }) {
                 </p>
                 <Link
                   href="/replays"
-                  className="rounded-lg px-3 py-2 text-[14px] font-semibold text-[var(--primary)] hover:underline"
+                  className="rounded-lg px-3 py-2 text-[14px] font-semibold text-[var(--primaryFg)] hover:underline"
                 >
                   {t('games.replay.viewer.browseReplays')}
                 </Link>

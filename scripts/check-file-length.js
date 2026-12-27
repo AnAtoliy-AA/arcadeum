@@ -5,7 +5,7 @@ const MAX_LINES = 500;
 const ROOT_DIR = process.cwd();
 
 // List of files to ignore (relative to root). Empty by design: every TS/TSX
-// file under apps/ must stay below MAX_LINES. If you genuinely need an
+// file under apps/, packages/ and bots/ must stay below MAX_LINES. If you genuinely need an
 // exemption, add the path here and link the follow-up refactor ticket.
 const ALLOW_LIST = new Set([]);
 
@@ -81,7 +81,14 @@ function scanDirectory(dir) {
 }
 
 console.log(`Scanning for files exceeding ${MAX_LINES} lines...`);
-const hasErrors = scanDirectory(path.join(ROOT_DIR, 'apps'));
+const SCAN_ROOTS = ['apps', 'packages', 'bots'];
+let hasErrors = false;
+for (const root of SCAN_ROOTS) {
+  const rootDir = path.join(ROOT_DIR, root);
+  if (fs.existsSync(rootDir) && scanDirectory(rootDir)) {
+    hasErrors = true;
+  }
+}
 
 if (hasErrors) {
   console.error(

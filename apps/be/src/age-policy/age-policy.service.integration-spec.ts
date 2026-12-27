@@ -6,7 +6,7 @@ import {
   ConflictException,
   ForbiddenException,
 } from '@nestjs/common';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import {
   getSharedMongoUri,
   closeTestDatabase,
@@ -111,6 +111,59 @@ describe('AgePolicyService (integration)', () => {
     expect(after?.isBlocked).toBe(false);
   });
 
+  describe('session revocation hooks', () => {
+    let sessions: {
+      onAccountBlocked: jest.Mock;
+      onAccountUnblocked: jest.Mock;
+    };
+    beforeEach(() => {
+      sessions = {
+        onAccountBlocked: jest.fn().mockResolvedValue(undefined),
+        onAccountUnblocked: jest.fn(),
+      };
+      (policy as unknown as { sessions: typeof sessions }).sessions = sessions;
+    });
+    afterEach(() => {
+      (policy as unknown as { sessions?: unknown }).sessions = undefined;
+    });
+
+    it('ends the sessions of an under-minimum account, and only then', async () => {
+      const adult = await makeUser();
+      await policy.declare(adult, { birthYear: 1990, birthMonth: 1 });
+      await policy.getStatus(adult);
+      await policy.exportForUser(adult);
+      expect(sessions.onAccountBlocked).not.toHaveBeenCalled();
+      expect(sessions.onAccountUnblocked).not.toHaveBeenCalled();
+
+      const child = await makeUser();
+      await policy.declare(child, { birthYear: 2020, birthMonth: 1 });
+      expect(sessions.onAccountBlocked).toHaveBeenCalledTimes(1);
+      expect(sessions.onAccountBlocked).toHaveBeenCalledWith(child);
+    });
+
+    it('hides undeclared accounts on public lists until an adult declares', async () => {
+      const id = await makeUser();
+      expect((await policy.filterHidden([id])).has(id)).toBe(true);
+      expect(
+        (await policy.filterVisible([id], 'public_activity')).has(id),
+      ).toBe(false);
+
+      await policy.declare(id, { birthYear: 1990, birthMonth: 6 });
+
+      expect((await policy.filterHidden([id])).has(id)).toBe(false);
+      expect(
+        (await policy.filterVisible([id], 'public_activity')).has(id),
+      ).toBe(true);
+    });
+
+    it('lets an admin reset free the account immediately', async () => {
+      const child = await makeUser();
+      await policy.declare(child, { birthYear: 2020, birthMonth: 1 });
+      await policy.adminReset(child);
+      expect(sessions.onAccountUnblocked).toHaveBeenCalledWith(child);
+    });
+  });
+
   it('rejects implausible dates', async () => {
     const id = await makeUser();
     await expect(
@@ -160,6 +213,35 @@ describe('AgePolicyService (integration)', () => {
       'public_activity',
     );
     expect([...visible]).toEqual([adult]);
+  });
+
+  it('filterHidden returns real accounts the policy keeps private', async () => {
+    const adult = await makeUser();
+    const undeclared = await makeUser();
+    await policy.declare(adult, { birthYear: 1980, birthMonth: 1 });
+    const botLike = new Types.ObjectId().toHexString(); // no account at all
+    const hidden = await policy.filterHidden([
+      adult,
+      undeclared,
+      botLike,
+      'anon_1234',
+      'bot-1',
+    ]);
+    // Only the existing undeclared account: adults are public, ids without an
+    // account (bots, guests, deleted rows) have no name to protect.
+    expect([...hidden]).toEqual([undeclared]);
+  });
+
+  it('filterHidden and filterVisible never overlap', async () => {
+    const a = await makeUser();
+    const b = await makeUser();
+    await policy.declare(a, { birthYear: 1985, birthMonth: 5 });
+    const [hidden, visible] = await Promise.all([
+      policy.filterHidden([a, b], 'public_profile'),
+      policy.filterVisible([a, b], 'public_profile'),
+    ]);
+    expect([...visible]).toEqual([a]);
+    expect([...hidden]).toEqual([b]);
   });
 
   it('guests: confirm once, under-minimum answer is sticky', async () => {

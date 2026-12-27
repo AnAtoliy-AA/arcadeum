@@ -79,7 +79,7 @@ export function StreamOfflinePanel({ status, t }: Props) {
           href={STREAM_SETUP_DOC_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-block text-sm font-semibold text-[var(--primary)] underline"
+          className="mt-2 inline-block text-sm font-semibold text-[var(--primaryFg)] underline"
           data-testid="stream-setup-doc-link"
         >
           {t('offline.docLink')}

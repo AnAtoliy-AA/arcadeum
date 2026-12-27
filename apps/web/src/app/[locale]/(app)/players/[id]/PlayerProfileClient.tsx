@@ -217,7 +217,7 @@ function Profile({
             Squad
           </span>
           <div className="flex flex-row items-center gap-3 p-3 rounded-xl border border-[var(--borderColor)] bg-white/5">
-            <span className="font-bold tracking-[1px] text-[var(--mythicAccent)]">
+            <span className="font-bold tracking-[1px] text-[#f472b6]">
               [{squad.tag}]
             </span>
             <span className="font-semibold">{squad.name}</span>

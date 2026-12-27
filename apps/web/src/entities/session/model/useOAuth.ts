@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useRoutes } from '@/shared/config/useRoutes';
 import { consumeReturnTo } from '@/shared/lib/auth-return';
 import { useMutation } from '@/shared/hooks/useMutation';
 
@@ -144,6 +145,7 @@ export type UseOAuthResult = OAuthState & {
 
 export function useOAuth(session: SessionTokensValue): UseOAuthResult {
   const router = useRouter();
+  const routes = useRoutes();
   const [state, setState] = useState<OAuthState>(defaultState);
   const searchParams = useSearchParams();
   const processingRef = useRef(false);
@@ -300,7 +302,11 @@ export function useOAuth(session: SessionTokensValue): UseOAuthResult {
         clearOAuthSessionState();
         navigatedAway = true;
         // Back to where a sign-in prompt started (shop item, wallet, ...).
-        router.replace(consumeReturnTo() ?? '/');
+        router.replace(
+          sessionResponse.restricted
+            ? `${routes.moderationCenter}?restricted=1`
+            : (consumeReturnTo() ?? '/'),
+        );
         router.refresh();
         return;
       } catch (callbackError) {
@@ -334,7 +340,7 @@ export function useOAuth(session: SessionTokensValue): UseOAuthResult {
         }
       }
     },
-    [session, exchangeCodeMutation, loginSessionMutation, router],
+    [session, exchangeCodeMutation, loginSessionMutation, router, routes],
   );
 
   const paramsKey = searchParams?.toString();

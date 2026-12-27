@@ -11,7 +11,7 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-onboarding"),
   ],
   framework: {
-    name: getAbsolutePath("@storybook/nextjs-vite") as any,
+    name: getAbsolutePath("@storybook/nextjs-vite"),
     options: {},
   },
   staticDirs: ["../public"],

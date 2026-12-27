@@ -68,14 +68,14 @@ export function ShopMannequinStage({
       <Typography
         uiSize="sm"
         variant="heading"
-        color="#10b981"
+        color="var(--successFg)"
         tracking="md"
         weight="800"
         className="uppercase"
       >
         {labels.tryOn}
       </Typography>
-      <Typography uiSize="xs" color="#94a3b8">
+      <Typography uiSize="xs" color="var(--textSecondary)">
         · {hoverName}
       </Typography>
     </div>

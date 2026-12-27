@@ -7,6 +7,8 @@ export interface Friend {
   displayName: string | null;
   equippedAvatarId: string | null;
   online: boolean;
+  /** Age policy keeps this player private: neutral label, no profile link. */
+  isPrivate?: boolean;
 }
 
 export interface FriendRequest {
@@ -16,6 +18,7 @@ export interface FriendRequest {
   displayName: string | null;
   equippedAvatarId: string | null;
   createdAt: string;
+  isPrivate?: boolean;
 }
 
 export interface PendingRequests {
@@ -27,7 +30,6 @@ export interface UserSearchResult {
   id: string;
   username: string;
   displayName: string;
-  email: string;
 }
 
 export async function getFriends(token: string): Promise<Friend[]> {

@@ -288,7 +288,7 @@ const NotificationRow = memo(function NotificationRow({
           <button
             type="button"
             onClick={handleDelete}
-            className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 p-1 rounded hover:bg-[var(--backgroundPress)] text-[var(--foreground)] hover:text-[var(--error)]"
+            className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 p-1 rounded hover:bg-[var(--backgroundPress)] text-[var(--foreground)] hover:text-[var(--errorFg)]"
             aria-label="Delete notification"
             data-testid="delete-notification-button"
           >

@@ -96,13 +96,17 @@ export function HomeGameCard({
             game.id === 'go_v1' ? `${t(game.nameKey)} (Baduk)` : t(game.nameKey)
           }
         >
-          <Badge
-            accent={accent}
-            dot
-            className="absolute left-[14px] top-[14px]"
-          >
-            {game.genre} · {game.pace}
-          </Badge>
+          {/* Decorative here (genre and pace are repeated in the card body);
+              hidden from the link name so it matches the visible label. */}
+          <span aria-hidden="true">
+            <Badge
+              accent={accent}
+              dot
+              className="absolute left-[14px] top-[14px]"
+            >
+              {game.genre} · {game.pace}
+            </Badge>
+          </span>
 
           {game.isDemo ? (
             <span

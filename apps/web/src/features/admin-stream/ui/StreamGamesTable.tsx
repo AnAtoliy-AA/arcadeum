@@ -64,7 +64,7 @@ export function StreamGamesTable({
       {errors.games ? (
         <p
           role="alert"
-          className="m-0 text-sm font-semibold text-[var(--danger)]"
+          className="m-0 text-sm font-semibold text-[var(--errorFg)]"
           data-testid="stream-games-error"
         >
           {errorText(t, errors.games)}
@@ -155,7 +155,7 @@ export function StreamGamesTable({
                     {weightErr ? (
                       <span
                         role="alert"
-                        className="text-xs text-[var(--danger)]"
+                        className="text-xs text-[var(--errorFg)]"
                       >
                         {errorText(t, weightErr)}
                       </span>
@@ -182,7 +182,10 @@ export function StreamGamesTable({
                     ))}
                   </div>
                   {themeErr ? (
-                    <span role="alert" className="text-xs text-[var(--danger)]">
+                    <span
+                      role="alert"
+                      className="text-xs text-[var(--errorFg)]"
+                    >
                       {errorText(t, themeErr)}
                     </span>
                   ) : null}
@@ -222,7 +225,7 @@ export function StreamGamesTable({
                     {durErr ? (
                       <span
                         role="alert"
-                        className="text-xs text-[var(--danger)]"
+                        className="text-xs text-[var(--errorFg)]"
                       >
                         {errorText(t, durErr)}
                       </span>

@@ -375,7 +375,7 @@ export function ShopCard({
               <Typography
                 uiSize="xs"
                 weight="800"
-                color="#22c55e"
+                color="var(--successFg)"
                 tracking="sm"
                 className="uppercase"
               >
@@ -408,9 +408,9 @@ export function ShopCard({
           <Typography
             uiSize="3xl"
             weight="600"
-            color="#94a3b8"
+            color="var(--textSecondary)"
             tracking="md"
-            className="uppercase cursor-pointer py-1 text-center hover:text-[#ef4444]"
+            className="uppercase cursor-pointer py-1 text-center hover:text-[var(--errorFg)]"
             onClick={() => {
               track('shop.sell.click', {
                 itemId: item.id,

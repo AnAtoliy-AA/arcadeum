@@ -72,7 +72,7 @@ function EmoteBtn({
 
 function EmoteLabel({ children }: { children?: ReactNode }) {
   return (
-    <span className="text-[9px] font-semibold text-[rgba(180,180,200,0.7)] text-center line-clamp-1">
+    <span className="text-[9px] font-semibold text-[var(--textSecondary)] text-center line-clamp-1">
       {children}
     </span>
   );

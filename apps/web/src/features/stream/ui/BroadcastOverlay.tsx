@@ -125,7 +125,7 @@ export function BroadcastOverlay({
           </h1>
           <span
             data-testid="overlay-bot-badge"
-            className="shrink-0 rounded-[0.5cqw] border border-[var(--accent)] px-[1cqw] py-[0.25cqw] text-[1.3cqw] font-bold uppercase leading-tight text-[var(--accent)]"
+            className="shrink-0 rounded-[0.5cqw] border border-[var(--accent)] px-[1cqw] py-[0.25cqw] text-[1.3cqw] font-bold uppercase leading-tight text-[var(--primaryFg)]"
           >
             {t('pages.stream.botVsBot')}
           </span>

@@ -120,6 +120,8 @@ export interface AuthTokensResponse {
   refreshToken: string;
   refreshTokenExpiresAt: Date;
   user: AuthUserProfile;
+  /** Banned account: restricted session (appeal only), no refresh token. */
+  restricted?: boolean;
 }
 
 /**

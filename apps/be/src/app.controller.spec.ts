@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { Connection } from 'mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -17,6 +18,7 @@ describe('AppController', () => {
       controllers: [AppController],
       providers: [
         AppService,
+        { provide: ConfigService, useValue: { get: () => undefined } },
         { provide: 'OCIConnection', useValue: mockConnection },
         { provide: 'ATLASConnection', useValue: mockConnection },
       ],

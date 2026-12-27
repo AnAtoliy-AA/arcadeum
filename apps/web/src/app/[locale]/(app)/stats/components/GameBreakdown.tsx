@@ -196,7 +196,7 @@ export function GameBreakdown({ stats, loading }: GameBreakdownProps) {
                   {game.totalGames}
                 </div>
 
-                <div className="hidden sm:block text-right text-[14px] font-bold text-[var(--success)] font-mono">
+                <div className="hidden sm:block text-right text-[14px] font-bold text-[var(--successFg)] font-mono">
                   {game.wins}
                 </div>
 

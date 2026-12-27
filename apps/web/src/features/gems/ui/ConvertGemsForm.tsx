@@ -78,13 +78,19 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
         style={{
           fontSize: '16px',
           fontWeight: 700,
-          color: '#e4e4e7',
+          color: 'var(--color)',
           marginBottom: '4px',
         }}
       >
         Convert Gems to Coins
       </h2>
-      <p style={{ fontSize: '13px', color: '#71717a', marginBottom: '16px' }}>
+      <p
+        style={{
+          fontSize: '13px',
+          color: 'var(--textSecondary)',
+          marginBottom: '16px',
+        }}
+      >
         Rate: 1 gem = {rate} coins
       </p>
 
@@ -95,7 +101,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
             style={{
               display: 'block',
               fontSize: '12px',
-              color: '#a1a1aa',
+              color: 'var(--textSecondary)',
               marginBottom: '4px',
             }}
           >
@@ -119,7 +125,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
               borderRadius: '8px',
               border: '1px solid rgba(255,255,255,0.12)',
               background: 'transparent',
-              color: '#e4e4e7',
+              color: 'var(--color)',
               fontSize: '14px',
               width: '100%',
             }}
@@ -129,7 +135,7 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
         {coinsPreview !== null && (
           <div
             data-testid="coins-preview"
-            style={{ fontSize: '14px', color: '#a78bfa' }}
+            style={{ fontSize: '14px', color: 'var(--primaryFg)' }}
           >
             You will receive:{' '}
             <strong>{formatNumber(coinsPreview, locale)} coins</strong>
@@ -154,7 +160,10 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
                 {' '}
                 <a
                   href="#gem-store"
-                  style={{ color: '#a78bfa', textDecoration: 'underline' }}
+                  style={{
+                    color: 'var(--primaryFg)',
+                    textDecoration: 'underline',
+                  }}
                 >
                   Buy more gems
                 </a>
@@ -166,7 +175,11 @@ export function ConvertGemsForm({ rate, currentGems }: ConvertGemsFormProps) {
         {success && (
           <div
             data-testid="convert-success"
-            style={{ fontSize: '13px', color: '#22c55e', fontWeight: 600 }}
+            style={{
+              fontSize: '13px',
+              color: 'var(--successFg)',
+              fontWeight: 600,
+            }}
           >
             {success}
           </div>

@@ -166,7 +166,7 @@ export const SpadesCardBack = memo(function SpadesCardBack({
         index % 2 === 0 ? 'rotate-1' : '-rotate-1',
       )}
     >
-      <span className="text-[10px] text-[var(--accent)] opacity-40">♠</span>
+      <span className="text-[10px] text-[var(--primaryFg)] opacity-40">♠</span>
     </div>
   );
 });

@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService, toPrivateIdentity } from '../../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { GameSession } from '../schemas/game-session.schema';
@@ -13,6 +14,9 @@ import {
 import { BaseGameState } from '../engines/base/game-engine.interface';
 import { GameEngineRegistry } from '../engines/registry/game-engine.registry';
 
+/** A lean user row that may have been masked by the age policy. */
+type MaskableUser = User & { isPrivate?: boolean };
+
 @Injectable()
 export class GameHistoryBuilderService {
   private readonly logger = new Logger(GameHistoryBuilderService.name);
@@ -21,11 +25,13 @@ export class GameHistoryBuilderService {
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
     private readonly engineRegistry: GameEngineRegistry,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async buildHistoryList(
     rooms: GameRoom[],
     sessions: GameSession[],
+    viewerId?: string,
   ): Promise<GameHistorySummary[]> {
     const sessionsByRoom = new Map<string, GameSession[]>();
 
@@ -44,7 +50,7 @@ export class GameHistoryBuilderService {
       room.participants.forEach((p) => allUserIds.add(p.userId));
     });
 
-    const userMap = await this.getUserMap(Array.from(allUserIds));
+    const userMap = await this.getUserMap(Array.from(allUserIds), viewerId);
 
     const history: GameHistorySummary[] = [];
 
@@ -102,6 +108,7 @@ export class GameHistoryBuilderService {
   async buildGroupedHistory(
     rooms: GameRoom[],
     sessions: GameSession[],
+    viewerId?: string,
   ): Promise<GroupedHistorySummary[]> {
     const sessionsByRoom = new Map<string, GameSession[]>();
 
@@ -120,7 +127,7 @@ export class GameHistoryBuilderService {
       room.participants.forEach((p) => allUserIds.add(p.userId));
     });
 
-    const userMap = await this.getUserMap(Array.from(allUserIds));
+    const userMap = await this.getUserMap(Array.from(allUserIds), viewerId);
 
     const grouped: GroupedHistorySummary[] = [];
 
@@ -160,23 +167,37 @@ export class GameHistoryBuilderService {
 
   private async getUserMap(
     uniqueUserIds: string[],
-  ): Promise<Map<string, User>> {
+    viewerId?: string,
+  ): Promise<Map<string, MaskableUser>> {
     const validUserIds = uniqueUserIds.filter((id) =>
       Types.ObjectId.isValid(id),
     );
 
     const users = await this.userModel
       .find({ _id: { $in: validUserIds } })
-      .select('username displayName email')
+      .select('username displayName')
       .lean()
       .exec();
 
-    return new Map(users.map((u) => [u._id.toString(), u as unknown as User]));
+    // Accounts the age policy keeps private show as "Private player".
+    const hidden = this.agePolicy
+      ? await this.agePolicy.filterHidden(users.map((u) => u._id.toString()))
+      : new Set<string>();
+    return new Map(
+      users.map((u) => {
+        const id = u._id.toString();
+        const user = u as unknown as MaskableUser;
+        return [
+          id,
+          hidden.has(id) && id !== viewerId ? toPrivateIdentity(user) : user,
+        ];
+      }),
+    );
   }
 
   private getParticipantSummariesSync(
     room: GameRoom,
-    userMap: Map<string, User>,
+    userMap: Map<string, MaskableUser>,
   ): HistoryParticipantSummary[] {
     const userIds = [room.hostId, ...room.participants.map((p) => p.userId)];
     const uniqueUserIds = Array.from(new Set(userIds));
@@ -187,32 +208,23 @@ export class GameHistoryBuilderService {
         id: uid,
         username: user?.displayName?.trim() || user?.username || 'Unknown',
         displayName: user?.displayName ?? null,
-        email: user?.email || null,
+        // Never expose co-players' e-mail addresses in history.
+        email: null,
         isHost: uid === room.hostId,
+        ...(user?.isPrivate ? { isPrivate: true } : {}),
       };
     });
   }
 
   async getParticipantSummaries(
     room: GameRoom,
+    viewerId?: string,
   ): Promise<HistoryParticipantSummary[]> {
     const userIds = [room.hostId, ...room.participants.map((p) => p.userId)];
     const uniqueUserIds = Array.from(new Set(userIds));
 
-    // Filter out invalid ObjectIds like 'anon_...' or 'bot_...'
-    const validUserIds = uniqueUserIds.filter((id) =>
-      Types.ObjectId.isValid(id),
-    );
-
-    const users = await this.userModel
-      .find({ _id: { $in: validUserIds } })
-      .select('username displayName email')
-      .lean()
-      .exec();
-
-    const userMap = new Map(
-      users.map((u) => [u._id.toString(), u as unknown as User]),
-    );
+    // Invalid ObjectIds like 'anon_...' or 'bot_...' are filtered out inside.
+    const userMap = await this.getUserMap(uniqueUserIds, viewerId);
 
     return uniqueUserIds.map((uid) => {
       const user = userMap.get(uid);
@@ -220,8 +232,10 @@ export class GameHistoryBuilderService {
         id: uid,
         username: user?.displayName?.trim() || user?.username || 'Unknown',
         displayName: user?.displayName ?? null,
-        email: user?.email || null,
+        // Never expose co-players' e-mail addresses in history.
+        email: null,
         isHost: uid === room.hostId,
+        ...(user?.isPrivate ? { isPrivate: true } : {}),
       };
     });
   }

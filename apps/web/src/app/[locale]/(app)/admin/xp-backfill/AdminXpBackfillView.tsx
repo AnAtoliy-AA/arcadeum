@@ -75,7 +75,7 @@ export function AdminXpBackfillView({ labels }: Props) {
         </label>
 
         {error && (
-          <span className="text-[var(--error)] text-[14px]">{error}</span>
+          <span className="text-[var(--errorFg)] text-[14px]">{error}</span>
         )}
 
         <Button onClick={handleSubmit} disabled={isPending} fullWidth>

@@ -82,7 +82,7 @@ export function GameFinalCta({
 
       <Link
         href={gamesHref}
-        className="box-border relative inline-flex items-center min-h-11 px-3 text-sm font-medium text-[var(--foreground)] opacity-80 hover:text-[var(--primary)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        className="box-border relative inline-flex items-center min-h-11 px-3 text-sm font-medium text-[var(--foreground)] opacity-80 hover:text-[var(--primaryFg)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
       >
         ← {backToGamesLabel ?? t('games.landing.allGames')}
       </Link>

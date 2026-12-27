@@ -38,7 +38,7 @@ export function RoadmapHero({ stats }: { stats: RoadmapData['stats'] }) {
             <Typography
               variant="label"
               uiSize="xs"
-              className="font-bold text-[var(--success)] uppercase tracking-wider"
+              className="font-bold text-[var(--successFg)] uppercase tracking-wider"
             >
               {t('pages.roadmap.stats.liveBadge')}
             </Typography>
@@ -93,9 +93,9 @@ export function RoadmapHero({ stats }: { stats: RoadmapData['stats'] }) {
           const isFeatures = stat.label === 'Features';
 
           const accentColor = isImplemented
-            ? 'text-[var(--success)]'
+            ? 'text-[var(--successFg)]'
             : isInProgress
-              ? 'text-[var(--warning)]'
+              ? 'text-[var(--warningFg)]'
               : isFeatures
                 ? 'text-[var(--color)]'
                 : 'text-[var(--foregroundSecondary)]';

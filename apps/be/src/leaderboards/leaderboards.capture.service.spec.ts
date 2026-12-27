@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { getModelToken } from '@nestjs/mongoose';
 import { LeaderboardsCaptureService } from './leaderboards.capture.service';
 import { LeaderboardsGateway } from './leaderboards.gateway';
@@ -26,6 +27,7 @@ describe('LeaderboardsCaptureService', () => {
     module = await Test.createTestingModule({
       providers: [
         LeaderboardsCaptureService,
+        ConfigService,
         {
           provide: getModelToken(LeaderboardEntry.name),
           useValue: entryModel,

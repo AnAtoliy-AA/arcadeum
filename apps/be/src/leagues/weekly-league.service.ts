@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import {
@@ -43,6 +44,7 @@ export interface LeagueStanding {
   trophies: number;
   prevRank: number;
   isCurrentUser: boolean;
+  isPrivate?: boolean;
 }
 
 export interface LeagueSnapshot {
@@ -61,6 +63,7 @@ export class WeeklyLeagueService {
   constructor(
     @InjectModel(WeeklyLeague.name)
     private readonly model: Model<WeeklyLeagueDocument>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   /**
@@ -365,7 +368,15 @@ export class WeeklyLeagueService {
     return null;
   }
 
-  private buildSnapshot(
+  /** Masks private players (age policy) in any list of standings. */
+  maskStandings<T extends { userId: string; username: string }>(
+    rows: T[],
+    viewerId?: string,
+  ): Promise<Array<T & { isPrivate?: boolean }>> {
+    return maskPrivateRows(rows, (r) => r.userId, this.agePolicy, viewerId);
+  }
+
+  private async buildSnapshot(
     league: {
       tier: LeagueTier;
       weekKey: string;
@@ -380,12 +391,12 @@ export class WeeklyLeagueService {
       demoteCount: number;
     },
     currentUserId: string,
-  ): LeagueSnapshot {
+  ): Promise<LeagueSnapshot> {
     // Sort by trophies descending, assign ranks
     const sorted = [...league.participants].sort(
       (a, b) => b.trophies - a.trophies,
     );
-    const participants: LeagueStanding[] = sorted.map((p, i) => ({
+    const standings: LeagueStanding[] = sorted.map((p, i) => ({
       rank: i + 1,
       userId: p.userId.toHexString(),
       username: p.username,
@@ -393,6 +404,7 @@ export class WeeklyLeagueService {
       prevRank: p.prevRank,
       isCurrentUser: p.userId.toHexString() === currentUserId,
     }));
+    const participants = await this.maskStandings(standings, currentUserId);
 
     // Next Sunday midnight UTC
     const [year, week] = league.weekKey.split('-W');

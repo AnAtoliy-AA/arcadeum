@@ -33,7 +33,7 @@ export function isEscapeKey(key: string): boolean {
  * always get a visible focus indicator.
  */
 export const BOARD_CELL_FOCUS_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]';
+  'focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]';
 
 /**
  * Invokes `handler` when the user presses Escape, while the listener is

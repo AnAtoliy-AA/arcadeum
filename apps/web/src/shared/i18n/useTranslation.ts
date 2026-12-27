@@ -1,5 +1,6 @@
 import { interpolate } from '@arcadeum/games-core';
 import { useLanguage } from './useLanguage';
+import { LAZY_NAMESPACES } from './scope';
 import type { EnglishTranslations } from './messages';
 import type { StringPaths } from './translation-paths';
 
@@ -33,7 +34,7 @@ function warnMissingTranslation(key: TranslationKey, locale: string): void {
  * t("common.invalid.key") // ❌ TypeScript error
  */
 export function useTranslation() {
-  const { messages, locale } = useLanguage();
+  const { messages, locale, ensureFull } = useLanguage();
 
   /**
    * Translates a key to its localized string value
@@ -53,6 +54,15 @@ export function useTranslation() {
       if (value && typeof value === 'object' && k in value) {
         value = (value as Record<string, unknown>)[k];
       } else {
+        // A key in a route-scoped namespace (games, pages) that the shell and
+        // the route scope did not carry: fetch the full bundle in the browser.
+        if (
+          ensureFull &&
+          typeof window !== 'undefined' &&
+          LAZY_NAMESPACES.has(keys[0])
+        ) {
+          queueMicrotask(ensureFull);
+        }
         // Translation not found - warn in development and return key
         warnMissingTranslation(key, locale || 'unknown');
         return key;

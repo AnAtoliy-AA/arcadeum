@@ -150,6 +150,7 @@ import { GameRuleVisibilityModule } from '../admin/game-visibility/game-rule-vis
 import { XpModule } from '../xp/xp.module';
 import { FriendsModule } from '../friends/friends.module';
 import { ClansModule } from '../clans/clans.module';
+import { ChallengesModule } from '../challenges/challenges.module';
 import { ActivityFeedModule } from './activity-feed/activity-feed.module';
 import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
 // Note: GamesModule ↔ LeaderboardsModule is a circular dep
@@ -232,6 +233,7 @@ import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
     ChessBroadcastModule,
     TablebaseModule,
     ArcadePetModule,
+    ChallengesModule,
   ],
   controllers: [
     GamesController,

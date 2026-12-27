@@ -336,7 +336,7 @@ export function CoordinateTrainer() {
 
         <div className="flex gap-8">
           <div className="text-center">
-            <div className="text-4xl font-bold text-[var(--primary)]">
+            <div className="text-4xl font-bold text-[var(--primaryFg)]">
               {score}
             </div>
             <div className="text-xs text-[var(--textSecondary)]">

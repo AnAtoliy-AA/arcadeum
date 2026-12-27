@@ -6,6 +6,7 @@ import {
   type Locale,
   type TranslationBundle,
 } from './index';
+import { buildShellMessages } from './scope';
 import { loadHomeMessages } from './messages/home';
 import { loadGames } from './messages/games/load-games';
 
@@ -79,4 +80,14 @@ export async function getServerLocale(): Promise<Locale> {
   const cookieStore = await cookies();
   const raw = cookieStore.get('app-language')?.value;
   return isLocale(raw) ? raw : DEFAULT_LOCALE;
+}
+
+/**
+ * The bundle the root layout serialises into every page: everything except
+ * the route-scoped parts of `games` and `pages` (see `./scope`).
+ */
+export async function getShellTranslations(
+  locale?: Locale,
+): Promise<TranslationBundle> {
+  return buildShellMessages(await getInitialTranslations(locale));
 }

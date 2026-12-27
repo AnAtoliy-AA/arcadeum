@@ -17,7 +17,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? buildPageMetadata({ locale, page: 'history', noIndex: true }) : {};
+  return isLocale(locale)
+    ? buildPageMetadata({ locale, page: 'history', noIndex: true })
+    : {};
 }
 
 interface PageProps {

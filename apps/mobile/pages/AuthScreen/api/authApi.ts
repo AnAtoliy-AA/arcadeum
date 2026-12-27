@@ -1,4 +1,8 @@
 import { authorize, AuthorizeResult, revoke } from 'react-native-app-auth';
+import {
+  AgeApiError,
+  parseAgeErrorText,
+} from '@/features/age-gate/lib/ageErrors';
 import * as AuthSession from 'expo-auth-session';
 import { platform } from '@/constants/platform';
 import { authConfig } from '../config/authConfig';
@@ -167,6 +171,8 @@ export async function registerLocal(
   });
   if (!res.ok) {
     const text = await res.text();
+    const ageError = parseAgeErrorText(text);
+    if (ageError) throw new AgeApiError(ageError);
     throw new Error(text || 'Registration failed');
   }
   return res.json() as Promise<RegisterResponse>;

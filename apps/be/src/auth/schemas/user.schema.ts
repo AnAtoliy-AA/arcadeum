@@ -109,6 +109,13 @@ export class User {
   @Prop({ type: String, default: null })
   blockedReason?: string | null;
 
+  /** Set when a PayPal refund, reversal or dispute left the account owing gems. */
+  @Prop({ type: Date, default: null })
+  paymentFlaggedAt?: Date | null;
+
+  @Prop({ type: String, default: null })
+  paymentFlagReason?: string | null;
+
   @Prop({ type: Date, default: null })
   deletedAt?: Date | null;
 }

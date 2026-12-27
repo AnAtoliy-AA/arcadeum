@@ -145,6 +145,17 @@ export class ReceiptsService {
     }
   }
 
+  /** Marks the receipt of `reference` as refunded, reversed or disputed. */
+  async markRefund(
+    reference: string,
+    refundStatus: 'refunded' | 'reversed' | 'disputed',
+  ): Promise<void> {
+    await this.receiptModel.updateOne(
+      { reference: { $eq: reference } },
+      { $set: { refundStatus, refundedAt: new Date() } },
+    );
+  }
+
   async listForUser(userId: string, limit = 50): Promise<ReceiptView[]> {
     const rows = await this.receiptModel
       .find({ userId: new Types.ObjectId(userId) })

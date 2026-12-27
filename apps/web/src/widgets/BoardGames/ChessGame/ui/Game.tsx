@@ -34,7 +34,7 @@ import {
 } from '../hooks';
 import { useStreamerMode } from '../lib/streamer-mode';
 import { calculateOptimisticChessState } from '../lib/optimisticMove';
-import { getChessA11yAnnouncement } from '../lib/a11yAnnouncement';
+import { useChessA11yAnnouncement } from '../lib/moveAnnouncement';
 import { downloadPGN } from '../lib/pgn';
 import { canShowEngineAids } from '../lib/engine-aids';
 import { isChessDraw, resolveChessThemeVariant } from '../lib/game-status';
@@ -343,17 +343,13 @@ function ChessGameImpl({
   const onRematchClick = useCallback(() => {
     void handleRematch([], undefined);
   }, [handleRematch]);
-  const a11yAnnouncement = useMemo(
-    () =>
-      getChessA11yAnnouncement(
-        displaySnapshot,
-        isGameOver,
-        currentUserId,
-        resolveDisplayNameBound,
-        t,
-      ),
-    [displaySnapshot, isGameOver, currentUserId, resolveDisplayNameBound, t],
-  );
+  const a11yAnnouncement = useChessA11yAnnouncement({
+    snapshot: displaySnapshot,
+    isGameOver,
+    currentUserId,
+    resolveName: resolveDisplayNameBound,
+    t,
+  });
   const liveAlternatives = liveEval?.alternatives ?? null;
   if (!room) return null;
   if (isLobby)

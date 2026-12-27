@@ -216,6 +216,13 @@ export const esMessages = {
       winner: '{{player}} ganó',
       draw: 'Empate',
     },
+    a11y: {
+      board:
+        'Tablero de tres en raya {{size}} por {{size}}. Usa las flechas para moverte y Enter o Espacio para colocar una marca.',
+      cellEmpty: 'Fila {{row}}, columna {{col}}: vacía',
+      cellMark: 'Fila {{row}}, columna {{col}}: {{mark}}',
+      movePlayed: '{{name}} jugó {{mark}} en {{cell}}',
+    },
     score: {
       x: 'Victorias de X',
       o: 'Victorias de O',

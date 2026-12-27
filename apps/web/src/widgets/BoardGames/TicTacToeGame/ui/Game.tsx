@@ -23,6 +23,7 @@ import { useGameSound } from '@/shared/lib/game-sounds';
 import type { TicTacToeGameProps } from '../types';
 import { useTicTacToeState } from '../hooks/useTicTacToeState';
 import { useTicTacToeActions } from '../hooks/useTicTacToeActions';
+import { useTicTacToeMoveAnnouncement } from '../hooks/useTicTacToeMoveAnnouncement';
 import { TicTacToeThemeProvider } from '../lib/TicTacToeThemeContext';
 import { TicTacToeLobby } from './TicTacToeLobby';
 import { TicTacToeBoard } from './TicTacToeBoard';
@@ -189,18 +190,37 @@ function TicTacToeGameImpl({
     [options.variant],
   );
 
+  const lastMoveText = useTicTacToeMoveAnnouncement({
+    board: snapshot?.board,
+    origin: snapshot?.origin,
+    players: snapshot?.players,
+    resolveName: resolveDisplayNameBound,
+    t,
+  });
+
   const a11yAnnouncement = useMemo(() => {
     if (!snapshot) return undefined;
-    if (isGameOver) {
-      return t(
-        `games.tic_tac_toe_v1.gameOver.${result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'draw'}`,
-      );
-    }
-    if (currentEntryId && currentEntryId === currentUserId) {
-      return t('games.tic_tac_toe_v1.status.yourTurn');
-    }
-    return t('games.tic_tac_toe_v1.status.waiting');
-  }, [snapshot, isGameOver, result, currentEntryId, currentUserId, t]);
+    const status = (() => {
+      if (isGameOver) {
+        return t(
+          `games.tic_tac_toe_v1.gameOver.${result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'draw'}`,
+        );
+      }
+      if (currentEntryId && currentEntryId === currentUserId) {
+        return t('games.tic_tac_toe_v1.status.yourTurn');
+      }
+      return t('games.tic_tac_toe_v1.status.waiting');
+    })();
+    return lastMoveText ? `${lastMoveText}. ${status}` : status;
+  }, [
+    snapshot,
+    isGameOver,
+    result,
+    currentEntryId,
+    currentUserId,
+    lastMoveText,
+    t,
+  ]);
 
   if (!room) return null;
 
@@ -259,7 +279,9 @@ function TicTacToeGameImpl({
             disabled={!myTurn || isGameOver}
             highlightedCell={effectiveHighlight}
             currentPlayerId={currentUserId}
-            ariaLabel={`Tic-Tac-Toe ${snapshot.options.boardSize}x${snapshot.options.boardSize} board`}
+            ariaLabel={t('games.tic_tac_toe_v1.a11y.board', {
+              size: snapshot.options.boardSize,
+            })}
             onCellClick={handleCellClick}
           />
         </>

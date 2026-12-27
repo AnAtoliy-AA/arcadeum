@@ -81,7 +81,7 @@ describe('TicTacToeBoard', () => {
       onCellClick,
     });
     const occupied = screen.getByTestId('ttt-cell-0-0');
-    expect(occupied).toBeDisabled();
+    expect(occupied).toHaveAttribute('aria-disabled', 'true');
     expect(occupied.textContent).toContain('X');
     fireEvent.click(occupied);
     expect(onCellClick).not.toHaveBeenCalled();

@@ -132,3 +132,39 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 - **Pachisi** already had named token buttons, roll/capture/home announcements and arrow cycling between movable tokens. Fixed the window-level Space shortcut (pass turn, or move the only movable token): it ignored only text inputs, so Space on a focused Leave or Rules button passed the turn instead of pressing the button; it now ignores any focused button, link or select. Token buttons get the shared board focus ring and `motion-safe` transitions. Spec: `board-keyboard-pachisi.spec.ts`.
 
 Not done yet: the solo puzzle boards (minesweeper, sudoku, 2048, solitaire, chess puzzles) and tower defense have grids and labels but no move announcements or keyboard specs yet.
+
+Not done yet (next PRs): the same pass for go, backgammon, pachisi and the other grid boards.
+
+Not done yet (next PRs): the same pass for checkers, go, sea battle, backgammon and the other grid boards; the move announcement for those. Checkers, go and backgammon already use the shared keyboard hook.
+
+## Follow-up 2: shared JS and mobile layout (PERF-MOBILE)
+
+### Shared JS (first-load) analysis
+
+Method: `productionBrowserSourceMaps: true` on a throwaway build, then summing `sourcesContent` per package and per source file over the `firstLoadChunkPaths` of `/[locale]` in `.next/diagnostics/route-bundle-stats.json` (`next experimental-analyze` writes a binary format that is harder to script). Sizes below are original source bytes, so they rank modules but are about 2.5x the minified size.
+
+- Framework (`next` client + `react-dom` + RSC runtime): about 1.7 MB of the 3.4 MB of source in the home first-load set (about half of the minified bytes). Not reducible by app code.
+- Already lazy: analytics and Speed Insights (`next/dynamic`), pet widget, root modals, consent settings dialog. Sentry has no client SDK (plain `fetch` reporter, 10 KB source). No wallet/Solana adapters, charts or stream widgets are in the shared set.
+- `@arcadeum/ui` had no `sideEffects` field, so the bundler kept every re-exported module that any import chain touched (`BoardDiagram`, `AnimatedDice`, `PracticeDrillBoard`, `MultiSelectDropdown`, ...). Declaring `"sideEffects": ["**/*.css", "**/*.scss"]` lets Turbopack drop unused modules.
+- Header: `MobileMenu` and `LiveActivityPopover` render nothing until opened, and the PWA install modal/banner and the offline prompt only appear after a trigger. All are now `next/dynamic` (`ssr: false`).
+- Still in the shared set and left alone: `socket.io-client` (about 95 KB source, imported synchronously by about 50 modules), header `ProfileMenu` (desktop only but part of the layout shift budget), session store and API client.
+
+| Route first-load JS (uncompressed) | before  | after          |
+| ---------------------------------- | ------- | -------------- |
+| home `/[locale]`                   | 1213 KB | 1039 KB (-14%) |
+| rooms                              | 1032 KB | 855 KB (-17%)  |
+| tic-tac-toe landing                | 1203 KB | 1068 KB (-11%) |
+| terms                              | 1031 KB | 832 KB (-19%)  |
+
+### Lab measurement (mobile Lighthouse, local, median of 3, no BE)
+
+| Page                | LCP ms before -> after                | FCP ms       | TBT ms            | Perf           |
+| ------------------- | ------------------------------------- | ------------ | ----------------- | -------------- |
+| home                | 5562 -> 5134                          | 1803 -> 1810 | 51 -> 155 (noisy) | 78 -> 78       |
+| tic-tac-toe landing | 4817 -> 4610                          | 1954 -> 1960 | 94 -> 263 (noisy) | 80 -> 77       |
+| rooms               | 4508 -> 4119                          | 1803 -> 1506 | 93 -> 116         | 83 -> 85       |
+| terms               | 4359 -> 4180 (4060 in a quiet re-run) | 1804 -> 1654 | 32 -> 35          | 84 -> 83 to 86 |
+
+LCP improves 4 to 9%. TBT varied between runs on the busy machine (a quiet re-run of the new build gave 31 to 52 ms on terms and home), so treat TBT as unchanged.
+
+Why LCP stays near 4 s: on non-home pages the LCP element is the SSR cookie banner paragraph. In a real (unthrottled) Chromium it is painted at the same time as the first contentful paint (LCP = FCP = 172 ms in a trace with a 4x CPU throttle), so real users do not wait for hydration. Lighthouse's simulated LCP is derived from the request graph and scales with the JS bytes in flight, which is why it still tracks bundle size. The next real cuts are `socket.io-client` (lazy connection after idle) and the home-only components that get hoisted into the shared chunk. INP is a field metric; Vercel Speed Insights collects it.

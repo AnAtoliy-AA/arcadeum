@@ -19,22 +19,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.33.41] - 2026-12-27
 
 ### Added
+
 - keyboard focus and Space safety for pachisi
 - keyboard and screen reader play for backgammon
 - keyboard and screen reader play for go
 
-
 ## [1.33.40] - 2026-12-27
 
 ### Added
-- keyboard and screen reader play for sea battle
 
+- keyboard and screen reader play for sea battle
 
 ## [1.33.39] - 2026-12-27
 
 ### Added
-- keyboard and screen reader play for checkers
 
+- keyboard and screen reader play for checkers
 
 ## [1.33.38] - 2026-12-27
 

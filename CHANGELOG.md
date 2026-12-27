@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.54] - 2026-12-27
+
+### Added
+- handle PayPal refund, reversal and dispute webhooks (ARC-000) (ARC-000)
+
+### Fixed
+- harden the refund order lookup and type the spec mocks (ARC-000) (ARC-000)
+
+
 ## [1.33.53] - 2026-12-27
 
 ### Fixed

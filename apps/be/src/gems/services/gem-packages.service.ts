@@ -83,7 +83,9 @@ export class GemPackagesService {
     if (dto.active !== undefined) updatePayload.active = dto.active;
 
     const doc = await this.model
-      .findByIdAndUpdate(new Types.ObjectId(id), updatePayload, { new: true })
+      .findByIdAndUpdate(new Types.ObjectId(id), updatePayload, {
+        returnDocument: 'after',
+      })
       .lean<GemPackageLean | null>();
     if (!doc) throw new NotFoundException('gems.packageNotFound');
     return this.toAdminView(doc);

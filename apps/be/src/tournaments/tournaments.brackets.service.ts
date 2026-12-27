@@ -136,7 +136,7 @@ export class TournamentsBracketsService {
             },
           },
         },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean<BracketTournamentLean | null>();
     if (!updated) {
@@ -241,7 +241,7 @@ export class TournamentsBracketsService {
     }
 
     const updated = await this.model
-      .findByIdAndUpdate(id, { $set }, { new: true })
+      .findByIdAndUpdate(id, { $set }, { returnDocument: 'after' })
       .lean<BracketTournamentLean | null>();
     if (!updated) {
       throw new NotFoundException({ code: 'TOURNAMENT_NOT_FOUND' });

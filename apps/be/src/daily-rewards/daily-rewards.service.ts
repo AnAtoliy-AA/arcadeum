@@ -186,7 +186,7 @@ export class DailyRewardsService {
             freezeTokens: newFreezeTokens,
           },
         },
-        { upsert: true, new: true, session },
+        { upsert: true, returnDocument: 'after', session },
       );
 
       return {
@@ -249,7 +249,7 @@ export class DailyRewardsService {
               currentStreak: 0,
             },
           },
-          { upsert: true, new: true, session },
+          { upsert: true, returnDocument: 'after', session },
         )
         .lean<UserDailyRewardLean>();
 

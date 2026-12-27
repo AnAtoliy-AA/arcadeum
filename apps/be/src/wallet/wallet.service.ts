@@ -259,7 +259,7 @@ export class WalletService {
     const user = await this.userModel.findOneAndUpdate(
       filter,
       { $inc: { [currency]: direction * amount } },
-      { new: true, session },
+      { returnDocument: 'after', session },
     );
 
     if (!user) {

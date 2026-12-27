@@ -178,7 +178,7 @@ export class GeoBlockService {
         reason: String(reason || '').slice(0, 500),
         active: true,
       },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
   }
 
@@ -189,7 +189,7 @@ export class GeoBlockService {
     return this.countryModel.findOneAndUpdate(
       { countryCode: sanitizedCode },
       { active: false },
-      { new: true },
+      { returnDocument: 'after' },
     );
   }
 

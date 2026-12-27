@@ -44,7 +44,11 @@ export class ChessProfilesService {
       ...(updates.title !== undefined && { title: updates.title }),
     };
     return this.model
-      .findOneAndUpdate({ userId }, { $set: allowedFields }, { new: true })
+      .findOneAndUpdate(
+        { userId },
+        { $set: allowedFields },
+        { returnDocument: 'after' },
+      )
       .exec();
   }
 

@@ -50,7 +50,7 @@ export class GameHistoryRematchService {
       .findOneAndUpdate(
         { _id: originalRoomId, rematchPending: { $ne: true } },
         { $set: { rematchPending: true } },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean()
       .exec();
@@ -63,7 +63,7 @@ export class GameHistoryRematchService {
         .findOneAndUpdate(
           { _id: originalRoomId, rematchPending: { $ne: true } },
           { $set: { rematchPending: true } },
-          { new: true },
+          { returnDocument: 'after' },
         )
         .lean()
         .exec();

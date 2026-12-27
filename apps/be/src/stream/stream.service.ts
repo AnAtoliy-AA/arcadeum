@@ -228,7 +228,7 @@ export class StreamService {
             },
             $inc: { version: 1 },
           },
-          { upsert: true, session, new: true },
+          { upsert: true, session, returnDocument: 'after' },
         )
         .lean<{ version: number }>();
       await this.auditModel.create(

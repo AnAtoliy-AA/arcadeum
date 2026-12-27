@@ -108,7 +108,7 @@ export class MarketingConsentService {
           $set,
           $push: { history: { $each: events, $slice: -HISTORY_LIMIT } },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean<PreferenceLean | null>();
     return this.toView(row);

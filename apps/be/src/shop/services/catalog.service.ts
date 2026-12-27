@@ -138,7 +138,7 @@ export class CatalogService {
     await this.overrideModel.findOneAndUpdate(
       { itemId },
       { $set: update },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
 
     this.invalidate(itemId);

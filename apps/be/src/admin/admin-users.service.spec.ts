@@ -364,7 +364,7 @@ describe('AdminUsersService', () => {
       expect(userModel.findByIdAndUpdate).toHaveBeenCalledWith(
         target._id.toString(),
         { $set: { role: 'admin' } },
-        { new: true, lean: true },
+        { returnDocument: 'after', lean: true },
       );
       expect(result.role).toBe('admin');
     });

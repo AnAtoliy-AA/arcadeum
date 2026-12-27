@@ -275,7 +275,7 @@ export class AccountDeletionService {
     const claimed = await this.requestModel.findOneAndUpdate(
       { _id: requestId, status: { $in: ['pending', 'failed', 'processing'] } },
       { $set: { status: 'processing' } },
-      { new: true },
+      { returnDocument: 'after' },
     );
     if (!claimed) return false;
 

@@ -440,7 +440,7 @@ export class ShopService {
         { $set: { [equipKey]: effective.id } },
         {
           session,
-          new: true,
+          returnDocument: 'after',
           projection: {
             equippedAvatarId: 1,
             equippedBadgeId: 1,

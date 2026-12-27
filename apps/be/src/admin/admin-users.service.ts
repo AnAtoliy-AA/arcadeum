@@ -135,7 +135,7 @@ export class AdminUsersService {
     const updated = await this.userModel.findByIdAndUpdate(
       targetId,
       { $set: { role: newRole } },
-      { new: true, lean: true },
+      { returnDocument: 'after', lean: true },
     );
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
@@ -188,7 +188,7 @@ export class AdminUsersService {
           blockedReason: reason ?? null,
         },
       },
-      { new: true, lean: true },
+      { returnDocument: 'after', lean: true },
     );
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
@@ -226,7 +226,7 @@ export class AdminUsersService {
           blockedReason: null,
         },
       },
-      { new: true, lean: true },
+      { returnDocument: 'after', lean: true },
     );
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
@@ -272,7 +272,7 @@ export class AdminUsersService {
     const updated = await this.userModel.findByIdAndUpdate(
       targetId,
       { $set: { deletedAt: new Date() } },
-      { new: true, lean: true },
+      { returnDocument: 'after', lean: true },
     );
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
@@ -304,7 +304,7 @@ export class AdminUsersService {
     const updated = await this.userModel.findByIdAndUpdate(
       targetId,
       { $set: { deletedAt: null } },
-      { new: true, lean: true },
+      { returnDocument: 'after', lean: true },
     );
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });

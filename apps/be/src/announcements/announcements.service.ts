@@ -238,7 +238,7 @@ export class AnnouncementsService {
     if (body.content !== undefined) $set.content = body.content;
 
     const updated = await this.model
-      .findByIdAndUpdate(id, { $set }, { new: true })
+      .findByIdAndUpdate(id, { $set }, { returnDocument: 'after' })
       .lean<AnnouncementLean | null>();
     if (!updated) {
       throw new NotFoundException({ code: 'ANNOUNCEMENT_NOT_FOUND' });

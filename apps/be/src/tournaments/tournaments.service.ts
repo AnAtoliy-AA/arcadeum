@@ -213,7 +213,7 @@ export class TournamentsService {
     if (body.content !== undefined) $set.content = body.content;
 
     const updated = await this.model
-      .findByIdAndUpdate(id, { $set }, { new: true })
+      .findByIdAndUpdate(id, { $set }, { returnDocument: 'after' })
       .lean<TournamentLean | null>();
     if (!updated) {
       throw new NotFoundException({ code: 'TOURNAMENT_NOT_FOUND' });

@@ -130,7 +130,7 @@ export class WeeklyCupsService implements OnApplicationBootstrap {
     const doc = await this.settingModel.findOneAndUpdate(
       { key: def.settingKey },
       { $set: updateFields },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
 
     const config: WeeklyCupConfig = {

@@ -98,7 +98,7 @@ export class EconomySettingsService {
       await this.settingModel.findOneAndUpdate(
         { key },
         { $set: { value, updatedBy: new Types.ObjectId(adminUserId) } },
-        { upsert: true, session, new: true },
+        { upsert: true, session, returnDocument: 'after' },
       );
       await this.auditModel.create(
         [

@@ -5,6 +5,7 @@ import { Checkerboard } from '@arcadeum/ui';
 import { useCheckersTheme } from '../lib/CheckersThemeContext';
 import { boardVars } from '../lib/theme-adapter';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { Board, CheckersPlayer, BoardPosition } from '../types';
 
 interface CheckersBoardProps {
@@ -36,6 +37,7 @@ export function CheckersBoard({
   isFlipped = false,
 }: CheckersBoardProps) {
   const theme = useCheckersTheme();
+  const { t } = useTranslation();
   const boardSize = board.length;
 
   const handleClick = useCallback(
@@ -62,14 +64,32 @@ export function CheckersBoard({
   });
 
   const cellLabel = useCallback(
-    (row: number, col: number, piece: Board[number][number] | null) => {
+    (
+      row: number,
+      col: number,
+      piece: Board[number][number] | null,
+      selected: boolean,
+    ) => {
       const pos = `${String.fromCharCode(97 + col)}${8 - row}`;
-      if (!piece) return `${ariaLabel} ${pos} empty`;
-      const color = playerColorMap[piece.playerId] ?? 'unknown';
-      const type = piece.type === 'king' ? 'king' : 'man';
-      return `${ariaLabel} ${pos} ${color} ${type}`;
+      const suffix = selected
+        ? `, ${t('games.checkers_v1.boardA11y.selected')}`
+        : '';
+      if (!piece) {
+        return `${pos}, ${t('games.checkers_v1.boardA11y.empty')}${suffix}`;
+      }
+      const color = playerColorMap[piece.playerId];
+      const colorWord =
+        color === 'light' || color === 'dark'
+          ? t(`games.checkers_v1.boardA11y.${color}`)
+          : '';
+      const type = t(
+        piece.type === 'king'
+          ? 'games.checkers_v1.boardA11y.king'
+          : 'games.checkers_v1.boardA11y.man',
+      );
+      return `${pos}, ${colorWord} ${type}${suffix}`.replace(/\s+/g, ' ');
     },
-    [ariaLabel, playerColorMap],
+    [playerColorMap, t],
   );
 
   const vars = useMemo(() => boardVars(theme), [theme]);
@@ -125,7 +145,7 @@ export function CheckersBoard({
             <div
               key={`${row}-${col}`}
               role="button"
-              aria-label={cellLabel(row, col, piece)}
+              aria-label={cellLabel(row, col, piece, isSelected)}
               data-testid={`checkers-cell-${row}-${col}`}
               className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none touch-manipulation transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
                 disabled ? 'cursor-default' : 'cursor-pointer'

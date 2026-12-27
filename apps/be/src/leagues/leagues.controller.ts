@@ -49,13 +49,15 @@ export class LeaguesController {
     return {
       tier,
       weekKey,
-      participants: sorted.map((p, i) => ({
-        rank: i + 1,
-        userId: p.userId.toHexString(),
-        username: p.username,
-        trophies: p.trophies,
-        prevRank: p.prevRank,
-      })),
+      participants: await this.leagueService.maskStandings(
+        sorted.map((p, i) => ({
+          rank: i + 1,
+          userId: p.userId.toHexString(),
+          username: p.username,
+          trophies: p.trophies,
+          prevRank: p.prevRank,
+        })),
+      ),
       promoteCount: league.promoteCount,
       demoteCount: league.demoteCount,
     };

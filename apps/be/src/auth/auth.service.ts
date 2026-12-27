@@ -23,18 +23,17 @@ import {
   UserDataSegregationService,
 } from './services';
 import { LoginLockoutService } from './services/login-lockout.service';
-import { escapeRegExp } from '../common/utils/escape-regexp';
-import {
-  buildAuthUserProfile,
-  ensureUserUsername,
-  resolveDisplayName,
-} from './auth-helpers';
+import { buildAuthUserProfile, ensureUserUsername } from './auth-helpers';
 import type {
   AuthUserProfile,
   AuthTokensResponse,
   OAuthTokenResponse,
-  UserRole,
 } from './lib/types';
+import {
+  searchUsers,
+  type UserSearchParams,
+  type UserSearchResult,
+} from './lib/user-search';
 import { ReferralService } from '../referrals/referral.service';
 import { InventoryService } from '../shop/services/inventory.service';
 import { SignupRewardService } from './services';
@@ -333,71 +332,8 @@ export class AuthService {
     );
   }
 
-  async searchUsers(params: {
-    query: string;
-    requestingUserId: string;
-    limit?: number;
-    includeSelf?: boolean;
-  }): Promise<
-    Array<{
-      id: string;
-      email: string;
-      username: string;
-      displayName: string;
-      role: UserRole;
-    }>
-  > {
-    const trimmed = params.query?.trim();
-    if (!trimmed) {
-      return [];
-    }
-
-    const limit = Math.min(Math.max(params.limit ?? 10, 1), 25);
-    const pattern = new RegExp(escapeRegExp(trimmed), 'i');
-    const orConditions: Record<string, unknown>[] = [
-      { username: pattern },
-      { usernameNormalized: pattern },
-      { email: pattern },
-      { displayName: pattern },
-    ];
-
-    if (Types.ObjectId.isValid(trimmed)) {
-      orConditions.push({ _id: new Types.ObjectId(trimmed) });
-    }
-
-    const query: Record<string, unknown> = {
-      $or: orConditions,
-    };
-    if (!params.includeSelf) {
-      query._id = { $ne: params.requestingUserId };
-    }
-
-    const users = await this.userModel
-      .find(query)
-      .select('username email usernameNormalized displayName role')
-      .sort({ usernameNormalized: 1 })
-      .limit(limit)
-      .lean()
-      .exec();
-
-    // Accounts the age policy keeps private cannot be found by name.
-    const hidden = await this.agePolicy.filterHidden(
-      users.map((u) => String(u._id)),
-      'public_profile',
-    );
-    return users
-      .filter(
-        (user) =>
-          !hidden.has(String(user._id)) ||
-          String(user._id) === params.requestingUserId,
-      )
-      .map((user) => ({
-        id: String(user._id),
-        email: user.email,
-        username: user.username,
-        displayName: resolveDisplayName(user),
-        role: user.role ?? 'free',
-      }));
+  searchUsers(params: UserSearchParams): Promise<UserSearchResult[]> {
+    return searchUsers(this.userModel, this.agePolicy, params);
   }
 
   async getUserProfileById(userId: string): Promise<AuthUserProfile> {

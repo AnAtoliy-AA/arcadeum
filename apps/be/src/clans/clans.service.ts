@@ -6,7 +6,9 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Clan, ClanDocument, ClanRole } from './schemas/clan.schema';
@@ -43,6 +45,7 @@ export interface ClanMemberView {
   gamesPlayed: number;
   online: boolean;
   joinedAt: string;
+  isPrivate?: boolean;
 }
 
 interface LeanUser {
@@ -81,6 +84,7 @@ export class ClansService {
     private readonly userModel: Model<UserDocument>,
     @Inject(ClansGateway)
     private readonly gateway: ClansGateway,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async createClan(
@@ -359,7 +363,7 @@ export class ClansService {
 
     const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
-    return members.map((m) => {
+    const rows = members.map((m) => {
       const user = userMap.get(String(m.userId));
       return {
         id: String(m._id),
@@ -374,6 +378,7 @@ export class ClansService {
         joinedAt: m.createdAt?.toISOString() ?? '',
       };
     });
+    return maskPrivateRows(rows, (r) => r.userId, this.agePolicy);
   }
 
   async searchClans(query: string, limit = 20): Promise<ClanView[]> {

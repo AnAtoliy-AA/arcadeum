@@ -30,6 +30,7 @@ import {
   type FriendRequest,
 } from '@/shared/api/friends';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar/EquippedPlayerAvatar';
+import { usePlayerName } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import { UserIcon } from '@arcadeum/ui/components/Icons/index';
 import { AddFriendCard } from './AddFriendCard';
 import { FriendCard } from './FriendCard';
@@ -89,6 +90,7 @@ export default function FriendsPageContent({
   const { snapshot } = useSessionTokens();
   const token = snapshot.accessToken ?? accessToken;
   const router = useRouter();
+  const playerName = usePlayerName();
   const routes = useRoutes();
 
   const [friends, setFriends] = useState<Friend[]>([]);
@@ -232,15 +234,15 @@ export default function FriendsPageContent({
           { token },
         );
         router.push(
-          `/chat?chatId=${response.chatId}&receiverIds=${friend.userId}&title=${encodeURIComponent(friend.displayName || friend.username)}`,
+          `/chat?chatId=${response.chatId}&receiverIds=${friend.userId}&title=${encodeURIComponent(playerName(friend.displayName || friend.username, friend.isPrivate))}`,
         );
       } catch {
         router.push(
-          `/chat?receiverIds=${friend.userId}&title=${encodeURIComponent(friend.displayName || friend.username)}`,
+          `/chat?receiverIds=${friend.userId}&title=${encodeURIComponent(playerName(friend.displayName || friend.username, friend.isPrivate))}`,
         );
       }
     },
-    [token, snapshot.userId, router],
+    [token, snapshot.userId, router, playerName],
   );
 
   const hasAnyContent =
@@ -309,18 +311,30 @@ export default function FriendsPageContent({
                   <Card key={req.id} variant="default">
                     <div className="flex flex-row gap-3 items-center">
                       <EquippedPlayerAvatar
-                        name={req.displayName ?? req.username}
+                        name={playerName(
+                          req.displayName ?? req.username,
+                          req.isPrivate,
+                        )}
                         equippedAvatarId={req.equippedAvatarId}
                         equippedBadgeId={null}
+                        isPrivate={req.isPrivate}
                         size="sm"
                       />
-                      <button
-                        type="button"
-                        className="flex-1 text-left text-[16px] font-medium hover:underline cursor-pointer"
-                        onClick={() => router.push(routes.profile(req.userId))}
-                      >
-                        {req.displayName ?? req.username}
-                      </button>
+                      {req.isPrivate ? (
+                        <span className="flex-1 text-left text-[16px] font-medium">
+                          {playerName(req.username, true)}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="flex-1 text-left text-[16px] font-medium hover:underline cursor-pointer"
+                          onClick={() =>
+                            router.push(routes.profile(req.userId))
+                          }
+                        >
+                          {req.displayName ?? req.username}
+                        </button>
+                      )}
                       <Button
                         variant="primary"
                         size="sm"
@@ -359,18 +373,30 @@ export default function FriendsPageContent({
                   <Card key={req.id} variant="default">
                     <div className="flex flex-row gap-3 items-center">
                       <EquippedPlayerAvatar
-                        name={req.displayName ?? req.username}
+                        name={playerName(
+                          req.displayName ?? req.username,
+                          req.isPrivate,
+                        )}
                         equippedAvatarId={req.equippedAvatarId}
                         equippedBadgeId={null}
+                        isPrivate={req.isPrivate}
                         size="sm"
                       />
-                      <button
-                        type="button"
-                        className="flex-1 text-left text-[16px] font-medium hover:underline cursor-pointer"
-                        onClick={() => router.push(routes.profile(req.userId))}
-                      >
-                        {req.displayName ?? req.username}
-                      </button>
+                      {req.isPrivate ? (
+                        <span className="flex-1 text-left text-[16px] font-medium">
+                          {playerName(req.username, true)}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="flex-1 text-left text-[16px] font-medium hover:underline cursor-pointer"
+                          onClick={() =>
+                            router.push(routes.profile(req.userId))
+                          }
+                        >
+                          {req.displayName ?? req.username}
+                        </button>
+                      )}
                       <Badge variant="warning" size="sm">
                         {tt.requests?.pending ?? 'Pending'}
                       </Badge>
@@ -421,7 +447,10 @@ export default function FriendsPageContent({
             <span className="text-[16px]">
               {(tt.removeConfirm ?? 'Remove {name} from your friends?').replace(
                 '{name}',
-                removeTarget?.displayName ?? removeTarget?.username ?? '',
+                playerName(
+                  removeTarget?.displayName ?? removeTarget?.username ?? '',
+                  removeTarget?.isPrivate,
+                ),
               )}
             </span>
           </ModalBody>
@@ -455,8 +484,13 @@ export default function FriendsPageContent({
           open={!!giftTarget}
           onClose={() => setGiftTarget(null)}
           recipientId={giftTarget.userId}
-          recipientName={giftTarget.displayName ?? giftTarget.username}
-          recipientAvatarId={giftTarget.equippedAvatarId}
+          recipientName={playerName(
+            giftTarget.displayName ?? giftTarget.username,
+            giftTarget.isPrivate,
+          )}
+          recipientAvatarId={
+            giftTarget.isPrivate ? null : giftTarget.equippedAvatarId
+          }
         />
       )}
     </div>

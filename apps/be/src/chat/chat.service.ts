@@ -101,7 +101,8 @@ export class ChatService {
       lookup.set(id, {
         id,
         username: user.username,
-        email: user.email ?? null,
+        // Never expose other people's e-mail to chat partners.
+        email: null,
         displayName,
       });
     }

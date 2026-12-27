@@ -24,6 +24,7 @@ export interface ClanMember {
   gamesPlayed: number;
   online: boolean;
   joinedAt: string;
+  isPrivate?: boolean;
 }
 
 export interface ClanLeaderboardEntry {

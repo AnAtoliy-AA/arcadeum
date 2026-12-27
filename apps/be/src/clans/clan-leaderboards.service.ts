@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Clan, ClanDocument } from './schemas/clan.schema';
@@ -17,6 +18,7 @@ export interface ClanLeaderboardEntryView {
   totalWins: number;
   totalGames: number;
   winRate: number;
+  isPrivate?: boolean;
 }
 
 export interface ClanLeaderboardResponse {
@@ -72,6 +74,7 @@ export class ClanLeaderboardsService {
     @InjectModel(ClanMember.name)
     private readonly clanMemberModel: Model<ClanMemberDocument>,
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async getClanLeaderboard(
@@ -187,7 +190,7 @@ export class ClanLeaderboardsService {
 
     const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
-    return members.map((m, index) => {
+    const rows = members.map((m, index) => {
       const user = userMap.get(String(m.userId));
       const winRate =
         m.gamesPlayed > 0 ? Math.round((m.wins / m.gamesPlayed) * 100) : 0;
@@ -204,5 +207,6 @@ export class ClanLeaderboardsService {
         winRate,
       };
     });
+    return maskPrivateRows(rows, (r) => r.userId, this.agePolicy);
   }
 }

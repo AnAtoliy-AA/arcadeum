@@ -228,7 +228,8 @@ export class GameRoomsService {
     if (!canViewRoom(room, userId)) {
       throw new ForbiddenException('Cannot view this room');
     }
-    return this.gameRoomsMapper.prepareRoomSummary(room, userId);
+    // Spectators see private players masked; players inside the room see each other.
+    return this.gameRoomsMapper.prepareRoomSummary(room, userId, true);
   }
 
   async joinRoom(

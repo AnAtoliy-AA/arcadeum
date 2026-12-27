@@ -4,6 +4,7 @@ import { memo } from 'react';
 import { Card, Button, Badge } from '@arcadeum/ui';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar/EquippedPlayerAvatar';
 import type { Friend } from '@/shared/api/friends';
+import { usePlayerName } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 
 export interface FriendCardLabels {
   online?: string;
@@ -35,21 +36,31 @@ export const FriendCard = memo(function FriendCard({
   onGift,
   onRemove,
 }: FriendCardProps) {
+  const playerName = usePlayerName();
+  const name = playerName(
+    friend.displayName ?? friend.username,
+    friend.isPrivate,
+  );
   return (
     <Card variant="default">
       <div className="flex flex-row gap-3 items-center">
         <EquippedPlayerAvatar
-          name={friend.displayName ?? friend.username}
+          name={name}
           equippedAvatarId={friend.equippedAvatarId}
           equippedBadgeId={null}
+          isPrivate={friend.isPrivate}
           size="sm"
         />
         <div
-          className="flex flex-col items-stretch flex-1 gap-1 cursor-pointer"
-          onClick={() => onProfile(friend.userId)}
+          className={`flex flex-col items-stretch flex-1 gap-1 ${friend.isPrivate ? '' : 'cursor-pointer'}`}
+          onClick={
+            friend.isPrivate ? undefined : () => onProfile(friend.userId)
+          }
         >
-          <span className="text-[16px] font-semibold hover:underline">
-            {friend.displayName ?? friend.username}
+          <span
+            className={`text-[16px] font-semibold ${friend.isPrivate ? '' : 'hover:underline'}`}
+          >
+            {name}
           </span>
           <div className="flex flex-row items-center gap-2">
             <Badge variant={friend.online ? 'success' : 'neutral'} size="sm">

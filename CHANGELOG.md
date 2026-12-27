@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.48] - 2026-12-27
+
+### Added
+- keyboard and screen reader support for 2048
+- keyboard and screen reader support for Sudoku
+
+
 ## [1.33.47] - 2026-12-27
 
 ### Added

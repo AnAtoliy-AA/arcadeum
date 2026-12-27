@@ -35,6 +35,7 @@ const EXPECTED_KIND: Record<string, string> = {
   hearts_v1: 'table',
   spades_v1: 'table',
   texas_holdem_v1: 'table',
+  tower_defense_v1: 'tower_defense',
 };
 
 function steps(timeline: ReplayTimeline): TimelineStep[] {

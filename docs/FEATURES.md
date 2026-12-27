@@ -429,7 +429,7 @@ Dedicated rules for each AI crawler, allowing public content:
 - **Arcade Pet**: backend hardening, home booth, away report, accessible modals
 - **Home Activity section**: live and recent activity in one feed
 - **Rooms**: reworked rooms browser and create-room flow, real roster for started rooms, capacity locked at start
-- **Replays**: every recorded move can be stepped through for all games
+- **Replays**: every recorded move can be stepped through for the 14 replay-enabled engines (Tower Defense records the map, towers, wave, base health and gold per move; the wave itself is a deterministic simulation and shows its outcome, not enemy positions)
 - **Post-match**: runs on leave and abandon too, idempotent stats, admin XP backfill for unrewarded live games
 - **Economy and payments**: purchases require sign-in, checkout consent, ARC risk acknowledgement, purchase receipts, sanctions geo-block ([ARC_PAYMENTS.md](ARC_PAYMENTS.md))
 - **Age policy**: configurable 18+ or teen mode, neutral age gate, restrictions on chat, profile, activity feed and prize tournaments

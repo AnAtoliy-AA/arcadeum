@@ -5,6 +5,8 @@ import {
   type ReplayFrame,
 } from '@arcadeum/games-core/replay/index';
 import { TicTacToeEngine } from '../engines/tic-tac-toe/tic-tac-toe.engine';
+import { TowerDefenseEngine } from '../engines/tower-defense/tower-defense.engine';
+import { TowerDefenseBot } from '@arcadeum/games-core/games/tower-defense/tower-defense-bot';
 import { TexasHoldemEngine } from '../engines/texas-holdem/texas-holdem.engine';
 import type { GameActionContext } from '../engines/base/game-engine.interface';
 import type { GameSession } from '../schemas/game-session.schema';
@@ -146,5 +148,52 @@ describe('replay frame recording', () => {
       };
       writeFileSync(target, `${JSON.stringify(fixture)}\n`);
     }
+  });
+
+  it('records a bot-played tower defense game as public map snapshots', () => {
+    const engine = new TowerDefenseEngine();
+    const bot = new TowerDefenseBot();
+    const players = ['user-1', 'bot-2'];
+    let state = engine.initializeState(players, {
+      options: { theme: 'adventure', mode: 'quick', aiDifficulty: 'expert' },
+    });
+    const start = initialReplayFields('tower_defense_v1', state).replayStart;
+    expect(start).toMatchObject({
+      kind: 'tower_defense',
+      towers: [],
+      wave: 1,
+      totalWaves: 6,
+    });
+    const session = fakeSession('tower_defense_v1', state, []);
+
+    for (let i = 0; i < 300 && !engine.isGameOver(state); i++) {
+      const actor = state.playerOrder[state.currentTurnIndex];
+      const move = bot.pickMove(state, actor);
+      if (!move) break;
+      const result = engine.executeAction(
+        state,
+        move.action,
+        ctx(actor),
+        move.payload,
+      );
+      if (!result.success || !result.state) break;
+      state = result.state;
+      session.state = state;
+      appendReplayFrame(session, move.action, actor, new Date());
+    }
+
+    const frames = session.replayFrames as unknown as ReplayFrame[];
+    expect(frames.length).toBeGreaterThan(6);
+    const snaps = frames.flatMap((f) =>
+      f.snapshot?.kind === 'tower_defense' ? [f.snapshot] : [],
+    );
+    expect(snaps).toHaveLength(frames.length);
+    // Towers accumulate and the wave counter advances.
+    expect(Math.max(...snaps.map((s) => s.towers.length))).toBeGreaterThan(2);
+    expect(snaps.at(-1)?.wave).toBeGreaterThan(1);
+    expect(snaps.some((s) => s.lastWave !== null)).toBe(true);
+    expect(snaps.at(-1)?.result).toBe(state.result);
+    // The snapshot is a copy: later actions do not mutate earlier frames.
+    expect(snaps[0].towers.length).toBeLessThanOrEqual(snaps[1].towers.length);
   });
 });

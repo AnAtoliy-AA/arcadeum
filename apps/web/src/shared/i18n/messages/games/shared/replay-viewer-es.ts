@@ -45,6 +45,12 @@ export const replayViewerEs = {
     raise: 'Subió',
     forfeit: 'Abandonó',
     ability: 'Usó una habilidad',
+    buildTower: 'Construyó una torre en {{cell}}',
+    upgradeTower: 'Mejoró una torre en {{cell}}',
+    sellTower: 'Vendió una torre en {{cell}}',
+    endBuild: 'Terminó el turno de construcción',
+    waveFought:
+      'Oleada {{wave}}: {{killed}} de {{total}} derrotados, {{leaked}} pasaron',
   },
   table: {
     cards: 'Cartas',

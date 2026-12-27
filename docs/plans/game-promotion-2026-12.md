@@ -22,8 +22,8 @@ workspace; those items are marked "verify by hand" and are what soak time is for
 | How to play               | Collapsible panel before the first move, rules in 5 locales (added in this PR) |
 | Known bugs                | None open that blocks a fair match                                             |
 
-Replays exist for 13 engines: tic-tac-toe, chess, checkers, go, sea battle, backgammon, pachisi, cat dash,
-critical, cascade, hearts, spades and Texas Hold'em. Glimworm, Tower Defense and the four solo games have none.
+Replays exist for 14 engines: tic-tac-toe, chess, checkers, go, sea battle, backgammon, pachisi, cat dash,
+critical, cascade, hearts, spades, Texas Hold'em and Tower Defense. Glimworm and the four solo games have none.
 Solo games are single player and report to the solo leaderboards instead of the match history.
 
 ## Verdicts
@@ -74,7 +74,10 @@ status: 'experimental',  ->  status: 'beta',
 ### Tower Defense (`beta`) - blocked
 
 - Rules, bot (3 tiers) and service have specs (5 backend, 4 web).
-- **No replay projection** (not in the 13 engines above): finished matches have no replay.
+- Replay projection: **done** (`projectTowerDefense`, a `tower_defense` snapshot per move: towers, wave, base health,
+  gold and kills per player, last wave outcome; the viewer has a map board). Tested with a real bot-played game
+  fixture. Enemies are not stored per step (the wave is a deterministic simulation resolved in one `end_turn`),
+  so a replay shows the wave result, not enemy movement.
 - **No e2e spec**, and the shipping commit marked its gameplay shorts entry unverified.
 - Phone usability not verified (grid board with a tower palette).
 - Needs: a replay projection for towers and waves, one e2e, a manual phone pass. Then ready for `active`.

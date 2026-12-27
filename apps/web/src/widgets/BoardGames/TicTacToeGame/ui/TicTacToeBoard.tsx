@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTicTacToeTheme } from '../lib/TicTacToeThemeContext';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { MarkGlyph } from './TicTacToeMarkGlyph';
 import type {
   CellValue,
@@ -79,6 +80,7 @@ function CellRenderer({
   onHover,
   onLeave,
 }: CellRendererProps) {
+  const { t } = useTranslation();
   const isWinning = winSet.has(`${rowIdx}:${colIdx}`);
   const ownerInfo = cell ? symbolByOwner.get(cell) : null;
   const cellDisabled = disabled || cell !== null;
@@ -99,7 +101,7 @@ function CellRenderer({
 
   return (
     <button
-      className={`ttt-cell focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]${isWinning ? ' ttt-winning' : ''}${isHighlighted ? ' ttt-highlighted' : ''}${isAtLimit ? ' ttt-at-limit' : ''}`}
+      className={`ttt-cell focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]${isWinning ? ' ttt-winning' : ''}${isHighlighted ? ' ttt-highlighted' : ''}${isAtLimit ? ' ttt-at-limit' : ''}`}
       style={{
         ...cellStyle,
         display: 'flex',
@@ -129,14 +131,23 @@ function CellRenderer({
       type="button"
       role="gridcell"
       data-testid={`ttt-cell-${rowIdx}-${colIdx}`}
-      disabled={cellDisabled}
-      aria-label={
+      // aria-disabled (not `disabled`) keeps taken cells focusable so arrow-key
+      // navigation can pass over them and screen readers can read their mark.
+      aria-disabled={cellDisabled || undefined}
+      aria-label={t(
         ownerInfo
-          ? `Row ${rowIdx - origin.row}, Column ${colIdx - origin.col}: ${ownerInfo.mark} mark`
-          : `Row ${rowIdx - origin.row}, Column ${colIdx - origin.col}: empty`
-      }
+          ? 'games.tic_tac_toe_v1.a11y.cellMark'
+          : 'games.tic_tac_toe_v1.a11y.cellEmpty',
+        {
+          row: rowIdx - origin.row + 1,
+          col: colIdx - origin.col + 1,
+          ...(ownerInfo ? { mark: ownerInfo.mark } : {}),
+        },
+      )}
       {...cellFocusProps}
-      onClick={() => onCellClick(rowIdx, colIdx)}
+      onClick={() => {
+        if (!cellDisabled) onCellClick(rowIdx, colIdx);
+      }}
       onMouseEnter={() => {
         if (!cell && !disabled) onHover(rowIdx, colIdx);
       }}
@@ -347,8 +358,10 @@ function TicTacToeBoardImpl({
   const { gridProps, getCellProps } = useBoardKeyboardNavigation({
     rows,
     cols,
-    disabled: disabled || isScrollable,
-    onActivate: ({ row, col }) => onCellClick(row, col),
+    disabled: isScrollable,
+    onActivate: ({ row, col }) => {
+      if (!disabled && board[row]?.[col] === null) onCellClick(row, col);
+    },
   });
 
   const cellStyle: React.CSSProperties = useMemo(
@@ -395,33 +408,35 @@ function TicTacToeBoardImpl({
         style={gridStyle}
         {...gridProps}
       >
-        {board.map((row, rowIdx) =>
-          row.map((cell, colIdx) => (
-            <MemoizedCellRenderer
-              key={`${rowIdx}-${colIdx}`}
-              rowIdx={rowIdx}
-              colIdx={colIdx}
-              cell={cell}
-              origin={origin}
-              disabled={disabled}
-              winSet={winSet}
-              symbolByOwner={symbolByOwner}
-              hoveredCell={hoveredCell}
-              currentPlayerId={currentPlayerId}
-              highlightedCell={highlightedCell}
-              maxBoardSize={maxBoardSize}
-              rows={rows}
-              cols={cols}
-              theme={theme}
-              cellStyle={cellStyle}
-              playerCursor={playerCursor}
-              cellFocusProps={getCellProps(rowIdx, colIdx)}
-              onCellClick={handleCellClick}
-              onHover={handleHover}
-              onLeave={handleLeave}
-            />
-          )),
-        )}
+        {board.map((row, rowIdx) => (
+          <div key={rowIdx} role="row" style={{ display: 'contents' }}>
+            {row.map((cell, colIdx) => (
+              <MemoizedCellRenderer
+                key={`${rowIdx}-${colIdx}`}
+                rowIdx={rowIdx}
+                colIdx={colIdx}
+                cell={cell}
+                origin={origin}
+                disabled={disabled}
+                winSet={winSet}
+                symbolByOwner={symbolByOwner}
+                hoveredCell={hoveredCell}
+                currentPlayerId={currentPlayerId}
+                highlightedCell={highlightedCell}
+                maxBoardSize={maxBoardSize}
+                rows={rows}
+                cols={cols}
+                theme={theme}
+                cellStyle={cellStyle}
+                playerCursor={playerCursor}
+                cellFocusProps={getCellProps(rowIdx, colIdx)}
+                onCellClick={handleCellClick}
+                onHover={handleHover}
+                onLeave={handleLeave}
+              />
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );

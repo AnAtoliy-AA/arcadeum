@@ -86,6 +86,23 @@ Verification: server-rendered text of 65 routes in `en` and `ru` (about 130 page
 
 HTML shrinks by 45 to 55% and first paint improves by about 400 ms. LCP does not move on home and the game landing (within the +-10% noise of single local runs): it is bound by hydration of the shared JS, which this change does not touch.
 
+## Follow-up 3: game boards for keyboard and screen readers (PERF-A11Y-3)
+
+Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `apps/web/src/shared/lib/a11y.tsx`, `BOARD_CELL_FOCUS_CLASS`). This pass fixes the gaps found on tic-tac-toe and chess.
+
+- **Tic-tac-toe**
+  - Taken cells were `disabled` buttons, so arrow-key navigation could not move onto or past them and a screen reader skipped their mark. They now use `aria-disabled` and stay focusable; Enter/Space on a taken cell or out of turn does nothing.
+  - The grid is navigable even when it is not your turn (read-only browsing); only activation is guarded.
+  - Cell names are localized (`games.tic_tac_toe_v1.a11y.cellEmpty` / `cellMark`, 1-based "Row 2, column 2: empty"), and the board has a localized description with the key hints.
+  - Cells sit in `role="row"` wrappers (`display: contents`) so the grid has a valid ARIA structure.
+  - The live region now says what happened ("Bot 1 played O on B2. Your turn", "You won!"). The move is derived on the client by diffing the board (`lib/moveAnnouncement.ts`), so engines and the BE are unchanged. Joining a game in progress stays silent, and the infinity board growing is not mistaken for a move.
+  - `prefers-reduced-motion` disables the mark pop, winning pulse and highlight pulse.
+- **Chess** already had roving focus, square labels and reduced-motion handling. Added the move to the live region ("Bot 1 played Nf6. Check"), via `useChessA11yAnnouncement`; the notation is filled in when the server confirms an optimistic move.
+- **Focus ring**: `BOARD_CELL_FOCUS_CLASS` used `outline-solid`, which does not exist in Tailwind 3, so the ring fell back to the browser default style. It is now `outline` (solid, 2px, `--primary`) on tic-tac-toe, chess and checkers.
+- **Tests**: unit tests for the move diffing and phrases, and two Playwright specs with a mocked socket: `board-keyboard-tic-tac-toe.spec.ts` (a full game against a scripted bot using only the keyboard, including arrowing over taken cells and the win announcement) and `board-keyboard-chess.spec.ts` (select, deselect, move e2 to e4, hear the move).
+
+Not done yet (next PRs): the same pass for checkers, go, sea battle, backgammon and the other grid boards; the move announcement for those. Checkers, go and backgammon already use the shared keyboard hook.
+
 ## Follow-up 2: shared JS and mobile layout (PERF-MOBILE)
 
 ### Shared JS (first-load) analysis

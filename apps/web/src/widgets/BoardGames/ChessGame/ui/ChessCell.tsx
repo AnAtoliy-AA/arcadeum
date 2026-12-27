@@ -102,7 +102,7 @@ function ChessCell({
       data-movable={isMyPiece && !disabled ? 'true' : undefined}
       className={`flex-1 aspect-square relative flex items-center justify-center select-none ${
         isMyPiece && !disabled ? 'touch-none' : 'touch-manipulation'
-      } motion-safe:transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
+      } motion-safe:transition-colors duration-150 focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
         canInteract ? 'cursor-pointer' : 'cursor-default'
       } ${legalTarget ? (isDragOver ? 'brightness-125' : 'hover:brightness-125') : ''}`}
       aria-label={ariaLabel}

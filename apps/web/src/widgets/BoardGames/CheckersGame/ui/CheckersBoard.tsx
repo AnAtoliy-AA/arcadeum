@@ -147,7 +147,7 @@ export function CheckersBoard({
               role="button"
               aria-label={cellLabel(row, col, piece, isSelected)}
               data-testid={`checkers-cell-${row}-${col}`}
-              className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none touch-manipulation transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
+              className={`flex-1 aspect-square relative flex items-center justify-center overflow-hidden select-none touch-manipulation transition-colors duration-150 focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)] ${bgClass} ${
                 disabled ? 'cursor-default' : 'cursor-pointer'
               }`}
               onClick={() => handleClick(row, col)}

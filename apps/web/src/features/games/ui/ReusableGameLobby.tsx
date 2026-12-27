@@ -23,6 +23,7 @@ import { LobbySetupSection } from './LobbySetupSection';
 import { LobbyHeaderBar } from './LobbyHeaderBar';
 import { useLobbyBots } from './useLobbyBots';
 import { useLobbyCatalogRules } from './useLobbyCatalogRules';
+import { HowToPlayPanel } from './HowToPlayPanel';
 import {
   getLobbyPhase,
   getFieldSizeBadge,
@@ -63,6 +64,7 @@ export function ReusableGameLobby(props: ReusableGameLobbyProps) {
     optionsSlot,
     headerActionsSlot,
     rulesModalSlot,
+    howToPlaySlot,
     extraPlayersCardSlot,
     onRuleComingSoonChange,
   } = props;
@@ -278,6 +280,12 @@ export function ReusableGameLobby(props: ReusableGameLobbyProps) {
             difficultyHardLabel={difficultyHardLabel}
             difficultyExpertLabel={difficultyExpertLabel}
           />
+
+          {howToPlaySlot && room.status === 'lobby' ? (
+            <HowToPlayPanel gameId={room.gameId}>
+              {howToPlaySlot}
+            </HowToPlayPanel>
+          ) : null}
         </div>
 
         <LobbySidebar

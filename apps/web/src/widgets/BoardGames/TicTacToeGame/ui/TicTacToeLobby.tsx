@@ -77,6 +77,16 @@ export function TicTacToeLobby({
           />
         }
         onStartGame={withDifficultyDefault(onStartGame)}
+        howToPlaySlot={
+          <RulesModal
+            open
+            onClose={() => {}}
+            panel
+            boardSize={options.boardSize}
+            winLength={getWinLength(options)}
+            expansionMargin={options.expansionMargin}
+          />
+        }
         onLeaveRoom={onLeaveRoom}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}

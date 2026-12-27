@@ -287,6 +287,8 @@ export const esMessages = {
     rules: {
       title: 'Reglas del Ajedrez',
       objective: 'Objetivo',
+      piecesText:
+        '♔ Rey: una casilla en cualquier dirección. ♕ Dama: cualquier distancia, recta o en diagonal. ♖ Torre: en línea recta. ♗ Alfil: en diagonal. ♘ Caballo: salto en L. ♙ Peón: un paso adelante (dos desde su casilla inicial) y captura en diagonal.',
       objectiveText:
         'Jaque mate al rey de tu oponente. El rey está en jaque mate cuando está en jaque y no hay movimiento legal para escapar.',
       pieces: 'Piezas',

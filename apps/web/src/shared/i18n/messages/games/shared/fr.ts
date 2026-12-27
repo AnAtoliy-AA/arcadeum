@@ -307,6 +307,9 @@ export const frMessages = {
   lobby: {
     gameSettings: 'Paramètres de la partie',
     advancedSettings: 'Paramètres avancés',
+    howToPlayTitle: 'Comment jouer',
+    howToPlayHint:
+      'Nouveau ici ? Un petit rappel avant votre premier coup. Touchez pour masquer ou afficher.',
     botsTitle: 'Robots',
     botsHint: 'Remplissez les places libres avec des joueurs IA',
     roomCode: 'Code du salon',
@@ -377,6 +380,14 @@ export const frMessages = {
     difficultyMediumDesc: 'Ciblage intelligent avec stratégie verrouillée',
     difficultyHardDesc: 'Ciblage de précision basé sur la probabilité',
     difficultyExpertDesc: 'Recherche en profondeur maximale, sans erreur',
+    difficultyHintEasy:
+      'Adversaire détendu. Il rate souvent de bons coups, idéal pour apprendre.',
+    difficultyHintMedium:
+      'Adversaire équilibré. Il joue de façon sensée, mais fait encore des erreurs.',
+    difficultyHintHard:
+      "Adversaire fort. Il se trompe rarement et prévoit plusieurs coups à l'avance.",
+    difficultyHintExpert:
+      'Joue à pleine force, presque sans erreur. Attendez-vous à un vrai défi.',
     difficultyBeginner: 'Débutant',
     difficultyIntermediate: 'Intermédiaire',
     difficultyAdvanced: 'Avancé',

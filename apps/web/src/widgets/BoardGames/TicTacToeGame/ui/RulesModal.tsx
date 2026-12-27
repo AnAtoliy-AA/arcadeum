@@ -9,6 +9,8 @@ interface RulesModalProps {
   boardSize: number | string;
   winLength: number;
   expansionMargin?: number;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
 export function RulesModal({
@@ -17,6 +19,7 @@ export function RulesModal({
   boardSize,
   winLength,
   expansionMargin = 3,
+  panel,
 }: RulesModalProps) {
   const { t } = useTranslation();
   const isInfinity = boardSize === 'infinity';
@@ -63,6 +66,7 @@ export function RulesModal({
       title={t('games.tic_tac_toe_v1.rules.title')}
       icon="❌"
       rules={rules}
+      panel={panel}
     />
   );
 }

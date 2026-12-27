@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.39] - 2026-12-27
+
+### Added
+- keyboard and screen reader play for checkers
+
+
 ## [1.33.38] - 2026-12-27
 
 ### Added

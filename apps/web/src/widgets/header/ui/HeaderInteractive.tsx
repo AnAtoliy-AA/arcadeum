@@ -17,7 +17,19 @@ import {
 import { MobileLoginIndicator } from '@arcadeum/ui/components/MobileLoginIndicator/MobileLoginIndicator';
 import ProfileMenu from '@/widgets/header/ui/ProfileMenu';
 import dynamic from 'next/dynamic';
-import MobileMenu from '@/widgets/header/ui/MobileMenu';
+
+// Both render nothing until the user opens them, so keep them out of the
+// shared first-load chunk and fetch on demand.
+const MobileMenu = dynamic(() => import('@/widgets/header/ui/MobileMenu'), {
+  ssr: false,
+});
+const LiveActivityPopover = dynamic(
+  () =>
+    import('@/features/live-stats/ui/LiveActivityPopover').then(
+      (m) => m.LiveActivityPopover,
+    ),
+  { ssr: false },
+);
 
 const NotificationBell = dynamic(
   () =>
@@ -29,7 +41,6 @@ const NotificationBell = dynamic(
 import LanguageSwitcher from '@/widgets/header/ui/LanguageSwitcher';
 import {
   LivePulseBadge,
-  LiveActivityPopover,
   useLiveStatsWs,
   useLiveStatsStore,
 } from '@/features/live-stats';
@@ -69,6 +80,7 @@ export function HeaderInteractive({
   const { snapshot } = useSessionTokens();
 
   useLiveStatsWs();
+  const isLivePopoverOpen = useLiveStatsStore((s) => s.isPopoverOpen);
 
   useEffect(() => {
     return useLiveStatsStore.subscribe((state) => {
@@ -144,7 +156,7 @@ export function HeaderInteractive({
           <>
             <div className="relative inline-flex items-center">
               <LivePulseBadge />
-              <LiveActivityPopover />
+              {isLivePopoverOpen && <LiveActivityPopover />}
             </div>
 
             {isAuthenticated && (

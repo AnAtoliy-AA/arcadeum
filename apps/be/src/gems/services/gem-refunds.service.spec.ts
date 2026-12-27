@@ -21,6 +21,19 @@ interface FakePurchase {
   webhookEventIds: string[];
 }
 
+type UpdateCall = [unknown, { $set: Record<string, unknown> }];
+
+/** The $set of the nth updateOne call, typed so lint can follow the access. */
+const setOf = (
+  model: { updateOne: jest.Mock },
+  index = 0,
+): Record<string, unknown> =>
+  (model.updateOne.mock.calls as UpdateCall[])[index][1].$set;
+
+/** The gem amount of the nth wallet debit call. */
+const debitAmount = (wallet: { debit: jest.Mock }, index = 0): unknown =>
+  (wallet.debit.mock.calls as unknown[][])[index][2];
+
 function make(
   opts: { gemsBalance?: number; purchase?: Partial<FakePurchase> | null } = {},
 ) {
@@ -90,7 +103,7 @@ describe('GemRefundsService', () => {
       `gem-clawback-${REFUNDED_FULL.id}`,
       expect.anything(),
     );
-    const set = purchaseModel.updateOne.mock.calls[0][1].$set;
+    const set = setOf(purchaseModel);
     expect(set).toMatchObject({ status: 'refunded', refundedUsdCents: 499 });
     expect(receipts.markRefund).toHaveBeenCalledWith(
       'ORDER17CHARS000001',
@@ -103,20 +116,16 @@ describe('GemRefundsService', () => {
     const { svc, wallet } = make();
     await svc.handleEvent(REFUNDED_PARTIAL);
     // 200 / 499 of 100 gems, rounded up
-    expect(wallet.debit.mock.calls[0][2]).toBe(41);
+    expect(debitAmount(wallet)).toBe(41);
   });
 
   it('spent gems: takes what is left, records the shortfall and flags the user', async () => {
     const { svc, wallet, userModel, purchaseModel } = make({ gemsBalance: 30 });
     const out = await svc.handleEvent(REFUNDED_FULL);
     expect(out).toMatchObject({ gemsReversed: 30, gemsShortfall: 70 });
-    expect(wallet.debit.mock.calls[0][2]).toBe(30);
-    expect(purchaseModel.updateOne.mock.calls[0][1].$set.gemsShortfall).toBe(
-      70,
-    );
-    expect(
-      userModel.updateOne.mock.calls[0][1].$set.paymentFlaggedAt,
-    ).toBeInstanceOf(Date);
+    expect(debitAmount(wallet)).toBe(30);
+    expect(setOf(purchaseModel).gemsShortfall).toBe(70);
+    expect(setOf(userModel).paymentFlaggedAt).toBeInstanceOf(Date);
   });
 
   it('empty wallet: no debit, full shortfall, user flagged', async () => {
@@ -141,9 +150,7 @@ describe('GemRefundsService', () => {
   it('dispute marks the purchase disputed and flags the account', async () => {
     const { svc, purchaseModel, userModel, receipts } = make();
     await svc.handleEvent(DISPUTE_CREATED);
-    expect(purchaseModel.updateOne.mock.calls[0][1].$set.status).toBe(
-      'disputed',
-    );
+    expect(setOf(purchaseModel).status).toBe('disputed');
     expect(userModel.updateOne).toHaveBeenCalled();
     expect(receipts.markRefund).toHaveBeenCalledWith(
       'ORDER17CHARS000001',

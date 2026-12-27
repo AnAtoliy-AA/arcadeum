@@ -40,9 +40,10 @@ describe('PaypalGateway.verifyWebhookSignature', () => {
     await expect(
       gw().verifyWebhookSignature(headers, { id: 'e' }),
     ).resolves.toBe(true);
-    const body = post.mock.calls.find((c) =>
+    const call = (post.mock.calls as unknown[][]).find((c) =>
       String(c[0]).includes('verify-webhook'),
-    )[1];
+    );
+    const body = call?.[1];
     expect(body).toMatchObject({ webhook_id: 'WH-ID', transmission_id: 't1' });
   });
 

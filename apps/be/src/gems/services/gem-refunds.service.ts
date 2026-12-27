@@ -54,8 +54,10 @@ export class GemRefundsService {
         : null);
     if (!orderId) return { handled: false, reason: 'order_not_resolved' };
 
+    // $eq plus String() keeps a webhook-supplied id from acting as a query
+    // operator (NoSQL injection).
     const purchase = await this.purchaseModel.findOne({
-      paypalOrderId: orderId,
+      paypalOrderId: { $eq: String(orderId) },
     });
     if (!purchase) return { handled: false, reason: 'not_a_gem_purchase' };
     if (purchase.webhookEventIds.includes(parsed.eventId)) {

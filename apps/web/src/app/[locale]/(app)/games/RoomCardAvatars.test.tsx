@@ -3,7 +3,13 @@ import { render, screen } from '@testing-library/react';
 import { RoomCardAvatars } from './RoomCardAvatars';
 
 vi.mock('@/shared/ui/PlayerAvatar', () => ({
-  EquippedPlayerAvatar: ({ name }: { name: string }) => <span>{name}</span>,
+  EquippedPlayerAvatar: ({
+    name,
+    isPrivate,
+  }: {
+    name: string;
+    isPrivate?: boolean;
+  }) => <span data-private={isPrivate ? 'true' : undefined}>{name}</span>,
 }));
 
 const members = [{ id: 'u1', displayName: 'Ann' }];
@@ -30,5 +36,18 @@ describe('RoomCardAvatars', () => {
       />,
     );
     expect(screen.queryAllByTestId('room-card-empty-slot')).toHaveLength(0);
+  });
+
+  it('passes the private flag so the avatar shows a silhouette', () => {
+    render(
+      <RoomCardAvatars
+        members={[{ id: 'u2', displayName: 'Private player', isPrivate: true }]}
+        labelFor={(m) => m.displayName ?? m.id}
+      />,
+    );
+    expect(screen.getByText('Private player')).toHaveAttribute(
+      'data-private',
+      'true',
+    );
   });
 });

@@ -93,4 +93,32 @@ describe('LobbySetupSection', () => {
     expect(screen.queryByTestId('bot-count-1')).toBeNull();
     expect(screen.getByTestId('house-rules')).toBeTruthy();
   });
+
+  it('shows a different hint for each of the four levels', () => {
+    const seen = new Set<string>();
+    for (const level of ['easy', 'medium', 'hard', 'expert'] as const) {
+      const { unmount } = render(
+        <LobbySetupSection {...props({ difficulty: level })} />,
+      );
+      const hint = screen.getByTestId('difficulty-hint').textContent ?? '';
+      expect(hint.length).toBeGreaterThan(0);
+      seen.add(hint);
+      unmount();
+    }
+    expect(seen.size).toBe(4);
+  });
+
+  it('maps legacy stored levels onto the nearest hint', () => {
+    const hintFor = (difficulty: string) => {
+      const { unmount } = render(
+        <LobbySetupSection {...props({ difficulty })} />,
+      );
+      const text = screen.getByTestId('difficulty-hint').textContent;
+      unmount();
+      return text;
+    };
+    expect(hintFor('beginner')).toBe(hintFor('easy'));
+    expect(hintFor('strong')).toBe(hintFor('hard'));
+    expect(hintFor('master')).toBe(hintFor('expert'));
+  });
 });

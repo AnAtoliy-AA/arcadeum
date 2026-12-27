@@ -7,6 +7,7 @@ import {
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
+import { AllowBlocked } from '../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import { JwtOptionalAuthGuard } from '../auth/jwt/jwt-optional.guard';
@@ -45,6 +46,7 @@ export class AgePolicyController {
     };
   }
 
+  @AllowBlocked()
   @Get('status')
   @UseGuards(JwtAuthGuard)
   getStatus(@Req() req: RequestWithUser): Promise<AgeStatus> {
@@ -52,6 +54,7 @@ export class AgePolicyController {
   }
 
   /** Once-only answer to the sign-in prompt for existing accounts. */
+  @AllowBlocked()
   @Post('declaration')
   @UseGuards(JwtAuthGuard)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })

@@ -13,6 +13,7 @@ import {
   Headers,
   HttpCode,
 } from '@nestjs/common';
+import { AllowBlocked } from '../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import {
@@ -317,6 +318,7 @@ export class AuthController {
     return { ok: true };
   }
 
+  @AllowBlocked()
   @Get('me')
   @UseGuards(JwtAuthGuard)
   async me(@Req() req: Request) {

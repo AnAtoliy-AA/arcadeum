@@ -12,6 +12,7 @@ import {
 } from '@/shared/lib/analytics';
 import { useAnalyticsGate } from '@/features/consent/lib/useAnalyticsGate';
 import { captureAttribution } from './attribution';
+import { checkDay2Return } from './milestones';
 import {
   loadPlausible,
   sendPlausibleEvent,
@@ -23,7 +24,10 @@ export function AnalyticsProvider() {
   const gate = useAnalyticsGate();
 
   useEffect(() => {
-    if (gate.attribution) captureAttribution(window.location.search);
+    if (gate.attribution) {
+      captureAttribution(window.location.search);
+      checkDay2Return();
+    }
   }, [gate.attribution]);
 
   useEffect(() => {

@@ -8,6 +8,8 @@ interface RulesModalProps {
   open: boolean;
   onClose: () => void;
   variant?: string;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
 const SECTIONS = [
@@ -22,6 +24,7 @@ export const RulesModal = memo(function RulesModal({
   open,
   onClose,
   variant,
+  panel,
 }: RulesModalProps) {
   const { t } = useTranslation();
 
@@ -43,6 +46,7 @@ export const RulesModal = memo(function RulesModal({
       icon="♥"
       variant={variant}
       rules={rules}
+      panel={panel}
     />
   );
 });

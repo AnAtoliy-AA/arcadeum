@@ -1,4 +1,6 @@
-import { Inject, Injectable, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Optional, forwardRef } from '@nestjs/common';
+import { AgePolicyService } from '../age-policy';
+import { maskPrivateEntries } from './leaderboards.privacy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import {
@@ -105,6 +107,7 @@ export class LeaderboardsService {
     private readonly historyStats: GameHistoryStatsService,
     @Inject(forwardRef(() => FriendsService))
     private readonly friendsService: FriendsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   // De-dupe in-flight upstream calls so concurrent requests don't all run
@@ -341,12 +344,17 @@ export class LeaderboardsService {
       opponentType,
     );
 
-    let scopeFiltered = real.entries;
+    const entries = await maskPrivateEntries(
+      real.entries,
+      this.agePolicy,
+      args.selfUserId,
+    );
+    let scopeFiltered = entries;
     if (args.scope === 'friends' && args.selfUserId) {
       const friendIds = await this.friendsService.getFriendIds(args.selfUserId);
       const friendIdSet = new Set(friendIds);
       friendIdSet.add(args.selfUserId);
-      scopeFiltered = real.entries.filter((e) => friendIdSet.has(e.playerId));
+      scopeFiltered = entries.filter((e) => friendIdSet.has(e.playerId));
     }
 
     const filtered = trimmedQ
@@ -362,7 +370,7 @@ export class LeaderboardsService {
 
     // Mythic + podium come from page 1's top of the unfiltered window so a
     // search that hides the top players still shows the real mythic.
-    const top = real.entries.slice(0, 3).map((e) => hydratePlayer(e));
+    const top = entries.slice(0, 3).map((e) => hydratePlayer(e));
     const podium: LeaderboardSnapshotDto['podium'] =
       page === 1 && top[0] && top[1] && top[2]
         ? [top[0], top[1], top[2]]
@@ -396,7 +404,7 @@ export class LeaderboardsService {
         .exec(),
     ]);
 
-    const regionAgg = aggregateRegionsFromReal(real.entries);
+    const regionAgg = aggregateRegionsFromReal(entries);
 
     const squadsDto: SquadDto[] = squadsDocs.map((s, i) => ({
       id: s.squadId,
@@ -423,7 +431,7 @@ export class LeaderboardsService {
       : null;
 
     const selfRaw = args.selfUserId
-      ? real.entries.find((e) => e.playerId === args.selfUserId)
+      ? entries.find((e) => e.playerId === args.selfUserId)
       : undefined;
     const self: LeaderboardPlayerDto | null = selfRaw
       ? hydratePlayer(selfRaw)

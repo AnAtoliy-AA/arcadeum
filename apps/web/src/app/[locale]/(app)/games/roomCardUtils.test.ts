@@ -73,6 +73,32 @@ describe('roomCardUtils', () => {
     expect(memberLabel({ id: 'u', displayName: 'Ann' }, labels)).toBe('Ann');
   });
 
+  it('labels private members with the neutral name, never their own', () => {
+    const labels = {
+      guest: (id: string) => `G${id}`,
+      bot: 'Bot',
+      hidden: 'Private player',
+    };
+    expect(
+      memberLabel(
+        {
+          id: 'u',
+          displayName: 'Private player',
+          username: 'kid',
+          isPrivate: true,
+        },
+        labels,
+      ),
+    ).toBe('Private player');
+    // Even if a stale payload still carried the real name.
+    expect(
+      memberLabel(
+        { id: 'u', displayName: 'Kid Real', isPrivate: true },
+        labels,
+      ),
+    ).toBe('Private player');
+  });
+
   it('has no seats left once the game started or finished', () => {
     const open = { playerCount: 2, maxPlayers: 5 };
     expect(seatsLeft(room({ ...open, status: 'in_progress' }))).toBeNull();

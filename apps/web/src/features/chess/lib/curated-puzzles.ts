@@ -4,6 +4,7 @@ export const THEME_CATEGORIES = [
   { id: 'all', label: 'All Tactics' },
   { id: 'mateIn1', label: 'Mate in 1' },
   { id: 'mateIn2', label: 'Mate in 2' },
+  { id: 'mateIn3', label: 'Mate in 3' },
   { id: 'backRankMate', label: 'Back Rank Mate' },
   { id: 'smotheredMate', label: 'Smothered Mate' },
   { id: 'fork', label: 'Forks' },

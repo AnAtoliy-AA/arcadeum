@@ -62,6 +62,7 @@ Comprehensive list of all implemented features across the platform.
 - Quickplay matchmaking (bot matches)
 - Matchmaking queue for human opponents
 - Room invite codes
+- Challenge a friend: opaque, expiring (7 days) share links from the post-game screen that open a landing page (`/{locale}/challenge/{token}`); the friend joins as a guest with one tap, no sign-up; guests are offered sign-up to save results; the registered inviter earns a small, capped coin reward (Admin > Economy) when the friend finishes a game
 - Room kick player
 - Room spectator/watch mode
 - Room leave
@@ -97,6 +98,7 @@ Comprehensive list of all implemented features across the platform.
 - **Battle Pass** — seasonal tiered reward progression
 - **Daily Challenges** — gameplay challenges with completion tracking
 - **Daily Rewards** — streak-based login rewards
+- **Today card (home)** — one "what to do today" card: streak counter with a shield explanation (a streak freeze protects the streak once), daily challenge progress with inline claim, a gold Play now button pointing at the next unfinished challenge, and an opt-in daily reminder. The reminder is a promotional push, so enabling it records explicit push marketing consent (Privacy settings) and the `daily_reward_ready` category; the reminder cron skips every user without push consent. Off by default, never pre-checked.
 - **Seasons** — time-limited competitive seasons with automated rollover
 - **Rewards Hub** — centralized rewards page
 

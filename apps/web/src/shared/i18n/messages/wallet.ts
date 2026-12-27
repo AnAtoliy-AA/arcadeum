@@ -50,6 +50,7 @@ export interface WalletMessages {
     gem_to_coin_conversion_credit: string;
     referral_bonus: string;
     referral_tier_bonus: string;
+    challenge_reward: string;
     daily_reward: string;
     shop_purchase: string;
     shop_purchase_arc: string;
@@ -112,6 +113,7 @@ export const en: WalletMessages = {
     gem_to_coin_conversion_credit: 'Coins from conversion',
     referral_bonus: 'Referral bonus',
     referral_tier_bonus: 'Referral tier bonus',
+    challenge_reward: 'Friend challenge reward',
     daily_reward: 'Daily reward',
     shop_purchase: 'Shop purchase',
     shop_purchase_arc: 'Shop purchase (ARC)',
@@ -174,6 +176,7 @@ export const ru: DeepPartial<WalletMessages> = {
     gem_to_coin_conversion_credit: 'Монеты из конвертации',
     referral_bonus: 'Реферальный бонус',
     referral_tier_bonus: 'Бонус уровня реферала',
+    challenge_reward: 'Награда за вызов другу',
     daily_reward: 'Ежедневная награда',
     shop_purchase: 'Покупка в магазине',
     shop_purchase_arc: 'Покупка в магазине (ARC)',
@@ -236,6 +239,7 @@ export const es: DeepPartial<WalletMessages> = {
     gem_to_coin_conversion_credit: 'Monedas de conversión',
     referral_bonus: 'Bono de referido',
     referral_tier_bonus: 'Bono de nivel de referido',
+    challenge_reward: 'Recompensa por desafiar a un amigo',
     daily_reward: 'Recompensa diaria',
     shop_purchase: 'Compra en tienda',
     shop_purchase_arc: 'Compra en tienda (ARC)',
@@ -299,6 +303,7 @@ export const fr: DeepPartial<WalletMessages> = {
     gem_to_coin_conversion_credit: 'Pièces de conversion',
     referral_bonus: 'Bonus de parrainage',
     referral_tier_bonus: 'Bonus de niveau de parrainage',
+    challenge_reward: "Récompense de défi d'ami",
     daily_reward: 'Récompense quotidienne',
     shop_purchase: 'Achat en boutique',
     shop_purchase_arc: 'Achat en boutique (ARC)',
@@ -361,6 +366,7 @@ export const by: DeepPartial<WalletMessages> = {
     gem_to_coin_conversion_credit: 'Манеты з канвертацыі',
     referral_bonus: 'Рэферальны бонус',
     referral_tier_bonus: 'Бонус узроўню рэферала',
+    challenge_reward: 'Узнагарода за выклік сябру',
     daily_reward: 'Штодзённая ўзнагарода',
     shop_purchase: 'Пакупка ў краме',
     shop_purchase_arc: 'Пакупка ў краме (ARC)',

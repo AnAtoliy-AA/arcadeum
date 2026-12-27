@@ -1,4 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService } from '../age-policy';
+import { PRIVATE_PLAYER_NAME } from '../age-policy/lib/public-identity';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, type PipelineStage } from 'mongoose';
 import { SoloScore } from './schemas/solo-score.schema';
@@ -30,6 +32,7 @@ export class SoloScoresService {
     private readonly userModel: Model<User>,
     private readonly soloRatingService: SoloRatingService,
     private readonly xpSettings: XpSettingsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async getLeaderboard(
@@ -156,10 +159,16 @@ export class SoloScoresService {
         : [];
 
     const userMap = new Map(users.map((u) => [String(u._id), u]));
+    const hidden = this.agePolicy
+      ? await this.agePolicy.filterHidden(userIds)
+      : new Set<string>();
 
     const entries = rawEntries.map((e, i) => {
-      const user = userMap.get(e.playerId);
+      const user = hidden.has(e.playerId) ? undefined : userMap.get(e.playerId);
       return {
+        ...(hidden.has(e.playerId)
+          ? { username: PRIVATE_PLAYER_NAME, isPrivate: true }
+          : {}),
         rank: offset + i + 1,
         playerId: e.playerId,
         username: user?.username ?? 'Unknown',

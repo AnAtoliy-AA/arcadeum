@@ -8,6 +8,8 @@ export interface WeeklyCupCaptain {
   displayName: string | null;
   seed: number;
   waitlist: boolean;
+  /** Age policy keeps this player private; `displayName` is a neutral fallback. */
+  isPrivate?: boolean;
 }
 
 export interface WeeklyCupResponse {

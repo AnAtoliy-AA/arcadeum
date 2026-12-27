@@ -26,6 +26,7 @@ describe('SanctionsService', () => {
   let chatPolicy: { invalidateMute: jest.Mock };
   let audit: { record: jest.Mock };
   let notifier: { notifyDecision: jest.Mock; notifyAppealOutcome: jest.Mock };
+  let sessions: { onAccountBlocked: jest.Mock; onAccountUnblocked: jest.Mock };
   let service: SanctionsService;
 
   beforeEach(() => {
@@ -56,6 +57,10 @@ describe('SanctionsService', () => {
       notifyDecision: jest.fn().mockResolvedValue(undefined),
       notifyAppealOutcome: jest.fn().mockResolvedValue(undefined),
     };
+    sessions = {
+      onAccountBlocked: jest.fn().mockResolvedValue(undefined),
+      onAccountUnblocked: jest.fn(),
+    };
     service = new SanctionsService(
       sanctionModel as never,
       userModel as never,
@@ -66,6 +71,7 @@ describe('SanctionsService', () => {
       chatPolicy as unknown as ChatPolicyService,
       audit as unknown as ModerationAuditService,
       notifier as unknown as ModerationNotifier,
+      sessions as never,
     );
   });
 
@@ -100,6 +106,27 @@ describe('SanctionsService', () => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- Jest asymmetric matcher
       { $set: expect.objectContaining({ isBlocked: true }) },
     );
+  });
+
+  it('a ban ends open sessions: tokens, status cache and sockets', async () => {
+    await service.apply({ ...base, action: 'ban' });
+    expect(sessions.onAccountBlocked).toHaveBeenCalledWith(userId);
+  });
+
+  it('a mute does not end sessions', async () => {
+    await service.apply({ ...base, action: 'mute', durationHours: 1 });
+    expect(sessions.onAccountBlocked).not.toHaveBeenCalled();
+  });
+
+  it('an expired timed ban lifts the block and frees the account at once', async () => {
+    const d = doc({ action: 'ban' });
+    sanctionModel.find.mockReturnValueOnce(chain([{ _id: d._id }]));
+    sanctionModel.findById.mockReturnValue({ exec: () => Promise.resolve(d) });
+    await service.expireSanctions();
+    expect(userModel.updateOne).toHaveBeenCalledWith(expect.anything(), {
+      $set: { isBlocked: false, blockedAt: null, blockedReason: null },
+    });
+    expect(sessions.onAccountUnblocked).toHaveBeenCalledWith(userId);
   });
 
   it('resets username on both user and profile documents', async () => {

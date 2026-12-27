@@ -4,7 +4,9 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { SessionRevocationService } from '../auth/sessions/session-revocation.service';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { User, UserDocument } from '../auth/schemas/user.schema';
@@ -40,6 +42,7 @@ interface UserDocLean {
 export class AdminUsersService {
   constructor(
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @Optional() private readonly sessions?: SessionRevocationService,
   ) {}
 
   async list(args: ListArgs): Promise<AdminUsersResponse> {
@@ -190,6 +193,7 @@ export class AdminUsersService {
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
     }
+    await this.sessions?.onAccountBlocked(targetId);
     return this.toAdminUserItem(updated as unknown as UserDocLean);
   }
 
@@ -227,6 +231,7 @@ export class AdminUsersService {
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
     }
+    this.sessions?.onAccountUnblocked(targetId);
     return this.toAdminUserItem(updated as unknown as UserDocLean);
   }
 
@@ -272,6 +277,7 @@ export class AdminUsersService {
     if (!updated) {
       throw new NotFoundException({ code: 'USER_NOT_FOUND' });
     }
+    await this.sessions?.onAccountBlocked(targetId);
     return this.toAdminUserItem(updated as unknown as UserDocLean);
   }
 

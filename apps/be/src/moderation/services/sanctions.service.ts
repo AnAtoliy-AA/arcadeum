@@ -5,7 +5,9 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { SessionRevocationService } from '../../auth/sessions/session-revocation.service';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { randomBytes } from 'crypto';
@@ -86,6 +88,7 @@ export class SanctionsService {
     private readonly chatPolicy: ChatPolicyService,
     private readonly audit: ModerationAuditService,
     private readonly notifier: ModerationNotifier,
+    @Optional() private readonly sessions?: SessionRevocationService,
   ) {}
 
   async apply(input: ApplySanctionInput): Promise<Sanction> {
@@ -176,6 +179,7 @@ export class SanctionsService {
             },
           )
           .exec();
+        await this.sessions?.onAccountBlocked(userId);
         this.logger.log(
           `User ${userId} banned until ${until?.toISOString() ?? 'forever'}`,
         );
@@ -287,6 +291,7 @@ export class SanctionsService {
         { $set: { isBlocked: false, blockedAt: null, blockedReason: null } },
       )
       .exec();
+    this.sessions?.onAccountUnblocked(userId);
   }
 
   /** Expire temporary mutes and bans. */

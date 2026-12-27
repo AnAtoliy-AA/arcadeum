@@ -5,6 +5,8 @@ export interface MemberLike {
   displayName?: string | null;
   username?: string | null;
   email?: string | null;
+  /** Age policy keeps this player private from non-participants. */
+  isPrivate?: boolean;
 }
 
 export const isBotId = (id: string) => id.startsWith('bot-');
@@ -76,8 +78,9 @@ export function resolveRoomCta(
 
 export function memberLabel(
   member: MemberLike,
-  labels: { guest: (id: string) => string; bot: string },
+  labels: { guest: (id: string) => string; bot: string; hidden?: string },
 ): string {
+  if (member.isPrivate && labels.hidden) return labels.hidden;
   const name = member.displayName?.trim();
   if (name && !name.startsWith('anon_')) return name;
   if (isAnonId(member.id)) return labels.guest(member.id.slice(5, 9));

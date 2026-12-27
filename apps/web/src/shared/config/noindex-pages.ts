@@ -44,6 +44,8 @@ export const NOINDEX_SLUGS: ReadonlySet<SlugKey> = new Set<SlugKey>([
 export const NOINDEX_DIRS: ReadonlySet<string> = new Set([
   'replays',
   'battle-pass',
+  // Personal, expiring friend-challenge links.
+  'challenge',
   // Data-rights pages: reachable by link (app stores, emails), never indexed.
   'account',
   'unsubscribe',

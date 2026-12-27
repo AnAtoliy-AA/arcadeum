@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { UserIcon } from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
 import type { ActivityFeedActor } from '@/shared/api/activity';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useRoutes } from '@/shared/config/useRoutes';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar';
+import { PrivatePlayerAvatar } from '@/shared/ui/PlayerAvatar/PrivatePlayerAvatar';
 
 /** Display label for an actor: public name, or a neutral role label. */
 export function useActorLabel() {
@@ -24,15 +24,7 @@ export function ActivityActorAvatar({ actor }: { actor: ActivityFeedActor }) {
   // Private accounts get a neutral silhouette instead of initials made
   // from the placeholder label.
   if (actor.kind === 'hidden') {
-    return (
-      <span
-        aria-hidden
-        data-testid="activity-avatar-hidden"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--glassBorder)] bg-[var(--backgroundHover)] text-[var(--textSecondary)]"
-      >
-        <UserIcon size={16} />
-      </span>
-    );
+    return <PrivatePlayerAvatar data-testid="activity-avatar-hidden" />;
   }
   return (
     <span aria-hidden className="shrink-0">

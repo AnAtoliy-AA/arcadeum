@@ -18,6 +18,7 @@ import {
 } from '@/shared/i18n/useTranslation';
 import { GameResultModal } from '@/features/games/ui/GameResultModal';
 import { GameRulesModal } from '@/features/games/ui/GameRulesModal';
+import { HowToPlayPanel } from '@/features/games/ui/HowToPlayPanel';
 import { getSoloRules, getRulesIcon } from './soloRulesHelper';
 import { useFullscreen } from '@/features/games/hooks/useFullscreen';
 import type { GameResultStats } from '@/features/games/ui/GameResultStatsGrid';
@@ -456,6 +457,18 @@ export function SoloGameContainer({
             )}
           </div>
         )}
+
+        <div className="mx-auto mt-3 w-full max-w-3xl px-1.5 sm:px-4">
+          <HowToPlayPanel gameId={gameId}>
+            <GameRulesModal
+              open
+              onClose={() => {}}
+              title={`${modal.gameName} Rules`}
+              rules={rules}
+              panel
+            />
+          </HowToPlayPanel>
+        </div>
 
         <GameRulesModal
           open={showRules}

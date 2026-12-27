@@ -144,6 +144,10 @@ export const ruMessages = {
       rewardsClaim: 'Забрать',
       addFriend: 'Добавить друга',
       friendAdded: 'Заявка отправлена',
+      saveResultsTitle: 'Сохраните результаты',
+      saveResultsBody:
+        'Создайте бесплатный аккаунт, чтобы сохранить статистику, рейтинг и награды.',
+      saveResultsCta: 'Зарегистрироваться',
     },
     lobbyRefreshRoom: 'Обновить комнату',
     lobbyWaiting: 'Ожидание...',
@@ -300,6 +304,9 @@ export const ruMessages = {
   lobby: {
     gameSettings: 'Настройки игры',
     advancedSettings: 'Дополнительные настройки',
+    howToPlayTitle: 'Как играть',
+    howToPlayHint:
+      'Впервые здесь? Короткая памятка перед первым ходом. Нажмите, чтобы скрыть или показать.',
     botsTitle: 'Боты',
     botsHint: 'Заполните свободные места ИИ-игроками',
     roomCode: 'Код комнаты',
@@ -368,6 +375,14 @@ export const ruMessages = {
     difficultyMediumDesc: 'Умное наведение со стратегией блокировки',
     difficultyHardDesc: 'Точное наведение на основе вероятностей',
     difficultyExpertDesc: 'Поиск максимальной глубины, без ошибок',
+    difficultyHintEasy:
+      'Спокойный соперник. Часто упускает хорошие ходы, так удобно учиться.',
+    difficultyHintMedium:
+      'Сбалансированный соперник. Играет разумно, но иногда ошибается.',
+    difficultyHintHard:
+      'Сильный соперник. Редко ошибается и планирует на несколько ходов вперёд.',
+    difficultyHintExpert:
+      'Играет на полную силу почти без ошибок. Готовьтесь к серьёзной борьбе.',
     difficultyBeginner: 'Начинающий',
     difficultyIntermediate: 'Промежуточный',
     difficultyAdvanced: 'Продвинутый',

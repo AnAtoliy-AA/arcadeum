@@ -5,6 +5,7 @@ import { byTools } from './tools-by';
 import { byEndReasons } from './end-reasons-by';
 import { byMoveList } from './move-list-by';
 import { byPlay } from './play-by';
+import { byThemes } from './themes-by';
 
 export const byMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const byMessages = {
     tools: byTools,
     endReason: byEndReasons,
     play: byPlay,
+    puzzleThemes: byThemes,
     name: 'Шахматы',
     description:
       'Класічная стратэгічная настольная гульня з поўнымі правіламі, уключаючы рокіраванне, узяцце на праходзе і прэміяцыю',
@@ -284,6 +286,8 @@ export const byMessages = {
     rules: {
       title: 'Правілы шахмат',
       objective: 'Мэта',
+      piecesText:
+        "♔ Кароль: на адну клетку ў любы бок. ♕ Ферзь: на любую адлегласць па прамой або дыяганалі. ♖ Ладдзя: па прамых лініях. ♗ Слон: па дыяганалях. ♘ Конь: скачок літарай Г. ♙ Пешка: на крок наперад (з пачатковай клеткі на два), б'е па дыяганалі.",
       objectiveText:
         'Мат каралю праціўніка. Кароль у маты, калі ён пад шахам і няма легальнага ходу для выратавання.',
       pieces: 'Фігуры',

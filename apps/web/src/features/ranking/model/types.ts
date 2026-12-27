@@ -20,6 +20,8 @@ export interface RankingPlayer {
   rank: number;
   userId: string;
   username: string;
+  /** Age policy keeps this player private; `username` is a neutral fallback. */
+  isPrivate?: boolean;
   elo: number;
   tier: RankingTier;
   wins: number;

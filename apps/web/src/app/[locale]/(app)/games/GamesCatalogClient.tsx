@@ -157,7 +157,7 @@ export function GamesCatalogClient({
         </div>
         <Link
           href={roomsHref}
-          className="box-border px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primaryForeground,white)] text-sm font-semibold hover:opacity-90 transition-all shadow-lg whitespace-nowrap no-underline active:scale-[0.98]"
+          className="box-border inline-flex min-h-11 items-center justify-center px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primaryForeground,white)] text-sm font-semibold hover:opacity-90 transition-all shadow-lg whitespace-nowrap no-underline active:scale-[0.98]"
         >
           Browse Open Rooms →
         </Link>

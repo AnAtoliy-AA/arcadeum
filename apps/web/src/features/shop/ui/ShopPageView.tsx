@@ -274,7 +274,7 @@ export function ShopPageView({
               <Link
                 href="/rewards"
                 data-testid="shop-rewards-cta"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-amber-500/20 hover:bg-amber-300 no-underline transition-all active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-amber-500/20 hover:bg-amber-300 no-underline transition-all active:scale-[0.98]"
               >
                 {labels.freeRewardsBanner?.cta ?? 'Claim Free Gems'} →
               </Link>

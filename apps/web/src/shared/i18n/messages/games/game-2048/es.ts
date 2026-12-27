@@ -10,6 +10,30 @@ export const esMessages = {
       controlsHint:
         'Flechas o WASD en escritorio · deslizar o el pad abajo en móvil',
     },
+    a11y: {
+      board:
+        'Tablero de 2048, 4 por 4. Las flechas o W A S D deslizan las fichas, Control Z deshace.',
+      cellEmpty: 'Fila {{row}}, columna {{col}}: vacía',
+      cellTile: 'Fila {{row}}, columna {{col}}: {{value}}',
+      up: 'arriba',
+      down: 'abajo',
+      left: 'a la izquierda',
+      right: 'a la derecha',
+      moveUp: 'Mover arriba',
+      moveDown: 'Mover abajo',
+      moveLeft: 'Mover a la izquierda',
+      moveRight: 'Mover a la derecha',
+      slid: 'Deslizado {{direction}}. Puntos {{score}}',
+      merged: 'Unidas {{a}} y {{b}}, puntos {{score}}',
+      mergedMany:
+        '{{count}} parejas unidas, la mayor {{max}}, puntos {{score}}',
+      blocked: 'No se movió nada {{direction}}',
+      reached: '¡Has llegado a {{tile}}! Puntos {{score}}',
+      lost: 'Fin de la partida, no quedan movimientos. Puntos {{score}}',
+      keys: 'Flechas o W A S D deslizan las fichas',
+      orWord: 'o',
+      toSlide: 'para deslizar',
+    },
     hud: {
       score: 'Puntos',
       best: 'Récord',

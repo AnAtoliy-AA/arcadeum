@@ -109,4 +109,6 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 
 - **Backgammon**: points had no role or name. They are now `gridcell`s in a `grid` with rows, named ("Point 24: 2 of your checkers", plus "selected" and "legal move, hits a checker" while choosing a destination), and the board is browsable out of turn. The global Space shortcut (play the only legal move) no longer fires when focus is on a point, the bar, the bear-off zone or a button, where it used to double-handle. The "Roll Dice" label is localized and animations are `motion-safe`. The live region announces rolls and moves ("Bot 1 rolled 3 and 5", "You moved a checker from 24 to 21 and hit a checker"). Spec: `board-keyboard-backgammon.spec.ts`.
 
-Not done yet (next PRs): the same pass for pachisi and the other grid boards.
+- **Pachisi** already had named token buttons, roll/capture/home announcements and arrow cycling between movable tokens. Fixed the window-level Space shortcut (pass turn, or move the only movable token): it ignored only text inputs, so Space on a focused Leave or Rules button passed the turn instead of pressing the button; it now ignores any focused button, link or select. Token buttons get the shared board focus ring and `motion-safe` transitions. Spec: `board-keyboard-pachisi.spec.ts`.
+
+Not done yet: the solo puzzle boards (minesweeper, sudoku, 2048, solitaire, chess puzzles) and tower defense have grids and labels but no move announcements or keyboard specs yet.

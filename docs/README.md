@@ -55,6 +55,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 - [OCI migration plan](oci-migration-plan.md)
 - [Release checklist](releases/RELEASE_CHECKLIST.md) and [release notes](releases/README.md)
 - [Security audit playbooks](security-skills/README.md)
+- [Security review, December 2026](security/review-2026-12.md)
 
 ## Design plans and specs
 

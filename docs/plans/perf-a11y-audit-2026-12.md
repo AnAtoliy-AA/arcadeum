@@ -107,4 +107,6 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 
 - **Go**: intersections had no accessible name and taken points were `disabled` buttons. They now have localized names ("D4: black stone", "ko" points flagged; columns skip I as in the visible labels), `aria-disabled` instead of `disabled`, the board stays browsable out of turn, the "Self-capture!" and "Capture N" hover hints are localized, pulses and transitions are `motion-safe`, and the live region announces the stone placed and any captures ("Bot 1 played white at D4 and captured 2. Your turn"). Spec: `board-keyboard-go.spec.ts`.
 
-Not done yet (next PRs): the same pass for backgammon, pachisi and the other grid boards.
+- **Backgammon**: points had no role or name. They are now `gridcell`s in a `grid` with rows, named ("Point 24: 2 of your checkers", plus "selected" and "legal move, hits a checker" while choosing a destination), and the board is browsable out of turn. The global Space shortcut (play the only legal move) no longer fires when focus is on a point, the bar, the bear-off zone or a button, where it used to double-handle. The "Roll Dice" label is localized and animations are `motion-safe`. The live region announces rolls and moves ("Bot 1 rolled 3 and 5", "You moved a checker from 24 to 21 and hit a checker"). Spec: `board-keyboard-backgammon.spec.ts`.
+
+Not done yet (next PRs): the same pass for pachisi and the other grid boards.

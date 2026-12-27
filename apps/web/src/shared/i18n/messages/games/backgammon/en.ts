@@ -1,6 +1,22 @@
 export const enMessages = {
   backgammon_v1: {
     name: 'Backgammon',
+    a11y: {
+      board:
+        'Backgammon board. Use the arrow keys to move between points and Enter or Space to select a checker or a destination.',
+      pointEmpty: 'Point {{n}}: empty',
+      pointMine: 'Point {{n}}: {{count}} of your checkers',
+      pointTheirs: "Point {{n}}: {{count}} of your opponent's checkers",
+      selected: 'selected',
+      legalMove: 'legal move',
+      legalHit: 'legal move, hits a checker',
+      movePlayed: '{{player}} moved a checker from {{from}} to {{to}}',
+      movePlayedHit:
+        '{{player}} moved a checker from {{from}} to {{to}} and hit a checker',
+      movePlayedOff: '{{player}} bore off a checker from {{from}}',
+      fromBar: 'the bar',
+      rolled: '{{player}} rolled {{a}} and {{b}}',
+    },
     description:
       'Classic 24-point board game with dice rolls, bearing off, and bar hits',
     summary:

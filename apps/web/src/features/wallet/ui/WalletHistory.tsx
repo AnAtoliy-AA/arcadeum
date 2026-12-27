@@ -31,15 +31,15 @@ const PILL_BASE: React.CSSProperties = {
 
 const FILTER_ACTIVE: React.CSSProperties = {
   ...PILL_BASE,
-  background: 'rgba(255,255,255,0.12)',
-  border: '1px solid rgba(255,255,255,0.25)',
-  color: '#fff',
+  background: 'var(--primaryTint)',
+  border: '1px solid var(--glassBorderStrong)',
+  color: 'var(--color)',
 };
 
 const FILTER_INACTIVE: React.CSSProperties = {
   ...PILL_BASE,
   background: 'transparent',
-  border: '1px solid rgba(255,255,255,0.08)',
+  border: '1px solid var(--glassBorder)',
   color: 'var(--textSecondary)',
 };
 
@@ -161,7 +161,7 @@ export async function WalletHistory({
           style={{
             borderRadius: '12px',
             overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid var(--glassBorder)',
           }}
         >
           <table
@@ -171,8 +171,8 @@ export async function WalletHistory({
             <thead>
               <tr
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  borderBottom: '1px solid rgba(255,255,255,0.08)',
+                  background: 'var(--primaryTint)',
+                  borderBottom: '1px solid var(--glassBorder)',
                 }}
               >
                 {(
@@ -235,8 +235,8 @@ export async function WalletHistory({
               gap: '6px',
               padding: '8px 20px',
               borderRadius: '8px',
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.12)',
+              background: 'var(--primaryTint)',
+              border: '1px solid var(--glassBorder)',
               color: 'var(--color)',
               fontSize: '13px',
               fontWeight: 600,

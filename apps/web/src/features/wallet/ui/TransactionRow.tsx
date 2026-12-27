@@ -62,7 +62,7 @@ export function TransactionRow({
     <tr
       data-testid="transaction-row"
       style={{
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: '1px solid var(--glassBorder)',
         transition: 'background 0.15s',
       }}
     >

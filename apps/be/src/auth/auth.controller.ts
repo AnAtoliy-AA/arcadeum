@@ -85,6 +85,14 @@ function setTokenCookies(
     path: '/',
     maxAge: Math.max(maxAgeAccess, 0),
   });
+  // Restricted (banned) sessions have no refresh token: drop any old one.
+  if (!refreshToken) {
+    res.clearCookie(names.refresh, {
+      ...(domain ? { domain } : {}),
+      path: '/',
+    });
+    return;
+  }
   res.cookie(names.refresh, encryptTokenCookie(refreshToken, cookieKey), {
     httpOnly: true,
     secure: true,

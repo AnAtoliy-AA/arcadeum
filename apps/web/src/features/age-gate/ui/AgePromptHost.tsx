@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useSessionStore } from '@/entities/session/store/sessionStore';
 import { logoutSession } from '@/entities/session/api/authApi';
 import { useAgeStatusStore } from '../model/ageStatusStore';
@@ -12,6 +13,7 @@ import { AgeDeclarationModal } from './AgeDeclarationModal';
  * page load until answered, so it cannot be missed.
  */
 export function AgePromptHost() {
+  const pathname = usePathname();
   const hydrated = useSessionStore((s) => s.hydrated);
   const userId = useSessionStore((s) => s.snapshot.userId);
   const accessToken = useSessionStore((s) => s.snapshot.accessToken);
@@ -35,6 +37,8 @@ export function AgePromptHost() {
     window.location.replace('/');
   }, [clearTokens, reset]);
 
+  // A banned person in a restricted session must reach the appeal page.
+  if (pathname?.endsWith('/moderation')) return null;
   if (loadState !== 'ready' || !status) return null;
   const locked = status.band === 'under_minimum';
   const open = locked || !status.declared;

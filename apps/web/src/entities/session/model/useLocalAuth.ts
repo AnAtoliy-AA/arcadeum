@@ -14,6 +14,7 @@ import { parseApiError } from '@/entities/session/lib/parseApiError';
 import { trackShareConversionTracked } from '@/shared/analytics/funnel';
 import { type SessionTokensValue } from '@/entities/session/model/useSessionTokens';
 import { useRouter } from 'next/navigation';
+import { useRoutes } from '@/shared/config/useRoutes';
 import { useSessionStore } from '@/entities/session/store/sessionStore';
 import type {
   LocalAuthMode,
@@ -69,6 +70,7 @@ function mergeSnapshot(
 
 export function useLocalAuth(session: SessionTokensValue): UseLocalAuthResult {
   const router = useRouter();
+  const routes = useRoutes();
   const mode = useSessionStore((s) => s.mode);
   const setMode = useSessionStore((s) => s.setMode);
   const [state, setState] = useState<Omit<LocalAuthState, 'mode'>>(() => ({
@@ -186,6 +188,11 @@ export function useLocalAuth(session: SessionTokensValue): UseLocalAuthResult {
           trimmedEmail,
         );
         applySnapshot(snapshot);
+        if (response.restricted) {
+          router.replace(`${routes.moderationCenter}?restricted=1`);
+          router.refresh();
+          return;
+        }
         // Force Server Components to re-render with the new cookie so the
         // header BalanceChip (and any other authed SSR data) shows immediately.
         router.refresh();
@@ -200,7 +207,7 @@ export function useLocalAuth(session: SessionTokensValue): UseLocalAuthResult {
         }));
       }
     },
-    [applySnapshot, session, loginMutation, router],
+    [applySnapshot, session, loginMutation, router, routes],
   );
 
   const logout = useCallback(async () => {

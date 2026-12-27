@@ -29,6 +29,7 @@ import type {
   AuthTokensResponse,
   OAuthTokenResponse,
 } from './lib/types';
+import { issueRestrictedSession } from './lib/restricted-session';
 import {
   searchUsers,
   type UserSearchParams,
@@ -263,10 +264,6 @@ export class AuthService {
 
     const user = await ensureUserUsername(userDoc, this.userModel);
 
-    if (user.isBlocked) {
-      throw new UnauthorizedException('Account is blocked');
-    }
-
     if (user.deletedAt) {
       throw new UnauthorizedException('Account has been removed');
     }
@@ -278,6 +275,12 @@ export class AuthService {
     }
 
     await this.lockoutService.recordSuccess(email);
+
+    // Only after the password is proven: banned people get an appeal-only
+    // session instead of a refusal they cannot contest.
+    if (user.isBlocked) {
+      return issueRestrictedSession(this.jwt, this.refreshTokenService, user);
+    }
 
     // Existing accounts predate country capture — backfill on login.
     if (!user.countryCode) {

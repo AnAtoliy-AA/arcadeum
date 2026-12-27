@@ -69,6 +69,14 @@ export const moderationFr: typeof moderationEn = {
     signIn:
       'Connectez-vous pour voir vos signalements et décisions de modération.',
     signInAction: 'Se connecter',
+    restrictedTitle: 'Votre compte est restreint',
+    restrictedBody:
+      'Vous pouvez encore lire les motifs de cette décision ci-dessous et faire appel. Tout le reste (parties, chat, boutique) est désactivé tant que la restriction dure.',
+    restrictedHow:
+      'Comment faire appel : ouvrez une décision ci-dessous et expliquez pourquoi elle vous semble erronée. Une personne examine chaque appel.',
+    restrictedLegal: 'Exposé des motifs et vos droits (DSA)',
+    restrictedTerms: "Conditions d'utilisation",
+    restrictedSignOut: 'Se déconnecter',
     title: 'Signalements et décisions',
     subtitle:
       'Suivez vos signalements et consultez les décisions de modération concernant votre compte.',

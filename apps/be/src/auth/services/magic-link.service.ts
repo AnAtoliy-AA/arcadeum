@@ -12,6 +12,7 @@ import { JwtService } from '@nestjs/jwt';
 import { RefreshTokenService } from './refresh-token.service';
 import { buildAuthUserProfile } from '../auth-helpers';
 import type { AuthTokensResponse } from '../lib/types';
+import { issueRestrictedSession } from '../lib/restricted-session';
 
 const MAGIC_LINK_EXPIRY_MINUTES = 15;
 const MAGIC_LINK_TOKEN_LENGTH = 32;
@@ -126,12 +127,12 @@ export class MagicLinkService {
       });
     }
 
-    if (user.isBlocked) {
-      throw new UnauthorizedException('Account is blocked');
-    }
-
     if (user.deletedAt) {
       throw new UnauthorizedException('Account has been removed');
+    }
+
+    if (user.isBlocked) {
+      return issueRestrictedSession(this.jwt, this.refreshTokenService, user);
     }
 
     const payload: { sub: string; email: string; username: string } = {

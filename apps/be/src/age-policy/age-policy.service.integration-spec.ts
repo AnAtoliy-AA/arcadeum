@@ -141,6 +141,21 @@ describe('AgePolicyService (integration)', () => {
       expect(sessions.onAccountBlocked).toHaveBeenCalledWith(child);
     });
 
+    it('hides undeclared accounts on public lists until an adult declares', async () => {
+      const id = await makeUser();
+      expect((await policy.filterHidden([id])).has(id)).toBe(true);
+      expect(
+        (await policy.filterVisible([id], 'public_activity')).has(id),
+      ).toBe(false);
+
+      await policy.declare(id, { birthYear: 1990, birthMonth: 6 });
+
+      expect((await policy.filterHidden([id])).has(id)).toBe(false);
+      expect(
+        (await policy.filterVisible([id], 'public_activity')).has(id),
+      ).toBe(true);
+    });
+
     it('lets an admin reset free the account immediately', async () => {
       const child = await makeUser();
       await policy.declare(child, { birthYear: 2020, birthMonth: 1 });

@@ -1,5 +1,9 @@
 import { Reflector } from '@nestjs/core';
-import { UnauthorizedException, type ExecutionContext } from '@nestjs/common';
+import {
+  ForbiddenException,
+  UnauthorizedException,
+  type ExecutionContext,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AllowBlocked } from '../guards/allow-blocked.decorator';
 import { JwtAuthGuard } from './jwt.guard';
@@ -32,10 +36,18 @@ describe('blocked accounts on authenticated requests', () => {
   const guard = new JwtAuthGuard(new Reflector());
   const plain = new Plain();
 
-  it('rejects a banned user with a still-valid token', () => {
-    expect(() =>
-      guard.handleRequest(null, blocked, undefined, ctx(plain.open)),
-    ).toThrow(UnauthorizedException);
+  it('answers a banned user on ordinary routes with 403 ACCOUNT_RESTRICTED', () => {
+    let error: unknown;
+    try {
+      guard.handleRequest(null, blocked, undefined, ctx(plain.open));
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(ForbiddenException);
+    expect((error as ForbiddenException).getResponse()).toMatchObject({
+      code: 'ACCOUNT_RESTRICTED',
+      message: expect.stringContaining('appeal') as string,
+    });
   });
 
   it('lets a banned user reach routes marked @AllowBlocked (appeal, export)', () => {

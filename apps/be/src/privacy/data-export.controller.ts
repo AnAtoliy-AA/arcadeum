@@ -10,6 +10,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+import { AllowBlocked } from '../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
@@ -29,12 +30,14 @@ interface RequestWithUser {
 export class DataExportController {
   constructor(private readonly service: DataExportService) {}
 
+  @AllowBlocked()
   @Get()
   @UseGuards(JwtAuthGuard)
   status(@Req() req: RequestWithUser): Promise<DataExportStatusView> {
     return this.service.getStatus(req.user.userId);
   }
 
+  @AllowBlocked()
   @Post()
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.ACCEPTED)
@@ -44,6 +47,7 @@ export class DataExportController {
   }
 
   /** Returns a short-lived download link token for a ready export. */
+  @AllowBlocked()
   @Post(':id/link')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)

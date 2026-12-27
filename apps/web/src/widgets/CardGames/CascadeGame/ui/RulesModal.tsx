@@ -14,6 +14,8 @@ interface RulesModalProps {
   open: boolean;
   onClose: () => void;
   variant?: CascadeTheme;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
 const THEMED_KINDS = [
@@ -28,6 +30,7 @@ export function RulesModal({
   open,
   onClose,
   variant = 'cyberpunk',
+  panel,
 }: RulesModalProps) {
   const { t } = useTranslation();
   const activeVariant: CascadeTheme = (
@@ -90,6 +93,7 @@ export function RulesModal({
       title={t('games.cascade_v1.rules.title')}
       icon="🃏"
       rules={rules}
+      panel={panel}
     />
   );
 }

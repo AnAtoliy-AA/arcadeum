@@ -302,6 +302,9 @@ export const byMessages = {
   lobby: {
     gameSettings: 'Налады гульні',
     advancedSettings: 'Дадатковыя налады',
+    howToPlayTitle: 'Як гуляць',
+    howToPlayHint:
+      'Упершыню тут? Кароткая памятка перад першым ходам. Націсніце, каб схаваць або паказаць.',
     botsTitle: 'Боты',
     botsHint: 'Запоўніце вольныя месцы ІІ-гульцамі',
     roomCode: 'Код пакоя',
@@ -370,6 +373,14 @@ export const byMessages = {
     difficultyMediumDesc: 'Разумнае навядзенне са стратэгіяй блакіроўкі',
     difficultyHardDesc: 'Дакладнае навядзенне на аснове верагоднасцяў',
     difficultyExpertDesc: 'Пошук максімальнай глыбіні, без памылак',
+    difficultyHintEasy:
+      'Спакойны супернік. Часта прапускае добрыя хады, таму зручна вучыцца.',
+    difficultyHintMedium:
+      'Збалансаваны супернік. Гуляе разумна, але часам памыляецца.',
+    difficultyHintHard:
+      'Моцны супернік. Рэдка памыляецца і плануе на некалькі хадоў наперад.',
+    difficultyHintExpert:
+      "Гуляе на поўную сілу амаль без памылак. Рыхтуйцеся да сур'ёзнай барацьбы.",
     difficultyBeginner: 'Пачатковец',
     difficultyIntermediate: 'Сярэдні',
     difficultyAdvanced: 'Прадvoyны',

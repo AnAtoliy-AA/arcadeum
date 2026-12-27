@@ -217,6 +217,7 @@ The games module is the most complex part of the backend (97 files), featuring a
 - Public API: `GET /age/policy`, `GET /age/status`, `POST /age/declaration`, `GET`/`POST /age/guest` (guest confirmation)
 - `@RequireAgeCapability('purchase' | 'crypto' | ...)` guard (`AgeCapabilityGuard`) on payment, ARC, shop wallet and paid tournament endpoints; `ChatAgePolicyService` limits chat for minors
 - Admin: `GET`/`DELETE /admin/users/:id/age` to inspect or reset a user's age declaration
+- Public lists mask private accounts as "Private player" through `filterHidden` ([privacy/public-visibility.md](privacy/public-visibility.md))
 
 ### 30. Legal Module (`src/legal/`)
 
@@ -229,6 +230,7 @@ The games module is the most complex part of the backend (97 files), featuring a
 - Public illegal-content notice form and status lookup (`POST /moderation/notices`, `GET /moderation/notices/:reference`), rate limited per IP; the DSA contact point is configured with `NEXT_PUBLIC_DSA_*`
 - Chat word filter (`ChatPolicyService`, modes `mask`, `reject`, `off`) with admin settings
 - Admin queue under `/admin/moderation`: reports, actions, notes, appeal resolution, lifting sanctions, audit log, settings
+- **Bans end open sessions** (`src/auth/sessions/`): `AccountStatusService` answers "may this account hold a session?" (banned, suspended, age-locked or deleted) from a 15 second in-process cache, so the database is hit at most once per user per window. `JwtStrategy` flags blocked accounts, `JwtAuthGuard` answers 401 `ACCOUNT_BLOCKED` unless the route carries `@AllowBlocked()` (age status and declaration, moderation decisions and appeals, data export, account deletion, `GET /auth/me`), and `JwtOptionalAuthGuard` treats them as guests. On a ban (moderation sanction, admin block or soft delete, age lock) `SessionRevocationService` marks the account blocked at once, revokes its refresh tokens and closes its live sockets in every namespace and instance. Timed bans lift through the `expireSanctions` cron (every 10 minutes), which also clears the cache; other instances converge within the cache window.
 
 ### 32. Privacy Module (`src/privacy/`)
 

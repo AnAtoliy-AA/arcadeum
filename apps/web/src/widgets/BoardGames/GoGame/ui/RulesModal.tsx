@@ -6,9 +6,11 @@ import { GameRulesModal } from '@/features/games/ui/GameRulesModal';
 interface RulesModalProps {
   open: boolean;
   onClose: () => void;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
-export function RulesModal({ open, onClose }: RulesModalProps) {
+export function RulesModal({ open, onClose, panel }: RulesModalProps) {
   const { t } = useTranslation();
 
   const rules = [
@@ -45,6 +47,7 @@ export function RulesModal({ open, onClose }: RulesModalProps) {
       title={t('games.go_v1.rules.title')}
       icon="⚪"
       rules={rules}
+      panel={panel}
     />
   );
 }

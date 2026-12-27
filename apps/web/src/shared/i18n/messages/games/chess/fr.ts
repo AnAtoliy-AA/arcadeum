@@ -5,6 +5,7 @@ import { frTools } from './tools-fr';
 import { frEndReasons } from './end-reasons-fr';
 import { frMoveList } from './move-list-fr';
 import { frPlay } from './play-fr';
+import { frThemes } from './themes-fr';
 
 export const frMessages = {
   chess_v1: {
@@ -16,6 +17,7 @@ export const frMessages = {
     tools: frTools,
     endReason: frEndReasons,
     play: frPlay,
+    puzzleThemes: frThemes,
     name: 'Échecs',
     description:
       'Le classique jeu de plateau de stratégie avec des règles complètes incluant le roque, la prise en passant et la promotion',
@@ -286,6 +288,8 @@ export const frMessages = {
     rules: {
       title: 'Règles des Échecs',
       objective: 'Objectif',
+      piecesText:
+        "♔ Roi : une case dans toutes les directions. ♕ Dame : n'importe quelle distance, en ligne droite ou en diagonale. ♖ Tour : en ligne droite. ♗ Fou : en diagonale. ♘ Cavalier : saut en L. ♙ Pion : un pas en avant (deux depuis sa case de départ), prend en diagonale.",
       objectiveText:
         "Échec et mat au roi de votre adversaire. Le roi est en échec et mat lorsqu'il est en échec et qu'aucun coup légal ne permet d'échapper.",
       pieces: 'Pièces',

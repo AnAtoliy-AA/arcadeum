@@ -66,6 +66,7 @@ export function RoomCardComponent({ room, viewMode }: RoomCardComponentProps) {
     const labels = {
       guest: (id: string) => t('roomsBrowser.card.guest', { id }),
       bot: t('roomsBrowser.card.bot'),
+      hidden: t('home.activityFeed.hiddenPlayer'),
     };
     return (m: Parameters<typeof memberLabel>[0]) => memberLabel(m, labels);
   }, [t]);

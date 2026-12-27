@@ -22,6 +22,25 @@ import { BCRYPT_SALT_ROUNDS } from '../../common/constants/bcrypt';
 import { ReceiptsService } from '../../payments/receipts';
 import { AgePolicyService } from '../../age-policy';
 import { LegalService } from '../../legal/legal.service';
+import { OCI_CONNECTION } from '../../common/providers/mongo-connections.provider';
+import {
+  ChessClub,
+  ChessClubSchema,
+} from '../../games/chess/clubs/chess-club.schema';
+import { ClanWar, ClanWarSchema } from '../../clans/schemas/clan-war.schema';
+import { GameRoom, GameRoomSchema } from '../../games/schemas/game-room.schema';
+import {
+  GameNightEvent,
+  GameNightEventSchema,
+} from '../../events/schemas/event.schema';
+import { RedisErasureService } from './redis-erasure.service';
+import {
+  eraseChessClubs,
+  nameCandidates,
+  scrubClanWarNames,
+  scrubEventMvp,
+  scrubHostedRoomNames,
+} from './shared-record-erasure';
 import {
   DELETED_USER_LABEL,
   ERASURE_PLAN,
@@ -61,7 +80,21 @@ export class AccountErasureService {
     @Optional() private readonly receipts?: ReceiptsService,
     @Optional() private readonly agePolicy?: AgePolicyService,
     @Optional() private readonly legal?: LegalService,
+    // Live game data (rooms, replays, chess clubs) sits on the OCI database.
+    // Without Atlas the default connection points at the same database and
+    // the second pass is a harmless no-op.
+    @Optional()
+    @InjectConnection(OCI_CONNECTION)
+    private readonly oci?: Connection,
+    @Optional() private readonly redis?: RedisErasureService,
   ) {}
+
+  /** Every database the plan has to run against (default first). */
+  private get connections(): Connection[] {
+    return this.oci && this.oci !== this.connection
+      ? [this.connection, this.oci]
+      : [this.connection];
+  }
 
   async eraseUser(userId: string): Promise<ErasureSummary> {
     const oid = new Types.ObjectId(userId);
@@ -71,7 +104,11 @@ export class AccountErasureService {
     const users = this.collection({ name: User.name, schema: UserSchema });
     const user = await users.findOne(
       { _id: oid },
-      { projection: { email: 1 } },
+      { projection: { email: 1, username: 1, displayName: 1 } },
+    );
+    const names = nameCandidates(
+      user?.username as string | undefined,
+      user?.displayName as string | undefined,
     );
     const rawEmail: unknown = user?.email;
     const email =
@@ -99,8 +136,17 @@ export class AccountErasureService {
     }
 
     for (const step of ERASURE_PLAN) {
-      summary[stepKey(step)] = await this.runStep(step, ids);
+      let touched = 0;
+      for (const connection of this.connections) {
+        touched += await this.runStep(step, ids, connection);
+      }
+      summary[stepKey(step)] = touched;
     }
+
+    Object.assign(
+      summary,
+      await this.eraseSharedRecords(userId, oid, ids, names),
+    );
 
     summary['Chat:deleteEmpty'] = (
       await this.collection({ name: Chat.name, schema: ChatSchema }).deleteMany(
@@ -123,16 +169,61 @@ export class AccountErasureService {
       ).deletedCount;
     }
 
+    // Last step before the tombstone: a failure here must leave the original
+    // email and names readable so the retry can still find everything.
+    if (this.redis)
+      Object.assign(summary, await this.redis.purgeUser(userId, email));
+
     summary['User:anonymize'] = await this.anonymizeUser(users, oid);
     this.logger.log(`Account erasure finished for ${userId}`);
     return summary;
   }
 
+  /** Copies of the user in shared records that the generic plan cannot match. */
+  private async eraseSharedRecords(
+    userId: string,
+    oid: Types.ObjectId,
+    ids: Array<string | Types.ObjectId>,
+    names: string[],
+  ): Promise<ErasureSummary> {
+    const out: ErasureSummary = {};
+    const oci = this.oci ?? this.connection;
+    out['ChessClub:ownerTransferOrLeave'] = await eraseChessClubs(
+      this.collection({ name: ChessClub.name, schema: ChessClubSchema }, oci),
+      userId,
+    );
+    out['ClanWar:scrubNames'] = await scrubClanWarNames(
+      this.collection({ name: ClanWar.name, schema: ClanWarSchema }),
+      names,
+    );
+    out['GameNightEvent:scrubMvp'] = await scrubEventMvp(
+      this.collection({
+        name: GameNightEvent.name,
+        schema: GameNightEventSchema,
+      }),
+      oid,
+    );
+    let rooms = 0;
+    for (const connection of this.connections) {
+      rooms += await scrubHostedRoomNames(
+        this.collection(
+          { name: GameRoom.name, schema: GameRoomSchema },
+          connection,
+        ),
+        ids,
+        names,
+      );
+    }
+    out['GameRoom:scrubHostNames'] = rooms;
+    return out;
+  }
+
   private async runStep(
     step: ErasureStep,
     ids: Array<string | Types.ObjectId>,
+    connection: Connection,
   ): Promise<number> {
-    const col = this.collection(step.model);
+    const col = this.collection(step.model, connection);
     switch (step.kind) {
       case 'delete': {
         const filter = {
@@ -270,10 +361,12 @@ export class AccountErasureService {
    * (not typed Mongoose models) because the steps are generic over many
    * schemas and the documents are only matched and updated, never hydrated.
    */
-  private collection(ref: ModelRef): mongo.Collection {
+  private collection(
+    ref: ModelRef,
+    connection: Connection = this.connection,
+  ): mongo.Collection {
     const model =
-      this.connection.models[ref.name] ??
-      this.connection.model(ref.name, ref.schema);
+      connection.models[ref.name] ?? connection.model(ref.name, ref.schema);
     return model.collection;
   }
 }

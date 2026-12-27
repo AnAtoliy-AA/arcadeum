@@ -14,6 +14,10 @@ const DailyRewardChip = dynamic(() =>
   ),
 );
 
+const TodayCard = dynamic(() =>
+  import('@/features/today/ui/TodayCard').then((m) => m.TodayCard),
+);
+
 const EventBanner = dynamic(() =>
   import('@/features/events').then((m) => m.EventBanner),
 );
@@ -55,6 +59,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <ActivityBanner className="mx-auto -mt-4 max-w-[600px]" />
       <EventBanner locale={locale} />
       <DailyRewardChip />
+      <TodayCard />
       <HomeActivity />
       <HomeGames />
       <HomeHowItWorks />

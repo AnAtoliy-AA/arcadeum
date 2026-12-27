@@ -6,6 +6,7 @@ import { CacheWarmer } from './common/cache/cache-warmer.service';
 import { AppBullMqModule } from './common/queue/app-bullmq.module';
 import { ChatModule } from './chat/chat.module';
 import { AuthModule } from './auth/auth.module';
+import { SessionsModule } from './auth/sessions/sessions.module';
 import { GamesModule } from './games/games.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
@@ -70,6 +71,7 @@ import { GlobalThrottlerGuard } from './common/guards/global-throttler.guard';
     AppCacheModule,
     AppBullMqModule,
     AuthModule,
+    SessionsModule,
     ChatModule,
     GamesModule,
     PaymentsModule,

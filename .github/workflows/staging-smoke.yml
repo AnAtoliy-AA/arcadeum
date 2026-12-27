@@ -1,0 +1,116 @@
+name: Staging smoke
+
+# End-to-end smoke journeys against the deployed staging web + API.
+# Runs after the staging deploy workflow succeeds, and on demand.
+# Secrets (set by the owner, see docs/TESTING_AND_MONITORING.md):
+#   STAGING_SMOKE_BASE_URL, STAGING_SMOKE_API_URL,
+#   STAGING_SMOKE_EMAIL, STAGING_SMOKE_PASSWORD, STAGING_SMOKE_USERNAME (optional)
+
+permissions:
+  contents: read
+
+on:
+  workflow_run:
+    workflows: ['Deploy to OCI (Dev)']
+    types: [completed]
+    branches: [staging]
+  workflow_dispatch:
+
+concurrency:
+  group: staging-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke journeys
+    # For workflow_run, only continue when the deploy itself succeeded.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SMOKE_BASE_URL: ${{ secrets.STAGING_SMOKE_BASE_URL }}
+      SMOKE_API_URL: ${{ secrets.STAGING_SMOKE_API_URL }}
+      SMOKE_EMAIL: ${{ secrets.STAGING_SMOKE_EMAIL }}
+      SMOKE_PASSWORD: ${{ secrets.STAGING_SMOKE_PASSWORD }}
+      SMOKE_USERNAME: ${{ secrets.STAGING_SMOKE_USERNAME }}
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          missing=""
+          for v in SMOKE_BASE_URL SMOKE_API_URL SMOKE_EMAIL SMOKE_PASSWORD; do
+            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            {
+              echo "## Staging smoke: NOT RUN"
+              echo
+              echo "Repository secrets are not configured (missing:$missing)."
+              echo "Set STAGING_SMOKE_BASE_URL, STAGING_SMOKE_API_URL, STAGING_SMOKE_EMAIL and STAGING_SMOKE_PASSWORD."
+              echo "See docs/TESTING_AND_MONITORING.md."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Staging smoke skipped: secrets not configured (missing:$missing)"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout (the commit that was deployed)
+        if: steps.config.outputs.run == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup pnpm
+        if: steps.config.outputs.run == 'true'
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        if: steps.config.outputs.run == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        if: steps.config.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Wait for staging API health
+        if: steps.config.outputs.run == 'true'
+        run: |
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$SMOKE_API_URL/health" || echo 000)
+            if [ "$code" = "200" ]; then echo "API healthy"; exit 0; fi
+            echo "attempt $i: /health returned $code"; sleep 10
+          done
+          {
+            echo "## Staging smoke: API not healthy"
+            echo
+            echo "GET /health did not return 200 within 3 minutes of the deploy."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Install Playwright browser
+        if: steps.config.outputs.run == 'true'
+        run: |
+          pnpm --filter web exec playwright install-deps chromium
+          pnpm --filter web exec playwright install chromium
+
+      - name: Ensure the smoke account exists
+        if: steps.config.outputs.run == 'true'
+        run: pnpm --filter web smoke:account
+
+      - name: Run smoke journeys
+        if: steps.config.outputs.run == 'true'
+        run: pnpm --filter web smoke
+
+      - name: Upload report and traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: staging-smoke-report
+          path: |
+            apps/web/smoke-report
+            apps/web/smoke-results
+          retention-days: 7

@@ -100,7 +100,7 @@ export function ChallengeLanding({
             {error && (
               <p
                 role="alert"
-                className="mt-3 text-sm text-[var(--error)]"
+                className="mt-3 text-sm text-[var(--errorFg)]"
                 data-testid="challenge-error"
               >
                 {t('referrals.challenge.error')}

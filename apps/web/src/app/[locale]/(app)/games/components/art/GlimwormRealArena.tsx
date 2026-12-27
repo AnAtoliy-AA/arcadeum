@@ -14,7 +14,6 @@ export function GlimwormRealArena() {
           <stop offset="60%" stopColor="#6b21a8" stopOpacity="0.08" />
           <stop offset="100%" stopColor="#05010a" stopOpacity="0" />
         </radialGradient>
-
       </defs>
 
       <rect width="360" height="220" fill="#06010a" />

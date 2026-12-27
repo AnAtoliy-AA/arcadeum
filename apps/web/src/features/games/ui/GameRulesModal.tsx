@@ -21,6 +21,32 @@ export interface RuleSection {
   badge?: string;
 }
 
+/** The numbered rule cards, shared by the modal and the inline panel. */
+export function RulesList({ rules }: { rules: RuleSection[] }) {
+  return (
+    <>
+      {rules.map((rule, idx) => (
+        <div
+          key={rule.title}
+          className="group relative flex gap-3.5 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] p-3.5 transition-all hover:border-[var(--glassBorderStrong)] hover:bg-[var(--glassBgHover)]"
+        >
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--primary)]/30 bg-[var(--primary)]/15 text-xs font-bold text-[var(--color)]">
+            {rule.badge || idx + 1}
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h4 className="text-sm font-bold text-[var(--color)] transition-colors group-hover:text-[var(--primaryFg)]">
+              {rule.title}
+            </h4>
+            <p className="text-xs leading-relaxed text-[var(--textSecondary)]">
+              {rule.body}
+            </p>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export interface GameRulesModalProps {
   open: boolean;
   onClose: () => void;
@@ -29,6 +55,8 @@ export interface GameRulesModalProps {
   icon?: string;
   variant?: string;
   rules: RuleSection[];
+  /** Render only the rule cards (no modal chrome) for the lobby panel. */
+  panel?: boolean;
 }
 
 export const GameRulesModal = memo(function GameRulesModal({
@@ -39,9 +67,11 @@ export const GameRulesModal = memo(function GameRulesModal({
   icon = '📖',
   variant,
   rules,
+  panel,
 }: GameRulesModalProps) {
   const { t } = useTranslation();
 
+  if (panel) return <RulesList rules={rules} />;
   if (!open) return null;
 
   return (
@@ -92,24 +122,7 @@ export const GameRulesModal = memo(function GameRulesModal({
         }
       >
         <div className="flex flex-col gap-3 py-2">
-          {rules.map((rule, idx) => (
-            <div
-              key={rule.title}
-              className="group relative flex gap-3.5 rounded-xl border border-[var(--glassBorder)] bg-[var(--backgroundHover)] p-3.5 transition-all hover:border-[var(--glassBorderStrong)] hover:bg-[var(--glassBgHover)]"
-            >
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--primary)]/30 bg-[var(--primary)]/15 text-xs font-bold text-[var(--color)]">
-                {rule.badge || idx + 1}
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <h4 className="text-sm font-bold text-[var(--color)] transition-colors group-hover:text-[var(--primaryFg)]">
-                  {rule.title}
-                </h4>
-                <p className="text-xs leading-relaxed text-[var(--textSecondary)]">
-                  {rule.body}
-                </p>
-              </div>
-            </div>
-          ))}
+          <RulesList rules={rules} />
         </div>
       </ModalContent>
     </Modal>

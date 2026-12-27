@@ -4,6 +4,7 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import { Model, Types } from 'mongoose';
 import { NotificationDispatcher } from '../notifications/notifications.dispatcher';
 import { NotificationsService } from '../notifications/notifications.service';
+import { MarketingConsentService } from '../privacy/marketing/marketing-consent.service';
 import {
   UserDailyReward,
   type UserDailyRewardDocument,
@@ -50,6 +51,7 @@ export class DailyRewardsNotificationCron {
     private readonly model: Model<UserDailyRewardDocument>,
     private readonly dispatcher: NotificationDispatcher,
     private readonly notifications: NotificationsService,
+    private readonly marketing: MarketingConsentService,
   ) {}
 
   @Cron(CronExpression.EVERY_HOUR)
@@ -92,12 +94,20 @@ export class DailyRewardsNotificationCron {
     const timezones = await this.notifications.getTimezones(userIds);
 
     // Filter to users whose local hour is appropriate
-    const filteredUserIds = docs
+    const localTimeOk = docs
       .filter((doc) => {
         const tz = timezones.get(doc.userId.toHexString()) ?? null;
         return shouldNotifyNow(tz);
       })
       .map((doc) => doc.userId.toHexString());
+
+    // The reminder is a promotional push: it needs the user's explicit
+    // marketing push consent (privacy/marketing), not just the category flag.
+    const consented = await this.marketing.consentedUserIds(
+      localTimeOk,
+      'push',
+    );
+    const filteredUserIds = localTimeOk.filter((id) => consented.has(id));
 
     if (filteredUserIds.length === 0) return 0;
 

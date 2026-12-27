@@ -11,6 +11,7 @@ import { AuthModule } from '../auth/auth.module';
 import { WalletModule } from '../wallet/wallet.module';
 import { EconomyModule } from '../economy/economy.module';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { PrivacyModule } from '../privacy/privacy.module';
 import { DailyRewardsNotificationCron } from './daily-rewards.notification.cron';
 
 /**
@@ -33,6 +34,7 @@ import { DailyRewardsNotificationCron } from './daily-rewards.notification.cron'
     forwardRef(() => WalletModule),
     EconomyModule,
     NotificationsModule,
+    PrivacyModule,
   ],
   controllers: [DailyRewardsController],
   providers: [DailyRewardsService, DailyRewardsNotificationCron],

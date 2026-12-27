@@ -80,6 +80,8 @@ export const privacyEs: LegalDocContent = {
           list: [
             'Vercel Inc. (EE. UU.): alojamiento web y entrega de contenido, medición de rendimiento con tu consentimiento.',
             'Oracle Cloud Infrastructure: alojamiento de nuestros servidores y base de datos.',
+            'MongoDB, Inc. (Atlas, EE. UU. o UE): base de datos de archivo de cuentas, historial de partidas y estadísticas.',
+            'Cloudflare, Inc. (EE. UU.): entrega de archivos de audio y multimedia y, donde esté activado, protección de red y DNS.',
             'PostHog Inc. (EE. UU. o UE): analítica de producto, solo con tu consentimiento.',
             'Plausible Insights OÜ (UE): analítica respetuosa con la privacidad, solo con tu consentimiento.',
             'PayPal: procesamiento de pagos.',

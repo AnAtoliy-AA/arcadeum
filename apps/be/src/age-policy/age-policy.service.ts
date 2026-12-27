@@ -4,7 +4,9 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { SessionRevocationService } from '../auth/sessions/session-revocation.service';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
@@ -70,6 +72,7 @@ export class AgePolicyService {
     @InjectModel(UserAgeDeclaration.name)
     private readonly declarations: Model<UserAgeDeclarationDocument>,
     @InjectModel(User.name) private readonly users: Model<UserDocument>,
+    @Optional() private readonly sessions?: SessionRevocationService,
   ) {
     this.config = buildAgePolicyConfig((key) => configService.get<string>(key));
   }
@@ -141,10 +144,34 @@ export class AgePolicyService {
     userIds: readonly string[],
     capability: Extract<AgeCapability, 'public_profile' | 'public_activity'>,
   ): Promise<Set<string>> {
+    return (await this.classify(userIds, capability)).visible;
+  }
+
+  /**
+   * The opposite view for lists that must mask people: ids of real accounts
+   * (an account exists) that the policy keeps out of public view. Guests,
+   * bots and ids without an account are never returned, so callers only
+   * mask what actually has a name to protect.
+   */
+  async filterHidden(
+    userIds: readonly string[],
+    capability: Extract<
+      AgeCapability,
+      'public_profile' | 'public_activity'
+    > = 'public_activity',
+  ): Promise<Set<string>> {
+    const { visible, known } = await this.classify(userIds, capability);
+    return new Set([...known].filter((id) => !visible.has(id)));
+  }
+
+  private async classify(
+    userIds: readonly string[],
+    capability: Extract<AgeCapability, 'public_profile' | 'public_activity'>,
+  ): Promise<{ visible: Set<string>; known: Set<string> }> {
     const ids = [...new Set(userIds)].filter((id) =>
       Types.ObjectId.isValid(id),
     );
-    if (ids.length === 0) return new Set();
+    if (ids.length === 0) return { visible: new Set(), known: new Set() };
     const [decls, users] = await Promise.all([
       this.declarations
         .find({ userId: { $in: ids.map((id) => new Types.ObjectId(id)) } })
@@ -169,7 +196,7 @@ export class AgePolicyService {
       this.remember(id, snap);
       if (this.toStatus(snap).capabilities[capability]) visible.add(id);
     }
-    return visible;
+    return { visible, known: new Set(countryByUser.keys()) };
   }
 
   // ---------------------------------------------------------------------
@@ -237,6 +264,7 @@ export class AgePolicyService {
       { _id: userId, isBlocked: true, blockedReason: AGE_BLOCK_REASON },
       { $set: { isBlocked: false, blockedAt: null, blockedReason: null } },
     );
+    this.sessions?.onAccountUnblocked(userId);
     this.cache.delete(userId);
     return this.getAdminStatus(userId);
   }
@@ -304,6 +332,7 @@ export class AgePolicyService {
           },
         },
       );
+      await this.sessions?.onAccountBlocked(userId);
     }
     this.cache.delete(userId);
   }

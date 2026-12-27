@@ -1,9 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { User } from '../../auth/schemas/user.schema';
 import { GameRoom } from '../schemas/game-room.schema';
+import { AgePolicyService } from '../../age-policy/age-policy.service';
 import { GameRoomSummary, GameRoomMemberSummary } from './game-rooms.types';
+import { applyRoomPrivacy, personIds } from './game-rooms.privacy';
 
 const USER_COSMETIC_FIELDS =
   'username displayName email role equippedAvatarId equippedBadgeId equippedNameColorId equippedFrameId equippedAuraId equippedBannerId equippedBackgroundId';
@@ -13,11 +15,13 @@ export class GameRoomsMapper {
   constructor(
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async prepareRoomSummary(
     room: GameRoom,
     viewerId?: string,
+    publicView = false,
   ): Promise<GameRoomSummary> {
     const { invitedIds, declinedIds } = this.getRematchLists(room);
 
@@ -27,12 +31,15 @@ export class GameRoomsMapper {
       declinedIds,
     );
 
-    return this.buildSummary(room, userMap, viewerId);
+    const summary = this.buildSummary(room, userMap, viewerId);
+    const [safe] = await this.sanitize([summary], viewerId, publicView);
+    return safe;
   }
 
   async prepareRoomSummaryBatch(
     rooms: GameRoom[],
     viewerId?: string,
+    publicView = false,
   ): Promise<GameRoomSummary[]> {
     const allUserIds = new Set<string>();
     const roomRematchData: Array<{
@@ -64,8 +71,27 @@ export class GameRoomsMapper {
       users.map((u) => [u._id.toString(), u as unknown as User]),
     );
 
-    return roomRematchData.map(({ room }) =>
-      this.buildSummary(room, userMap, viewerId),
+    return this.sanitize(
+      roomRematchData.map(({ room }) =>
+        this.buildSummary(room, userMap, viewerId),
+      ),
+      viewerId,
+      publicView,
+    );
+  }
+
+  /** One age-policy lookup per response, then the per-room privacy rules. */
+  private async sanitize(
+    summaries: GameRoomSummary[],
+    viewerId: string | undefined,
+    publicView: boolean,
+  ): Promise<GameRoomSummary[]> {
+    const hidden =
+      this.agePolicy && publicView
+        ? await this.agePolicy.filterHidden(summaries.flatMap(personIds))
+        : new Set<string>();
+    return summaries.map((s) =>
+      applyRoomPrivacy(s, hidden, viewerId, publicView),
     );
   }
 

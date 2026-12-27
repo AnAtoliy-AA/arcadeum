@@ -32,6 +32,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+import { loadPuzzleBank, pickDailyFromBank, pickFromBank } from './puzzle-bank';
 import {
   CURATED_PUZZLES,
   THEME_CATEGORIES,
@@ -66,7 +67,12 @@ export async function getDailyPuzzle(
     }
   } catch {}
 
-  return getCuratedDailyPuzzle(date);
+  try {
+    const bank = await loadPuzzleBank();
+    return pickDailyFromBank(bank, date) ?? getCuratedDailyPuzzle(date);
+  } catch {
+    return getCuratedDailyPuzzle(date);
+  }
 }
 
 export async function getRandomPuzzle(
@@ -84,6 +90,11 @@ export async function getRandomPuzzle(
     if (res && res.fen) return res;
   } catch {}
 
+  try {
+    const bank = await loadPuzzleBank();
+    const fromBank = pickFromBank(bank, rating, theme);
+    if (fromBank) return fromBank;
+  } catch {}
   return getLocalFallbackPuzzle(rating, theme);
 }
 

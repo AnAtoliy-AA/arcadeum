@@ -1,5 +1,6 @@
 'use client';
 
+import { RulesModal } from './RulesModal';
 import React from 'react';
 import {
   ReusableGameLobby,
@@ -50,6 +51,7 @@ export const SeaBattleLobby = React.memo(function SeaBattleLobby({
         onReorderPlayers={onReorderPlayers}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}
+        howToPlaySlot={<RulesModal isOpen onClose={() => {}} panel />}
         onLeaveRoom={onLeaveRoom}
         onRefresh={onRefresh}
         config={{

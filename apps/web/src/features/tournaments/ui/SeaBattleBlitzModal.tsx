@@ -14,6 +14,7 @@ import {
   CountdownClock,
 } from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
+import { usePrivatePlayerLabel } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import { BracketView } from './BracketView';
 import type {
   PublicTournamentItem,
@@ -56,6 +57,7 @@ export function SeaBattleBlitzModal({
   onUnregister,
 }: SeaBattleBlitzModalProps) {
   const [activeTab, setActiveTab] = useState<BlitzModalTab>('bracket');
+  const privateLabel = usePrivatePlayerLabel();
 
   const isLive = tournament.effectiveStatus === 'live';
   const isFull = tournament.registeredCount >= tournament.maxPlayers;
@@ -235,7 +237,7 @@ export function SeaBattleBlitzModal({
                         </div>
                         <div className="min-w-0">
                           <span className="block truncate text-xs font-bold text-slate-200">
-                            {cap.displayName ||
+                            {(cap.isPrivate ? privateLabel : cap.displayName) ||
                               labels.captainSeed.replace(
                                 '{seed}',
                                 String(cap.seed),

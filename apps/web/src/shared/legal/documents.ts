@@ -13,7 +13,7 @@ export type LegalDocMeta = {
 /** Version and "last updated" date of every legal document. */
 export const LEGAL_DOCUMENTS: Record<LegalDocId, LegalDocMeta> = {
   terms: { version: '2026-12-01', updated: '2026-12-01' },
-  privacy: { version: '2026-12-01', updated: '2026-12-01' },
+  privacy: { version: '2026-12-01', updated: '2026-12-27' },
   refunds: { version: '2026-12-01', updated: '2026-12-01' },
   legalNotice: { version: '2026-12-01', updated: '2026-12-01' },
   accessibility: { version: '2026-12-01', updated: '2026-12-01' },

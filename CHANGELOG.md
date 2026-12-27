@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.32] - 2026-12-27
+
+### Changed
+
+- Internal improvements and maintenance
+
+## [1.33.31] - 2026-12-27
+
+### Fixed
+
+- show private players as 'Private player' on public lists
+
+## [1.33.30] - 2026-12-27
+
+### Added
+
+- collapsible how to play panel and bot level hints in the lobby
+
+## [1.33.29] - 2026-12-26
+
+### Fixed
+
+- end sessions only when an age lock is applied
+- bans end open sessions
+
+## [1.33.28] - 2026-12-26
+
+### Added
+
+- add 721 lichess puzzles as a lazy offline bank and localize theme chips
+
+## [1.33.27] - 2026-12-26
+
+### Fixed
+
+- close account erasure gaps (Redis, chess clubs, clan wars, OCI)
+
+## [1.33.26] - 2026-12-26
+
+### Fixed
+
+- use {{placeholder}} syntax in privacy copy
+
+## [1.33.25] - 2026-12-26
+
+### Added
+
+- home today card, streak shield copy and consented daily reminder
+
 ## [1.33.24] - 2026-12-26
 
 ### Added

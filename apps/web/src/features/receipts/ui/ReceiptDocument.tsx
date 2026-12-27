@@ -117,7 +117,7 @@ export function ReceiptDocument({
               href={receipt.explorerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--primary)] underline"
+              className="text-[var(--primaryFg)] underline"
               data-testid="receipt-explorer-link"
             >
               {copy.viewOnExplorer}

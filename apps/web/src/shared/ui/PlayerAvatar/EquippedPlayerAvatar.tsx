@@ -1,6 +1,7 @@
 'use client';
 
 import { memo } from 'react';
+import { PrivatePlayerAvatar } from './PrivatePlayerAvatar';
 import { PlayerAvatar, type PlayerAvatarSize } from '@arcadeum/ui';
 import { useEquippedCosmetics } from '@/features/shop/hooks/useEquippedCosmetics';
 import {
@@ -26,6 +27,8 @@ export interface EquippedPlayerAvatarProps {
   presenceLine?: string;
   /** Prestige role (premium/vip/supporter) for the VIP avatar treatment. */
   role?: string | null;
+  /** Age policy keeps this player private: render a neutral silhouette. */
+  isPrivate?: boolean;
   priority?: boolean;
   'data-testid'?: string;
   onClick?: () => void;
@@ -54,6 +57,14 @@ export const EquippedPlayerAvatar = memo(function EquippedPlayerAvatar(
         prefix: t('common.cosmetics.skin'),
       }
     : null;
+  if (props.isPrivate) {
+    return (
+      <PrivatePlayerAvatar
+        size={props.size}
+        data-testid={props['data-testid']}
+      />
+    );
+  }
   return (
     <PlayerAvatar
       onClick={props.onClick}

@@ -1,4 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService } from '../age-policy';
+import { PRIVATE_PLAYER_NAME } from '../age-policy/lib/public-identity';
 import { InjectModel } from '@nestjs/mongoose';
 import { ConfigService } from '@nestjs/config';
 import { Model } from 'mongoose';
@@ -56,6 +58,7 @@ export class RankingService {
     @InjectModel(User.name, OCI_CONNECTION)
     private readonly userModel: Model<User>,
     private readonly config: ConfigService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   /**
@@ -181,10 +184,17 @@ export class RankingService {
       users.map((u) => [String(u._id), u.username ?? String(u._id)]),
     );
 
+    const hidden = this.agePolicy
+      ? await this.agePolicy.filterHidden(userIds)
+      : new Set<string>();
+
     const entries: RankingPlayerDto[] = docs.map((d, i) => ({
       rank: offset + i + 1,
       userId: d.userId,
-      username: userMap.get(d.userId) ?? d.userId,
+      username: hidden.has(d.userId)
+        ? PRIVATE_PLAYER_NAME
+        : (userMap.get(d.userId) ?? d.userId),
+      ...(hidden.has(d.userId) ? { isPrivate: true } : {}),
       elo: d.elo,
       tier: d.tier,
       wins: d.wins,

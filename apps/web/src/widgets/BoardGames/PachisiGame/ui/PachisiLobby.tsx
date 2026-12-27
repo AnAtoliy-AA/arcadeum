@@ -85,6 +85,7 @@ export function PachisiLobby({
           />
         }
         onStartGame={withBotDifficulty(onStartGame)}
+        howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
         onLeaveRoom={onLeaveRoom}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}

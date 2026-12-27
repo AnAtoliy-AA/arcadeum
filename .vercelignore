@@ -1,5 +1,7 @@
 # Test & dev artifacts
 apps/web/e2e/
+apps/web/smoke/
+apps/web/playwright.smoke.config.ts
 apps/web/test-results/
 apps/web/.storybook/
 apps/web/chromium_log.txt

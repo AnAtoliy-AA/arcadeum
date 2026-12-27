@@ -401,7 +401,9 @@ function CheckersGameImpl({
               coach.hint ? { from: coach.hint.from, to: coach.hint.to } : null
             }
             disabled={!myTurn || isGameOver}
-            ariaLabel={`Checkers ${displayBoard.length}×${displayBoard.length} board`}
+            ariaLabel={t('games.checkers_v1.boardA11y.boardLabel', {
+              size: displayBoard.length,
+            })}
             onCellClick={handleCellClick}
             onDeselect={() => setSelectedPiece(null)}
             isFlipped={isFlipped}

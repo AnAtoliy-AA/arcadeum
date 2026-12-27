@@ -9,6 +9,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { AllowBlocked } from '../auth/guards/allow-blocked.decorator';
 import { Throttle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/jwt/jwt.guard';
 import type { AuthenticatedUser } from '../auth/jwt/jwt.strategy';
@@ -23,6 +24,7 @@ interface RequestWithUser {
 /** Self-service account deletion (GDPR Art. 17, CCPA, App Store 5.1.1(v)). */
 @Controller('privacy/account-deletion')
 @UseGuards(JwtAuthGuard)
+@AllowBlocked()
 export class AccountDeletionController {
   constructor(private readonly service: AccountDeletionService) {}
 

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.46] - 2026-12-27
+
+### Fixed
+- add mouse and touch drag and drop
+
+
+## [1.33.45] - 2026-12-27
+
+### Added
+- Tower Defense replay projection and viewer board
+
+
 ## [1.33.44] - 2026-12-27
 
 ### Documentation

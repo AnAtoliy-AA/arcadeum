@@ -100,6 +100,46 @@ export interface TableSnapshot {
   cards: string[];
 }
 
+export interface TowerDefenseTowerSnapshot {
+  id: number;
+  ownerId: string;
+  type: string;
+  level: number;
+  x: number;
+  y: number;
+}
+
+export interface TowerDefensePlayerSnapshot {
+  playerId: string;
+  gold: number;
+  kills: number;
+  alive: boolean;
+}
+
+export interface TowerDefenseWaveSnapshot {
+  wave: number;
+  enemiesTotal: number;
+  killed: number;
+  leaked: number;
+  baseDamage: number;
+}
+
+export interface TowerDefenseSnapshot {
+  kind: 'tower_defense';
+  width: number;
+  height: number;
+  towers: TowerDefenseTowerSnapshot[];
+  /** The wave that will run next (1-based). */
+  wave: number;
+  totalWaves: number;
+  baseHealth: number;
+  maxBaseHealth: number;
+  players: TowerDefensePlayerSnapshot[];
+  /** Outcome of the last resolved wave (enemies are simulated, not stored). */
+  lastWave: TowerDefenseWaveSnapshot | null;
+  result: 'victory' | 'defeat' | null;
+}
+
 export type ReplaySnapshot =
   | TicTacToeSnapshot
   | ChessSnapshot
@@ -108,7 +148,8 @@ export type ReplaySnapshot =
   | SeaBattleSnapshot
   | BackgammonSnapshot
   | RaceSnapshot
-  | TableSnapshot;
+  | TableSnapshot
+  | TowerDefenseSnapshot;
 
 export type ReplaySnapshotKind = ReplaySnapshot['kind'];
 

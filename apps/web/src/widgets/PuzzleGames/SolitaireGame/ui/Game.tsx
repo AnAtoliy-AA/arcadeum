@@ -312,6 +312,7 @@ function SolitaireTable() {
           onSelect={pause.isPaused ? () => undefined : setSelection}
           onDraw={handleDraw}
           onMove={handleMove}
+          disabled={pause.isPaused}
         />
       </div>
     </SoloGameContainer>

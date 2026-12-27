@@ -45,6 +45,12 @@ export const replayViewerFr = {
     raise: 'A relancé',
     forfeit: 'A abandonné',
     ability: 'A utilisé une capacité',
+    buildTower: 'A construit une tour en {{cell}}',
+    upgradeTower: 'A amélioré une tour en {{cell}}',
+    sellTower: 'A vendu une tour en {{cell}}',
+    endBuild: 'A terminé le tour de construction',
+    waveFought:
+      'Vague {{wave}} : {{killed}} sur {{total}} vaincus, {{leaked}} passés',
   },
   table: {
     cards: 'Cartes',

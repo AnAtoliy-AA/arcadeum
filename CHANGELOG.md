@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.50] - 2026-12-27
+
+### Fixed
+- ARC redemption must be bound to the user's Solana Pay session (ARC-000) (ARC-000)
+
+
 ## [1.33.49] - 2026-12-27
 
 ### Changed

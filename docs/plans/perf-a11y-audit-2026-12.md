@@ -103,4 +103,6 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 
 - **Checkers**: cells are `role="gridcell"` (were `button`) with `aria-disabled`, the board stays browsable out of turn, transitions are `motion-safe`, and the live region announces moves ("Bot 1 moved c3 to d4 and captured 1") derived from a board diff (`lib/moveAnnouncement.ts`). Spec: `board-keyboard-checkers.spec.ts` (uses the shared `e2e/fixtures/board-game-room.ts` helper).
 
-Not done yet (next PRs): the same pass for sea battle, go, backgammon, pachisi and the other grid boards.
+- **Sea battle**: removed the window-level key handler (`useKeyboardNavigation`, arrows/WASD plus Enter on the whole page). It ran next to the grid's own roving focus, so Enter fired twice and Space/Enter on any focused button on your turn fired a shot. The opponent grids now use only the roving focus, stay browsable out of turn, and have localized names ("Bot 1's board", "c3, miss"; `games.sea_battle_v1.a11y`). The live region announces what happened ("Shot at c3 on Bot 1's board: miss. Your turn", "A ship on ... board was sunk") from a snapshot diff (`lib/shotAnnouncement.ts`). Also added the missing `table.lobby.players` key that the shared lobby config reads. Spec: `board-keyboard-sea-battle.spec.ts`.
+
+Not done yet (next PRs): the same pass for go, backgammon, pachisi and the other grid boards.

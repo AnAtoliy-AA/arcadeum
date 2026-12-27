@@ -14,7 +14,10 @@ import {
   RowLabels,
 } from '../styles';
 import { IdleBadge } from '@arcadeum/ui';
-import { type TranslationKey } from '@/shared/i18n/useTranslation';
+import {
+  useTranslation,
+  type TranslationKey,
+} from '@/shared/i18n/useTranslation';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
 import type { SeaBattleTheme } from '../../lib/theme';
 import { AttackBoardCell } from './AttackBoardCell';
@@ -80,6 +83,7 @@ export const AttackPlayerBoard = memo(function AttackPlayerBoard({
   keyboardCursor,
   t,
 }: AttackPlayerBoardProps) {
+  const { t: translate } = useTranslation();
   const isAttackDisabled = disabled || isTeammate;
   const showTargeting = isMyTurn && !isAttackDisabled;
   const boardSize = player.board.length || 10;
@@ -159,7 +163,7 @@ export const AttackPlayerBoard = memo(function AttackPlayerBoard({
   const boardKeyboard = useBoardKeyboardNavigation({
     rows: boardSize,
     cols: boardSize,
-    disabled: !showTargeting,
+    // Browsable out of turn; firing is guarded in onActivate.
     onActivate: ({ row, col }) => {
       if (!showTargeting || !onAttack) return;
       if (!weaponMode) {
@@ -189,8 +193,10 @@ export const AttackPlayerBoard = memo(function AttackPlayerBoard({
       role="grid"
       aria-label={
         isMe
-          ? 'Your fleet'
-          : `${resolveDisplayName(player.playerId, 'Opponent')}'s board`
+          ? translate('games.sea_battle_v1.a11y.yourFleet')
+          : translate('games.sea_battle_v1.a11y.opponentBoard', {
+              player: resolveDisplayName(player.playerId, 'Opponent'),
+            })
       }
       gridSize={boardSize}
       onClick={handleGridClick}

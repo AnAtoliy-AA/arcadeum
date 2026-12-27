@@ -5,6 +5,19 @@ const APP = appConfig.appName;
 export const enMessages = {
   sea_battle_v1: {
     name: 'Sea Battle',
+    a11y: {
+      yourFleet: 'Your fleet',
+      opponentBoard: "{{player}}'s board",
+      cell: '{{cell}}, {{state}}',
+      empty: 'empty',
+      ship: 'your ship',
+      hit: 'hit',
+      miss: 'miss',
+      sunk: 'sunk ship',
+      shot: "Shot at {{cell}} on {{player}}'s board: {{result}}",
+      shots: "{{count}} new shots on {{player}}'s board",
+      sunkShip: "A ship on {{player}}'s board was sunk",
+    },
     description: 'Classic naval combat game for up to 6 players',
     colors: {
       ship: 'Ship',
@@ -144,6 +157,7 @@ export const enMessages = {
         shipSunk: '{{ship}} has been sunk!',
       },
       lobby: {
+        players: 'Players',
         waitingToStart: 'Waiting for game to start...',
         playersInLobby: 'Players in Lobby',
         needTwoPlayers: 'Need at least 2 players to start',

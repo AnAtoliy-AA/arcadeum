@@ -223,6 +223,13 @@ export const frMessages = {
       winner: '{{player}} a gagné',
       draw: 'Match nul',
     },
+    a11y: {
+      board:
+        'Plateau de morpion {{size}} par {{size}}. Utilisez les flèches pour vous déplacer, Entrée ou Espace pour placer une marque.',
+      cellEmpty: 'Ligne {{row}}, colonne {{col}} : vide',
+      cellMark: 'Ligne {{row}}, colonne {{col}} : {{mark}}',
+      movePlayed: '{{name}} a joué {{mark}} en {{cell}}',
+    },
     score: {
       x: 'Victoires X',
       o: 'Victoires O',

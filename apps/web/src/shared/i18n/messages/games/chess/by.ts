@@ -391,6 +391,7 @@ export const byMessages = {
     status: {
       turn: 'Хад {{player}}',
       yourTurn: 'Ваш ход',
+      movePlayed: '{{player}} згуляў {{move}}',
       white: 'Белыя',
       black: 'Чорныя',
       toMove: 'ходзяць',

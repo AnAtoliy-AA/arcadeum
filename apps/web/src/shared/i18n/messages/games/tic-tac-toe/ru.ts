@@ -219,6 +219,13 @@ export const ruMessages = {
       winner: '{{player}} победил',
       draw: 'Ничья',
     },
+    a11y: {
+      board:
+        'Поле крестиков-ноликов {{size}} на {{size}}. Стрелки перемещают фокус, Enter или Пробел ставят знак.',
+      cellEmpty: 'Строка {{row}}, столбец {{col}}: пусто',
+      cellMark: 'Строка {{row}}, столбец {{col}}: {{mark}}',
+      movePlayed: '{{name}} поставил {{mark}} на {{cell}}',
+    },
     score: {
       x: 'Победы X',
       o: 'Победы O',

@@ -214,6 +214,13 @@ export const enMessages = {
       winner: '{{player}} won',
       draw: 'Draw',
     },
+    a11y: {
+      board:
+        'Tic-Tac-Toe {{size}} by {{size}} board. Use the arrow keys to move and Enter or Space to place a mark.',
+      cellEmpty: 'Row {{row}}, column {{col}}: empty',
+      cellMark: 'Row {{row}}, column {{col}}: {{mark}}',
+      movePlayed: '{{name}} played {{mark}} on {{cell}}',
+    },
     score: {
       x: 'X wins',
       o: 'O wins',

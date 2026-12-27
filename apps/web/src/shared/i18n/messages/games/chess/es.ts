@@ -394,6 +394,7 @@ export const esMessages = {
     status: {
       turn: 'Turno de {{player}}',
       yourTurn: 'Tu turno',
+      movePlayed: '{{player}} jugó {{move}}',
       white: 'Blancas',
       black: 'Negras',
       toMove: 'a mover',

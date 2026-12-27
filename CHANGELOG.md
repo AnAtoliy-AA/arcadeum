@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.36] - 2026-12-27
+
+### Improved
+- ship translations per route instead of the whole bundle
+
+
 ## [1.33.35] - 2026-12-27
 
 ### Fixed

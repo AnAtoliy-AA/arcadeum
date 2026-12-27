@@ -14,9 +14,9 @@ interface RoomHeaderBarProps {
 
 const STATUS_STYLE: Record<GameRoomStatus, string> = {
   [GAME_ROOM_STATUS.LOBBY]:
-    'text-[var(--warning)] bg-[color:color-mix(in_srgb,var(--warning)_14%,transparent)] border-[color:color-mix(in_srgb,var(--warning)_40%,transparent)]',
+    'text-[var(--warningFg)] bg-[color:color-mix(in_srgb,var(--warning)_14%,transparent)] border-[color:color-mix(in_srgb,var(--warning)_40%,transparent)]',
   [GAME_ROOM_STATUS.IN_PROGRESS]:
-    'text-[var(--success)] bg-[color:color-mix(in_srgb,var(--success)_14%,transparent)] border-[color:color-mix(in_srgb,var(--success)_40%,transparent)]',
+    'text-[var(--successFg)] bg-[color:color-mix(in_srgb,var(--success)_14%,transparent)] border-[color:color-mix(in_srgb,var(--success)_40%,transparent)]',
   [GAME_ROOM_STATUS.COMPLETED]:
     'text-[var(--color)] bg-[var(--glassBg)] border-[var(--glassBorderStrong)]',
 };

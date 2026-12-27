@@ -137,7 +137,7 @@ export const FloatingLabelTextArea = forwardRef<
         <span
           className={cx(
             'pointer-events-none absolute bottom-2 right-3 text-[11px] tabular-nums',
-            warn ? 'text-[var(--warning)]' : 'text-[var(--textSecondary)]',
+            warn ? 'text-[var(--warningFg)]' : 'text-[var(--textSecondary)]',
           )}
         >
           {length} / {maxLength}

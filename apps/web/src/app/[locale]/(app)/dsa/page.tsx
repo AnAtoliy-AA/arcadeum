@@ -81,7 +81,7 @@ export default async function DsaContactPage({ params }: Props) {
           </dl>
           <a
             href={`mailto:${dsa.email}`}
-            className="self-start text-sm font-semibold text-[var(--primary)] underline"
+            className="self-start text-sm font-semibold text-[var(--primaryFg)] underline"
             data-testid="dsa-contact-email"
           >
             {dsa.email}

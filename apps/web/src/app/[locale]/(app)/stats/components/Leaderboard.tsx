@@ -210,11 +210,11 @@ export function Leaderboard({
                   {entry.totalGames}
                 </div>
 
-                <div className="hidden md:block text-right text-[14px] font-bold text-[var(--success)] font-mono">
+                <div className="hidden md:block text-right text-[14px] font-bold text-[var(--successFg)] font-mono">
                   {entry.wins}
                 </div>
 
-                <div className="hidden md:block text-right text-[14px] font-semibold text-[var(--danger)] font-mono">
+                <div className="hidden md:block text-right text-[14px] font-semibold text-[var(--errorFg)] font-mono">
                   {entry.losses}
                 </div>
 

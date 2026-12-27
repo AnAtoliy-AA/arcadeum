@@ -262,7 +262,7 @@ export function MatchmakingQueueModal() {
 
           <p
             data-testid="matchmaking-timer"
-            className="m-0 text-4xl font-mono font-bold text-[var(--primary)] tracking-wider"
+            className="m-0 text-4xl font-mono font-bold text-[var(--primaryFg)] tracking-wider"
           >
             {formatElapsed(elapsed)}
           </p>

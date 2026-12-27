@@ -94,7 +94,7 @@ export const WeeklyLeagueCard: React.FC<WeeklyLeagueCardProps> = ({
                       </span>
                     )}
                   </td>
-                  <td className="py-2 text-right font-mono font-semibold text-[var(--accent)]">
+                  <td className="py-2 text-right font-mono font-semibold text-[var(--primaryFg)]">
                     {p.trophies} 🏆
                   </td>
                 </tr>

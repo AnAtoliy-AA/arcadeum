@@ -83,12 +83,12 @@ export function ReminderOptIn({ token }: { token: string }) {
         testId="today-reminder-checkbox"
       />
       {phase === 'denied' && (
-        <p role="alert" className="mt-1 text-xs text-[var(--error)]">
+        <p role="alert" className="mt-1 text-xs text-[var(--errorFg)]">
           {t('pages.dailyRewards.today.reminderDenied')}
         </p>
       )}
       {phase === 'error' && (
-        <p role="alert" className="mt-1 text-xs text-[var(--error)]">
+        <p role="alert" className="mt-1 text-xs text-[var(--errorFg)]">
           {t('pages.dailyRewards.today.reminderError')}
         </p>
       )}

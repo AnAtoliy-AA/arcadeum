@@ -181,7 +181,7 @@ export default function MarketCapSparkline({
               'text-[13px] font-semibold',
               isUp
                 ? 'text-[#10b981] sp-change-up'
-                : 'text-[#ef4444] sp-change-down',
+                : 'text-[var(--errorFg)] sp-change-down',
             )}
           >
             {isUp ? '+' : ''}

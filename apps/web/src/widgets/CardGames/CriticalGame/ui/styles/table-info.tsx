@@ -96,7 +96,7 @@ export function StatValue({
     <span
       className={cx(
         'text-[14px] font-bold',
-        isWarning ? 'text-[var(--danger)]' : 'text-[var(--color)]',
+        isWarning ? 'text-[var(--errorFg)]' : 'text-[var(--color)]',
         className,
       )}
       style={{

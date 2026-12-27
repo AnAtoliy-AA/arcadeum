@@ -88,7 +88,7 @@ export function ArcRiskAcknowledgementPanel({
         testId="arc-risk-adult"
       />
       {error && (
-        <p role="alert" className="m-0 text-sm text-[var(--error)]">
+        <p role="alert" className="m-0 text-sm text-[var(--errorFg)]">
           {error}
         </p>
       )}

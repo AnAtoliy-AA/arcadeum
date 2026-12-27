@@ -237,7 +237,7 @@ export function SolanaPayQR({
         data-testid="arc-create-error"
       >
         <Typography
-          className={'text-[var(--danger)] text-center'}
+          className={'text-[var(--errorFg)] text-center'}
           variant="body"
           data-testid="arc-create-error-message"
         >

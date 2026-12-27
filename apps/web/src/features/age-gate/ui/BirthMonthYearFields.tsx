@@ -161,7 +161,7 @@ export function BirthMonthYearFields({
         <p
           id={errorId}
           role="alert"
-          className="m-0 text-xs font-medium text-[var(--danger)]"
+          className="m-0 text-xs font-medium text-[var(--errorFg)]"
           data-testid={`${testIdPrefix}-error`}
         >
           {error}

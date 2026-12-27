@@ -37,7 +37,7 @@ export function StreamAuditList({ items, loading, failed, t }: Props) {
       ) : failed && !items ? (
         <p
           role="alert"
-          className="m-0 text-sm text-[var(--danger)]"
+          className="m-0 text-sm text-[var(--errorFg)]"
           data-testid="stream-audit-error"
         >
           {t('audit.loadError')}

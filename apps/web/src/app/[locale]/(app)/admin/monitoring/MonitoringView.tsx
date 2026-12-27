@@ -241,7 +241,7 @@ export function MonitoringView({ t }: MonitoringClientProps) {
           <StatCard
             label="Status"
             value={health?.status ?? 'unknown'}
-            color="text-[var(--success)]"
+            color="text-[var(--successFg)]"
           />
           <StatCard
             label="Uptime"

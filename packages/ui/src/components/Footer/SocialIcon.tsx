@@ -31,7 +31,7 @@ export function SocialIcon({
         'bg-[var(--glassBg)] border-[var(--glassBorder)] text-[var(--color)]',
         'transition-all duration-200',
         'hover:scale-[1.1] hover:rotate-[8deg] hover:border-[var(--primary)]',
-        'hover:bg-[var(--glassBgHover)] hover:text-[var(--primary)] hover:opacity-100',
+        'hover:bg-[var(--glassBgHover)] hover:text-[var(--primaryFg)] hover:opacity-100',
         'hover:shadow-[0_0_12px_var(--primary)] hover:shadow-[0_0_12px_rgba(0,0,0,0.15)]',
         'active:scale-95',
         'opacity-80',

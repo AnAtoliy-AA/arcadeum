@@ -35,7 +35,7 @@ function renderAnswer(template: string, email: string): ReactNode {
         <a
           key={`m-${i}`}
           href={`mailto:${email}`}
-          className="text-[var(--accent)] underline"
+          className="text-[var(--primaryFg)] underline"
         >
           {email}
         </a>,

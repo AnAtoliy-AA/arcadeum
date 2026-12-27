@@ -16,8 +16,8 @@ const deltaChipClasses: Record<DeltaDirection, string> = {
 };
 
 const deltaTextClasses: Record<DeltaDirection, string> = {
-  up: 'text-[var(--success)]',
-  down: 'text-[var(--danger)]',
+  up: 'text-[var(--successFg)]',
+  down: 'text-[var(--errorFg)]',
   flat: 'text-[var(--textSecondary)]',
 };
 

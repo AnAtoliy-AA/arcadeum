@@ -28,7 +28,7 @@ export function CupCountdown({
         <span className="text-[12px] tracking-[2px] opacity-[0.9] uppercase">
           {tt.eyebrow ?? 'Tournament'}
         </span>
-        <span className="text-[32px] font-extrabold text-[var(--mythicAccent)] text-center">
+        <span className="text-[32px] font-extrabold text-[#f472b6] text-center">
           {tt.comingSoon ?? 'Coming soon'}
         </span>
         <span className="text-[16px] opacity-[0.9] text-center max-w-[520px]">

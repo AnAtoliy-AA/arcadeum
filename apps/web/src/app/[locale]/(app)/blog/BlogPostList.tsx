@@ -41,10 +41,10 @@ export function BlogPostList({ posts, locale }: Props) {
               <h2 className="text-xl font-bold leading-[1.3] m-0 mb-2">
                 {post.title}
               </h2>
-              <p className="text-[0.9375rem] leading-[1.55] m-0 mb-3 text-[var(--color-text-muted,rgba(255,255,255,0.78))]">
+              <p className="text-[0.9375rem] leading-[1.55] m-0 mb-3 text-[var(--textSecondary)]">
                 {post.excerpt}
               </p>
-              <div className="flex flex-wrap gap-2 text-[0.8125rem] text-[var(--color-text-muted,rgba(255,255,255,0.65))] mb-3">
+              <div className="flex flex-wrap gap-2 text-[0.8125rem] text-[var(--textSecondary)] mb-3">
                 <time dateTime={post.publishedAt}>
                   {new Date(post.publishedAt).toLocaleDateString(locale, {
                     year: 'numeric',
@@ -60,7 +60,7 @@ export function BlogPostList({ posts, locale }: Props) {
                   {post.tags.slice(0, 4).map((tag) => (
                     <li
                       key={tag}
-                      className="text-[0.7rem] px-[0.45rem] py-[0.15rem] rounded-full bg-[var(--color-surface-2,rgba(255,255,255,0.06))] text-[var(--color-text-muted,rgba(255,255,255,0.8))] border border-[var(--color-border,rgba(255,255,255,0.08))]"
+                      className="text-[0.7rem] px-[0.45rem] py-[0.15rem] rounded-full bg-[var(--color-surface-2,rgba(255,255,255,0.06))] text-[var(--textSecondary)] border border-[var(--color-border,rgba(255,255,255,0.08))]"
                     >
                       {tag}
                     </li>

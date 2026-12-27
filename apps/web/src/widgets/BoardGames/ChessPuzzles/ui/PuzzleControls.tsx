@@ -69,7 +69,7 @@ function PuzzleControlsImpl({
       )}
 
       {phase === 'opponent' && (
-        <div className="text-xs text-[var(--accent)] font-semibold text-center py-2 animate-pulse">
+        <div className="text-xs text-[var(--primaryFg)] font-semibold text-center py-2 animate-pulse">
           Opponent is replying...
         </div>
       )}

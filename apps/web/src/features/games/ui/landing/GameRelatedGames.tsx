@@ -47,14 +47,14 @@ export function GameRelatedGames({
                     {game.players}
                   </span>
                 </div>
-                <h3 className="box-border m-0 text-xl font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] motion-safe:transition-colors">
+                <h3 className="box-border m-0 text-xl font-bold text-[var(--foreground)] group-hover:text-[var(--primaryFg)] motion-safe:transition-colors">
                   {game.name}
                 </h3>
                 <p className="box-border m-0 text-sm text-[var(--foreground)] opacity-80 line-clamp-3 leading-relaxed">
                   {game.description}
                 </p>
               </div>
-              <span className="box-border inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] motion-safe:transition-transform group-hover:translate-x-1">
+              <span className="box-border inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primaryFg)] motion-safe:transition-transform group-hover:translate-x-1">
                 {t('games.landing.playGame', { name: game.name })}
                 <ArrowRightIcon />
               </span>

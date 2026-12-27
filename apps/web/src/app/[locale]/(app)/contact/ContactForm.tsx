@@ -52,7 +52,7 @@ const LABEL_CHIP_CLASS =
 const HELP_LINK_CLASS =
   'inline-flex items-center gap-2 px-[14px] py-2 rounded-[12px] border border-[var(--glassBorder)] bg-[var(--glassBg)] text-[var(--color)] no-underline text-[13.5px]';
 
-const ERROR_TEXT_CLASS = 'text-xs text-[#ef4444] mt-1 leading-[1.3]';
+const ERROR_TEXT_CLASS = 'text-xs text-[var(--errorFg)] mt-1 leading-[1.3]';
 
 export function ContactForm({ form }: ContactFormProps) {
   // Prefill from `?subject=&message=` (e.g. the receipt help action).
@@ -116,7 +116,7 @@ export function ContactForm({ form }: ContactFormProps) {
             <div className="text-center px-6 py-10">
               <div
                 aria-hidden="true"
-                className="text-[28px] text-[var(--accent)] mb-2"
+                className="text-[28px] text-[var(--primaryFg)] mb-2"
               >
                 ✦
               </div>

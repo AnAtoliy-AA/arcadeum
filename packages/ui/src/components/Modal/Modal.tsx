@@ -203,7 +203,7 @@ export const ModalHeader = memo(function ModalHeader({
           onClick={onClose}
           aria-label={closeLabel}
           data-testid="modal-close-button"
-          className="text-[var(--color)] hover:text-[var(--primary)] hover:bg-[var(--backgroundHover)]"
+          className="text-[var(--color)] hover:text-[var(--primaryFg)] hover:bg-[var(--backgroundHover)]"
         />
       )}
     </div>

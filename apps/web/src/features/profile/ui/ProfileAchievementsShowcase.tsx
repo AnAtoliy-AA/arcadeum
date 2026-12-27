@@ -25,12 +25,12 @@ const RARITY_CLASSES: Record<
   },
   epic: {
     bg: 'bg-[var(--primary)]/20',
-    text: 'text-[var(--primary)]',
+    text: 'text-[var(--primaryFg)]',
     border: 'border-[var(--primary)]/40',
   },
   legendary: {
     bg: 'bg-[var(--warning)]/20',
-    text: 'text-[var(--warning)]',
+    text: 'text-[var(--warningFg)]',
     border: 'border-[var(--warning)]/40',
   },
 };

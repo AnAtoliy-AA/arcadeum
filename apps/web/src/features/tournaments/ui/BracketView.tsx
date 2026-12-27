@@ -58,7 +58,7 @@ const SLOT_BASE =
   'flex flex-row items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px]';
 const SLOT_TBD = 'opacity-[0.5]';
 const SLOT_WINNER =
-  'bg-[var(--success)]/10 font-bold text-[var(--success)] border border-[var(--success)]/40';
+  'bg-[var(--success)]/10 font-bold text-[var(--successFg)] border border-[var(--success)]/40';
 
 function MatchCard({
   match,
@@ -115,7 +115,7 @@ function Slot({
     >
       <span className="truncate">{playerId ? shortId(playerId) : tbd}</span>
       {isWinner && (
-        <span aria-hidden className="text-[var(--success)]">
+        <span aria-hidden className="text-[var(--successFg)]">
           ✓
         </span>
       )}

@@ -146,7 +146,7 @@ export function ShopTopBar({ balance, labels, onTopUp }: ShopTopBarProps) {
         <Typography
           uiSize="3xl"
           variant="heading"
-          color="#94a3b8"
+          color="var(--textSecondary)"
           tracking="lg"
           className="uppercase"
         >

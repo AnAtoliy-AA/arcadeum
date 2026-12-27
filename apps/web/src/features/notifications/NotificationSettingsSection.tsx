@@ -80,7 +80,7 @@ export function NotificationSettingsSection() {
           <div className="flex flex-row p-3 rounded-lg bg-[var(--backgroundHover)] border-[var(--borderColor)] border items-center justify-between">
             <span className="text-[16px]">{permissionLabel}</span>
             {permission === 'denied' && error && (
-              <span className="text-[14px] text-[var(--error)]">{error}</span>
+              <span className="text-[14px] text-[var(--errorFg)]">{error}</span>
             )}
           </div>
         )}

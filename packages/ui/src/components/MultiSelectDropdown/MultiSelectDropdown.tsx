@@ -184,7 +184,7 @@ export function MultiSelectDropdown({
                     : allLabel
                 }
                 onClick={handleSelectAll}
-                className="cursor-pointer text-[11px] font-medium text-[var(--primary)] hover:underline"
+                className="cursor-pointer text-[11px] font-medium text-[var(--primaryFg)] hover:underline"
               >
                 {allLabel}
               </button>

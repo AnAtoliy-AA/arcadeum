@@ -30,7 +30,7 @@ export function LivePulseBadge() {
       <span className="font-mono font-bold tracking-tight text-[var(--color)]">
         {formattedOnline}
       </span>
-      <span className="hidden text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 sm:inline">
+      <span className="hidden text-[11px] font-semibold uppercase tracking-wider text-[var(--successFg)] sm:inline">
         {t('home.liveBadgeOnline')}
       </span>
       {stats.activeGames > 0 && (

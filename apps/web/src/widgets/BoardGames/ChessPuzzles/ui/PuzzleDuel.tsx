@@ -366,7 +366,7 @@ export function PuzzleDuel({ onBackToMenu }: PuzzleDuelProps) {
             <span className="text-xs text-[var(--textSecondary)]">Time:</span>
             <span
               data-testid="duel-timer"
-              className="px-2.5 py-0.5 font-mono text-sm font-bold rounded-lg bg-[var(--background)] border border-[var(--glassBorder)] text-[var(--accent)]"
+              className="px-2.5 py-0.5 font-mono text-sm font-bold rounded-lg bg-[var(--background)] border border-[var(--glassBorder)] text-[var(--primaryFg)]"
             >
               {formatTimer(secondsLeft)}
             </span>

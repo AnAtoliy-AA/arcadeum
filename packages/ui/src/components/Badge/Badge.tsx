@@ -17,27 +17,27 @@ const badgeSizes: Record<BadgeSize, string> = {
 const badgeVariants: Record<BadgeVariant, { border: string; text: string; dotColor?: string }> = {
   success: {
     border: 'border-[rgba(16,185,129,0.35)]',
-    text: 'text-[#6ee7b7]',
+    text: 'text-[var(--successFg,#6ee7b7)]',
     dotColor: '#10b981',
   },
   warning: {
     border: 'border-[rgba(245,158,11,0.35)]',
-    text: 'text-[#fcd34d]',
+    text: 'text-[var(--warningFg,#fcd34d)]',
     dotColor: '#f59e0b',
   },
   error: {
     border: 'border-[rgba(239,68,68,0.35)]',
-    text: 'text-[#fca5a5]',
+    text: 'text-[var(--errorFg,#fca5a5)]',
     dotColor: '#ef4444',
   },
   info: {
     border: 'border-[rgba(56,189,248,0.35)]',
-    text: 'text-[#7dd3fc]',
+    text: 'text-[var(--infoFg,#7dd3fc)]',
     dotColor: '#38bdf8',
   },
   neutral: {
     border: 'border-[rgba(148,163,184,0.35)]',
-    text: 'text-[#cbd5e1]',
+    text: 'text-[var(--textSecondary,#cbd5e1)]',
     dotColor: '#94a3b8',
   },
 };
@@ -80,7 +80,7 @@ export const Badge = memo(function Badge({
         className={cx(
           badgeBase,
           badgeSizes[size ?? 'sm'],
-          'border-[color:color-mix(in_srgb,var(--pill-accent)_35%,transparent)] text-[color:color-mix(in_srgb,var(--pill-accent)_80%,white)]',
+          'border-[color:color-mix(in_srgb,var(--pill-accent)_35%,transparent)] text-[color:color-mix(in_srgb,var(--pill-accent)_var(--pillMixPct,80%),var(--pillMixTarget,white))]',
           className,
         )}
         style={style}

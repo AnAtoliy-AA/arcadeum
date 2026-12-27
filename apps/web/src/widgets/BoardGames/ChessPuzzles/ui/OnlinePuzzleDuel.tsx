@@ -267,7 +267,7 @@ function OnlinePuzzleDuelImpl({
               </div>
               <div
                 data-testid="room-code-display"
-                className="text-2xl font-mono font-bold text-[var(--primary)] px-4 py-2 rounded-xl bg-[var(--background)] border border-[var(--primary)]/40"
+                className="text-2xl font-mono font-bold text-[var(--primaryFg)] px-4 py-2 rounded-xl bg-[var(--background)] border border-[var(--primary)]/40"
               >
                 {roomCode}
               </div>

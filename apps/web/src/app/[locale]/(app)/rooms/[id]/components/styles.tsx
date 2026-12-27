@@ -356,7 +356,7 @@ export function ErrorText({
   return (
     <span
       className={cx(
-        'text-center text-[14px] font-semibold text-[var(--error)]',
+        'text-center text-[14px] font-semibold text-[var(--errorFg)]',
         className,
       )}
     >
@@ -399,7 +399,7 @@ export function NoticeMessage({
   return (
     <span
       className={cx(
-        'self-center rounded-xl border border-[rgba(139,92,246,0.12)] bg-[rgba(139,92,246,0.08)] px-4 py-2.5 text-center text-[13px] text-[var(--accent)]',
+        'self-center rounded-xl border border-[rgba(139,92,246,0.12)] bg-[rgba(139,92,246,0.08)] px-4 py-2.5 text-center text-[13px] text-[var(--primaryFg)]',
         className,
       )}
     >

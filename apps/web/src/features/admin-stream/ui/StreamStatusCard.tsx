@@ -102,7 +102,7 @@ export function StreamStatusCard({ status, refreshing, onRefresh, t }: Props) {
             {t(`status.${phase}`)}
           </span>
           {status?.dryRun ? (
-            <span className="text-xs font-semibold text-[var(--warning)]">
+            <span className="text-xs font-semibold text-[var(--warningFg)]">
               {t('status.dryRun')}
             </span>
           ) : null}
@@ -176,8 +176,8 @@ export function StreamStatusCard({ status, refreshing, onRefresh, t }: Props) {
             data-synced={inSync}
             className={
               inSync
-                ? 'font-semibold text-[var(--success)]'
-                : 'font-semibold text-[var(--warning)]'
+                ? 'font-semibold text-[var(--successFg)]'
+                : 'font-semibold text-[var(--warningFg)]'
             }
           >
             {inSync

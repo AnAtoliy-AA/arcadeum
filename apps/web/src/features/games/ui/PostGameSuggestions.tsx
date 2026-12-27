@@ -204,7 +204,7 @@ export function PostGameSuggestions({
             <span className="text-xs text-[var(--textSecondary)]">
               {t('games.common.postGame.saveResultsBody')}
             </span>
-            <span className="mt-1 text-xs font-bold text-[var(--primary)]">
+            <span className="mt-1 text-xs font-bold text-[var(--primaryFg)]">
               {t('games.common.postGame.saveResultsCta')} →
             </span>
           </Link>

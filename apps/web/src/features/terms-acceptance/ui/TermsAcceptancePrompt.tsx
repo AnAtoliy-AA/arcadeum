@@ -114,7 +114,7 @@ export function TermsAcceptancePrompt() {
                 href={routes.terms}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-[var(--accent)] underline"
+                className="font-semibold text-[var(--primaryFg)] underline"
               >
                 {t?.termsLink ?? 'Terms of Service'}
               </Link>
@@ -122,7 +122,7 @@ export function TermsAcceptancePrompt() {
                 href={routes.privacy}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-[var(--accent)] underline"
+                className="font-semibold text-[var(--primaryFg)] underline"
               >
                 {t?.privacyLink ?? 'Privacy Policy'}
               </Link>

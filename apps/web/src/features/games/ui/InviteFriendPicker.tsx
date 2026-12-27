@@ -212,7 +212,7 @@ export function InviteFriendPicker({
                       {friend.displayName || friend.username}
                     </span>
                     {isInvited && (
-                      <span className="text-[11px] text-[var(--success)]">
+                      <span className="text-[11px] text-[var(--successFg)]">
                         ✓ Sent
                       </span>
                     )}

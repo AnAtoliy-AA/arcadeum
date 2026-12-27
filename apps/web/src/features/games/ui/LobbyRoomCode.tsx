@@ -48,7 +48,10 @@ export function LobbyRoomCode({ code }: { code: string }) {
       <span className="font-mono text-sm font-bold tracking-[2px] text-[var(--textPrimary)]">
         {code}
       </span>
-      <span aria-live="polite" className="font-semibold text-[var(--primary)]">
+      <span
+        aria-live="polite"
+        className="font-semibold text-[var(--primaryFg)]"
+      >
         {state === 'idle' ? '⧉' : label}
       </span>
     </button>

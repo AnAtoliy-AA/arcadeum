@@ -105,7 +105,7 @@ export const EventLeaderboard = ({
                   <td className="py-3 text-center text-[var(--textSecondary)]">
                     {p.gamesPlayed}
                   </td>
-                  <td className="py-3 text-center font-medium text-[var(--success)]">
+                  <td className="py-3 text-center font-medium text-[var(--successFg)]">
                     {p.wins}
                   </td>
                   <td className="py-3 text-right pr-2 font-extrabold text-[var(--color)]">

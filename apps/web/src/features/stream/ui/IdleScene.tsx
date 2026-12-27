@@ -89,7 +89,7 @@ export function IdleScene({
             </h1>
             <span
               data-testid="idle-bot-badge"
-              className="rounded-[0.5cqw] border border-[var(--accent)] px-[1cqw] py-[0.25cqw] text-[1.3cqw] font-bold uppercase text-[var(--accent)]"
+              className="rounded-[0.5cqw] border border-[var(--accent)] px-[1cqw] py-[0.25cqw] text-[1.3cqw] font-bold uppercase text-[var(--primaryFg)]"
             >
               {t('pages.stream.botVsBot')}
             </span>
@@ -136,7 +136,7 @@ export function IdleScene({
             data-testid="idle-next"
             className="flex min-h-0 flex-col justify-center gap-[1.2cqw] rounded-[1.2cqw] border border-[var(--accent)] bg-[rgba(56,189,248,0.1)] p-[2.4cqw]"
           >
-            <div className="text-[1.4cqw] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <div className="text-[1.4cqw] font-semibold uppercase tracking-wider text-[var(--primaryFg)]">
               {t('pages.stream.idle.upNext')}
             </div>
             <div className="flex items-center gap-[1.8cqw]">

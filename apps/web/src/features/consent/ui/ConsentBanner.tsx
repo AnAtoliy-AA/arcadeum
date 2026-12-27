@@ -59,7 +59,7 @@ export function ConsentBanner({ pending = false }: { pending?: boolean }) {
               : t('pages.cookieConsent.banner.description')}{' '}
             <Link
               href={routes.cookies}
-              className="font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primary)]"
+              className="font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primaryFg)]"
             >
               {t('pages.cookieConsent.banner.policyLink')}
             </Link>

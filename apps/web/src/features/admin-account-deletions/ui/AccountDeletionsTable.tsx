@@ -84,7 +84,7 @@ export function AccountDeletionsTable({
                 <td className="px-3 py-2">
                   {copy.statuses[row.status]}
                   {row.lastError && (
-                    <div className="text-[12px] text-[var(--error)]">
+                    <div className="text-[12px] text-[var(--errorFg)]">
                       {row.lastError}
                     </div>
                   )}

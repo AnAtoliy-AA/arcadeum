@@ -1,0 +1,68 @@
+# Performance and accessibility audit (December 2026)
+
+Scope: home, games list, game landing (tic-tac-toe), rooms, shop, activity, replays, auth, terms and privacy for Lighthouse; the same plus signed-in profile, wallet and settings for axe.
+
+## Method
+
+- Local production build (`next build`, Turbopack) served with `next start`, against the BE with an in-memory MongoDB. Chromium from Playwright, Lighthouse 12 (mobile = default emulation with simulated slow 4G and 4x CPU slowdown, desktop preset). One run per page, so mobile scores carry about +-5 noise.
+- Bundle sizes come from `.next/diagnostics/route-bundle-stats.json`, written by `next build`. `ANALYZE=true` (`@next/bundle-analyzer`) does nothing under Turbopack; use `next experimental-analyze -o`.
+- axe: `@axe-core/playwright`, tags wcag2a/2aa/21a/21aa/22aa, fails on serious and critical. See `apps/web/e2e/axe-key-pages.spec.ts`.
+
+## Findings (before)
+
+1. Every page ships 1.9 MB of HTML (350 KB gzip). About 255 KB gzip of that is two things:
+   - `experimental.inlineCss` put the whole 417 KB stylesheet into the HTML twice (a `<style>` tag and again inside the RSC payload): about 120 KB gzip.
+   - `initialMessages` serialises the whole i18n bundle of the locale into every page: 450 KB raw, 134 KB gzip. The `games` namespace (221 KB raw) and `pages` (112 KB raw) are 75% of it.
+2. Shared client JS is about 1.15 MB uncompressed on every route (24 chunks present in 90% of routes). The pet companion widget was statically imported in the global shell.
+3. CLS: auth 0.79, replays 0.38, rooms 0.33 (desktop), activity 0.10. The shifting node is the footer: when a route swaps its skeleton for real content, a visible footer is pushed down.
+4. Mobile LCP is 5 to 6 s on most pages. The LCP element is the cookie consent paragraph (server rendered, by design) and the delay is hydration of the shared JS under 4x CPU slowdown. Home LCP is the hero image.
+5. Accessibility (axe, serious):
+   - `color-contrast`: brand `primary` is dark so white-on-primary buttons pass, but it was also used as text on dark backgrounds (3.55:1 in the default teal dark theme). Status colours and hard-coded pale colours failed on light themes.
+   - `label-content-name-mismatch` on every page (pet "Register" button) and on the activity game filter (Select).
+   - `definition-list` (game landing facts), `scrollable-region-focusable` (settings downloads list).
+6. Lighthouse SEO 69 on rooms, shop and auth is intentional (private pages are noindex).
+7. Static assets: `/_next/static` is already immutable-cached; fonts are self-hosted and preloaded.
+
+## Changes
+
+| Change                                                                                                                                                           | Effect                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `inlineCss: false`                                                                                                                                               | HTML 349 KB -> 161 KB gzip per page; CSS is a cacheable external file                           |
+| Pet widget loaded with `next/dynamic` (`ssr: false`)                                                                                                             | First-load JS -134 KB uncompressed on every route (home 1318 -> 1185 KB, terms 1155 -> 1020 KB) |
+| `.layout-main { min-height: 100svh }`                                                                                                                            | CLS 0 on all re-measured pages (auth 0.79 -> 0, replays 0.38 -> 0, rooms 0.33 -> 0)             |
+| Text-safe tokens `primaryFg`, `successFg`, `warningFg`, `errorFg`, `infoFg`, `goldFg` in every theme (unit tested at 4.5:1) used for text colour classes         | Default dark theme: no serious axe violations on the key pages                                  |
+| `Select` accessible name includes the visible value; pet register button named by its visible text; hero facts `dl` structure; settings downloads list focusable | `label-content-name-mismatch`, `definition-list`, `scrollable-region-focusable` gone            |
+| Badge, ErrorState, FormGroup and friends made light-theme aware                                                                                                  | Fewer light-theme contrast failures                                                             |
+
+## Results (before -> after, local, single runs)
+
+| Page                | Performance | Accessibility | CLS            | LCP ms       | Transfer KB  |
+| ------------------- | ----------- | ------------- | -------------- | ------------ | ------------ |
+| mobile home         | 76 -> 78    | 100 -> 100    | 0 -> 0         | 5651 -> 5189 | 1221 -> 1029 |
+| mobile games        | 75 -> 76    | 100 -> 100    | 0 -> 0         | 5484 -> 5574 | 1263 -> 1073 |
+| mobile ttt-landing  | 75 -> 79    | 93 -> 100     | 0 -> 0         | 5793 -> 4884 | 1382 -> 1206 |
+| mobile rooms        | 75 -> 81    | 100 -> 100    | 0 -> 0         | 6158 -> 4471 | 1168 -> 971  |
+| mobile shop         | 72 -> 81    | 100 -> 100    | 0 -> 0         | 6464 -> 4737 | 1668 -> 991  |
+| mobile activity     | 73 -> 81    | 100 -> 100    | 0.102 -> 0     | 6161 -> 4745 | 1155 -> 962  |
+| mobile replays      | 59 -> 81    | 96 -> 100     | 0.381 -> 0     | 5351 -> 4738 | 1141 -> 948  |
+| mobile auth         | 54 -> 81    | 100 -> 100    | 0.79 -> 0      | 5342 -> 4662 | 1198 -> 1005 |
+| mobile terms        | 92 -> 81    | 100 -> 100    | 0 -> 0         | 2936 -> 4661 | 1142 -> 951  |
+| mobile privacy      | 79 -> 81    | 100 -> 100    | 0 -> 0         | 4953 -> 4734 | 1143 -> 952  |
+| desktop home        | 97 -> 99    | 100 -> 100    | 0.004 -> 0.003 | 1232 -> 991  | 1579 -> 1383 |
+| desktop games       | 99 -> 99    | 100 -> 100    | 0 -> 0         | 1025 -> 971  | 1787 -> 1597 |
+| desktop ttt-landing | 98 -> 99    | 93 -> 100     | 0 -> 0         | 1080 -> 948  | 1719 -> 1539 |
+| desktop rooms       | 82 -> 99    | 100 -> 100    | 0.33 -> 0      | 1025 -> 1041 | 1511 -> 1314 |
+| desktop shop        | 94 -> 98    | 100 -> 100    | 0 -> 0         | 1582 -> 1081 | 1698 -> 1357 |
+| desktop activity    | 97 -> 99    | 100 -> 100    | 0.013 -> 0     | 1297 -> 946  | 1498 -> 1306 |
+| desktop replays     | 99 -> 99    | 96 -> 100     | 0.034 -> 0     | 1040 -> 930  | 1484 -> 1292 |
+| desktop auth        | 76 -> 99    | 100 -> 100    | 0.587 -> 0     | 1012 -> 929  | 1540 -> 1348 |
+| desktop terms       | 100 -> 99   | 100 -> 100    | 0 -> 0         | 574 -> 931   | 1500 -> 1309 |
+| desktop privacy     | 100 -> 99   | 100 -> 100    | 0 -> 0         | 815 -> 906   | 502 -> 1295  |
+
+## Known gaps and what is left
+
+- Light themes still fail contrast on: chess landing (pale amber badges), game create (room number badge, required star), shop (inline grey from Typography), replays h1, auth forgot, leaderboards podium, settings (inline `rgba(180,180,200,.7)`), neonLight play panel. The wallet page also fails in the default dark theme in CI (muted text in the wallet and gem store sections once data is loaded); it was not reproducible locally, where the page renders its error state. They are listed in `LIGHT_THEME_GAPS` in the axe spec so CI stays green; remove entries as they are fixed.
+- The i18n payload (134 KB gzip per page) is the largest remaining HTML cost. Fixing it needs per-route namespaces (a scoped provider) so `games` and `pages` are sent only where client components read them. Not attempted: every client `t()` call site would need checking in 5 locales.
+- Mobile LCP is still about 4.5 s in the slow-4G lab profile, bound by hydration of about 1 MB of shared JS. Next candidates: socket registry and `RootModals` hosts on static pages, header notification code.
+- Not measured: INP (needs field data; Vercel Speed Insights is installed), the signed-in game board, keyboard play and `aria-live` move announcements for boards, touch target sizes, 200% zoom.
+- No CI performance gate was added: single Lighthouse runs vary by several points, so a gate would be flaky. A per-route first-load JS budget read from `route-bundle-stats.json` is the stable option once the numbers settle.

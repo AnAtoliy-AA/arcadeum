@@ -124,7 +124,7 @@ export function AdminAgeStatusDialog({
           {view.kind === 'error' && (
             <p
               role="alert"
-              className="m-0 text-sm text-[var(--danger)]"
+              className="m-0 text-sm text-[var(--errorFg)]"
               data-testid="admin-age-error"
             >
               {t('auth.ageGate.admin.error')}

@@ -175,14 +175,14 @@ function AchievementCard({ achievement, labels }: AchievementCardProps) {
       {claimed && (
         <span
           data-testid={`achievement-claimed-${achievementId}`}
-          className="rounded-lg bg-[rgba(4,120,87,0.15)] px-3 py-1.5 text-center text-[12px] font-semibold text-[var(--success)]"
+          className="rounded-lg bg-[rgba(4,120,87,0.15)] px-3 py-1.5 text-center text-[12px] font-semibold text-[var(--successFg)]"
         >
           ✓ {labels.claimed}
         </span>
       )}
 
       {error && !claimed && (
-        <p className="text-[12px] text-[var(--danger)]" role="alert">
+        <p className="text-[12px] text-[var(--errorFg)]" role="alert">
           {labels.error}
         </p>
       )}

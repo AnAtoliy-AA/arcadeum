@@ -40,7 +40,7 @@ export function FeaturesQuickNav({
               <span className="text-xs font-black text-[var(--foregroundSecondary)]">
                 #{section.number}
               </span>
-              <span className="text-sm font-bold text-[var(--foreground)] truncate group-hover:text-[var(--primary)] transition-colors">
+              <span className="text-sm font-bold text-[var(--foreground)] truncate group-hover:text-[var(--primaryFg)] transition-colors">
                 {section.title}
               </span>
             </div>

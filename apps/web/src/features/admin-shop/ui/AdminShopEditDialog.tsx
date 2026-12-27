@@ -128,7 +128,7 @@ export function AdminShopEditDialog({ item, open, onClose, labels }: Props) {
 
         {error ? (
           <span
-            className="text-[var(--danger)] text-[14px]"
+            className="text-[var(--errorFg)] text-[14px]"
             data-testid="admin-shop-edit-error"
           >
             {error}

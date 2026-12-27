@@ -147,7 +147,7 @@ export function SudokuBoard({
                 {notesMode && isSelected && (
                   <span
                     aria-hidden="true"
-                    className="absolute right-0.5 top-0 text-[9px] leading-none text-[var(--primary)] opacity-80"
+                    className="absolute right-0.5 top-0 text-[9px] leading-none text-[var(--primaryFg)] opacity-80"
                   >
                     ✎
                   </span>

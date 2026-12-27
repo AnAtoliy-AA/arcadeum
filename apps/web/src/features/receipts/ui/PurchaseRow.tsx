@@ -63,7 +63,7 @@ export function PurchaseRow({
         </Field>
         <Field label={cols.method}>{copy.method[receipt.paymentMethod]}</Field>
         <Field label={cols.status}>
-          <span className="inline-block rounded-full bg-[color-mix(in_srgb,var(--success)_18%,transparent)] px-2.5 py-0.5 text-[13px] font-semibold text-[var(--success)]">
+          <span className="inline-block rounded-full bg-[color-mix(in_srgb,var(--success)_18%,transparent)] px-2.5 py-0.5 text-[13px] font-semibold text-[var(--successFg)]">
             {copy.status[receipt.status]}
           </span>
         </Field>

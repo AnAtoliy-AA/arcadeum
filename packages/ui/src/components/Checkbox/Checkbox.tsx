@@ -82,7 +82,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           >
             {label}
             {required && (
-              <span aria-hidden className="ml-0.5 text-[var(--error)]">
+              <span aria-hidden className="ml-0.5 text-[var(--errorFg)]">
                 *
               </span>
             )}
@@ -100,7 +100,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <p
             id={errorId}
             role="alert"
-            className="ml-8 text-xs leading-4 text-[var(--error)]"
+            className="ml-8 text-xs leading-4 text-[var(--errorFg)]"
           >
             {error}
           </p>

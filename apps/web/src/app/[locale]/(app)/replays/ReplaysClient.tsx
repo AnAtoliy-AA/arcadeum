@@ -66,7 +66,7 @@ export default function ReplaysClient() {
         <h1 className="text-[22px] font-bold text-white">
           {t('games.replay.list.title')}
         </h1>
-        <span className="text-[13px] text-[rgba(255,255,255,0.4)]">
+        <span className="text-[13px] text-[var(--textSecondary)]">
           {t('games.replay.list.total', { count: total })}
         </span>
       </div>
@@ -104,7 +104,7 @@ export default function ReplaysClient() {
       ) : replays.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-12">
           <span className="text-[48px]">🎬</span>
-          <p className="text-[14px] text-[rgba(255,255,255,0.5)]">
+          <p className="text-[14px] text-[var(--textSecondary)]">
             {t('games.replay.list.empty')}
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function ReplaysClient() {
           >
             ← {t('games.replay.list.prev')}
           </button>
-          <span className="text-[13px] text-[rgba(255,255,255,0.5)]">
+          <span className="text-[13px] text-[var(--textSecondary)]">
             {t('games.replay.list.page', {
               current: page + 1,
               total: Math.max(1, Math.ceil(total / PAGE_SIZE)),

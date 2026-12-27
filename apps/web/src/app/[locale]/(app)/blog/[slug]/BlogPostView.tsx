@@ -62,7 +62,7 @@ export function BlogPostView({
                 {post.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs px-3 py-1 rounded-full bg-[var(--glassBg)] text-[var(--primary)] border border-[var(--primary)]/30 font-medium"
+                    className="text-xs px-3 py-1 rounded-full bg-[var(--glassBg)] text-[var(--primaryFg)] border border-[var(--primary)]/30 font-medium"
                   >
                     {tag}
                   </span>
@@ -176,7 +176,7 @@ export function BlogPostView({
                           className="flex items-center gap-4 flex-wrap p-5 px-6 no-underline text-inherit rounded-[inherit] transition-all duration-200 hover:bg-[var(--primary)]/10 group"
                         >
                           <div className="flex-1 min-w-0">
-                            <strong className="block text-base font-bold text-[var(--color)] group-hover:text-[var(--primary)] transition-colors">
+                            <strong className="block text-base font-bold text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors">
                               {block.text}
                             </strong>
                             {block.description && (
@@ -186,7 +186,7 @@ export function BlogPostView({
                             )}
                           </div>
                           <span
-                            className="text-xl text-[var(--primary)] flex-none transition-transform duration-200 group-hover:translate-x-1"
+                            className="text-xl text-[var(--primaryFg)] flex-none transition-transform duration-200 group-hover:translate-x-1"
                             aria-hidden
                           >
                             →
@@ -209,7 +209,7 @@ export function BlogPostView({
                               key={statIndex}
                               className="flex flex-col items-center text-center py-4 px-3 rounded-xl bg-[var(--glassBg)] border border-[var(--borderColor)]"
                             >
-                              <span className="text-[1.875rem] font-extrabold leading-[1.1] text-[var(--primary)]">
+                              <span className="text-[1.875rem] font-extrabold leading-[1.1] text-[var(--primaryFg)]">
                                 {stat.value}
                               </span>
                               <span className="text-[0.8125rem] font-semibold text-[var(--color)] mt-1.5">
@@ -258,7 +258,7 @@ export function BlogPostView({
                         className="my-8 p-5 rounded-2xl bg-[var(--glassBg)] border border-[var(--borderColor)]"
                       >
                         <div className="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--borderColor)]">
-                          <span className="text-lg font-bold font-mono px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)]">
+                          <span className="text-lg font-bold font-mono px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primaryFg)]">
                             {block.version}
                           </span>
                           <time
@@ -337,7 +337,7 @@ export function BlogPostView({
                                   <td className="w-10 text-right py-1.5 px-3 text-[var(--colorMuted)] select-none tabular-nums text-xs">
                                     {rIndex + 1}.
                                   </td>
-                                  <td className="py-1.5 px-4 font-semibold text-[var(--primary)] min-w-[5rem]">
+                                  <td className="py-1.5 px-4 font-semibold text-[var(--primaryFg)] min-w-[5rem]">
                                     {pair[0]}
                                   </td>
                                   <td className="py-1.5 px-4 text-[var(--color)] min-w-[5rem]">
@@ -348,7 +348,7 @@ export function BlogPostView({
                             </tbody>
                           </table>
                           {block.result && (
-                            <div className="mt-3 pt-3 border-t border-[var(--borderColor)] font-bold text-base text-right text-[var(--primary)]">
+                            <div className="mt-3 pt-3 border-t border-[var(--borderColor)] font-bold text-base text-right text-[var(--primaryFg)]">
                               {block.result}
                             </div>
                           )}

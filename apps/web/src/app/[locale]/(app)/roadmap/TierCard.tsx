@@ -12,7 +12,7 @@ export function StatusBadge({ status }: { status: TierFeature['status'] }) {
       <div className="px-2.5 py-0.5 rounded-full bg-[var(--success)]/15 border border-[var(--success)]/30 shrink-0 flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)]" />
         <Typography
-          className="font-bold text-[var(--success)] text-[11px]"
+          className="font-bold text-[var(--successFg)] text-[11px]"
           variant="caption"
           uiSize="xs"
         >
@@ -26,7 +26,7 @@ export function StatusBadge({ status }: { status: TierFeature['status'] }) {
       <div className="px-2.5 py-0.5 rounded-full bg-[var(--warning)]/15 border border-[var(--warning)]/30 shrink-0 flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-[var(--warning)]" />
         <Typography
-          className="font-bold text-[var(--warning)] text-[11px]"
+          className="font-bold text-[var(--warningFg)] text-[11px]"
           variant="caption"
           uiSize="xs"
         >

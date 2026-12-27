@@ -134,7 +134,7 @@ function CodeText({
   return (
     <span
       data-testid={dataTestId}
-      className={`flex-1 text-[20px] leading-[28px] font-bold text-[var(--accent)] ${className ?? ''}`}
+      className={`flex-1 text-[20px] leading-[28px] font-bold text-[var(--primaryFg)] ${className ?? ''}`}
       style={{
         fontFamily: "'SF Mono','Fira Code','Courier New',monospace",
         letterSpacing: '2px',
@@ -194,7 +194,7 @@ function ShareLink({
 }) {
   return (
     <span
-      className={`text-[var(--accent)] ${className ?? ''}`}
+      className={`text-[var(--primaryFg)] ${className ?? ''}`}
       style={{ wordBreak: 'break-all' }}
     >
       {children}
@@ -430,7 +430,7 @@ function CopiedNotice({
 }) {
   return (
     <span
-      className={`text-[14px] leading-[18px] font-medium text-[var(--accent)] ${className ?? ''}`}
+      className={`text-[14px] leading-[18px] font-medium text-[var(--primaryFg)] ${className ?? ''}`}
     >
       {children}
     </span>

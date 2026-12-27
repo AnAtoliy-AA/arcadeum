@@ -43,7 +43,7 @@ export function MatchHistoryFeed({ userId, matches }: MatchHistoryFeedProps) {
         </div>
         <Link
           href="/history"
-          className="rounded text-[13px] font-semibold text-[var(--primary)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+          className="rounded text-[13px] font-semibold text-[var(--primaryFg)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
         >
           {t('games.common.profile.viewAll')} →
         </Link>
@@ -113,7 +113,7 @@ export function MatchHistoryFeed({ userId, matches }: MatchHistoryFeedProps) {
                     </span>
                     <Link
                       href="/history"
-                      className="rounded text-[11px] font-semibold text-[var(--primary)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+                      className="rounded text-[11px] font-semibold text-[var(--primaryFg)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
                     >
                       {t('games.common.profile.viewReplay')}
                     </Link>

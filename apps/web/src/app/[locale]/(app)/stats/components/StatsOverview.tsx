@@ -78,7 +78,7 @@ export function StatsOverview({
         </span>
         <span
           data-testid="stats-wins"
-          className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--success)] tracking-tight"
+          className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--successFg)] tracking-tight"
         >
           {stats.wins}
         </span>
@@ -94,7 +94,7 @@ export function StatsOverview({
         </span>
         <span
           data-testid="stats-losses"
-          className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--danger)] tracking-tight"
+          className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--errorFg)] tracking-tight"
         >
           {stats.losses}
         </span>
@@ -142,8 +142,8 @@ export function StatsOverview({
             data-testid="stats-current-streak"
             className={`text-[28px] sm:text-[32px] font-black leading-tight tracking-tight ${
               currentStreakType === 'won'
-                ? 'text-[var(--success)]'
-                : 'text-[var(--danger)]'
+                ? 'text-[var(--successFg)]'
+                : 'text-[var(--errorFg)]'
             }`}
           >
             {currentStreak}
@@ -163,7 +163,7 @@ export function StatsOverview({
           </span>
           <span
             data-testid="stats-best-win-streak"
-            className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--success)] tracking-tight"
+            className="text-[28px] sm:text-[32px] font-black leading-tight text-[var(--successFg)] tracking-tight"
           >
             {bestWinStreak}
             <span className="text-[18px] ml-0.5 text-[var(--textSecondary)] font-bold">

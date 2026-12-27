@@ -63,7 +63,7 @@ export const CollapsibleSection = memo(function CollapsibleSection({
         </Button>
       </div>
       {description && (
-        <span className="mb-2 block text-[14px] text-[var(--color)] opacity-60">
+        <span className="mb-2 block text-[14px] text-[var(--color)] opacity-75">
           {description}
         </span>
       )}

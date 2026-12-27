@@ -14,7 +14,7 @@ const rankBadgeBase =
 
 const rankTierClasses: Record<RankBadgeTier, string> = {
   mythic:
-    'bg-[rgba(236,72,153,0.18)] text-[var(--mythicAccent)] border-[var(--mythicAccent)]',
+    'bg-[rgba(236,72,153,0.18)] text-[#f472b6] border-[var(--mythicAccent)]',
   diamond:
     'bg-[rgba(34,211,238,0.16)] text-[var(--diamondAccent)] border-[var(--diamondAccent)]',
   platinum:

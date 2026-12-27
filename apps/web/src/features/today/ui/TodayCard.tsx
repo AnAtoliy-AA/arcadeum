@@ -128,7 +128,7 @@ export function TodayCard() {
         {freezes === 0 && streak >= 3 && (
           <Link
             href={routes.wallet}
-            className="mt-1 inline-block text-xs font-semibold text-[var(--primary)]"
+            className="mt-1 inline-block text-xs font-semibold text-[var(--primaryFg)]"
           >
             {t('pages.dailyRewards.today.getFreeze')}
           </Link>
@@ -183,7 +183,7 @@ export function TodayCard() {
         </Button>
       )}
       {claimError && (
-        <p role="alert" className="text-xs text-[var(--error)]">
+        <p role="alert" className="text-xs text-[var(--errorFg)]">
           {t('pages.dailyChallenges.errors.generic')}
         </p>
       )}

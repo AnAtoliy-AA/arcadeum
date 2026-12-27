@@ -50,7 +50,7 @@ export function ClanMembers({
           {currentUserId && member.userId !== currentUserId && onRemove && (
             <button
               onClick={() => onRemove(member.userId)}
-              className="text-xs text-[var(--danger)] hover:underline"
+              className="text-xs text-[var(--errorFg)] hover:underline"
             >
               Remove
             </button>

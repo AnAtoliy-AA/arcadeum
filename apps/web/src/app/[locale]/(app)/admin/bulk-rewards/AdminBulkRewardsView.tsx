@@ -178,7 +178,7 @@ export function AdminBulkRewardsView({ labels }: Props) {
         </div>
 
         {error && (
-          <span className="text-[var(--error)] text-[14px]">{error}</span>
+          <span className="text-[var(--errorFg)] text-[14px]">{error}</span>
         )}
 
         <Button onClick={handleSubmit} disabled={isPending} fullWidth>
@@ -203,11 +203,11 @@ export function AdminBulkRewardsView({ labels }: Props) {
             <span>
               {labels.result.total}: {result.totalUsers}
             </span>
-            <span className="text-[var(--success)]">
+            <span className="text-[var(--successFg)]">
               {labels.result.successful}: {result.successfulRewards}
             </span>
             {result.failedRewards > 0 && (
-              <span className="text-[var(--warning)]">
+              <span className="text-[var(--warningFg)]">
                 {labels.result.failed}: {result.failedRewards}
               </span>
             )}

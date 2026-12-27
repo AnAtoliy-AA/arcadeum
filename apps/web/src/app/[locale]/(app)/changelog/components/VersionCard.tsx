@@ -10,7 +10,7 @@ const SECTION_COLOR_CONFIG: Record<
   { text: string; bg: string; border: string; dot: string }
 > = {
   Added: {
-    text: 'text-[var(--success)]',
+    text: 'text-[var(--successFg)]',
     bg: 'bg-[var(--success)]/10',
     border: 'border-[var(--success)]/30',
     dot: 'bg-[var(--success)]',
@@ -22,7 +22,7 @@ const SECTION_COLOR_CONFIG: Record<
     dot: 'bg-[var(--info)]',
   },
   Changed: {
-    text: 'text-[var(--warning)]',
+    text: 'text-[var(--warningFg)]',
     bg: 'bg-[var(--warning)]/10',
     border: 'border-[var(--warning)]/30',
     dot: 'bg-[var(--warning)]',
@@ -167,7 +167,7 @@ export function VersionCard({
                 <Typography
                   variant="label"
                   uiSize="xs"
-                  className="font-bold text-[var(--success)] uppercase tracking-wider"
+                  className="font-bold text-[var(--successFg)] uppercase tracking-wider"
                 >
                   {t('pages.changelog.card.latest')}
                 </Typography>

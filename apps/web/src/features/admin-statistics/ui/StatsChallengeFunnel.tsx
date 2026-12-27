@@ -76,7 +76,7 @@ export function StatsChallengeFunnel({
       {!stats ? (
         <p
           role="alert"
-          className="text-sm text-[var(--error)]"
+          className="text-sm text-[var(--errorFg)]"
           data-testid="challenge-funnel-error"
         >
           {t?.error ?? 'Challenge statistics are unavailable right now.'}
@@ -103,7 +103,7 @@ export function StatsChallengeFunnel({
                 <p className="text-xs text-[var(--textSecondary)]">
                   {step.label}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-[var(--primary)]">
+                <p className="mt-1 text-xs font-semibold text-[var(--primaryFg)]">
                   {pct(step.n, stats.created)}
                 </p>
               </li>

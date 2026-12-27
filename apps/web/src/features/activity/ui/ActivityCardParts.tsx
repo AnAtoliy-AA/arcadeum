@@ -155,7 +155,7 @@ export function RatingDelta({
       title={label}
       className={cx(
         'font-semibold tabular-nums',
-        delta > 0 ? 'text-[var(--success)]' : 'text-[var(--textSecondary)]',
+        delta > 0 ? 'text-[var(--successFg)]' : 'text-[var(--textSecondary)]',
       )}
     >
       <span className="sr-only">{label}</span>

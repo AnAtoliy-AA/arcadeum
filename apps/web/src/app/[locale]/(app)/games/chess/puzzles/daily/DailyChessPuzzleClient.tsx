@@ -188,7 +188,7 @@ export function DailyChessPuzzleClient({
             <span>Next daily puzzle in:</span>
             <span
               data-testid="countdown-timer"
-              className="font-mono font-bold text-[var(--accent)] bg-[var(--glassBg)] border border-[var(--glassBorder)] px-2.5 py-0.5 rounded-md"
+              className="font-mono font-bold text-[var(--primaryFg)] bg-[var(--glassBg)] border border-[var(--glassBorder)] px-2.5 py-0.5 rounded-md"
             >
               {countdown}
             </span>

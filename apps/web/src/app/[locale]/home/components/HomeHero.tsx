@@ -141,7 +141,7 @@ export default async function HomeHero({ locale }: { locale: Locale }) {
                     <span
                       className="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-sm"
                       style={{
-                        backgroundColor: card.accentColor + '33',
+                        backgroundColor: 'rgba(8, 10, 14, 0.78)',
                         borderColor: card.accentColor + '66',
                         borderWidth: 1,
                         color: card.accentColor,

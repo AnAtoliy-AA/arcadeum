@@ -27,7 +27,7 @@ export function RoadmapCurrentState() {
         </Typography>
         <div className="px-2 py-0.5 rounded-full bg-[var(--success)]/15 border border-[var(--success)]/30">
           <Typography
-            className="text-[var(--success)] font-bold text-[10px] tracking-wider uppercase"
+            className="text-[var(--successFg)] font-bold text-[10px] tracking-wider uppercase"
             variant="label"
             uiSize="xs"
           >

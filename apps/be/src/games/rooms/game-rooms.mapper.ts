@@ -163,11 +163,7 @@ export class GameRoomsMapper {
       host: host
         ? {
             id: room.hostId,
-            displayName:
-              host.displayName?.trim() ||
-              host.username ||
-              host.email ||
-              'Unknown',
+            displayName: host.displayName?.trim() || host.username || 'Unknown',
             username: host.username || null,
             email: host.email || null,
             isHost: true,
@@ -250,7 +246,6 @@ export class GameRoomsMapper {
       ? `Bot${botIndex ? ` ${botIndex}` : ''}`
       : user?.displayName?.trim() ||
         user?.username ||
-        user?.email ||
         (isAnonymous ? `Anonymous #${anonSuffix}` : 'Unknown');
 
     return {
@@ -281,7 +276,6 @@ export class GameRoomsMapper {
       ? 'Bot'
       : user?.displayName?.trim() ||
         user?.username ||
-        user?.email ||
         (isAnonymous ? `Anonymous #${anonSuffix}` : 'Unknown');
 
     return {

@@ -48,11 +48,7 @@ export function LogTimestamp({
   children?: ReactNode;
 }) {
   return (
-    <Typography
-      className={cx('font-mono', className)}
-      uiSize="xs"
-      alpha="high"
-    >
+    <Typography className={cx('font-mono', className)} uiSize="xs" alpha="high">
       {children}
     </Typography>
   );

@@ -25,6 +25,8 @@ import { TokenExchangeDto } from './dtos/token-exchange.dto';
 import { RegisterDto } from './dtos/register.dto';
 import { LoginDto } from './dtos/login.dto';
 import { JwtAuthGuard } from './jwt/jwt.guard';
+import { RolesGuard } from './guards/roles.guard';
+import { Roles } from './guards/roles.decorator';
 import { AuthenticatedUser } from './jwt/jwt.strategy';
 import { OAuthLoginDto } from './dtos/oauth-login.dto';
 import { RefreshTokenRequestDto } from './dtos/refresh-token-request.dto';
@@ -376,6 +378,28 @@ export class AuthController {
       query: query ?? '',
       requestingUserId: user.userId,
       includeSelf: includeSelf === 'true',
+    });
+  }
+
+  /** Admin-only lookup: also matches on and returns e-mail and role. */
+  @Get('users/admin-search')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  async adminSearchUsers(
+    @Req() req: Request,
+    @Query('q') query?: string,
+    @Query('includeSelf') includeSelf?: string,
+  ) {
+    const user = req.user as AuthenticatedUser | undefined;
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+    return this.authService.searchUsers({
+      query: query ?? '',
+      requestingUserId: user.userId,
+      includeSelf: includeSelf === 'true',
+      adminLookup: true,
     });
   }
 

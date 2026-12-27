@@ -67,6 +67,7 @@ export interface SeasonChampionView {
   userId: string;
   username: string | null;
   elo: number;
+  isPrivate?: boolean;
 }
 
 export interface SeasonDetailView extends SeasonView {

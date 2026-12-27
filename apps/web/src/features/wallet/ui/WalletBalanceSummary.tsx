@@ -28,7 +28,7 @@ export function WalletBalanceSummary({
           fontSize: '24px',
           fontWeight: 700,
           marginBottom: '4px',
-          color: 'var(--color-text, #e4e4e7)',
+          color: 'var(--color-text, var(--color))',
         }}
       >
         {t('wallet.balance.title')}
@@ -36,7 +36,7 @@ export function WalletBalanceSummary({
       <p
         style={{
           fontSize: '14px',
-          color: 'var(--color-text-secondary, #71717a)',
+          color: 'var(--textSecondary)',
           marginBottom: '32px',
         }}
       >
@@ -62,12 +62,20 @@ export function WalletBalanceSummary({
           }}
         >
           <div
-            style={{ fontSize: '12px', color: '#a1a1aa', marginBottom: '6px' }}
+            style={{
+              fontSize: '12px',
+              color: 'var(--textSecondary)',
+              marginBottom: '6px',
+            }}
           >
             🪙 {t('wallet.balance.coins')}
           </div>
           <div
-            style={{ fontSize: '28px', fontWeight: 700, color: '#fbbf24' }}
+            style={{
+              fontSize: '28px',
+              fontWeight: 700,
+              color: 'var(--goldFg)',
+            }}
             data-testid="balance-coins-value"
           >
             <AnimatedNumber value={coins} locale={locale} />
@@ -91,14 +99,18 @@ export function WalletBalanceSummary({
             <div
               style={{
                 fontSize: '12px',
-                color: '#a1a1aa',
+                color: 'var(--textSecondary)',
                 marginBottom: '6px',
               }}
             >
               💎 {t('wallet.balance.gems')}
             </div>
             <div
-              style={{ fontSize: '28px', fontWeight: 700, color: '#a78bfa' }}
+              style={{
+                fontSize: '28px',
+                fontWeight: 700,
+                color: 'var(--primaryFg)',
+              }}
               data-testid="balance-gems-value"
             >
               <AnimatedNumber value={gems} locale={locale} />
@@ -107,7 +119,7 @@ export function WalletBalanceSummary({
           <Link
             href="/rewards"
             data-testid="wallet-earn-free-gems-link"
-            className="mt-3 inline-flex text-xs font-semibold text-amber-400 hover:text-amber-300 no-underline"
+            className="mt-3 inline-flex text-xs font-semibold text-[var(--goldFg)] hover:text-[var(--color)] no-underline"
           >
             {t('wallet.balance.earnFreeGems')}
           </Link>
@@ -135,7 +147,7 @@ export function WalletBalanceSummary({
               height: '20px',
               borderRadius: '50%',
               background: 'rgba(52,211,153,0.15)',
-              color: '#34d399',
+              color: 'var(--successFg)',
               fontSize: '12px',
               fontWeight: 700,
               display: 'flex',
@@ -148,12 +160,20 @@ export function WalletBalanceSummary({
             ?
           </Link>
           <div
-            style={{ fontSize: '12px', color: '#a1a1aa', marginBottom: '6px' }}
+            style={{
+              fontSize: '12px',
+              color: 'var(--textSecondary)',
+              marginBottom: '6px',
+            }}
           >
             🎮 {t('wallet.balance.arcadeum')}
           </div>
           <div
-            style={{ fontSize: '28px', fontWeight: 700, color: '#34d399' }}
+            style={{
+              fontSize: '28px',
+              fontWeight: 700,
+              color: 'var(--successFg)',
+            }}
             data-testid="balance-arcadeum-value"
           >
             <AnimatedNumber value={arcadeum} locale={locale} />
@@ -164,7 +184,7 @@ export function WalletBalanceSummary({
       <p
         style={{
           fontSize: '11px',
-          color: '#52525b',
+          color: 'var(--textSecondary)',
           marginTop: '16px',
           lineHeight: 1.5,
         }}

@@ -86,7 +86,7 @@ export function RunnerUpCard({
           {Math.round(winrate * 100)}% WR
         </span>
         {region ? (
-          <span className="text-[14px] opacity-[0.6]">· {region}</span>
+          <span className="text-[14px] text-[var(--textSecondary)]">· {region}</span>
         ) : null}
       </div>
     </div>

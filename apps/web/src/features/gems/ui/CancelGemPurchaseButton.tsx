@@ -38,7 +38,7 @@ export function CancelGemPurchaseButton({
     return (
       <span
         data-testid={`cancel-success-${orderId}`}
-        style={{ fontSize: '13px', color: '#71717a' }}
+        style={{ fontSize: '13px', color: 'var(--textSecondary)' }}
       >
         Cancelled
       </span>
@@ -59,7 +59,7 @@ export function CancelGemPurchaseButton({
           borderRadius: '6px',
           border: '1px solid rgba(113,113,122,0.4)',
           background: 'transparent',
-          color: isPending ? '#52525b' : '#a1a1aa',
+          color: 'var(--textSecondary)',
           cursor: isPending ? 'not-allowed' : 'pointer',
           fontSize: '13px',
           fontWeight: 600,

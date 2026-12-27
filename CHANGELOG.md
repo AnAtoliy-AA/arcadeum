@@ -30,41 +30,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.33.38] - 2026-12-27
 
 ### Added
-- keyboard and screen reader play for tic-tac-toe and chess boards
 
+- keyboard and screen reader play for tic-tac-toe and chess boards
 
 ## [1.33.37] - 2026-12-27
 
 ### Fixed
-- use a per-run Mongo URI file for integration specs
 
+- use a per-run Mongo URI file for integration specs
 
 ## [1.33.36] - 2026-12-27
 
 ### Improved
-- ship translations per route instead of the whole bundle
 
+- ship translations per route instead of the whole bundle
 
 ## [1.33.35] - 2026-12-27
 
 ### Fixed
-- stop leaking e-mail and mask private players on remaining surfaces
 
+- stop leaking e-mail and mask private players on remaining surfaces
 
 ## [1.33.34] - 2026-12-27
 
 ### Fixed
+
 - desktop header and home contrast, game card link names, axe spec scope (ARC-000) (ARC-000)
 
 ### Improved
-- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
 
+- trim HTML and shell JS, fix CLS and axe contrast/name violations (ARC-000) (ARC-000)
 
 ## [1.33.33] - 2026-12-27
 
 ### Added
-- opt-in error reporting for backend and web
 
+- opt-in error reporting for backend and web
 
 ## [1.33.32] - 2026-12-27
 

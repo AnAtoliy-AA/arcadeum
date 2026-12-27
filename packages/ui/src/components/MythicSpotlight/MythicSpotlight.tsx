@@ -1,5 +1,5 @@
 'use client';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Button } from '../Button/Button';
 import { RankBadge } from '../RankBadge/RankBadge';
 import { MythicPortrait } from '../MythicPortrait/MythicPortrait';
@@ -29,6 +29,19 @@ export type MythicSpotlightProps = {
   className?: string;
 };
 
+/**
+ * The spotlight is a dark card in every theme: re-scope the text tokens to
+ * their dark values so light themes do not paint dark text on it.
+ */
+const DARK_SCOPE = {
+  color: '#ecefee',
+  '--color': '#ecefee',
+  '--textSecondary': '#9ba1a6',
+  '--accentFg': '#f472b6',
+  '--warningFg': '#fbbf24',
+  '--borderColor': 'rgba(255,255,255,0.16)',
+} as CSSProperties;
+
 const GlowClasses = 'pointer-events-none absolute -inset-20';
 
 const CardClasses = [
@@ -41,7 +54,7 @@ const CardClasses = [
   'rounded-3xl',
   'border',
   'border-[rgba(236,72,153,0.4)]',
-  'bg-[rgba(15,12,25,0.7)]',
+  'bg-[#0f0c19]',
   'p-5',
 ].join(' ');
 
@@ -80,7 +93,11 @@ export function MythicSpotlight({
   className,
 }: MythicSpotlightProps) {
   return (
-    <div data-testid="leaderboard-mythic-spotlight" className={cx(CardClasses, className)}>
+    <div
+      data-testid="leaderboard-mythic-spotlight"
+      className={cx(CardClasses, className)}
+      style={DARK_SCOPE}
+    >
       <div
         className={GlowClasses}
         style={{
@@ -94,17 +111,17 @@ export function MythicSpotlight({
         <div className="flex min-w-[240px] flex-1 flex-col gap-2">
           <div className="flex flex-row flex-wrap items-center gap-2">
             <RankBadge tier="mythic">{`#${rank}`}</RankBadge>
-            <span className="text-[14px] font-bold tracking-[2px] text-[#f472b6]">
+            <span className="text-[14px] font-bold tracking-[2px] text-[var(--accentFg)]">
               MYTHIC
             </span>
             <div className="flex flex-row items-center gap-1 rounded-full border border-[rgba(251,146,60,0.4)] bg-[rgba(251,146,60,0.12)] px-2 py-0.5">
               <span className="text-[14px]">🔥</span>
-              <span className="text-[14px] font-bold text-[#fb923c]">
+              <span className="text-[14px] font-bold text-[var(--warningFg)]">
                 {streak}
               </span>
             </div>
             {region ? (
-              <span className="text-[14px] opacity-[0.6]">· {region}</span>
+              <span className="text-[14px] text-[var(--textSecondary)]">· {region}</span>
             ) : null}
           </div>
           <span className="text-[40px] font-extrabold tracking-[-0.5px] break-words" title={name}>
@@ -122,7 +139,7 @@ export function MythicSpotlight({
 
       {recentForm.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <span className="text-[12px] uppercase tracking-[2px] opacity-[0.6]">
+          <span className="text-[12px] uppercase tracking-[2px] text-[var(--textSecondary)]">
             {recentLabel}
           </span>
           <FormPips results={recentForm} max={12} variant="letter" />
@@ -131,19 +148,19 @@ export function MythicSpotlight({
 
       <div className="flex flex-row flex-wrap gap-3">
         <div className={StatTileClasses}>
-          <span className="text-[12px] uppercase opacity-[0.6]">Rating</span>
+          <span className="text-[12px] uppercase text-[var(--textSecondary)]">Rating</span>
           <span className="text-[18px] font-bold tracking-[1px]">
             {rating.toLocaleString()}
           </span>
         </div>
         <div className={StatTileClasses}>
-          <span className="text-[12px] uppercase opacity-[0.6]">Streak</span>
+          <span className="text-[12px] uppercase text-[var(--textSecondary)]">Streak</span>
           <span className="text-[18px] font-bold tracking-[1px]">
             {streak}
           </span>
         </div>
         <div className={StatTileClasses}>
-          <span className="text-[12px] uppercase opacity-[0.6]">Lead</span>
+          <span className="text-[12px] uppercase text-[var(--textSecondary)]">Lead</span>
           <span className="text-[18px] font-bold tracking-[1px]">
             +{ratingDelta}
           </span>

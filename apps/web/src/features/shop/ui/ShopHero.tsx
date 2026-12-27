@@ -119,7 +119,7 @@ export function ShopHero({
 
   const bgStyle = useMemo<React.CSSProperties>(
     () => ({
-      backgroundImage: `radial-gradient(120% 80% at 100% 0%, ${glow}, transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(15,23,42,0.6), transparent 70%), linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.85))`,
+      backgroundImage: `radial-gradient(120% 80% at 100% 0%, ${glow}, transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(15,23,42,0.6), transparent 70%), linear-gradient(135deg, #0f172a, #020617)`,
     }),
     [glow],
   );

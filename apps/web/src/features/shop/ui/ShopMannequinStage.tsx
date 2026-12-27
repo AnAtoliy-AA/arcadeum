@@ -68,7 +68,7 @@ export function ShopMannequinStage({
       <Typography
         uiSize="sm"
         variant="heading"
-        color="#10b981"
+        color="var(--successFg)"
         tracking="md"
         weight="800"
         className="uppercase"

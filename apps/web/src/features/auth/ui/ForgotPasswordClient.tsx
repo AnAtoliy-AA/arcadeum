@@ -136,7 +136,7 @@ export default function ForgotPasswordClient() {
             <Typography
               variant="body"
               uiSize="sm"
-              color="var(--accent)"
+              color="var(--primaryFg)"
               weight="600"
             >
               {copy.backToSignIn}

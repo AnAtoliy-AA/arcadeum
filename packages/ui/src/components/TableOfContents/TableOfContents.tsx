@@ -30,30 +30,30 @@ export const TableOfContents = memo(function TableOfContents({
 }: TableOfContentsProps): React.ReactElement {
   const accentClasses = {
     indigo: {
-      active: 'bg-indigo-600/30 text-indigo-200 border-indigo-500/50 shadow-[0_0_12px_rgba(99,102,241,0.25)]',
+      active: 'bg-indigo-600/30 text-[color-mix(in_srgb,#6366f1_30%,var(--color))] border-indigo-500/50 shadow-[0_0_12px_rgba(99,102,241,0.25)]',
       dot: 'bg-indigo-400 text-indigo-400',
-      text: 'text-indigo-400',
+      text: 'text-[color-mix(in_srgb,#6366f1_30%,var(--color))]',
     },
     sky: {
-      active: 'bg-sky-600/30 text-sky-200 border-sky-500/50 shadow-[0_0_12px_rgba(56,189,248,0.25)]',
+      active: 'bg-sky-600/30 text-[color-mix(in_srgb,#38bdf8_30%,var(--color))] border-sky-500/50 shadow-[0_0_12px_rgba(56,189,248,0.25)]',
       dot: 'bg-sky-400 text-sky-400',
-      text: 'text-sky-400',
+      text: 'text-[color-mix(in_srgb,#38bdf8_30%,var(--color))]',
     },
     emerald: {
-      active: 'bg-emerald-600/30 text-emerald-200 border-emerald-500/50 shadow-[0_0_12px_rgba(52,211,153,0.25)]',
+      active: 'bg-emerald-600/30 text-[color-mix(in_srgb,#34d399_30%,var(--color))] border-emerald-500/50 shadow-[0_0_12px_rgba(52,211,153,0.25)]',
       dot: 'bg-emerald-400 text-emerald-400',
-      text: 'text-emerald-400',
+      text: 'text-[color-mix(in_srgb,#34d399_30%,var(--color))]',
     },
   }[accentColor];
 
   return (
-    <GlassCard className={cx('p-5 bg-slate-900/70 border-white/10 rounded-2xl flex flex-col gap-3', className)}>
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <Typography variant="heading" uiSize="sm" className="font-bold flex items-center gap-2">
+    <GlassCard className={cx('p-5 bg-[var(--glassBg)] border-[var(--glassBorder)] rounded-2xl flex flex-col gap-3', className)}>
+      <div className="flex items-center justify-between border-b border-[var(--glassBorder)] pb-3">
+        <Typography variant="heading" uiSize="sm" className="font-bold flex items-center gap-2 text-[var(--color)]">
           {icon ? <span className={accentClasses.text}>{icon}</span> : null}
           {title}
         </Typography>
-        <span className="text-[10px] uppercase font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded">
+        <span className="text-[10px] uppercase font-bold text-[var(--textSecondary)] bg-[var(--primaryTint)] px-2 py-0.5 rounded">
           {items.length} Sections
         </span>
       </div>
@@ -69,7 +69,7 @@ export const TableOfContents = memo(function TableOfContents({
                 'text-left text-sm px-3.5 py-2.5 rounded-xl transition-all font-medium flex items-center justify-between no-underline border',
                 isActive
                   ? cx('font-semibold', accentClasses.active)
-                  : 'bg-transparent border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/10',
+                  : 'bg-transparent border-transparent text-[var(--textSecondary)] hover:text-[var(--color)] hover:bg-[var(--glassBgHover)] hover:border-[var(--glassBorder)]',
               )}
             >
               <span className="truncate">{item.title}</span>

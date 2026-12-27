@@ -16,12 +16,25 @@ function contrast(a: string, b: string): number {
 }
 
 describe('text-safe colour tokens (WCAG AA)', () => {
-  const tokens = ['primaryFg', 'successFg', 'warningFg', 'errorFg', 'infoFg', 'goldFg'];
+  const tokens = ['primaryFg', 'successFg', 'warningFg', 'errorFg', 'infoFg', 'goldFg', 'accentFg'];
 
   for (const [name, theme] of Object.entries(themeDefinitions)) {
     for (const token of tokens) {
       it(`${name}: ${token} reaches 4.5:1 on the page background`, () => {
         expect(contrast(theme[token], theme.background)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});
+
+describe('filled controls on light themes (WCAG AA)', () => {
+  const lightThemes = ['light', 'neonLight', 'violetLight', 'tealLight'];
+
+  for (const name of lightThemes) {
+    const theme = themeDefinitions[name];
+    for (const bg of ['primary', 'primaryGradientStart', 'primaryGradientEnd']) {
+      it(`${name}: primaryText on ${bg} reaches 4.5:1`, () => {
+        expect(contrast(theme.primaryText, theme[bg])).toBeGreaterThanOrEqual(4.5);
       });
     }
   }

@@ -62,7 +62,7 @@ export function TransactionRow({
     <tr
       data-testid="transaction-row"
       style={{
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: '1px solid var(--glassBorder)',
         transition: 'background 0.15s',
       }}
     >
@@ -70,7 +70,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text-secondary, #a1a1aa)',
+          color: 'var(--textSecondary)',
         }}
       >
         {label}
@@ -92,7 +92,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text, #e4e4e7)',
+          color: 'var(--color-text, var(--color))',
           whiteSpace: 'nowrap',
         }}
         data-testid="tx-balance-after"
@@ -103,7 +103,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '12px',
-          color: 'var(--color-text-secondary, #71717a)',
+          color: 'var(--textSecondary)',
           whiteSpace: 'nowrap',
         }}
         title={formatDateTime(createdAt, locale)}

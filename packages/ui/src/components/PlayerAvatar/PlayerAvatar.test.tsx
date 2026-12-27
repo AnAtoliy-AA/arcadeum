@@ -13,9 +13,8 @@ describe('PlayerAvatar', () => {
   it('paints a base disc circle even with no frame/avatar (bots/guests)', () => {
     render(<PlayerAvatar name="Bot 1" size="md" data-testid="pa" />);
     const disc = screen.getByTestId('pa-disc');
-    expect(
-      disc.style.backgroundColor || disc.style.background,
-    ).toMatch(/rgba\(15,\s*23,\s*42/);
+    // Opaque slate so light initials stay readable on light pages.
+    expect(disc.style.backgroundColor).toMatch(/rgb\(30,\s*41,\s*59\)/);
     expect(disc.style.borderColor).toMatch(/rgba\(255,\s*255,\s*255/);
   });
 
@@ -175,7 +174,8 @@ describe('PlayerAvatar', () => {
       />,
     );
     const disc = screen.getByTestId('pa-disc');
-    expect(disc.style.backgroundColor || disc.style.background).toMatch(
+    expect(disc.style.backgroundColor).toMatch(/rgb\(30,\s*41,\s*59\)/);
+    expect(disc.style.backgroundImage).toMatch(
       /#ff00ff33|rgba\(255,\s*0,\s*255,\s*0\.2\)/i,
     );
     expect(disc.style.borderColor).toMatch(

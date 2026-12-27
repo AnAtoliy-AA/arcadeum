@@ -37,7 +37,7 @@ export function SquadStrip({
                   </span>
                 </div>
               ) : null}
-              <span className="font-bold tracking-[1px] text-[#f472b6]">
+              <span className="font-bold tracking-[1px] text-[var(--accentFg)]">
                 [{s.tag}]
               </span>
               <span className="font-semibold line-clamp-1 flex-1">

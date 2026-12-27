@@ -99,7 +99,7 @@ export const LobbyEmptyText = ({
 }) => (
   <span
     className={cx(
-      'text-[16px] text-[rgba(180,180,200,0.7)] text-center pt-5 leading-[1]',
+      'text-[16px] text-[var(--textSecondary)] text-center pt-5 leading-[1]',
       className,
     )}
   >

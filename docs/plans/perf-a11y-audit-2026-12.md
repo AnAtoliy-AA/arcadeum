@@ -61,7 +61,7 @@ Scope: home, games list, game landing (tic-tac-toe), rooms, shop, activity, repl
 
 ## Known gaps and what is left
 
-- Light themes still fail contrast on: chess landing (pale amber badges), game create (room number badge, required star), shop (inline grey from Typography), replays h1, auth forgot, leaderboards podium, settings (inline `rgba(180,180,200,.7)`), neonLight play panel. The wallet page also fails in the default dark theme in CI (muted text in the wallet and gem store sections once data is loaded); it was not reproducible locally, where the page renders its error state. They are listed in `LIGHT_THEME_GAPS` in the axe spec so CI stays green; remove entries as they are fixed.
+- Light themes: the contrast gaps are closed, see Follow-up 4 below. `LIGHT_THEME_GAPS` no longer exists in the axe spec; every key page is enforced in every theme pair.
 - The i18n payload (134 KB gzip per page) is the largest remaining HTML cost. Fixing it needs per-route namespaces (a scoped provider) so `games` and `pages` are sent only where client components read them. Not attempted: every client `t()` call site would need checking in 5 locales.
 - Mobile LCP is still about 4.5 s in the slow-4G lab profile, bound by hydration of about 1 MB of shared JS. Next candidates: socket registry and `RootModals` hosts on static pages, header notification code.
 - Not measured: INP (needs field data; Vercel Speed Insights is installed), the signed-in game board, keyboard play and `aria-live` move announcements for boards, touch target sizes, 200% zoom.
@@ -85,6 +85,26 @@ Verification: server-rendered text of 65 routes in `en` and `ru` (about 130 page
 | rooms                                        | 161 -> 74 KB              | 1017 -> 850                 | 1953 to 2105 -> 1654 to 1804 | 4734 to 4808 -> 4432 to 4435 |
 
 HTML shrinks by 45 to 55% and first paint improves by about 400 ms. LCP does not move on home and the game landing (within the +-10% noise of single local runs): it is bound by hydration of the shared JS, which this change does not touch.
+
+## Follow-up 4: light theme contrast (LIGHT-THEME)
+
+All entries of `LIGHT_THEME_GAPS` were fixed and the list was removed from `apps/web/e2e/axe-key-pages.spec.ts`, so CI now enforces chess, game create (light and dark), shop, replays, auth forgot, cookies, leaderboards, help, profile, wallet (light and dark), settings and the neonLight game landing.
+
+Causes and fixes (tokens and shared components, no per-page overrides):
+
+| Cause                                                                                                                                                  | Fix                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hard-coded dark-theme text colours (`text-amber-300`, `text-cyan-400`, `#f472b6`, `rgba(180,180,200,.7)`, `rgba(255,255,255,.6)`, `opacity-[.6]` text) | `goldFg`, `primaryFg`, `textSecondary`, `color` tokens. New token `accentFg` (pink, tested at 4.5:1 in every theme) in `themeDefinitions.ts` and `tokens.scss`                                                                                                     |
+| Tier colours (rank badges, reward ladder) used as raw accent hues                                                                                      | Text is `color-mix(in srgb, <accent> 35%, var(--color))`, border and fill keep the pure accent                                                                                                                                                                     |
+| Dark-only shared components: `TableOfContents`, `EnergyBar` value label, `MythicSpotlight`, player avatar disc and card                                | `TableOfContents` uses glass tokens; `EnergyBar` label sits on a pill; `MythicSpotlight` is a dark card that re-scopes its text tokens; avatar disc and card chrome use an opaque slate base instead of 55% alpha (light initials on a light page were unreadable) |
+| neonLight `primary` `#0891b2` with white text (3.7:1)                                                                                                  | `primary` `#0e7490`, gradient `#155e75` to `#0e7490`; tealLight gradient end `#0d9488` to `#0f766e`. New unit test: `primaryText` on the filled colours of all light themes is >= 4.5:1                                                                            |
+| Game create gold accent used as text on light                                                                                                          | `--gc-accent-text` (`goldFg`) for the room badge, change link, disclosure and required star; the scrollable summary rail is focusable and named                                                                                                                    |
+| Disabled catalog cards dimmed with `opacity-70` (text fails)                                                                                           | `saturate-50` instead                                                                                                                                                                                                                                              |
+| Shop hero and stage used 55 to 85% alpha dark panels over a light page                                                                                 | Opaque panels                                                                                                                                                                                                                                                      |
+
+Axe spec changes: results include the failing node's colours and ratio (`failureSummary`), and the scan first waits for finite CSS transitions and animations and, on `/en/games`, scrolls through the page so `content-visibility: auto` cards are rendered. Without that, axe sampled half-faded theme transitions (contrast 1.15) and flaked.
+
+Not covered: the wallet page failure in the default dark theme that the earlier audit saw only in CI could not be reproduced locally with a live backend and mocked session (it passes), and it is now enforced; if it comes back in CI the failing nodes are printed with their colours. The sticky play bar on game landings and the featured game cards on home still need a separate a11y pass (name mismatch and fade-in contrast when scrolling); they were not part of the gap list.
 
 ## Follow-up 3: game boards for keyboard and screen readers (PERF-A11Y-3)
 

@@ -46,7 +46,7 @@ export function ChessHeroLaunchpad({
         >
           <div className="box-border flex items-center justify-between mb-2">
             <span className="box-border text-lg leading-none">🧩</span>
-            <span className="box-border shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span className="box-border shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-[var(--goldFg)] border border-amber-500/30">
               Daily
             </span>
           </div>
@@ -90,17 +90,17 @@ export function ChessHeroLaunchpad({
         >
           <div className="box-border flex items-center justify-between mb-2">
             <span className="box-border text-lg leading-none">⚔️</span>
-            <span className="box-border shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            <span className="box-border shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-[var(--primaryFg)] border border-cyan-500/30">
               Live
             </span>
           </div>
-          <span className="box-border text-xs font-bold text-[var(--foreground)] group-hover:text-cyan-400 transition-colors mb-1">
+          <span className="box-border text-xs font-bold text-[var(--foreground)] group-hover:text-[var(--primaryFg)] transition-colors mb-1">
             Lobby Browser
           </span>
           <p className="box-border m-0 text-[11px] text-[var(--foreground)] opacity-75 mb-3 leading-snug">
             Browse open challenges or create custom time controls.
           </p>
-          <span className="box-border mt-auto text-xs font-semibold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+          <span className="box-border mt-auto text-xs font-semibold text-[var(--primaryFg)] inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
             View All Rooms →
           </span>
         </Link>

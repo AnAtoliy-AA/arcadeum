@@ -197,7 +197,7 @@ export function AuthFormCredentials({
               <Typography
                 variant="body"
                 uiSize="sm"
-                color="var(--accent)"
+                color="var(--primaryFg)"
                 weight="600"
               >
                 {form.forgotPassword}

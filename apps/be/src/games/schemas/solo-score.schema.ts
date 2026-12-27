@@ -29,6 +29,9 @@ export class SoloScore {
 
   @Prop({ required: true })
   timestamp!: number;
+
+  @Prop({ default: false })
+  usedUndo!: boolean;
 }
 
 export type SoloScoreDocument = SoloScore & Document;

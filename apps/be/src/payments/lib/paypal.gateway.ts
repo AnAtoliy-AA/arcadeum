@@ -240,6 +240,87 @@ export class PaypalGateway {
     }
   }
 
+  /**
+   * Verifies a webhook with PayPal's verify-webhook-signature API. Returns
+   * false for any failure, including a missing `PAYPAL_WEBHOOK_ID`, so an
+   * unverifiable event is never trusted.
+   */
+  async verifyWebhookSignature(
+    headers: Record<string, string | string[] | undefined>,
+    event: unknown,
+  ): Promise<boolean> {
+    const webhookId = this.optionalEnv('PAYPAL_WEBHOOK_ID')?.trim();
+    if (!webhookId) {
+      this.logger.error('PAYPAL_WEBHOOK_ID is not set: webhook rejected');
+      return false;
+    }
+    const h = (name: string): string | undefined => {
+      const v = headers[name];
+      return Array.isArray(v) ? v[0] : v;
+    };
+    const required = [
+      'paypal-auth-algo',
+      'paypal-cert-url',
+      'paypal-transmission-id',
+      'paypal-transmission-sig',
+      'paypal-transmission-time',
+    ];
+    if (required.some((n) => !h(n))) return false;
+    try {
+      const token = await this.authToken();
+      const baseUrl = this.requiredEnv('PAYPAL_API_BASE_URL').replace(
+        /\/$/,
+        '',
+      );
+      const res = await paypalHttp.post<{ verification_status?: string }>(
+        `${baseUrl}/v1/notifications/verify-webhook-signature`,
+        {
+          auth_algo: h('paypal-auth-algo'),
+          cert_url: h('paypal-cert-url'),
+          transmission_id: h('paypal-transmission-id'),
+          transmission_sig: h('paypal-transmission-sig'),
+          transmission_time: h('paypal-transmission-time'),
+          webhook_id: webhookId,
+          webhook_event: event,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          timeout: 10000,
+        },
+      );
+      return res.data.verification_status === 'SUCCESS';
+    } catch (err) {
+      this.logger.error(
+        `PayPal webhook verification failed: ${(err as AxiosError).message}`,
+      );
+      return false;
+    }
+  }
+
+  /** Order id a capture belongs to (webhook events often carry only the capture). */
+  async getCaptureOrderId(captureId: string): Promise<string | null> {
+    if (!/^[A-Za-z0-9]{5,40}$/.test(captureId)) return null;
+    const token = await this.authToken();
+    const baseUrl = this.requiredEnv('PAYPAL_API_BASE_URL').replace(/\/$/, '');
+    try {
+      const res = await paypalHttp.get<{
+        supplementary_data?: { related_ids?: { order_id?: string } };
+      }>(`${baseUrl}/v2/payments/captures/${encodeURIComponent(captureId)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        timeout: 10000,
+      });
+      return res.data.supplementary_data?.related_ids?.order_id ?? null;
+    } catch (err) {
+      this.logger.error(
+        `PayPal getCapture ${captureId} failed: ${(err as AxiosError).message}`,
+      );
+      throw new ServiceUnavailableException('paypal.unavailable');
+    }
+  }
+
   private requiredEnv(name: string): string {
     const v = this.config.get<string>(name);
     if (!v) throw new InternalServerErrorException(`paypal.${name}_missing`);

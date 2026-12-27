@@ -19,6 +19,9 @@ import { AdminGemPackagesController } from './controllers/admin-gem-packages.con
 import { GemPurchasesController } from './controllers/gem-purchases.controller';
 import { GemConversionController } from './controllers/gem-conversion.controller';
 import { GemConversionInfoController } from './controllers/gem-conversion-info.controller';
+import { GemRefundsService } from './services/gem-refunds.service';
+import { PaypalWebhookController } from './controllers/paypal-webhook.controller';
+import { AdminGemRefundsController } from './controllers/admin-gem-refunds.controller';
 import { GemsBootstrap } from './lib/gems-bootstrap';
 
 /**
@@ -47,11 +50,14 @@ import { GemsBootstrap } from './lib/gems-bootstrap';
     GemPurchasesController,
     GemConversionController,
     GemConversionInfoController,
+    PaypalWebhookController,
+    AdminGemRefundsController,
   ],
   providers: [
     GemPackagesService,
     GemPurchasesService,
     GemConversionService,
+    GemRefundsService,
     GemsBootstrap,
     RolesGuard,
   ],

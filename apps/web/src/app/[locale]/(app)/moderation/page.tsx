@@ -26,6 +26,11 @@ export async function generateMetadata({
 }
 
 /** The user's reports and the moderation decisions about their account. */
-export default function ModerationCenterPage() {
-  return <ModerationCenterView />;
+export default async function ModerationCenterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ restricted?: string }>;
+}) {
+  const { restricted } = await searchParams;
+  return <ModerationCenterView restricted={restricted === '1'} />;
 }

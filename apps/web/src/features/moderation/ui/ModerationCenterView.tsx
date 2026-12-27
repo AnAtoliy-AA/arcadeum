@@ -18,6 +18,7 @@ import { formatSafeDate } from '@/shared/lib/date';
 import { moderationApi } from '../api';
 import type { Decision, MyReport, ReportOutcome } from '../types';
 import { DecisionCard } from './DecisionCard';
+import { RestrictedBanner } from './RestrictedBanner';
 import { useModT } from './useModT';
 
 type Load<T> =
@@ -37,7 +38,12 @@ const OUTCOME_BADGE: Record<ReportOutcome, 'info' | 'success' | 'neutral'> = {
 const DATE_OPTS: Intl.DateTimeFormatOptions = { dateStyle: 'medium' };
 
 /** "Reports and decisions": the user's reports and DSA statements of reasons. */
-export function ModerationCenterView() {
+export function ModerationCenterView({
+  restricted = false,
+}: {
+  /** Banned account in a restricted session (appeal only). */
+  restricted?: boolean;
+}) {
   const t = useModT();
   const { snapshot, hydrated } = useSessionTokens();
   const token = snapshot.accessToken;
@@ -90,6 +96,7 @@ export function ModerationCenterView() {
       className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6"
       data-testid="moderation-center"
     >
+      {restricted && <RestrictedBanner />}
       <header className="flex flex-col gap-1">
         <PageTitle size="lg" gradient>
           {t('center.title')}

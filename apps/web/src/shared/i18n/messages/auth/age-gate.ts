@@ -16,6 +16,8 @@ export const ageGateEn = {
   promptTitle: 'When were you born?',
   promptBody:
     'We ask once so {{appName}} can set up the right protections for your age.',
+  promptVisibility:
+    'Until you answer, other players see you as "Private player" and some features stay limited.',
   promptPrivacy: 'We only keep your birth month and year, never the full date.',
   promptChooseBoth: 'Choose a month and a year to continue.',
   submit: 'Continue',
@@ -89,6 +91,8 @@ export const ageGateRu: AgeGateMessages = {
   promptTitle: 'Когда вы родились?',
   promptBody:
     'Мы спрашиваем один раз, чтобы {{appName}} настроил подходящую для вашего возраста защиту.',
+  promptVisibility:
+    'Пока вы не ответите, другие игроки видят вас как «Скрытый игрок», а часть функций ограничена.',
   promptPrivacy: 'Мы храним только месяц и год рождения, без точной даты.',
   promptChooseBoth: 'Выберите месяц и год, чтобы продолжить.',
   submit: 'Продолжить',
@@ -161,6 +165,8 @@ export const ageGateEs: AgeGateMessages = {
   promptTitle: '¿Cuándo naciste?',
   promptBody:
     'Lo preguntamos una sola vez para que {{appName}} aplique las protecciones adecuadas a tu edad.',
+  promptVisibility:
+    'Hasta que respondas, otros jugadores te ven como «Jugador privado» y algunas funciones siguen limitadas.',
   promptPrivacy:
     'Solo guardamos tu mes y año de nacimiento, nunca la fecha completa.',
   promptChooseBoth: 'Elige un mes y un año para continuar.',
@@ -236,6 +242,8 @@ export const ageGateFr: AgeGateMessages = {
   promptTitle: 'Quand êtes-vous né(e) ?',
   promptBody:
     'Nous le demandons une seule fois pour que {{appName}} applique les protections adaptées à votre âge.',
+  promptVisibility:
+    "Tant que vous n'avez pas répondu, les autres joueurs vous voient comme « Joueur privé » et certaines fonctions restent limitées.",
   promptPrivacy:
     'Nous ne conservons que votre mois et votre année de naissance, jamais la date complète.',
   promptChooseBoth: 'Choisissez un mois et une année pour continuer.',
@@ -312,6 +320,8 @@ export const ageGateBy: AgeGateMessages = {
   promptTitle: 'Калі вы нарадзіліся?',
   promptBody:
     'Мы пытаемся адзін раз, каб {{appName}} наладзіў абарону, патрэбную для вашага ўзросту.',
+  promptVisibility:
+    'Пакуль вы не адкажаце, іншыя гульцы бачаць вас як «Схаваны гулец», а частка функцый абмежавана.',
   promptPrivacy:
     'Мы захоўваем толькі месяц і год нараджэння, без дакладнай даты.',
   promptChooseBoth: 'Абярыце месяц і год, каб працягнуць.',

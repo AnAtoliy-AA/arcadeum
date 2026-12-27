@@ -40,6 +40,7 @@ Index of the docs in this repository. Start with the root [README](../README.md)
 - [Data retention](privacy/data-retention.md)
 - [Marketing consent](privacy/marketing-consent.md)
 - [Private players in public lists](privacy/public-visibility.md)
+- [Restricted sessions (banned accounts can appeal)](privacy/restricted-sessions.md)
 
 ## Operations
 

@@ -67,6 +67,14 @@ export const moderationEs: typeof moderationEn = {
   center: {
     signIn: 'Inicia sesión para ver tus denuncias y decisiones de moderación.',
     signInAction: 'Iniciar sesión',
+    restrictedTitle: 'Tu cuenta está restringida',
+    restrictedBody:
+      'Aún puedes leer los motivos de esta decisión abajo y presentar una apelación. Todo lo demás (partidas, chat, tienda) está desactivado mientras dure la restricción.',
+    restrictedHow:
+      'Cómo apelar: abre una decisión abajo y explica por qué crees que es incorrecta. Una persona revisa cada apelación.',
+    restrictedLegal: 'Exposición de motivos y tus derechos (DSA)',
+    restrictedTerms: 'Términos del servicio',
+    restrictedSignOut: 'Cerrar sesión',
     title: 'Denuncias y decisiones',
     subtitle:
       'Sigue las denuncias que enviaste y lee cualquier decisión de moderación sobre tu cuenta.',

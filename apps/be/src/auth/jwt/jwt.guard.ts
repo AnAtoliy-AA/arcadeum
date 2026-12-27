@@ -1,9 +1,9 @@
 import { AuthGuard } from '@nestjs/passport';
 import {
   ExecutionContext,
+  ForbiddenException,
   Injectable,
   Optional,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ALLOW_BLOCKED_KEY } from '../guards/allow-blocked.decorator';
@@ -30,9 +30,10 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       status,
     );
     if (authed?.blocked && !this.allowsBlocked(context)) {
-      throw new UnauthorizedException({
-        code: 'ACCOUNT_BLOCKED',
-        message: 'Account is blocked',
+      throw new ForbiddenException({
+        code: 'ACCOUNT_RESTRICTED',
+        message:
+          'Your account is restricted. You can read the reasons and appeal the decision, but nothing else.',
       });
     }
     return authed as unknown as TUser;

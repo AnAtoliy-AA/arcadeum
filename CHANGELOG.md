@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.52] - 2026-12-27
+
+### Fixed
+- 44px touch targets on phones and 320px reflow (ARC-000) (ARC-000)
+
+
 ## [1.33.51] - 2026-12-27
 
 ### Fixed

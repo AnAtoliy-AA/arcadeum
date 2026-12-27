@@ -20,6 +20,7 @@ function build(opts: {
   location?: GeoLocation | null;
   env?: Record<string, string>;
   adminListed?: { reason?: string } | null;
+  skipped?: boolean;
 }) {
   const flags: Flags = {
     sanctions_block_enabled: 1,
@@ -36,6 +37,15 @@ function build(opts: {
   } as unknown as ConfigService;
   const geo = {
     lookup: jest.fn().mockResolvedValue(opts.location ?? null),
+    lookupDetailed: jest
+      .fn()
+      .mockResolvedValue(
+        opts.skipped
+          ? { status: 'skipped' }
+          : opts.location
+            ? { status: 'ok', location: opts.location }
+            : { status: 'failed' },
+      ),
   } as unknown as GeoLocationService;
   const findOne = jest.fn().mockReturnValue({
     lean: jest.fn().mockResolvedValue(opts.adminListed ?? null),
@@ -121,9 +131,23 @@ describe('GeoBlockService', () => {
     );
   });
 
-  it('fails open by default when the location is unknown', async () => {
+  it('fails closed for payments when the lookup fails, even with the flag off', async () => {
     const { service } = build({ location: null });
-    expect((await service.check('1.2.3.4', 'payments')).blocked).toBe(false);
+    const res = await service.check('1.2.3.4', 'payments');
+    expect(res).toEqual(
+      expect.objectContaining({ blocked: true, code: 'GEO_UNVERIFIED' }),
+    );
+    expect(res.reason).toMatch(/try again/i);
+  });
+
+  it('stays open for the crypto scope when the lookup fails and the flag is off', async () => {
+    const { service } = build({ location: null });
+    expect((await service.check('1.2.3.4', 'crypto')).blocked).toBe(false);
+  });
+
+  it('allows private/loopback addresses (local dev) without a lookup verdict', async () => {
+    const { service } = build({ location: null, skipped: true });
+    expect((await service.check('127.0.0.1', 'payments')).blocked).toBe(false);
   });
 
   it('fails closed when geo_block_fail_closed is on', async () => {

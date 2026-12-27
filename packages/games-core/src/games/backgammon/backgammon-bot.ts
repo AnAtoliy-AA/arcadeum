@@ -4,6 +4,24 @@ import type {
   MoveCheckerPayload,
 } from './backgammon.types';
 import { getAllLegalMoves } from './backgammon.utils';
+import type { AiDifficulty } from '../../lib/ai-difficulty';
+
+/**
+ * Chance that the bot plays a random legal move instead of its best-scored
+ * one. Easy is always random, Medium slips now and then, Hard rarely and
+ * Expert never.
+ */
+export const BACKGAMMON_MISTAKE_RATE: Record<AiDifficulty, number> = {
+  beginner: 1,
+  easy: 1,
+  intermediate: 0.3,
+  medium: 0.15,
+  advanced: 0.08,
+  strong: 0.05,
+  hard: 0.03,
+  master: 0.01,
+  expert: 0,
+};
 
 /**
  * Framework-agnostic Backgammon bot decision logic.
@@ -23,7 +41,9 @@ export class BackgammonBot {
     if (legalMoves.length === 0) return null;
 
     const difficulty = state.options.aiDifficulty ?? 'medium';
-    if (difficulty === 'easy') {
+    const mistakeRate =
+      BACKGAMMON_MISTAKE_RATE[difficulty] ?? BACKGAMMON_MISTAKE_RATE.medium;
+    if (mistakeRate >= 1 || (mistakeRate > 0 && Math.random() < mistakeRate)) {
       const randomIndex = Math.floor(Math.random() * legalMoves.length);
       const chosen = legalMoves[randomIndex];
       return { from: chosen.from, to: chosen.to };

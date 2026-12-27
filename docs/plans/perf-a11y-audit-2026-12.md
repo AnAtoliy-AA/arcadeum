@@ -61,7 +61,7 @@ Scope: home, games list, game landing (tic-tac-toe), rooms, shop, activity, repl
 
 ## Known gaps and what is left
 
-- Light themes still fail contrast on: chess landing (pale amber badges), game create (room number badge, required star), shop (inline grey from Typography), replays h1, auth forgot, leaderboards podium, settings (inline `rgba(180,180,200,.7)`), neonLight play panel. They are listed in `LIGHT_THEME_GAPS` in the axe spec so CI stays green; remove entries as they are fixed.
+- Light themes still fail contrast on: chess landing (pale amber badges), game create (room number badge, required star), shop (inline grey from Typography), replays h1, auth forgot, leaderboards podium, settings (inline `rgba(180,180,200,.7)`), neonLight play panel. The wallet page also fails in the default dark theme in CI (muted text in the wallet and gem store sections once data is loaded); it was not reproducible locally, where the page renders its error state. They are listed in `LIGHT_THEME_GAPS` in the axe spec so CI stays green; remove entries as they are fixed.
 - The i18n payload (134 KB gzip per page) is the largest remaining HTML cost. Fixing it needs per-route namespaces (a scoped provider) so `games` and `pages` are sent only where client components read them. Not attempted: every client `t()` call site would need checking in 5 locales.
 - Mobile LCP is still about 4.5 s in the slow-4G lab profile, bound by hydration of about 1 MB of shared JS. Next candidates: socket registry and `RootModals` hosts on static pages, header notification code.
 - Not measured: INP (needs field data; Vercel Speed Insights is installed), the signed-in game board, keyboard play and `aria-live` move announcements for boards, touch target sizes, 200% zoom.

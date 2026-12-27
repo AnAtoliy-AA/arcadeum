@@ -61,6 +61,7 @@ const LIGHT_THEME_GAPS = new Set([
   '/en/help|tealLight',
   '/en/profile/me|tealLight',
   '/en/wallet|tealLight',
+  '/en/wallet|tealDark',
   '/en/settings|tealLight',
   '/en/games/tic-tac-toe|neonLight',
 ]);

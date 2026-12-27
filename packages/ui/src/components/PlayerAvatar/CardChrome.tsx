@@ -77,7 +77,7 @@ export function CardChrome({
         flexDirection: 'column',
         gap: 12,
         overflow: 'hidden',
-        ...(bannerStyle ?? { backgroundColor: 'rgba(15,23,42,0.55)' }),
+        ...(bannerStyle ?? { backgroundColor: '#1e293b' }),
       }}
     >
       {bannerStyle ? (

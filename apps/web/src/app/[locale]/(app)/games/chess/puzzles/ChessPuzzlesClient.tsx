@@ -46,7 +46,7 @@ export function ChessPuzzlesClient({ locale }: ChessPuzzlesClientProps) {
       {reviewPuzzle ? (
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
-            <span className="text-xs font-semibold text-amber-300">
+            <span className="text-xs font-semibold text-[var(--goldFg)]">
               Reviewing Missed Tactic:{' '}
               {reviewPuzzle.openingTags?.[0] || 'Puzzle'} ({reviewPuzzle.rating}
               )

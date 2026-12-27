@@ -64,15 +64,15 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
     <Link
       href={`/replay/${replay.replayId}`}
       className={cx(
-        'group flex flex-col gap-3 rounded-xl border border-[rgba(255,255,255,0.06)] p-4',
-        'bg-[rgba(255,255,255,0.02)] transition-all duration-200',
-        'hover:border-[rgba(255,255,255,0.12)] hover:bg-[rgba(255,255,255,0.04)]',
+        'group flex flex-col gap-3 rounded-xl border border-[var(--glassBorder)] p-4',
+        'bg-[var(--glassBg)] transition-all duration-200',
+        'hover:border-[var(--glassBorderHover)] hover:bg-[var(--glassBgHover)]',
       )}
     >
       <div className="flex items-center gap-3">
         <span className="text-[24px]">{icon}</span>
         <div className="flex flex-col">
-          <span className="text-[14px] font-semibold text-[rgba(255,255,255,0.9)]">
+          <span className="text-[14px] font-semibold text-[var(--color)]">
             {gameName}
           </span>
           <span className="text-[12px] text-[var(--textSecondary)]">
@@ -81,7 +81,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
         </div>
       </div>
 
-      <p className="truncate text-[13px] text-[rgba(255,255,255,0.6)]">
+      <p className="truncate text-[13px] text-[var(--textSecondary)]">
         {playerNames}
       </p>
 

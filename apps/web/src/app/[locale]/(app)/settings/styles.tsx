@@ -152,7 +152,7 @@ export function ToggleInput({
         'appearance-none relative w-14 h-8 shrink-0 rounded-full border-2 border-[var(--borderColor)] bg-[var(--backgroundHover)] cursor-pointer transition-all duration-300',
         'after:content-[""] after:absolute after:top-1 after:left-1 after:w-[20px] after:h-[20px] after:rounded-full after:bg-white after:shadow-[0_2px_4px_rgba(0,0,0,0.2)] after:transition-transform after:duration-300',
         'checked:border-[var(--primary)] checked:bg-[var(--primary)] checked:shadow-[0_0_12px_var(--primary)] checked:after:translate-x-6',
-        'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--borderColorFocus)]',
+        'focus-visible:outline-2 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[color:var(--borderColorFocus)]',
       )}
     />
   );

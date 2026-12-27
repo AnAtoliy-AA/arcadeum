@@ -90,7 +90,7 @@ export function ChessPuzzleHub({
                 {card.icon}
               </span>
               {card.badge ? (
-                <span className="box-border px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="box-border px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-[var(--goldFg)] border border-amber-500/30">
                   {card.badge}
                 </span>
               ) : null}

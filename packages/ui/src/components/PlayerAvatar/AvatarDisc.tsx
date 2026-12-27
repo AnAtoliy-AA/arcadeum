@@ -20,6 +20,9 @@ interface AvatarDiscProps {
   testId?: string;
 }
 
+/** Opaque slate behind the disc: initials are light, so the fill must not let a light page show through. */
+const DISC_BASE = '#1e293b';
+
 export function AvatarDisc({
   name,
   size,
@@ -62,18 +65,21 @@ export function AvatarDisc({
   const ringHexBackground = showFrame
     ? isGradient(frameColor)
       ? {
+          backgroundColor: DISC_BASE,
           backgroundImage: `linear-gradient(rgba(15,23,42,0.55), rgba(15,23,42,0.55)), ${frameColor}`,
           borderColor: pickSwatchColor(frameColor) ?? 'rgba(255,255,255,0.35)',
         }
       : {
-          backgroundColor: `${frameColor}33`,
+          // Opaque base keeps the light initials readable on light pages.
+          backgroundColor: DISC_BASE,
+          backgroundImage: `linear-gradient(${frameColor}33, ${frameColor}33)`,
           borderColor: frameColor,
         }
     : {
         // No frame equipped: still paint a base disc (slate fill + faint ring)
         // so initials sit on a visible circle instead of floating as bare
         // letters. Bots/guests with no cosmetics rely on this.
-        backgroundColor: 'rgba(15,23,42,0.55)',
+        backgroundColor: DISC_BASE,
         borderColor: 'rgba(255,255,255,0.22)',
       };
 

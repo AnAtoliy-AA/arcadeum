@@ -1,6 +1,6 @@
 {
   "name": "tg-bot",
-  "version": "1.33.41",
+  "version": "1.33.42",
   "description": "Telegram bot for PumpFun transaction monitoring",
   "private": true,
   "license": "UNLICENSED",

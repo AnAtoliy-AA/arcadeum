@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.42] - 2026-12-27
+
+### Fixed
+- theme-aware wallet history filter chips and borders
+- use theme text tokens for wallet and gem store zinc colours
+- theme-aware muted text and currency colours in wallet, gems and shop
+- close light theme contrast gaps and enforce them in axe
+
+
 ## [1.33.41] - 2026-12-27
 
 ### Added

@@ -29,6 +29,7 @@ import type {
 } from '../types';
 import { MODE_CONFIGS } from '../types';
 import { useCheckersState } from '../hooks/useCheckersState';
+import { useCheckersA11yAnnouncement } from '../lib/moveAnnouncement';
 import { useCheckersActions } from '../hooks/useCheckersActions';
 import { CheckersThemeProvider } from '../lib/CheckersThemeContext';
 import {
@@ -194,18 +195,14 @@ function CheckersGameImpl({
     [snapshot?.players, resolveDisplayNameBound],
   );
 
-  const a11yAnnouncement = useMemo(() => {
-    if (!snapshot) return undefined;
-    if (isGameOver) {
-      if (snapshot.isDraw) return t('games.checkers_v1.gameOver.draw');
-      return t(
-        `games.checkers_v1.gameOver.${result === 'won' ? 'won' : 'lost'}`,
-      );
-    }
-    return myTurn
-      ? t('games.checkers_v1.status.yourTurn')
-      : t('games.checkers_v1.status.waiting');
-  }, [snapshot, isGameOver, myTurn, result, t]);
+  const a11yAnnouncement = useCheckersA11yAnnouncement({
+    snapshot,
+    isGameOver,
+    myTurn,
+    won: result === 'won',
+    resolveName: resolveDisplayNameBound,
+    t,
+  });
 
   const [selectedPiece, setSelectedPiece] = useState<BoardPosition | null>(
     null,

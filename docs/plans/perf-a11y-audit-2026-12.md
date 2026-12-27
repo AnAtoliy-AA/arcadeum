@@ -101,4 +101,6 @@ Shared pieces already existed (`useBoardKeyboardNavigation`, `LiveRegion` in `ap
 - **Focus ring**: `BOARD_CELL_FOCUS_CLASS` used `outline-solid`, which does not exist in Tailwind 3, so the ring fell back to the browser default style. It is now `outline` (solid, 2px, `--primary`) on tic-tac-toe, chess and checkers.
 - **Tests**: unit tests for the move diffing and phrases, and two Playwright specs with a mocked socket: `board-keyboard-tic-tac-toe.spec.ts` (a full game against a scripted bot using only the keyboard, including arrowing over taken cells and the win announcement) and `board-keyboard-chess.spec.ts` (select, deselect, move e2 to e4, hear the move).
 
-Not done yet (next PRs): the same pass for checkers, go, sea battle, backgammon and the other grid boards; the move announcement for those. Checkers, go and backgammon already use the shared keyboard hook.
+- **Checkers**: cells are `role="gridcell"` (were `button`) with `aria-disabled`, the board stays browsable out of turn, transitions are `motion-safe`, and the live region announces moves ("Bot 1 moved c3 to d4 and captured 1") derived from a board diff (`lib/moveAnnouncement.ts`). Spec: `board-keyboard-checkers.spec.ts` (uses the shared `e2e/fixtures/board-game-room.ts` helper).
+
+Not done yet (next PRs): the same pass for sea battle, go, backgammon, pachisi and the other grid boards.

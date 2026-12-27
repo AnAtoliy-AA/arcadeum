@@ -51,3 +51,22 @@ Shared pieces: `useBoardKeyboardNavigation` and `LiveRegion` (`apps/web/src/shar
 - The phone pad labels ("Move Up" was hard-coded English) and the "or" / "to slide" hint are localized.
 - Reduced motion: the tile pop, slide transitions, press scale and the 2048+ pulse are `motion-safe`.
 - Spec: `e2e/puzzle-keyboard-2048.spec.ts`.
+
+## Chess puzzles
+
+The puzzle board is the shared `ChessBoard` (roving focus on the squares, arrows, Enter or Space to pick a piece and then its target, Escape to cancel, localized square names, reduced motion), so this pass covers what was missing around it.
+
+| Key            | Action                                                             |
+| -------------- | ------------------------------------------------------------------ |
+| Arrow keys     | Move between squares                                               |
+| Enter or Space | Pick a piece, then drop it on a highlighted legal square           |
+| Escape         | Cancel the selection                                               |
+| H, R, S        | Hint, retry, show solution                                         |
+| F, Z, B, P     | Flip board, zen mode, blindfold, peek                              |
+| Enter or Space | After a solve or a miss, with focus outside the board: next puzzle |
+
+- Bug fixed: the page-wide shortcut handler treated Enter and Space on any focused control as "next puzzle" (once a puzzle was solved or failed), so activating a square or a button also skipped the puzzle, and Ctrl+S, Ctrl+R and friends triggered "show solution" and "retry". Enter and Space now belong to the focused square, button or link, and shortcuts with Ctrl, Cmd or Alt are left to the browser and screen reader.
+- The board name is localized and carries the key hints (it was hard-coded "Chess puzzle board"); a visible hint line shows the keys on wide screens (`games.chess_v1.puzzleA11y`).
+- Live region (`lib/puzzleAnnouncement.ts`, unit tested; derived from the phase, last move and hint, so the solving logic is untouched): "New puzzle. You play white. Find the best move", "Correct move", "Opponent moved f8 to f7. Your turn", "Puzzle solved", "Not the solution. Press R to try again", "Puzzle reset. Your turn", "Showing the solution", "Hint: look at the piece on c4". The initial puzzle is silent.
+- Spec: `e2e/puzzle-keyboard-chess.spec.ts` solves today's daily puzzle with the keyboard, then checks the wrong-move and retry path and the hint button.
+- Not covered here: Puzzle Rush and Puzzle Duel use the same board (named, keyboard playable, shortcuts fixed) but have no live announcements of their own yet. Several labels in the puzzle controls (for example "Get Hint", "Flip [F]") are still hard-coded English.

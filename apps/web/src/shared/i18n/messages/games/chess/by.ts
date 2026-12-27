@@ -5,6 +5,7 @@ import { byTools } from './tools-by';
 import { byEndReasons } from './end-reasons-by';
 import { byMoveList } from './move-list-by';
 import { byPlay } from './play-by';
+import { byPuzzleA11y } from './puzzle-a11y-by';
 import { byThemes } from './themes-by';
 
 export const byMessages = {
@@ -17,6 +18,7 @@ export const byMessages = {
     tools: byTools,
     endReason: byEndReasons,
     play: byPlay,
+    puzzleA11y: byPuzzleA11y,
     puzzleThemes: byThemes,
     name: 'Шахматы',
     description:

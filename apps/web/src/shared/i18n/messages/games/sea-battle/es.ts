@@ -5,6 +5,19 @@ const APP = appConfig.appName;
 export const esMessages = {
   sea_battle_v1: {
     name: 'Batalla Naval',
+    a11y: {
+      yourFleet: 'Tu flota',
+      opponentBoard: 'Tablero de {{player}}',
+      cell: '{{cell}}, {{state}}',
+      empty: 'vacía',
+      ship: 'tu barco',
+      hit: 'impacto',
+      miss: 'agua',
+      sunk: 'barco hundido',
+      shot: 'Disparo a {{cell}} en el tablero de {{player}}: {{result}}',
+      shots: '{{count}} disparos nuevos en el tablero de {{player}}',
+      sunkShip: 'Se hundió un barco en el tablero de {{player}}',
+    },
     description: 'Clásico juego de combate naval para hasta 6 jugadores',
     colors: {
       ship: 'Barco',
@@ -144,6 +157,7 @@ export const esMessages = {
         shipSunk: '¡{{ship}} ha sido hundido!',
       },
       lobby: {
+        players: 'Jugadores',
         waitingToStart: 'Esperando a que comience el juego...',
         playersInLobby: 'Jugadores en el vestíbulo',
         needTwoPlayers: 'Se necesitan al menos 2 jugadores',

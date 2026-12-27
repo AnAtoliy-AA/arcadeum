@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.55] - 2026-12-27
+
+### Fixed
+- recognize driver 7's standalone message in the transaction fallback (ARC-000) (ARC-000)
+- fix the e2e job and the CodeQL alert on the mongoose 9 PR (ARC-000) (ARC-000)
+
+### Refactored
+- use returnDocument instead of the deprecated new option (ARC-000) (ARC-000)
+
+
 ## [1.33.54] - 2026-12-27
 
 ### Added

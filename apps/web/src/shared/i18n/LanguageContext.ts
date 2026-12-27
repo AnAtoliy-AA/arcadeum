@@ -9,6 +9,8 @@ export type LanguageContextValue = {
   messages: TranslationBundle;
   isReady: boolean;
   initialLocale?: Locale;
+  /** Loads the complete bundle (used when a route scope missed a key). */
+  ensureFull?: () => void;
 };
 
 export const LanguageContext = createContext<LanguageContextValue | undefined>(

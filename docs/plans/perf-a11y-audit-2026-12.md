@@ -66,3 +66,22 @@ Scope: home, games list, game landing (tic-tac-toe), rooms, shop, activity, repl
 - Mobile LCP is still about 4.5 s in the slow-4G lab profile, bound by hydration of about 1 MB of shared JS. Next candidates: socket registry and `RootModals` hosts on static pages, header notification code.
 - Not measured: INP (needs field data; Vercel Speed Insights is installed), the signed-in game board, keyboard play and `aria-live` move announcements for boards, touch target sizes, 200% zoom.
 - No CI performance gate was added: single Lighthouse runs vary by several points, so a gate would be flaky. A per-route first-load JS budget read from `route-bundle-stats.json` is the stable option once the numbers settle.
+
+## Follow-up 1: per-route translations (PERF-A11Y-2)
+
+The root layout used to serialise the whole i18n bundle (450 KB raw) into every page. It now serialises a shell bundle and routes add what they read (`apps/web/src/shared/i18n/scope.ts`, `RouteMessages.tsx`):
+
+- `games`: shared keys (lobby, create, landing, ...) plus `name`, `description` and `summary` of each game stay in the shell. The rest of a game (`chess_v1.landing`, `rules`, ...) and the card `table` namespace come from a segment `layout.tsx` (`<RouteMessages games={['chess_v1']}>`). Room, results, replay, offline and challenge routes use `games="all"`.
+- `pages`: only keys read by client components that are mounted on many routes stay in the shell (see `SHELL_PAGES_KEYS`). `admin*`, `blog`, `community`, `cookies`, `help`, `leaderboards`, `rewards`, `roadmap` and `changelog` come from their segment layout.
+- `seo` is read on the server only and is no longer serialised. Stream scenes keep the full bundle.
+- Safety net: when a client `t()` call misses a key in `games` or `pages`, the provider loads the full bundle once (`ensureFull`), so a missed scope costs a short flash and never a broken page. Add a scope to the segment layout when you see it.
+
+Verification: server-rendered text of 65 routes in `en` and `ru` (about 130 pages: home, games, 20 game landings, auth, shop, rooms, legal pages, ...) was extracted from a build with the full bundle and from a build with the shell bundle and compared: no differences. Not covered: routes that need a signed-in user or live rooms (rooms/[id], results, replay, admin pages); they use `games="all"` or the fallback.
+
+| Page (mobile Lighthouse, 2 runs each, local) | HTML gzip before -> after | Transfer KB before -> after | FCP ms before -> after       | LCP ms before -> after       |
+| -------------------------------------------- | ------------------------- | --------------------------- | ---------------------------- | ---------------------------- |
+| home                                         | 182 -> 96 KB              | 1082 -> 915                 | 2255 -> 1660 to 1800         | 5418 to 5758 -> 5565 to 7165 |
+| tic-tac-toe landing                          | 179 -> 103 KB             | 1264 -> 1107                | 2105 to 2254 -> 1955         | 5116 to 5120 -> 5493 to 5501 |
+| rooms                                        | 161 -> 74 KB              | 1017 -> 850                 | 1953 to 2105 -> 1654 to 1804 | 4734 to 4808 -> 4432 to 4435 |
+
+HTML shrinks by 45 to 55% and first paint improves by about 400 ms. LCP does not move on home and the game landing (within the +-10% noise of single local runs): it is bound by hydration of the shared JS, which this change does not touch.

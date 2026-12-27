@@ -20,7 +20,10 @@ import {
   localeToHreflang,
   type Locale,
 } from '@/shared/i18n';
-import { getInitialTranslations } from '@/shared/i18n/server';
+import {
+  getInitialTranslations,
+  getShellTranslations,
+} from '@/shared/i18n/server';
 
 /** Lazy-load only the seo namespace — avoids pulling 20+ modules into the RSC payload. */
 async function loadSeo(locale: Locale) {
@@ -130,7 +133,7 @@ export default async function LocaleLayout({
 
   const [seoMessages, initialMessages, announcement] = await Promise.all([
     loadSeo(locale),
-    getInitialTranslations(locale),
+    getShellTranslations(locale),
     // Fetched in parallel with the layout deps and rendered into the
     // initial HTML so the banner never appears after first paint (CLS).
     getActiveAnnouncement(locale),

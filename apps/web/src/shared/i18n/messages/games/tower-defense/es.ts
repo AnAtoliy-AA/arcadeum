@@ -193,6 +193,18 @@ export const esMessages = {
         yourTurn: 'Te toca construir',
         waveStarted: 'Comenzó la oleada {{wave}}',
         waveCleared: 'Oleada {{wave}} completada',
+        towerBuilt: '{{tower}} construida en la casilla {{x}}, {{y}}',
+        towerUpgraded: '{{tower}} mejorada al nivel {{level}}',
+        towerSold: '{{tower}} vendida',
+        waveResult:
+          'Oleada {{wave}} completada: {{killed}} de {{total}} derrotados, salud de la base {{health}}',
+        won: 'Base defendida',
+        lost: 'La base ha caído',
+      },
+      stats: {
+        waves: 'Oleadas superadas',
+        towers: 'Torres construidas',
+        kills: 'Derrotas',
       },
     },
     towers: {

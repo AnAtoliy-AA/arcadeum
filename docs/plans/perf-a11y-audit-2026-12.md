@@ -169,6 +169,10 @@ LCP improves 4 to 9%. TBT varied between runs on the busy machine (a quiet re-ru
 
 Why LCP stays near 4 s: on non-home pages the LCP element is the SSR cookie banner paragraph. In a real (unthrottled) Chromium it is painted at the same time as the first contentful paint (LCP = FCP = 172 ms in a trace with a 4x CPU throttle), so real users do not wait for hydration. Lighthouse's simulated LCP is derived from the request graph and scales with the JS bytes in flight, which is why it still tracks bundle size. The next real cuts are `socket.io-client` (lazy connection after idle) and the home-only components that get hoisted into the shared chunk. INP is a field metric; Vercel Speed Insights collects it.
 
+## Follow-up 5: solo puzzle games
+
+Keyboard and screen reader support for Minesweeper, Sudoku, 2048 and the chess puzzles is described in [puzzle-games-a11y-2026-12.md](./puzzle-games-a11y-2026-12.md).
+
 ### Touch targets and 320px reflow
 
 Measured with a Playwright script on a production build (390px and 320px, touch emulation): every visible `a`, `button`, `input` and `[role=tab]` below 44px in either direction. Fixed on phones (`max-sm:` and `@media (pointer: coarse)`, desktop density is unchanged):

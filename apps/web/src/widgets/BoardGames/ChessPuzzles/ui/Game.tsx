@@ -1,6 +1,9 @@
 'use client';
 
 import { memo, useCallback, useState, useRef, useMemo, useEffect } from 'react';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { LiveRegion } from '@/shared/lib/a11y';
+import { usePuzzleAnnouncement } from '../hooks/usePuzzleAnnouncement';
 import { usePuzzleState } from '../hooks/usePuzzleState';
 import { usePuzzleShortcuts } from '../hooks/usePuzzleShortcuts';
 import { PuzzleBoard } from './PuzzleBoard';
@@ -111,6 +114,12 @@ function PuzzleGameImpl({
     return transformBoardForBlindfold(board, blindfold, isPeeking);
   }, [board, blindfold, isPeeking]);
 
+  const { t } = useTranslation();
+  const announcement = usePuzzleAnnouncement(
+    { puzzleId: puzzle?.puzzleId ?? null, phase, lastMove, hintMove },
+    t(`games.chess_v1.board.${playerColor}`),
+  );
+
   if (loading && !puzzle) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
@@ -140,6 +149,7 @@ function PuzzleGameImpl({
       }
     >
       <div className="flex flex-col gap-2 md:flex-none md:w-[min(70vmin,560px)] md:sticky md:top-3">
+        <LiveRegion message={announcement} />
         <div className="flex items-center justify-between text-xs text-[var(--textSecondary)] px-1">
           <div className="flex items-center gap-2 flex-wrap">
             <button
@@ -227,6 +237,9 @@ function PuzzleGameImpl({
             onSelectSquare={selectSquare}
           />
         </div>
+        <p className="hidden px-1 text-[11px] text-[var(--textSecondary)] md:block">
+          {t('games.chess_v1.puzzleA11y.keys')}
+        </p>
       </div>
 
       <div

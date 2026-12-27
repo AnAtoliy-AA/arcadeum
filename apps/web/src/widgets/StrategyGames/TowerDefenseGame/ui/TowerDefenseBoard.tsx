@@ -98,8 +98,9 @@ function TowerDefenseBoardImpl({
   const enemyById = new Map(frame?.enemies.map((e) => [e[0], e]) ?? []);
   const last = PATH[PATH.length - 1];
 
-  const cells: React.ReactNode[] = [];
+  const rows: React.ReactNode[] = [];
   for (let y = 0; y < GRID_HEIGHT; y++) {
+    const cells: React.ReactNode[] = [];
     for (let x = 0; x < GRID_WIDTH; x++) {
       const onPath = isPathCell(x, y);
       const tower = towerAt.get(`${x},${y}`);
@@ -189,6 +190,12 @@ function TowerDefenseBoardImpl({
         </button>,
       );
     }
+    rows.push(
+      // `contents` keeps the CSS grid layout while giving screen readers rows.
+      <div key={y} role="row" className="contents">
+        {cells}
+      </div>,
+    );
   }
 
   return (
@@ -218,7 +225,7 @@ function TowerDefenseBoardImpl({
           gridTemplateRows: `repeat(${GRID_HEIGHT}, 1fr)`,
         }}
       >
-        {cells}
+        {rows}
       </div>
 
       <svg

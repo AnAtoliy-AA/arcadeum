@@ -193,6 +193,18 @@ export const ruMessages = {
         yourTurn: 'Ваш ход строить',
         waveStarted: 'Началась волна {{wave}}',
         waveCleared: 'Волна {{wave}} пройдена',
+        towerBuilt: 'Башня «{{tower}}» построена на клетке {{x}}, {{y}}',
+        towerUpgraded: 'Башня «{{tower}}» улучшена до уровня {{level}}',
+        towerSold: 'Башня «{{tower}}» продана',
+        waveResult:
+          'Волна {{wave}} пройдена: побеждено {{killed}} из {{total}}, здоровье базы {{health}}',
+        won: 'База защищена',
+        lost: 'База пала',
+      },
+      stats: {
+        waves: 'Пройдено волн',
+        towers: 'Построено башен',
+        kills: 'Победы над врагами',
       },
     },
     towers: {

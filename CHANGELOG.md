@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.43] - 2026-12-27
+
+### Improved
+- trim shared first-load JS (ARC-000) (ARC-000)
+
+
 ## [1.33.42] - 2026-12-27
 
 ### Fixed

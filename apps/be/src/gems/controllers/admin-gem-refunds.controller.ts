@@ -8,6 +8,7 @@ import { Roles } from '../../auth/guards/roles.decorator';
 import {
   GemPurchase,
   GemPurchaseDocument,
+  type GemPurchaseStatus,
 } from '../schemas/gem-purchase.schema';
 
 export class ListGemRefundsDto {
@@ -43,9 +44,10 @@ export class AdminGemRefundsController {
   async list(
     @Query() query: ListGemRefundsDto,
   ): Promise<{ items: AdminGemRefundItem[] }> {
-    const status = query.status
-      ? { $eq: query.status }
-      : { $in: ['refunded', 'disputed'] };
+    // Typed explicitly: an untyped ['refunded', 'disputed'] widens to string[],
+    // which the stricter mongoose 9 filter types reject.
+    const status: { $eq: GemPurchaseStatus } | { $in: GemPurchaseStatus[] } =
+      query.status ? { $eq: query.status } : { $in: ['refunded', 'disputed'] };
     const docs = await this.purchaseModel
       .find({ status })
       .sort({ updatedAt: -1 })

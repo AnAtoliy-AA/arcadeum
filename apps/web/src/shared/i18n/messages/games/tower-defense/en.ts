@@ -191,6 +191,18 @@ export const enMessages = {
         yourTurn: 'Your turn to build',
         waveStarted: 'Wave {{wave}} started',
         waveCleared: 'Wave {{wave}} complete',
+        towerBuilt: '{{tower}} built at tile {{x}}, {{y}}',
+        towerUpgraded: '{{tower}} upgraded to level {{level}}',
+        towerSold: '{{tower}} sold',
+        waveResult:
+          'Wave {{wave}} complete: {{killed}} of {{total}} defeated, base health {{health}}',
+        won: 'Base defended',
+        lost: 'Base fallen',
+      },
+      stats: {
+        waves: 'Waves survived',
+        towers: 'Towers built',
+        kills: 'Kills',
       },
     },
     towers: {

@@ -17,6 +17,7 @@ import type { TowerDefenseGameProps, TowerType } from '../types';
 import { useTowerDefenseState } from '../hooks/useTowerDefenseState';
 import { useTowerDefenseActions } from '../hooks/useTowerDefenseActions';
 import { useWaveReplay } from '../hooks/useWaveReplay';
+import { useTowerDefenseAnnouncement } from '../hooks/useTowerDefenseAnnouncement';
 import { resolveTowerDefenseOptions } from '../lib/options';
 import { TOWER_DEFENSE_THEMES } from '../lib/constants';
 import { getTowerDefenseTheme } from '../lib/theme';
@@ -182,10 +183,37 @@ function TowerDefenseGameImpl({
     setPlacingType(type);
   }, []);
 
-  const announcement =
-    myTurn && !isGameOver
-      ? t('games.tower_defense_v1.game.announce.yourTurn')
-      : undefined;
+  const announcement = useTowerDefenseAnnouncement({
+    snapshot,
+    myTurn,
+    currentUserId,
+  });
+  const resultStats = useMemo(() => {
+    if (!snapshot || !isGameOver) return undefined;
+    const survived =
+      snapshot.result === 'victory'
+        ? snapshot.totalWaves
+        : Math.max(0, (snapshot.lastWave?.wave ?? 1) - 1);
+    return {
+      customStats: [
+        {
+          id: 'waves',
+          label: t('games.tower_defense_v1.game.stats.waves'),
+          value: `${survived} / ${snapshot.totalWaves}`,
+        },
+        {
+          id: 'towers',
+          label: t('games.tower_defense_v1.game.stats.towers'),
+          value: me?.towersBuilt ?? 0,
+        },
+        {
+          id: 'kills',
+          label: t('games.tower_defense_v1.game.stats.kills'),
+          value: me?.kills ?? 0,
+        },
+      ],
+    };
+  }, [snapshot, isGameOver, me, t]);
 
   if (!room) return null;
 
@@ -322,6 +350,7 @@ function TowerDefenseGameImpl({
         currentUserId={currentUserId}
         gameName={t('games.tower_defense_v1.name')}
         theme={visualTheme}
+        stats={resultStats}
         t={t}
       />
       <RulesModal

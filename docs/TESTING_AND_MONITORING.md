@@ -36,6 +36,12 @@ The audit lists calls it cannot check (dynamic URLs, untyped bodies, routes that
 
 All 61 statically checkable calls match their DTOs, including `usedUndo` on `solo-scores/sync` (the audit was verified to fail when that field is removed from the DTO). Findings: `startGameRoom` in `apps/web/src/shared/api/gamesApi.ts` posts to `/games/rooms/:id/start`, a route that does not exist on the backend (the real route is `POST /games/rooms/start`); the function is only referenced by its own unit test.
 
+## Backend integration specs and the shared MongoDB
+
+`*.integration-spec.ts` files share one in-memory `mongod` per jest run (`apps/be/test/mongodb-global-setup.ts`). Jest workers are separate processes, so globalSetup writes the URI to a temp file and exports the file path in `ARCADEUM_INTEGRATION_MONGO_URI_FILE`, which the workers inherit.
+
+The file name is unique per run (`arcadeum-integration-mongo-uri-<pid>-<random>`). It used to be a single fixed name, so two runs at the same time (for example git hooks in two worktrees) overwrote and deleted each other's URI and specs failed with database connect retries. Concurrent runs are safe now; no extra setup is needed. If a run is killed hard, a stale `arcadeum-integration-mongo-uri-*` file may stay in the system temp dir; it is harmless and can be deleted.
+
 ## Staging smoke suite
 
 A short Playwright suite (`apps/web/smoke`, config `apps/web/playwright.smoke.config.ts`) that runs against an already deployed web + API pair. It never starts local servers and hardcodes no URL or credential. Budget: well under 5 minutes (about 20 seconds locally).

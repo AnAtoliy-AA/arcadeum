@@ -17,6 +17,10 @@ describe('GeoLocationService', () => {
     global.fetch = realFetch;
   });
 
+  /** The URL of the nth fetch call, typed so lint can follow the access. */
+  const calledUrl = (index = 0): string =>
+    String((fetchMock.mock.calls as unknown[][])[index][0]);
+
   const respond = (body: Record<string, unknown>, ok = true) =>
     fetchMock.mockResolvedValueOnce({ ok, json: () => Promise.resolve(body) });
 
@@ -87,7 +91,7 @@ describe('GeoLocationService', () => {
       }),
     );
     await service.lookup('6.6.6.6');
-    const url = String(fetchMock.mock.calls[0][0]);
+    const url = calledUrl();
     expect(url.startsWith('https://geo.example.test/json/6.6.6.6?')).toBe(true);
     expect(url).toContain('key=k1');
   });
@@ -109,9 +113,7 @@ describe('GeoLocationService', () => {
   it('keeps the ip-api default outside production', async () => {
     respond({ status: 'success', countryCode: 'DE' });
     await new GeoLocationService(cfg({})).lookup('9.9.9.9');
-    expect(String(fetchMock.mock.calls[0][0])).toMatch(
-      /^http:\/\/ip-api\.com\/json\/9\.9\.9\.9\?/,
-    );
+    expect(calledUrl()).toMatch(/^http:\/\/ip-api\.com\/json\/9\.9\.9\.9\?/);
   });
 
   it('returns null on provider failure', async () => {

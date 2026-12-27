@@ -74,4 +74,32 @@ describe('usePachisiKeyboardTurn', () => {
     expect(handleMove).not.toHaveBeenCalled();
     expect(handlePass).not.toHaveBeenCalled();
   });
+
+  it('leaves Space to a focused button (no pass or move)', () => {
+    const handleMove = vi.fn();
+    const handlePass = vi.fn();
+    renderHook(() =>
+      usePachisiKeyboardTurn({
+        myTurn: true,
+        isGameOver: false,
+        actionBusy: false,
+        canMove: true,
+        movableTokenIds: new Set(),
+        onPassTurn: handlePass,
+        onMove: handleMove,
+      }),
+    );
+    const button = document.createElement('button');
+    document.body.appendChild(button);
+    button.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        code: 'Space',
+        key: ' ',
+        bubbles: true,
+      }),
+    );
+    button.remove();
+    expect(handlePass).not.toHaveBeenCalled();
+    expect(handleMove).not.toHaveBeenCalled();
+  });
 });

@@ -1,6 +1,20 @@
 export const enMessages = {
   go_v1: {
     name: 'Go',
+    a11y: {
+      cell: '{{cell}}: {{state}}',
+      empty: 'empty',
+      black: 'black stone',
+      white: 'white stone',
+      ko: 'empty, ko, cannot play here',
+      blackName: 'black',
+      whiteName: 'white',
+      movePlayed: '{{player}} played {{color}} at {{cell}}',
+      movePlayedCapture:
+        '{{player}} played {{color}} at {{cell}} and captured {{count}}',
+      selfCapture: 'Self-capture!',
+      capture: 'Capture {{count}}',
+    },
     description:
       'Classic Go on 9×9, 13×13 and 19×19 boards with captures, ko rule and area scoring',
     summary:

@@ -32,6 +32,10 @@ export function usePachisiKeyboardTurn({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code !== 'Space' && e.key !== ' ') return;
       const target = e.target as HTMLElement | null;
+      // A focused control handles Space itself (token buttons, Leave, chat...).
+      if (target?.closest?.('button, a, [role="button"], select, summary')) {
+        return;
+      }
       if (
         target &&
         (target.tagName === 'INPUT' ||

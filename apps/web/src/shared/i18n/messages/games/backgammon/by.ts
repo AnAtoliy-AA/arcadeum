@@ -1,6 +1,22 @@
 export const byMessages = {
   backgammon_v1: {
     name: 'Нарды',
+    a11y: {
+      board:
+        'Дошка нардаў. Стрэлкі перасоўваюць паміж пунктамі, Enter або Прабел выбіраюць шашку або пункт прызначэння.',
+      pointEmpty: 'Пункт {{n}}: пуста',
+      pointMine: 'Пункт {{n}}: вашых шашак {{count}}',
+      pointTheirs: 'Пункт {{n}}: шашак саперніка {{count}}',
+      selected: 'выбраны',
+      legalMove: 'магчымы ход',
+      legalHit: 'магчымы ход, б’е шашку',
+      movePlayed: '{{player}} перастаўніў шашку з {{from}} на {{to}}',
+      movePlayedHit:
+        '{{player}} перастаўніў шашку з {{from}} на {{to}} і збіў шашку',
+      movePlayedOff: '{{player}} зняў шашку з {{from}}',
+      fromBar: 'бара',
+      rolled: '{{player}} кінуў {{a}} і {{b}}',
+    },
     description:
       'Класічная настольная гульня на 24 пунктах з кідкамі костак, выбіваннем на бар і зняццем шашак',
     summary:

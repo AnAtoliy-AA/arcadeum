@@ -1,5 +1,6 @@
 'use client';
 
+import { useSeaBattleA11yAnnouncement } from '../lib/shotAnnouncement';
 import { useCallback, useEffect, useRef, useState, useMemo, memo } from 'react';
 import {
   useTranslation,
@@ -99,10 +100,6 @@ export const SeaBattleGame = memo(function SeaBattleGame({
   const { play } = useGameSound('sea_battle_v1');
 
   const lastAttackRef = useRef<string | null>(null);
-
-  const handleAutoPlace = useCallback(() => {
-    autoPlace();
-  }, [autoPlace]);
 
   const {
     session,
@@ -358,6 +355,13 @@ export const SeaBattleGame = memo(function SeaBattleGame({
     t,
   ]);
 
+  const a11yAnnouncement = useSeaBattleA11yAnnouncement(
+    snapshot,
+    turnStatus.text,
+    resolveDisplayNameBound,
+    t,
+  );
+
   const headerTitle = useMemo(
     () =>
       currentVariant
@@ -440,7 +444,7 @@ export const SeaBattleGame = memo(function SeaBattleGame({
         theme={cardVariant}
         headerProps={headerProps}
         isGameOver={isGameOver}
-        a11yAnnouncement={turnStatus.text}
+        a11yAnnouncement={a11yAnnouncement}
         board={
           <SeaBattleBoards
             isPlacementPhase={isPlacementPhase}
@@ -450,7 +454,7 @@ export const SeaBattleGame = memo(function SeaBattleGame({
             confirmPlacement={confirmPlacement}
             resetPlacement={resetPlacement}
             isPlacementComplete={isPlacementComplete}
-            handleAutoPlace={handleAutoPlace}
+            handleAutoPlace={autoPlace}
             isBattlePhase={isBattlePhase}
             isGameOver={isGameOver}
             teamMode={teamMode}

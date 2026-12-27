@@ -5,6 +5,19 @@ const APP = appConfig.appName;
 export const ruMessages = {
   sea_battle_v1: {
     name: 'Морской Бой',
+    a11y: {
+      yourFleet: 'Ваш флот',
+      opponentBoard: 'Поле игрока {{player}}',
+      cell: '{{cell}}, {{state}}',
+      empty: 'пусто',
+      ship: 'ваш корабль',
+      hit: 'попадание',
+      miss: 'мимо',
+      sunk: 'потопленный корабль',
+      shot: 'Выстрел в {{cell}} на поле игрока {{player}}: {{result}}',
+      shots: 'Новых выстрелов на поле игрока {{player}}: {{count}}',
+      sunkShip: 'Корабль на поле игрока {{player}} потоплен',
+    },
     description: 'Классический морской бой до 6 игроков',
     colors: {
       ship: 'Корабль',
@@ -143,6 +156,7 @@ export const ruMessages = {
         shipSunk: '{{ship}} потоплен!',
       },
       lobby: {
+        players: 'Игроки',
         waitingToStart: 'Ожидание начала игры...',
         playersInLobby: 'Игроки в лобби',
         needTwoPlayers: 'Нужно минимум 2 игрока',

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.56] - 2026-12-28
+
+### Fixed
+- type the gem refunds status filter for mongoose 9 (ARC-000) (ARC-000)
+
+
 ## [1.33.55] - 2026-12-27
 
 ### Fixed

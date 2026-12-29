@@ -7,6 +7,7 @@ import type { Connection } from 'mongoose';
 import { getConnectionToken } from '@nestjs/mongoose';
 import type { TestingModule } from '@nestjs/testing';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
+import { createRamdiskDbPath, removeRamdiskDbPath } from './mongo-ramdisk';
 import { User } from '../src/auth/schemas/user.schema';
 
 /** Env var that carries the URI file path from globalSetup to test workers. */
@@ -28,13 +29,24 @@ export function sharedMongoUriFile(): string {
 }
 
 let sharedReplSet: MongoMemoryReplSet | undefined;
+let sharedDbPath: string | undefined;
 
 /**
  * Starts the single mongod shared by every integration spec.
  * Runs once in jest's globalSetup; `stopSharedMongo` (globalTeardown) ends it.
  */
 export async function startSharedMongo(): Promise<string> {
-  sharedReplSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+  sharedDbPath = createRamdiskDbPath();
+  sharedReplSet = await MongoMemoryReplSet.create({
+    replSet: { count: 1 },
+    instanceOpts: [
+      {
+        // Small cache: this mongod only holds throwaway test data.
+        args: ['--wiredTigerCacheSizeGB', '0.25'],
+        ...(sharedDbPath ? { dbPath: sharedDbPath } : {}),
+      },
+    ],
+  });
   return sharedReplSet.getUri();
 }
 
@@ -42,6 +54,8 @@ export async function startSharedMongo(): Promise<string> {
 export async function stopSharedMongo(): Promise<void> {
   await sharedReplSet?.stop();
   sharedReplSet = undefined;
+  removeRamdiskDbPath(sharedDbPath);
+  sharedDbPath = undefined;
 }
 
 /** URI of the shared mongod started by globalSetup. */

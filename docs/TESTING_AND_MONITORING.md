@@ -42,6 +42,20 @@ All 61 statically checkable calls match their DTOs, including `usedUndo` on `sol
 
 The file name is unique per run (`arcadeum-integration-mongo-uri-<pid>-<random>`). It used to be a single fixed name, so two runs at the same time (for example git hooks in two worktrees) overwrote and deleted each other's URI and specs failed with database connect retries. Concurrent runs are safe now; no extra setup is needed. If a run is killed hard, a stale `arcadeum-integration-mongo-uri-*` file may stay in the system temp dir; it is harmless and can be deleted.
 
+### Jest projects, workers and the local RAM disk
+
+`apps/be` jest has two projects: `unit` (`*.spec.ts`) and `integration` (`*.integration-spec.ts`, the only one that starts the shared mongod). Run them separately with `pnpm --filter be test:unit` and `pnpm --filter be test:integration`; `pnpm test` still runs both. Workers default to 2 (unchanged for CI); override locally with `BE_JEST_WORKERS=1 pnpm test`.
+
+**What actually caused the random "Unable to connect to the database" / 60s hook timeouts and 30-50 minute hooks (measured):** it is not one mongod per file (there is already one shared mongod) and not worker count. The dev laptop runs on battery and macOS enters "Maintenance Sleep" for about 1000 s at a time in the middle of a jest run (`pmset -g log` shows 08:38-08:54, 09:01-09:18, 09:18-09:34 during our runs). Suites report 972 s, 1040 s and 1061 s, even pure unit specs, and when the machine wakes the jest timers fire as 5s/30s/60s timeouts in whichever specs were running, so a different random set fails each time while each passes alone. Disk fsync pressure on the replset mongod (uninterruptible `U` state) is a second, smaller factor under heavy load from many worktrees.
+
+**Mitigations (local only, CI unchanged):**
+
+- `.husky/pre-commit` and `.husky/pre-push` run `caffeinate -i -w $$` so idle sleep cannot start while a hook runs. This does NOT stop sleep when the lid is closed on battery. For long unattended runs keep the laptop on AC with the lid open, or run `sudo pmset -a disablesleep 1` for the session (and `0` after).
+- The integration jest project uses a 60 s test and hook timeout (the default 5 s made `tournaments` refund tests fail under load). Unit project keeps the defaults.
+- On macOS outside CI the shared mongod `dbPath` is a RAM disk (`apps/be/test/mongo-ramdisk.ts`, mounted at `~/.cache/arcadeum-mongo-ramdisk`, 1 GiB, created with `hdiutil`, no sudo) and the WiredTiger cache is capped at 0.25 GB. A sleep-free run of the 20 integration specs took 36 s with 133/133 passing; without it a sleep-free run took 140 s. Opt out with `ARCADEUM_MONGO_RAMDISK=0`; failures fall back to tmp. Free the RAM with `diskutil eject ~/.cache/arcadeum-mongo-ramdisk`.
+
+No automatic retry of timed-out hooks was added: retrying would only hide the sleep problem and never skip tests.
+
 ## Staging smoke suite
 
 A short Playwright suite (`apps/web/smoke`, config `apps/web/playwright.smoke.config.ts`) that runs against an already deployed web + API pair. It never starts local servers and hardcodes no URL or credential. Budget: well under 5 minutes (about 20 seconds locally).

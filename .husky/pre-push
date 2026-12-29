@@ -2,6 +2,13 @@
 
 set -e
 
+# Local hooks only: keep the machine awake while the hook runs. On a laptop
+# idle sleep froze whole runs for ~17 minutes at a time, and jest timers then
+# fired on wake as 30s/60s hook timeouts in random specs. Exits with the hook.
+if command -v caffeinate >/dev/null 2>&1; then
+  caffeinate -i -w $$ >/dev/null 2>&1 &
+fi
+
 # Block direct pushes to protected branches
 protected_branches="main staging develop"
 current_branch=$(git symbolic-ref --short HEAD)

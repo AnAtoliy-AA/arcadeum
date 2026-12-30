@@ -242,6 +242,18 @@ jobs:
             done
             git reset --hard "origin/$BRANCH"
 
+            # The reserve host ships pnpm 9, which ignores the packageManager pin
+            # and cannot read the overrides in pnpm-workspace.yaml, so the frozen
+            # install fails with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH. Install the
+            # pinned version under the deploy user's home (no root needed).
+            PNPM_WANTED=$(sed -n 's/.*"packageManager"[[:space:]]*:[[:space:]]*"pnpm@\([^"]*\)".*/\1/p' package.json | head -1)
+            if [ -n "$PNPM_WANTED" ] && [ "$(pnpm --version)" != "$PNPM_WANTED" ]; then
+              echo "==> pnpm $(pnpm --version) found, installing pnpm $PNPM_WANTED"
+              npm install -g --prefix "$HOME/.local" "pnpm@$PNPM_WANTED"
+              export PATH="$HOME/.local/bin:$PATH"
+            fi
+            echo "==> Using pnpm $(pnpm --version)"
+
             pnpm install --frozen-lockfile
             pnpm --filter @arcadeum/games-core build && pnpm --filter be build
 

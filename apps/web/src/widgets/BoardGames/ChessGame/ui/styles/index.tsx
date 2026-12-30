@@ -155,7 +155,7 @@ export function ClockTime({
     <span
       className={cx(
         'text-[18px] font-bold text-[var(--color)]',
-        isCritical ? 'text-[#ef4444]' : isLow ? 'text-[#eab308]' : '',
+        isCritical ? 'text-[var(--errorFg)]' : isLow ? 'text-[#eab308]' : '',
         className,
       )}
     >

@@ -3,7 +3,7 @@ import type { CriticalCard } from '../types';
 export type CardRole =
   'attack' | 'defuse' | 'skip' | 'nope' | 'favor' | 'see' | 'combo' | 'special';
 
-const ROLE_BY_CARD: Partial<Record<string, CardRole>> = {
+export const ROLE_BY_CARD: Partial<Record<string, CardRole>> = {
   // attack family (directly damages / targets another player)
   strike: 'attack',
   targeted_strike: 'attack',
@@ -56,8 +56,3 @@ const ROLE_BY_CARD: Partial<Record<string, CardRole>> = {
 export function getCardRole(card: CriticalCard): CardRole {
   return ROLE_BY_CARD[card] ?? 'special';
 }
-
-// Expose the internal map to the test suite so it can detect silent fallbacks
-// (see cardRoles.test.ts "maps every card" check).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-(getCardRole as any).__rolesByCard = ROLE_BY_CARD;

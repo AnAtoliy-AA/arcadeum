@@ -109,7 +109,7 @@ export function ClaimButton({
         onClick={handleClick}
         disabled={disabled}
         aria-disabled={disabled}
-        className="w-full rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity disabled:cursor-not-allowed"
+        className="min-h-11 w-full rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity disabled:cursor-not-allowed"
         style={{
           background: disabled
             ? 'rgba(255,255,255,0.06)'
@@ -133,7 +133,7 @@ export function ClaimButton({
         <div
           role="alert"
           data-testid="daily-reward-error"
-          className="rounded-[6px] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[13px] text-[#ef4444]"
+          className="rounded-[6px] bg-[rgba(239,68,68,0.08)] px-3 py-2 text-[13px] text-[var(--errorFg)]"
         >
           {feedback.message}
         </div>

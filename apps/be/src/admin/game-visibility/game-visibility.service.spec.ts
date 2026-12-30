@@ -192,7 +192,7 @@ describe('GameVisibilityService (write paths)', () => {
     expect(upsertMock).toHaveBeenCalledWith(
       { gameId: 'glimworm_v1', variantId: null },
       { $set: { tier: 'vip_plus', updatedBy: 'admin-1' } },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
     // After write, next read forces re-query
     await svc.getEffectiveTier('glimworm_v1');

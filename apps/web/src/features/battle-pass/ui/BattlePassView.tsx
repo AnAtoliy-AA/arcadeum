@@ -96,7 +96,7 @@ export function BattlePassView({ state }: { state: BattlePassState }) {
 
       {error ? (
         <div className="flex flex-row items-center gap-2 p-3 rounded-xl bg-[var(--errorBg)] border border-[var(--errorBorder)]">
-          <span className="text-[14px] text-[var(--error)]">{error}</span>
+          <span className="text-[14px] text-[var(--errorFg)]">{error}</span>
           <Button variant="ghost" size="sm" onClick={() => setError(null)}>
             ✕
           </Button>

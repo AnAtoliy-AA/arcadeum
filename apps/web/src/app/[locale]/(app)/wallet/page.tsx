@@ -16,6 +16,7 @@ import { PendingGemPurchases } from '@/features/gems/ui/PendingGemPurchases';
 import { GemStore } from '@/features/gems/ui/GemStore';
 import { ConvertGemsForm } from '@/features/gems/ui/ConvertGemsForm';
 import { getConversionRate } from '@/features/gems/server/gems.server';
+import { ReceiptsLink } from '@/features/receipts/ui/ReceiptsLink';
 import { DailyRewardCard } from '@/features/daily-rewards/ui/DailyRewardCard';
 import { buildPageMetadata } from '@/shared/seo/buildPageMetadata';
 import { PageBreadcrumb } from '@/shared/seo/PageBreadcrumb';
@@ -151,6 +152,8 @@ export default async function WalletPage({
 
         <ConvertGemsForm rate={conversionRate} currentGems={currentGems} />
       </div>
+
+      <ReceiptsLink />
 
       <WalletHistory
         page={page}

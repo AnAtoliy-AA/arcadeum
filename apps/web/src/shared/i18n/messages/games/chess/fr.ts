@@ -1,9 +1,12 @@
 import { frBoard, frSettings } from './board-fr';
 import { frClock } from './clock-fr';
 import { frControls } from './controls-fr';
+import { frTools } from './tools-fr';
 import { frEndReasons } from './end-reasons-fr';
 import { frMoveList } from './move-list-fr';
 import { frPlay } from './play-fr';
+import { frPuzzleA11y } from './puzzle-a11y-fr';
+import { frThemes } from './themes-fr';
 
 export const frMessages = {
   chess_v1: {
@@ -12,8 +15,11 @@ export const frMessages = {
     settings: frSettings,
     clock: frClock,
     controls: frControls,
+    tools: frTools,
     endReason: frEndReasons,
     play: frPlay,
+    puzzleA11y: frPuzzleA11y,
+    puzzleThemes: frThemes,
     name: 'Échecs',
     description:
       'Le classique jeu de plateau de stratégie avec des règles complètes incluant le roque, la prise en passant et la promotion',
@@ -284,6 +290,8 @@ export const frMessages = {
     rules: {
       title: 'Règles des Échecs',
       objective: 'Objectif',
+      piecesText:
+        "♔ Roi : une case dans toutes les directions. ♕ Dame : n'importe quelle distance, en ligne droite ou en diagonale. ♖ Tour : en ligne droite. ♗ Fou : en diagonale. ♘ Cavalier : saut en L. ♙ Pion : un pas en avant (deux depuis sa case de départ), prend en diagonale.",
       objectiveText:
         "Échec et mat au roi de votre adversaire. Le roi est en échec et mat lorsqu'il est en échec et qu'aucun coup légal ne permet d'échapper.",
       pieces: 'Pièces',
@@ -388,6 +396,7 @@ export const frMessages = {
     status: {
       turn: 'Tour de {{player}}',
       yourTurn: 'À votre tour',
+      movePlayed: '{{player}} a joué {{move}}',
       white: 'Blancs',
       black: 'Noirs',
       toMove: 'à jouer',
@@ -397,6 +406,7 @@ export const frMessages = {
       draw: 'Nulle',
       moves: '{{count}} coups',
       promotionTitle: 'Promouvoir le pion en :',
+      promotionHint: 'Choisissez la pièce en laquelle le pion sera promu',
       collapse: 'Réduire',
       showAll: 'Tout afficher ({{count}})',
       copied: 'Copié !',

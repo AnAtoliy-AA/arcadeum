@@ -80,7 +80,7 @@ export default function DevelopersPageContent({
             </GlassCard>
 
             <GlassCard className="flex flex-col gap-1 p-5 text-center">
-              <span className="text-2xl font-black text-[var(--success)]">
+              <span className="text-2xl font-black text-[var(--successFg)]">
                 {stats?.uptime ?? '99.99%'}
               </span>
               <span className="text-xs font-semibold text-[var(--colorMuted)]">

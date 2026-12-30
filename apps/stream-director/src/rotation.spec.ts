@@ -23,8 +23,8 @@ const mk = (over: Partial<GameConfig>): GameConfig => ({
 });
 
 describe('games config', () => {
-  it('covers the 12 AI-vs-AI games and excludes unsupported ones', () => {
-    expect(GAMES).toHaveLength(12);
+  it('covers the 13 AI-vs-AI games and excludes unsupported ones', () => {
+    expect(GAMES).toHaveLength(13);
     const ids = GAMES.map((g) => g.id);
     expect(ids).not.toContain('texas_holdem_v1');
     expect(ids).not.toContain('glimworm_v1');

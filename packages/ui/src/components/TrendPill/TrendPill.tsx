@@ -16,8 +16,8 @@ const trendPillClasses: Record<TrendDirection, string> = {
 };
 
 const trendTextClasses: Record<TrendDirection, string> = {
-  up: 'text-[var(--success)]',
-  down: 'text-[var(--danger)]',
+  up: 'text-[var(--successFg)]',
+  down: 'text-[var(--errorFg)]',
   same: 'text-[var(--textSecondary)]',
 };
 

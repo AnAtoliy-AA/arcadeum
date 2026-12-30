@@ -13,6 +13,25 @@ export const frMessages = {
       cellMine: 'Mine',
       cellEmpty: 'Case vide',
     },
+    a11y: {
+      board:
+        'Champ de mines de {{width}} sur {{height}} avec {{mines}} mines. Les flèches déplacent, Entrée ou Espace révèle, F pose ou retire un drapeau.',
+      cellHidden: 'Ligne {{row}}, colonne {{col}} : cachée',
+      cellFlagged: 'Ligne {{row}}, colonne {{col}} : marquée',
+      cellMine: 'Ligne {{row}}, colonne {{col}} : mine',
+      cellEmpty:
+        'Ligne {{row}}, colonne {{col}} : révélée, aucune mine adjacente',
+      cellNumber:
+        'Ligne {{row}}, colonne {{col}} : révélée, {{count}} mines adjacentes',
+      revealedNumber: 'Révélé {{count}}',
+      revealedEmpty: 'Case vide révélée',
+      revealedMany: '{{count}} cases révélées',
+      flagPlaced: 'Mine marquée. Il reste {{left}} mines',
+      flagRemoved: 'Drapeau retiré. Il reste {{left}} mines',
+      won: 'Puzzle résolu ! Toutes les cases sûres sont dégagées',
+      lost: 'Boum ! Vous avez touché une mine. Partie terminée',
+      keys: 'Flèches pour se déplacer, Entrée ou Espace pour révéler, F pour marquer',
+    },
     hud: {
       mines: 'Mines restantes',
       time: 'Temps',

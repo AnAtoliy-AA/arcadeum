@@ -7,6 +7,8 @@ export interface HistoryParticipantSummary {
   displayName?: string | null;
   email: string | null;
   isHost: boolean;
+  /** Age policy keeps this player private: neutral label, no profile link. */
+  isPrivate?: boolean;
 }
 
 export interface GameHistorySummary {

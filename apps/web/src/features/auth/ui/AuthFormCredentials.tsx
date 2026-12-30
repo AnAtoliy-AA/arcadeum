@@ -145,7 +145,7 @@ export function AuthFormCredentials({
             data-testid="auth-password-input"
           />
           <button
-            className="auth-pw-toggle absolute top-1/2 right-2.5 -translate-y-1/2 bg-transparent border-0 text-[var(--color-muted,#94a3b8)] text-xs font-semibold cursor-pointer px-2.5 py-2 rounded-[10px] transition-colors hover:text-white"
+            className="auth-pw-toggle absolute top-1/2 right-2.5 -translate-y-1/2 bg-transparent border-0 text-[var(--textSecondary)] text-xs font-semibold cursor-pointer min-h-11 min-w-11 px-2.5 py-2 rounded-[10px] transition-colors hover:text-white"
             type="button"
             onClick={() => setShowPassword((s) => !s)}
             aria-label={showPassword ? form.hidePassword : form.showPassword}
@@ -193,11 +193,14 @@ export function AuthFormCredentials({
               onChange={setRememberMe}
               label={form.rememberMe}
             />
-            <Link href="/auth/forgot" className="no-underline">
+            <Link
+              href="/auth/forgot"
+              className="inline-flex min-h-11 items-center no-underline"
+            >
               <Typography
                 variant="body"
                 uiSize="sm"
-                color="var(--accent)"
+                color="var(--primaryFg)"
                 weight="600"
               >
                 {form.forgotPassword}
@@ -276,7 +279,7 @@ export function AuthFormCredentials({
               {form.magicLinkPrompt}
             </Typography>
             <button
-              className="auth-magic-cta inline-flex items-center gap-1.5 bg-transparent border-0 px-2 py-1 rounded-lg text-[var(--color,#ecefee)] font-semibold text-[13px] cursor-pointer no-underline hover:text-white"
+              className="auth-magic-cta inline-flex min-h-11 items-center gap-1.5 bg-transparent border-0 px-2 py-1 rounded-lg text-[var(--color,#ecefee)] font-semibold text-[13px] cursor-pointer no-underline hover:text-white"
               type="button"
               onClick={() => onRequestMagicLink(email)}
               disabled={!canSendMagicLink}
@@ -368,7 +371,7 @@ function RememberMeCheckbox({
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       data-testid="auth-remember-me"
-      className="inline-flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer text-inherit"
+      className="inline-flex min-h-11 items-center gap-2 bg-transparent border-0 p-0 cursor-pointer text-inherit"
     >
       <span
         className={cx(

@@ -66,7 +66,7 @@ export function ReplayPlayers({ replay }: { replay: ReplayDetail }) {
               />
               {p.isWinner && (
                 <span
-                  className="flex items-center text-[var(--success)]"
+                  className="flex items-center text-[var(--successFg)]"
                   title={t('games.replay.viewer.winner')}
                 >
                   <TrophyIcon size={14} />
@@ -84,7 +84,7 @@ export function ReplayPlayers({ replay }: { replay: ReplayDetail }) {
         className={cx(
           'inline-flex items-center gap-1.5 self-start rounded-full border px-3 py-1 text-[12px] font-semibold uppercase tracking-wide sm:self-auto',
           result.variant === 'success'
-            ? 'border-[color-mix(in_srgb,var(--success)_55%,transparent)] bg-[color-mix(in_srgb,var(--success)_14%,transparent)] text-[var(--success)]'
+            ? 'border-[color-mix(in_srgb,var(--success)_55%,transparent)] bg-[color-mix(in_srgb,var(--success)_14%,transparent)] text-[var(--successFg)]'
             : 'border-[var(--glassBorderStrong)] bg-[var(--backgroundHover)] text-[var(--color)]',
         )}
       >

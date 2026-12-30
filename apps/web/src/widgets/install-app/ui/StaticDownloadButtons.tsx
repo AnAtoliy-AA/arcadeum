@@ -19,13 +19,13 @@ export const StaticDownloadButtons: React.FC<StaticDownloadButtonsProps> = ({
     <div className="flex flex-wrap items-center justify-center gap-4 w-full">
       <div
         data-testid="download-btn-static"
-        className="pointer-events-none flex min-w-[160px] cursor-not-allowed items-center rounded-[12px] border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-2 text-[var(--color)] opacity-40 grayscale-[0.8] transition-transform duration-200"
+        className="pointer-events-none flex min-w-[160px] cursor-not-allowed items-center rounded-[12px] border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-2 text-[var(--textSecondary)] grayscale-[0.8] transition-transform duration-200"
       >
         <div className="mr-3 flex items-center justify-center">
           <AppleIcon size={24} />
         </div>
         <div className="flex flex-col items-start justify-center">
-          <span className="text-[10px] leading-[1.2] uppercase opacity-80">
+          <span className="text-[10px] leading-[1.2] uppercase">
             {t('home.comingSoon')?.toUpperCase()}
           </span>
           <span className="text-[16px] font-semibold leading-[1.2]">
@@ -34,12 +34,12 @@ export const StaticDownloadButtons: React.FC<StaticDownloadButtonsProps> = ({
         </div>
       </div>
 
-      <div className="pointer-events-none flex min-w-[160px] cursor-not-allowed items-center rounded-[12px] border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-2 text-[var(--color)] opacity-40 grayscale-[0.8] transition-transform duration-200">
+      <div className="pointer-events-none flex min-w-[160px] cursor-not-allowed items-center rounded-[12px] border border-[var(--glassBorder)] bg-[var(--glassBg)] px-4 py-2 text-[var(--textSecondary)] grayscale-[0.8] transition-transform duration-200">
         <div className="mr-3 flex items-center justify-center">
           <AndroidIcon size={24} />
         </div>
         <div className="flex flex-col items-start justify-center">
-          <span className="text-[10px] leading-[1.2] uppercase opacity-80">
+          <span className="text-[10px] leading-[1.2] uppercase">
             {t('home.comingSoon')?.toUpperCase()}
           </span>
           <span className="text-[16px] font-semibold leading-[1.2]">
@@ -58,7 +58,7 @@ export const StaticDownloadButtons: React.FC<StaticDownloadButtonsProps> = ({
             <SmartphoneIcon size={24} />
           </div>
           <div className="flex flex-col items-start justify-center">
-            <span className="text-[10px] leading-[1.2] uppercase opacity-80">
+            <span className="text-[10px] leading-[1.2] uppercase">
               {onInstall ? t('pwa.install.installAs') : t('pwa.install.getThe')}
             </span>
             <span className="text-[16px] font-semibold leading-[1.2]">

@@ -88,7 +88,7 @@ export function GameLandingPreview({
           onClick={cyclePrevTheme}
           aria-label="Previous theme"
           data-testid="prev-theme-button"
-          className="box-border flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--borderColor)] bg-[var(--surfaceBackground)] text-[12px] text-[var(--foreground)] opacity-90 hover:opacity-100 hover:border-[var(--primary)] transition-all"
+          className="box-border flex h-6 w-6 max-sm:h-11 max-sm:w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--borderColor)] bg-[var(--surfaceBackground)] text-[12px] text-[var(--foreground)] opacity-90 hover:opacity-100 hover:border-[var(--primary)] transition-all"
         >
           ‹
         </button>
@@ -106,7 +106,7 @@ export function GameLandingPreview({
             onClick={cycleTheme}
             aria-label={resolvedAria}
             data-testid="current-theme-button"
-            className="box-border truncate cursor-pointer bg-transparent border-none p-0 text-[13px] font-semibold normal-case tracking-normal text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
+            className="box-border truncate max-sm:min-h-11 cursor-pointer bg-transparent border-none p-0 text-[13px] font-semibold normal-case tracking-normal text-[var(--foreground)] hover:text-[var(--primaryFg)] transition-colors"
           >
             {themeName}
           </button>
@@ -116,7 +116,7 @@ export function GameLandingPreview({
           onClick={cycleTheme}
           aria-label="Next theme"
           data-testid="next-theme-button"
-          className="box-border flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--borderColor)] bg-[var(--surfaceBackground)] text-[12px] text-[var(--foreground)] opacity-90 hover:opacity-100 hover:border-[var(--primary)] transition-all"
+          className="box-border flex h-6 w-6 max-sm:h-11 max-sm:w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--borderColor)] bg-[var(--surfaceBackground)] text-[12px] text-[var(--foreground)] opacity-90 hover:opacity-100 hover:border-[var(--primary)] transition-all"
         >
           ›
         </button>
@@ -126,7 +126,7 @@ export function GameLandingPreview({
         type="button"
         onClick={cycleTheme}
         data-testid="cycle-theme-button"
-        className="box-border mt-1.5 cursor-pointer select-none whitespace-nowrap rounded-full border border-[var(--primary)]/40 bg-[var(--primary)]/20 hover:bg-[var(--primary)]/35 hover:scale-105 active:scale-95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-all opacity-90"
+        className="box-border mt-1.5 max-sm:min-h-11 cursor-pointer select-none whitespace-nowrap rounded-full border border-[var(--primary)]/40 bg-[var(--primary)]/20 hover:bg-[var(--primary)]/35 hover:scale-105 active:scale-95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-all opacity-90"
       >
         {resolvedCycleHint}
       </button>

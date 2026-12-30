@@ -4,6 +4,8 @@ import { useMemo, type CSSProperties } from 'react';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { getSourceCards, isValidMove } from '../lib/engine';
+import { encodeSource, encodeTarget, sameTarget } from '../lib/dnd';
+import { useSolitaireDrag } from '../hooks/useSolitaireDrag';
 import { useSolitaireTheme } from '../lib/SolitaireThemeContext';
 import type { SolitaireTheme } from '../lib/theme';
 import type {
@@ -15,6 +17,7 @@ import type {
   Suit,
 } from '../types';
 import { CardView } from './CardView';
+import { SolitaireDragGhost } from './SolitaireDragGhost';
 
 interface SolitaireBoardProps {
   game: SolitaireState;
@@ -23,6 +26,8 @@ interface SolitaireBoardProps {
   onSelect: (source: MoveSource | null) => void;
   onDraw: () => void;
   onMove: (source: MoveSource, target: MoveTarget) => void;
+  /** Freezes drag and drop (e.g. while the game is paused). */
+  disabled?: boolean;
 }
 
 const SUIT_GLYPHS: Record<Suit, string> = {
@@ -51,6 +56,7 @@ export function SolitaireBoard({
   onSelect,
   onDraw,
   onMove,
+  disabled,
 }: SolitaireBoardProps) {
   const { t } = useTranslation();
   const theme = useSolitaireTheme();
@@ -90,6 +96,38 @@ export function SolitaireBoard({
         return;
       }
     }
+  };
+
+  const { drag, rootRef, handlers } = useSolitaireDrag({
+    game,
+    disabled,
+    onStart: () => onSelect(null),
+    onMove,
+    onAutoMove: (source) => {
+      const [card] = getSourceCards(game, source);
+      if (card) tryAutoFoundation(card);
+    },
+  });
+
+  const isDragSource = (source: MoveSource): boolean => {
+    if (!drag) return false;
+    if (drag.source.kind !== source.kind) return false;
+    if (source.kind === 'tableau' && drag.source.kind === 'tableau') {
+      return (
+        drag.source.pileIndex === source.pileIndex &&
+        source.cardIndex >= drag.source.cardIndex
+      );
+    }
+    return encodeSource(drag.source) === encodeSource(source);
+  };
+  /** Drop-zone feedback: valid zones glow while dragging, hovered one is solid. */
+  const dropClass = (target: MoveTarget): string | false => {
+    if (!drag || drag.returning) return false;
+    const isValid = drag.valid.some((v) => sameTarget(v, target));
+    if (!isValid) return false;
+    return sameTarget(drag.over, target)
+      ? 'ring-4 ring-emerald-400 ring-offset-1 border-emerald-400 bg-emerald-400/20'
+      : 'ring-2 ring-emerald-400/60 ring-offset-1 border-emerald-400/70';
   };
 
   const isSameSelection = (a: MoveSource | null, b: MoveSource): boolean => {
@@ -143,6 +181,8 @@ export function SolitaireBoard({
   return (
     <div
       data-testid="solitaire-board"
+      ref={rootRef}
+      {...handlers}
       style={boardVars(theme)}
       className="relative w-full rounded-2xl sm:rounded-3xl border-2 border-[var(--sol-table-border)] bg-[var(--sol-table-bg)] p-2 sm:p-4 shadow-2xl backdrop-blur-2xl ring-1 ring-white/10 select-none transition-colors duration-200 overflow-hidden"
     >
@@ -211,9 +251,16 @@ export function SolitaireBoard({
                   return (
                     <div
                       key={card.id}
+                      data-sol-src={
+                        isTop ? encodeSource({ kind: 'waste' }) : undefined
+                      }
                       className={cx(
                         'absolute top-0 bottom-0 w-full',
                         offsetClass,
+                        isTop && 'touch-none',
+                        isTop &&
+                          isDragSource({ kind: 'waste' }) &&
+                          'opacity-30',
                       )}
                     >
                       <CardView
@@ -249,10 +296,20 @@ export function SolitaireBoard({
             <button
               key={suit}
               type="button"
+              data-sol-drop={encodeTarget({
+                kind: 'foundation',
+                foundationIndex,
+              })}
+              data-sol-src={
+                pile.length > 0
+                  ? encodeSource({ kind: 'foundation', foundationIndex })
+                  : undefined
+              }
               onClick={() => tryMove({ kind: 'foundation', foundationIndex })}
               aria-label={`${t('games.solitaire_v1.board.foundation')} ${SUIT_GLYPHS[suit]}`}
               className={cx(
-                'relative aspect-[68/96] w-full rounded-xl border-2 border-dashed border-[var(--sol-empty-slot-border)] bg-[var(--sol-empty-slot)] shadow-inner transition-colors hover:border-[var(--primary)] block',
+                'relative aspect-[68/96] w-full rounded-xl border-2 border-dashed border-[var(--sol-empty-slot-border)] bg-[var(--sol-empty-slot)] shadow-inner transition-colors hover:border-[var(--primary)] block touch-none',
+                dropClass({ kind: 'foundation', foundationIndex }),
                 isHintTargetFoundation(foundationIndex) &&
                   'ring-2 ring-emerald-400 ring-offset-1 animate-pulse border-emerald-400',
               )}
@@ -276,7 +333,15 @@ export function SolitaireBoard({
 
       <div className="mt-3 sm:mt-4 grid grid-cols-7 gap-1.5 sm:gap-3 items-start">
         {game.tableau.map((pile, pileIndex) => (
-          <div key={pileIndex} className="relative">
+          <div
+            key={pileIndex}
+            data-sol-drop={encodeTarget({ kind: 'tableau', pileIndex })}
+            className={cx(
+              'relative rounded-xl',
+              !!drag && 'min-h-[2rem]',
+              dropClass({ kind: 'tableau', pileIndex }),
+            )}
+          >
             {pile.length === 0 ? (
               <button
                 type="button"
@@ -292,6 +357,11 @@ export function SolitaireBoard({
               <ul className="m-0 flex list-none flex-col p-0">
                 {pile.map((card, cardIndex) => {
                   const previous = pile[cardIndex - 1];
+                  const dragged = isDragSource({
+                    kind: 'tableau',
+                    pileIndex,
+                    cardIndex,
+                  });
                   const isSelected =
                     selection?.kind === 'tableau' &&
                     selection.pileIndex === pileIndex &&
@@ -313,11 +383,22 @@ export function SolitaireBoard({
                             ? 'mt-[calc(-141.18%+1.5rem)] sm:mt-[calc(-141.18%+1.625rem)]'
                             : 'mt-[calc(-141.18%+0.75rem)] sm:mt-[calc(-141.18%+0.875rem)]'),
                         isSelected ? 'z-20' : 'z-0',
+                        dragged && 'opacity-30',
                       )}
                     >
                       <div
+                        data-sol-src={
+                          card.faceUp
+                            ? encodeSource({
+                                kind: 'tableau',
+                                pileIndex,
+                                cardIndex,
+                              })
+                            : undefined
+                        }
                         className={cx(
                           'aspect-[68/96] w-full rounded-xl',
+                          card.faceUp && 'touch-none',
                           isHintSourceTableau(pileIndex, cardIndex) &&
                             'ring-2 ring-amber-400 ring-offset-1 animate-pulse',
                           cardIndex === pile.length - 1 &&
@@ -348,6 +429,8 @@ export function SolitaireBoard({
           </div>
         ))}
       </div>
+
+      {drag && <SolitaireDragGhost drag={drag} vars={boardVars(theme)} />}
 
       {selectedCards.length > 0 && (
         <p

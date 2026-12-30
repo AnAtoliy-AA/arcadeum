@@ -1,11 +1,14 @@
-import type { File, Rank, ChessPiece, Board } from '../types';
-import { parseFen } from '@arcadeum/games-core/games/chess/chess.board';
-import { INITIAL_BOARD_FEN } from '@arcadeum/games-core/games/chess/chess.constants';
+import { ChessEngine } from '@arcadeum/games-core/games/chess/chess.engine';
 import { getLegalMoves } from '@arcadeum/games-core/games/chess/chess.move-generator';
-import type { ChessState as CoreChessState } from '@arcadeum/games-core/games/chess/chess.types';
-import { FILES } from '../types';
+import { toFen } from '@arcadeum/games-core/games/chess/chess-fen';
+import type {
+  ChessMove,
+  ChessState,
+} from '@arcadeum/games-core/games/chess/chess.types';
+import type { File, Rank } from '../types';
+import { INITIAL_FEN, parseFullFen } from './fen-state';
 
-interface MovePayload {
+export interface PgnMove {
   fromFile: File;
   fromRank: Rank;
   toFile: File;
@@ -13,7 +16,7 @@ interface MovePayload {
   promotion?: 'queen' | 'rook' | 'bishop' | 'knight';
 }
 
-interface PgnHeaders {
+export interface PgnHeaders {
   Event?: string;
   Site?: string;
   Date?: string;
@@ -25,224 +28,229 @@ interface PgnHeaders {
   FEN?: string;
 }
 
-interface PgnParseResult {
+export interface PgnGame {
   headers: PgnHeaders;
-  moves: MovePayload[];
-  fen: string;
+  moves: PgnMove[];
+  /** Position the game started from (the FEN header, or the standard start). */
+  startFen: string;
+  /** Position after the last move. */
+  finalFen: string;
   variant: 'standard' | 'chess960';
 }
 
-function stripComments(pgn: string): string {
-  return pgn.replace(/\{[^}]*\}/g, '').replace(/;[^\n]*/g, '');
-}
-
-function parseHeaders(pgn: string): PgnHeaders {
-  const headers: PgnHeaders = {};
-  const headerRegex = /\[(\w+)\s+"([^"]*)"\]/g;
-  let match = headerRegex.exec(pgn);
-  while (match) {
-    headers[match[1] as keyof PgnHeaders] = match[2];
-    match = headerRegex.exec(pgn);
-  }
-  return headers;
-}
-
-function extractMoveText(pgn: string): string {
-  let text = pgn.replace(/\[(\w+)\s+"[^"]*"\]/g, '');
-  text = stripComments(text);
-  text = text.replace(/\d+\.\.\./g, '');
-  text = text.replace(/\d+\./g, '');
-  text = text.replace(/1-0|0-1|1\/2-1\/2|\*/g, '');
-  return text.trim();
-}
-
-function parseAlgebraicNotation(
-  notation: string,
-  board: Board,
-  turnColor: 'white' | 'black',
-  castlingRights: { whiteKingSide: boolean; whiteQueenSide: boolean; blackKingSide: boolean; blackQueenSide: boolean },
-  enPassantTarget: { rank: Rank; file: File } | null,
-): MovePayload | null {
-  const cleaned = notation.replace(/[+#!?]+$/g, '');
-
-  if (cleaned === 'O-O' || cleaned === '0-0') {
-    const row = turnColor === 'white' ? 7 : 0;
-    return {
-      fromFile: 'e' as File,
-      fromRank: (8 - row) as Rank,
-      toFile: 'g' as File,
-      toRank: (8 - row) as Rank,
+export type PgnFailure =
+  | { ok: false; error: 'empty' | 'invalid' | 'noMoves' }
+  | {
+      ok: false;
+      error: 'illegal';
+      /** The move text that could not be played. */
+      token: string;
+      /** Full-move number the problem is in (1-based). */
+      moveNumber: number;
     };
-  }
-  if (cleaned === 'O-O-O' || cleaned === '0-0-0') {
-    const row = turnColor === 'white' ? 7 : 0;
-    return {
-      fromFile: 'e' as File,
-      fromRank: (8 - row) as Rank,
-      toFile: 'c' as File,
-      toRank: (8 - row) as Rank,
-    };
-  }
 
-  let promotion: 'queen' | 'rook' | 'bishop' | 'knight' | undefined;
-  let moveStr = cleaned;
-  if (cleaned.includes('=')) {
-    const promoChar = cleaned.slice(-1).toLowerCase();
-    promotion = promoChar === 'q' ? 'queen' : promoChar === 'r' ? 'rook' : promoChar === 'b' ? 'bishop' : 'knight';
-    moveStr = cleaned.slice(0, -2);
-  }
+export type PgnParseResult = { ok: true; game: PgnGame } | PgnFailure;
 
-  const pieceMap: Record<string, string> = { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight' };
-  let pieceType: string | null = null;
-  let fromFile: File | null = null;
-  let fromRank: Rank | null = null;
-  let isCapture = false;
+/** Real games are a few KB; this only stops pathological pastes. */
+const MAX_PGN_LENGTH = 200_000;
+const MAX_PLIES = 1000;
+const RESULT_TOKENS = new Set(['1-0', '0-1', '1/2-1/2', '*']);
+const HEADER_LINE = /^\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/;
 
-  let idx = 0;
-  if (moveStr[idx] && pieceMap[moveStr[idx]]) {
-    pieceType = pieceMap[moveStr[idx]];
-    idx++;
-  } else {
-    pieceType = 'pawn';
-  }
-
-  let disambig = '';
-  while (idx < moveStr.length && moveStr[idx] !== 'x' && moveStr[idx] !== '-') {
-    disambig += moveStr[idx];
-    idx++;
-  }
-
-  if (moveStr[idx] === 'x') {
-    isCapture = true;
-    idx++;
-  }
-
-  const destStr = moveStr.slice(idx);
-  if (destStr.length < 2) return null;
-  const toFile = destStr[0] as File;
-  const toRank = Number(destStr[1]) as Rank;
-
-  if (disambig.length === 1) {
-    if (disambig >= 'a' && disambig <= 'h') {
-      fromFile = disambig as File;
-    } else {
-      fromRank = Number(disambig) as Rank;
+/** Splits a PGN into the first game's headers and its cleaned move tokens. */
+function tokenize(pgn: string): { headers: PgnHeaders; tokens: string[] } {
+  const headers: Record<string, string> = {};
+  const body: string[] = [];
+  let inMoves = false;
+  for (const raw of pgn.replace(/\r/g, '').split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('%')) continue; // PGN escape line
+    const header = HEADER_LINE.exec(line);
+    if (header) {
+      // A header after movetext starts the next game: ignore the rest.
+      if (inMoves) break;
+      headers[header[1]] = header[2].replace(/\\(["\\])/g, '$1');
+      continue;
     }
-  } else if (disambig.length === 2) {
-    fromFile = disambig[0] as File;
-    fromRank = Number(disambig[1]) as Rank;
+    if (line) inMoves = true;
+    body.push(line);
   }
 
-  const legalMoves = getLegalMoves(
-    {
-      board,
-      currentTurnColor: turnColor,
-      castlingRights,
-      enPassantTarget,
-    } as CoreChessState,
-    turnColor,
+  // Strip {comments}, ;line comments and (nested variations) in one pass.
+  let text = '';
+  let braceDepth = 0;
+  let parenDepth = 0;
+  for (const line of body) {
+    let lineText = '';
+    for (const ch of line) {
+      if (braceDepth > 0) {
+        if (ch === '}') braceDepth--;
+        continue;
+      }
+      if (ch === '{') {
+        braceDepth++;
+        continue;
+      }
+      if (ch === ';' && parenDepth === 0) break;
+      if (ch === '(') {
+        parenDepth++;
+        continue;
+      }
+      if (ch === ')') {
+        parenDepth = Math.max(0, parenDepth - 1);
+        continue;
+      }
+      if (parenDepth === 0) lineText += ch;
+    }
+    text += `${lineText} `;
+  }
+
+  const tokens: string[] = [];
+  for (const piece of text.split(/\s+/)) {
+    if (!piece || /^\$\d+$/.test(piece)) continue; // NAG
+    const token = piece.replace(/^\d+\.+/, ''); // "12.Nf3" or "12..."
+    if (!token) continue;
+    if (RESULT_TOKENS.has(token)) break;
+    tokens.push(token);
+  }
+  return { headers, tokens };
+}
+
+const PIECE_LETTER: Record<string, string> = {
+  king: 'K',
+  queen: 'Q',
+  rook: 'R',
+  bishop: 'B',
+  knight: 'N',
+  pawn: '',
+};
+const PROMOTION_BY_LETTER: Record<string, PgnMove['promotion']> = {
+  Q: 'queen',
+  R: 'rook',
+  B: 'bishop',
+  N: 'knight',
+};
+
+/** Canonical SAN for comparison: no check marks, "e8Q" style promotions. */
+function normalizeSan(san: string): string {
+  return san
+    .replace(/[+#!?]+$/g, '')
+    .replace(/\s*e\.p\.$/i, '')
+    .replace(/^0-0-0$/, 'O-O-O')
+    .replace(/^0-0$/, 'O-O')
+    .replace('=', '')
+    .replace(
+      /([a-h][18])([qrbn])$/i,
+      (_m, sq: string, p: string) => sq + p.toUpperCase(),
+    );
+}
+
+/**
+ * Finds the legal move a SAN token refers to. Exact SAN first, then a looser
+ * structural match so over-disambiguated ("Ngf3") or lax ("e8Q") input still
+ * works, but only when it identifies exactly one move.
+ */
+function matchSan(token: string, legal: ChessMove[]): ChessMove | null {
+  const wanted = normalizeSan(token);
+  const exact = legal.filter((m) => normalizeSan(m.notation) === wanted);
+  if (exact.length === 1) return exact[0];
+
+  const m = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])([QRBN])?$/.exec(wanted);
+  if (!m) return null;
+  const [, letter = '', fromFile, fromRank, to, promo] = m;
+  const candidates = legal.filter(
+    (mv) =>
+      PIECE_LETTER[mv.piece.type] === letter &&
+      `${mv.to.file}${mv.to.rank}` === to &&
+      (!fromFile || mv.from.file === fromFile) &&
+      (!fromRank || mv.from.rank === Number(fromRank)) &&
+      (promo ? mv.promotion === PROMOTION_BY_LETTER[promo] : !mv.promotion),
   );
+  return candidates.length === 1 ? candidates[0] : null;
+}
 
-  for (const move of legalMoves) {
-    const matchesPiece = !pieceType || move.piece.type === pieceType;
-    const matchesFrom = !fromFile || move.from.file === fromFile;
-    const matchesFromRank = !fromRank || move.from.rank === fromRank;
-    const matchesTo = move.to.file === toFile && move.to.rank === toRank;
-    const matchesPromo = promotion ? move.promotion === promotion : !move.promotion;
-    const isCaptureMove = !!move.captured || move.isEnPassant;
+/** Plays a PGN through the real engine and reports exactly what went wrong. */
+export function parsePgnDetailed(pgn: string): PgnParseResult {
+  if (!pgn.trim()) return { ok: false, error: 'empty' };
+  if (pgn.length > MAX_PGN_LENGTH) return { ok: false, error: 'invalid' };
 
-    if (matchesPiece && matchesFrom && matchesFromRank && matchesTo && matchesPromo && isCapture === isCaptureMove) {
+  const { headers, tokens } = tokenize(pgn);
+  if (tokens.length === 0) return { ok: false, error: 'noMoves' };
+  if (tokens.length > MAX_PLIES) return { ok: false, error: 'invalid' };
+
+  const startFen = headers.FEN ?? INITIAL_FEN;
+  let state: ChessState | null = parseFullFen(startFen);
+  if (!state) return { ok: false, error: 'invalid' };
+
+  const engine = new ChessEngine();
+  const moves: PgnMove[] = [];
+
+  for (let ply = 0; ply < tokens.length; ply++) {
+    const token = tokens[ply];
+    const color = state.currentTurnColor;
+    const move = matchSan(token, getLegalMoves(state, color));
+    if (!move) {
       return {
-        fromFile: move.from.file,
-        fromRank: move.from.rank,
-        toFile: move.to.file,
-        toRank: move.to.rank,
-        promotion: promotion ?? undefined,
+        ok: false,
+        error: 'illegal',
+        token,
+        moveNumber: Math.floor(ply / 2) + 1,
       };
     }
+    const payload: PgnMove = {
+      fromFile: move.from.file,
+      fromRank: move.from.rank,
+      toFile: move.to.file,
+      toRank: move.to.rank,
+      promotion:
+        (move.promotion as PgnMove['promotion'] | null | undefined) ??
+        undefined,
+    };
+    const res = engine.executeAction(
+      state,
+      'move',
+      {
+        userId: color,
+        roomId: 'pgn-import',
+        sessionId: 'pgn-import',
+        timestamp: new Date(),
+      },
+      payload,
+    );
+    if (!res.success || !res.state) {
+      return {
+        ok: false,
+        error: 'illegal',
+        token,
+        moveNumber: Math.floor(ply / 2) + 1,
+      };
+    }
+    state = res.state;
+    moves.push(payload);
   }
-
-  return null;
-}
-
-export function parsePgn(pgn: string): PgnParseResult | null {
-  const headers = parseHeaders(pgn);
-  const moveText = extractMoveText(pgn);
-
-  const tokens = moveText
-    .split(/\s+/)
-    .filter((t) => t.length > 0 && !/^\d+\.$/.test(t));
-
-  if (tokens.length === 0) return null;
-
-  const variant = headers.Variant?.toLowerCase().includes('chess960') ? 'chess960' : 'standard';
-  const startFen = headers.FEN ?? INITIAL_BOARD_FEN;
-
-  let board = parseFen(startFen);
-  const castlingRights = { whiteKingSide: true, whiteQueenSide: true, blackKingSide: true, blackQueenSide: true };
-  let enPassantTarget: { rank: Rank; file: File } | null = null;
-  let turnColor: 'white' | 'black' = 'white';
-  const moves: MovePayload[] = [];
-
-  for (const token of tokens) {
-    const move = parseAlgebraicNotation(token, board, turnColor, castlingRights, enPassantTarget);
-    if (!move) return null;
-
-    const fromRow = 8 - move.fromRank;
-    const fromCol = FILES.indexOf(move.fromFile);
-    const toRow = 8 - move.toRank;
-    const toCol = FILES.indexOf(move.toFile);
-
-    const piece = board[fromRow]?.[fromCol];
-    if (!piece) return null;
-
-    board = board.map((row) => [...row]);
-    board[toRow][toCol] = move.promotion
-      ? { type: move.promotion, color: turnColor } as ChessPiece
-      : piece;
-    board[fromRow][fromCol] = null;
-
-    if (piece.type === 'king') {
-      if (turnColor === 'white') {
-        castlingRights.whiteKingSide = false;
-        castlingRights.whiteQueenSide = false;
-      } else {
-        castlingRights.blackKingSide = false;
-        castlingRights.blackQueenSide = false;
-      }
-    }
-    if (piece.type === 'rook') {
-      if (turnColor === 'white') {
-        if (move.fromFile === 'h' && move.fromRank === 1) castlingRights.whiteKingSide = false;
-        if (move.fromFile === 'a' && move.fromRank === 1) castlingRights.whiteQueenSide = false;
-      } else {
-        if (move.fromFile === 'h' && move.fromRank === 8) castlingRights.blackKingSide = false;
-        if (move.fromFile === 'a' && move.fromRank === 8) castlingRights.blackQueenSide = false;
-      }
-    }
-
-    if (piece.type === 'pawn' && Math.abs(move.toRank - move.fromRank) === 2) {
-      const epRank = ((move.fromRank + move.toRank) / 2) as Rank;
-      enPassantTarget = { rank: epRank, file: move.fromFile };
-    } else {
-      enPassantTarget = null;
-    }
-
-    turnColor = turnColor === 'white' ? 'black' : 'white';
-    moves.push(move);
-  }
-
-  const finalFen = headers.FEN ?? startFen;
 
   return {
-    headers,
-    moves,
-    fen: finalFen,
-    variant,
+    ok: true,
+    game: {
+      headers: headers as PgnHeaders,
+      moves,
+      startFen,
+      finalFen: toFen(state),
+      variant: headers.Variant?.toLowerCase().includes('chess960')
+        ? 'chess960'
+        : 'standard',
+    },
   };
 }
 
+/** Convenience wrapper: the game, or null when it cannot be imported. */
+export function parsePgn(pgn: string): PgnGame | null {
+  const result = parsePgnDetailed(pgn);
+  return result.ok ? result.game : null;
+}
+
 export function getPgnResultTag(result?: string): string {
-  if (result === '1-0' || result === '0-1' || result === '1/2-1/2') return result;
+  if (result === '1-0' || result === '0-1' || result === '1/2-1/2')
+    return result;
   return '*';
 }

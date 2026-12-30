@@ -26,7 +26,7 @@ export const LoadingState = memo(function LoadingState({
     >
       <Spinner size={size} />
       {message && (
-        <span className="text-[14px] leading-[18px] text-[var(--color)] opacity-60">
+        <span className="text-[14px] leading-[18px] text-[var(--color)] opacity-75">
           {message}
         </span>
       )}

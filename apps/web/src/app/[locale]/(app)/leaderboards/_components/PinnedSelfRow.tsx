@@ -41,7 +41,7 @@ export function PinnedSelfRow({
       : null;
   return (
     <div
-      className="bg-[rgba(15,12,25,0.92)] border-t border-[var(--mythicAccent)] px-4 py-3 fixed inset-x-0 bottom-0 z-50 backdrop-blur-md shadow-[0_-16px_32px_-8px_rgba(236,72,153,0.35)] pb-[max(12px,env(safe-area-inset-bottom))]"
+      className="bg-[rgba(15,12,25,0.92)] text-[#f1f5f9] border-t border-[var(--mythicAccent)] px-4 py-3 fixed inset-x-0 bottom-0 z-50 backdrop-blur-md shadow-[0_-16px_32px_-8px_rgba(236,72,153,0.35)] pb-[max(12px,env(safe-area-inset-bottom))]"
       data-testid="leaderboard-self-row"
     >
       <div className="flex flex-row items-center gap-3 flex-nowrap">

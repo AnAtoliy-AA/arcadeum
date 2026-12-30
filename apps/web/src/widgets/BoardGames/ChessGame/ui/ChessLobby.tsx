@@ -76,6 +76,7 @@ export function ChessLobby({
             botPersonality: personality ?? undefined,
           })
         }
+        howToPlaySlot={<RulesModal open onClose={() => {}} panel />}
         onLeaveRoom={onLeaveRoom}
         onDeleteRoom={onDeleteRoom}
         onKickPlayer={onKickPlayer}

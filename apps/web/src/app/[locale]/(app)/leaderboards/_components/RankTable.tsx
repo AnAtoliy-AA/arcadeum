@@ -9,6 +9,7 @@ import {
 } from '@arcadeum/ui';
 import { cx } from '@arcadeum/ui/utils/cx';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar';
+import { usePlayerName } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import type { LeaderboardPlayer } from '@/entities/leaderboard/model/types';
 import type { PageTranslations } from '@/shared/i18n/page-translations';
 import { useEquippedCosmetics } from '@/features/shop/hooks/useEquippedCosmetics';
@@ -218,7 +219,11 @@ function RankRow({
     equippedBannerId: p.equippedBannerId,
   });
   const nameProps = nameColorRenderProps(nameColor);
+  const playerName = usePlayerName();
+  const displayName = playerName(p.name, p.isPrivate);
+  // Private rows have no public profile to open.
   const handleNavigate = () => {
+    if (p.isPrivate) return;
     router.push(routes.playerProfile(p.id));
   };
 
@@ -229,8 +234,8 @@ function RankRow({
       {...(p.role ? { 'data-role': p.role } : {})}
       {...(isSelf ? { 'data-self': 'true' } : {})}
       onClick={handleNavigate}
-      role="link"
-      tabIndex={0}
+      role={p.isPrivate ? undefined : 'link'}
+      tabIndex={p.isPrivate ? undefined : 0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -245,7 +250,8 @@ function RankRow({
         <div className="flex flex-row gap-2 items-center flex-wrap">
           <EquippedPlayerAvatar
             size="sm"
-            name={p.name}
+            name={displayName}
+            isPrivate={p.isPrivate}
             equippedAvatarId={p.equippedAvatarId}
             equippedBadgeId={p.equippedBadgeId}
             equippedNameColorId={p.equippedNameColorId}
@@ -264,12 +270,12 @@ function RankRow({
           ) : null}
           <span
             className="font-bold break-words"
-            title={p.name}
+            title={displayName}
             style={
               nameProps.color ? { color: nameProps.color } : nameProps.style
             }
           >
-            {p.name}
+            {displayName}
           </span>
           {roleLabel && p.role ? (
             <RoleBadge role={p.role as never}>{roleLabel}</RoleBadge>

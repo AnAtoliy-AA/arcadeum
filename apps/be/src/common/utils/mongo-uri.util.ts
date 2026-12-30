@@ -1,3 +1,5 @@
+// process.env is read directly on purpose (CLAUDE.md, Backend exemptions): Called from @Module decorator arguments at import time, before DI exists.
+import * as os from 'os';
 import { Logger } from '@nestjs/common';
 import type { MongooseModuleOptions } from '@nestjs/mongoose';
 
@@ -86,6 +88,10 @@ export function resolveMongoOptions(): MongooseModuleOptions {
   }
 
   return {
+    // Hand the driver its os adapter explicitly. Driver 7 otherwise loads it
+    // with a dynamic import(), which fails inside Jest's CommonJS sandbox and
+    // makes mongod reject the handshake. Same module, so no change in Node.
+    runtimeAdapters: { os },
     maxPoolSize,
     minPoolSize: 1,
     maxIdleTimeMS: 30_000,

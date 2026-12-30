@@ -1,9 +1,12 @@
 import { enBoard, enSettings } from './board-en';
 import { enClock } from './clock-en';
 import { enControls } from './controls-en';
+import { enTools } from './tools-en';
 import { enEndReasons } from './end-reasons-en';
 import { enMoveList } from './move-list-en';
 import { enPlay } from './play-en';
+import { enPuzzleA11y } from './puzzle-a11y-en';
+import { enThemes } from './themes-en';
 
 export const enMessages = {
   chess_v1: {
@@ -12,8 +15,11 @@ export const enMessages = {
     settings: enSettings,
     clock: enClock,
     controls: enControls,
+    tools: enTools,
     endReason: enEndReasons,
     play: enPlay,
+    puzzleA11y: enPuzzleA11y,
+    puzzleThemes: enThemes,
     name: 'Chess',
     description:
       'The classic strategy board game with full rules including castling, en passant, and promotion',
@@ -281,6 +287,8 @@ export const enMessages = {
     rules: {
       title: 'Chess Rules',
       objective: 'Objective',
+      piecesText:
+        '♔ King: one square in any direction. ♕ Queen: any distance, straight or diagonal. ♖ Rook: straight lines. ♗ Bishop: diagonals. ♘ Knight: an L-shaped jump. ♙ Pawn: one step forward (two from its start square), captures diagonally.',
       objectiveText:
         "Checkmate your opponent's king. The king is in checkmate when it is in check and there is no legal move to escape.",
       pieces: 'Pieces',
@@ -384,6 +392,7 @@ export const enMessages = {
     status: {
       turn: "{{player}}'s turn",
       yourTurn: 'Your turn',
+      movePlayed: '{{player}} played {{move}}',
       white: 'White',
       black: 'Black',
       toMove: 'to move',
@@ -393,6 +402,7 @@ export const enMessages = {
       draw: 'Draw',
       moves: '{{count}} moves',
       promotionTitle: 'Promote pawn to:',
+      promotionHint: 'Choose the piece your pawn becomes',
       collapse: 'Collapse',
       showAll: 'Show all ({{count}})',
       copied: 'Copied!',

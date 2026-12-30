@@ -19,7 +19,7 @@ const QUALITY_CLASSES: Record<MoveQuality, string> = {
   book: 'text-[#9ca3af]',
   inaccuracy: 'text-[#eab308]',
   mistake: 'text-[#f97316]',
-  blunder: 'text-[#ef4444]',
+  blunder: 'text-[var(--errorFg)]',
 };
 
 interface MovePair {

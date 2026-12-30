@@ -14,6 +14,8 @@ export interface GameRoomMemberSummary {
   equippedAuraId?: string | null;
   equippedBannerId?: string | null;
   equippedBackgroundId?: string | null;
+  /** Age policy keeps this player private from non-participants. */
+  isPrivate?: boolean;
 }
 
 export interface GameRoomSummary {
@@ -59,8 +61,7 @@ export interface ListRoomsFilters {
   search?: string;
   status?: string;
   statuses?: GameRoomStatus[];
-  visibility?:
-    'public' | 'private' | 'friends' | ('public' | 'private' | 'friends')[];
+  visibility?: GameRoom['visibility'] | GameRoom['visibility'][];
   userId?: string;
   participation?:
     'host' | 'participant' | 'any' | 'hosting' | 'joined' | 'not_joined';

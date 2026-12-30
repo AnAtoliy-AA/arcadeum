@@ -40,7 +40,7 @@ export const ErrorState = memo(function ErrorState({
           {title}
         </Typography>
       )}
-      <Typography uiSize="sm" color="var(--color)" className="text-center opacity-60">
+      <Typography uiSize="sm" color="var(--color)" className="text-center opacity-75">
         {message}
       </Typography>
       {onRetry && (

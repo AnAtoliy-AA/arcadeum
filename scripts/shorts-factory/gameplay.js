@@ -1267,6 +1267,68 @@ const GAMES = [
     },
   },
   {
+    name: 'tower-defense',
+    slug: 'tower_defense_v1',
+    url: '/en/games/tower-defense',
+    hookText: '🏰 HOLD THE LINE!',
+    hookColors: {
+      gradient:
+        'linear-gradient(135deg, rgba(34,197,94,0.95), rgba(21,128,61,0.95))',
+      shadow: 'rgba(34,197,94,0.6)',
+    },
+    actionPhrases: [
+      '🏹 TOWER BUILT!',
+      '💣 SPLASH DAMAGE!',
+      '❄️ FROZEN SOLID!',
+      '🎯 SNIPER SHOT!',
+      '🐉 BOSS DOWN!',
+      '🏰 BASE HELD!',
+    ],
+    captions: [
+      'Build. Upgrade. Survive. 🏰🏹 Co-op tower defense with cannons, frost and snipers - hold the base against every wave. Play free on arcadeum.games #towerdefense #strategy #coop',
+      'Can your defense survive wave 12? 🐉💣 Turn-based tower defense you can play with friends or AI bots. arcadeum.games #towerdefense #gaming #strategygame',
+      'Corners are everything in tower defense 🎯❄️ Place towers where the path bends and watch the wave melt. Play at arcadeum.games #towerdefense #tdgame',
+    ],
+    moves: [],
+    async waitForGame(page) {
+      await page.waitForSelector(
+        '[data-testid="td-board"], [data-testid="game-board-section"]',
+        { timeout: 25000 },
+      );
+      await sleep(800);
+    },
+    async makeMove(page) {
+      const endTurn = page.locator(
+        '[data-testid="td-end-turn"]:not([disabled])',
+      );
+      if ((await endTurn.count()) === 0) return false;
+      const palette = page.locator(
+        '[data-testid^="td-palette-"]:not([disabled])',
+      );
+      if ((await palette.count()) > 0 && rand() < 0.7) {
+        await palette.nth(Math.floor(rand() * (await palette.count()))).click({
+          force: true,
+        });
+        const tiles = page.locator('[data-testid^="td-tile-"]');
+        const tileCount = await tiles.count();
+        if (tileCount > 0) {
+          await tiles
+            .nth(Math.floor(rand() * tileCount))
+            .click({ force: true });
+          return true;
+        }
+      }
+      await endTurn.click({ force: true });
+      return true;
+    },
+    async isMyTurn(page) {
+      const endTurn = page.locator(
+        '[data-testid="td-end-turn"]:not([disabled])',
+      );
+      return (await endTurn.count()) > 0;
+    },
+  },
+  {
     name: '2048',
     slug: '2048_v1',
     url: '/en/games/2048',

@@ -106,7 +106,7 @@ function TopUpBtn({
       data-testid={dataTestId}
       onClick={onClick}
       className={cx(
-        'flex flex-row items-center gap-1 px-3 py-2 rounded-xl border border-dashed border-[rgba(255,255,255,0.18)] cursor-pointer transition-colors hover:border-[rgba(167,139,250,0.6)] hover:bg-[rgba(167,139,250,0.06)]',
+        'flex min-h-11 flex-row items-center gap-1 px-3 py-2 rounded-xl border border-dashed border-[rgba(255,255,255,0.18)] cursor-pointer transition-colors hover:border-[rgba(167,139,250,0.6)] hover:bg-[rgba(167,139,250,0.06)]',
         className,
       )}
     >
@@ -146,7 +146,7 @@ export function ShopTopBar({ balance, labels, onTopUp }: ShopTopBarProps) {
         <Typography
           uiSize="3xl"
           variant="heading"
-          color="#94a3b8"
+          color="var(--textSecondary)"
           tracking="lg"
           className="uppercase"
         >
@@ -178,7 +178,7 @@ export function ShopTopBar({ balance, labels, onTopUp }: ShopTopBarProps) {
           <NavLink data-testid="shop-nav-rewards">
             <span className="flex items-center gap-1.5">
               <span>{labels.nav.rewards ?? 'Rewards'}</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-[var(--goldFg)] border border-amber-400/30">
                 FREE
               </span>
             </span>

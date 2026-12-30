@@ -28,7 +28,7 @@ export type SelectProps = {
 };
 
 const sizeClasses: Record<NonNullable<SelectProps['size']>, string> = {
-  sm: 'h-9 px-3 text-[13px]',
+  sm: 'h-9 max-sm:h-11 [@media(pointer:coarse)]:h-11 px-3 text-[13px]',
   md: 'h-12 px-4 text-[14px]',
   lg: 'h-[60px] px-5 text-[15px]',
 };
@@ -197,7 +197,12 @@ export const Select = memo(function Select({
         type="button"
         id={id}
         disabled={disabled}
-        aria-label={ariaLabel}
+        aria-label={
+          // WCAG 2.5.3: the accessible name must contain the visible text.
+          ariaLabel && typeof selectedLabel === 'string' && selectedLabel
+            ? `${ariaLabel}: ${selectedLabel}`
+            : ariaLabel
+        }
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? listboxId : undefined}
@@ -271,7 +276,7 @@ export const Select = memo(function Select({
                     'flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[13px] transition-colors duration-100',
                     isSelected
                       ? 'font-semibold text-[var(--color)]'
-                      : 'text-[var(--color)] hover:text-[var(--primary)]',
+                      : 'text-[var(--color)] hover:text-[var(--primaryFg)]',
                   )}
                 >
                   {opt.label}

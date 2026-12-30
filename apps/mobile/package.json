@@ -1,7 +1,7 @@
 {
   "name": "mobile",
   "main": "expo-router/entry",
-  "version": "1.32.79",
+  "version": "1.33.57",
   "scripts": {
     "postinstall": "sh scripts/fix-hermesc.sh",
     "dev": "node ./scripts/dev.js",
@@ -27,6 +27,7 @@
     "format": "prettier --write \"{api,app,components,constants,hooks,lib,pages,scripts,stores}/**/*.{js,jsx,ts,tsx,json}\"",
     "build": "tsc --noEmit",
     "test": "jest",
+    "licenses:generate": "node scripts/generate-licenses.ts",
     "test:watch": "jest --watch"
   },
   "dependencies": {
@@ -36,7 +37,7 @@
     "@noble/ciphers": "^2.4.0",
     "@react-native-community/slider": "^5.2.1",
     "@tanstack/react-query": "^5.108.4",
-    "axios": "^1.21.1",
+    "axios": "^1.23.0",
     "expo": "~57.0.30",
     "expo-application": "~57.0.3",
     "expo-auth-session": "^57.0.16",

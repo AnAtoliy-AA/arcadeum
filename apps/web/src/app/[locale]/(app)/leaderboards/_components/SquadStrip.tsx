@@ -16,7 +16,7 @@ export function SquadStrip({
   const tt = (t?.squads ?? {}) as { title?: string; members?: string };
   const membersTpl = tt.members ?? '{count} members';
   return (
-    <div className="flex flex-col items-stretch gap-3 p-4 rounded-2xl border border-t-[2px] border-t-[var(--info)] border-[var(--borderColor)] bg-[rgba(255,255,255,0.02)] flex-1 min-w-[280px]">
+    <div className="flex flex-col items-stretch gap-3 p-4 rounded-2xl border border-t-[2px] border-t-[var(--info)] border-[var(--borderColor)] bg-[rgba(255,255,255,0.02)] flex-1 min-w-full sm:min-w-[280px]">
       <span className="text-[14px] tracking-[2px] opacity-[0.9] uppercase">
         {tt.title ?? 'Top squads'}
       </span>
@@ -24,12 +24,12 @@ export function SquadStrip({
         {squads.map((s) => (
           <div
             className={cx(
-              'flex flex-row items-center gap-2 justify-between',
+              'flex flex-row flex-wrap items-center gap-x-2 gap-y-1 justify-between',
               s.isYou && 'px-2 py-1 rounded-lg bg-[rgba(236,72,153,0.08)]',
             )}
             key={s.id}
           >
-            <div className="flex flex-row items-center gap-2 flex-1">
+            <div className="flex min-w-0 flex-row items-center gap-2 flex-1">
               {s.isYou ? (
                 <div className="px-2 py-0.5 rounded-full bg-[var(--mythicAccent)]">
                   <span className="text-[10px] font-extrabold text-[#0f0c19]">
@@ -37,7 +37,7 @@ export function SquadStrip({
                   </span>
                 </div>
               ) : null}
-              <span className="font-bold tracking-[1px] text-[var(--mythicAccent)]">
+              <span className="font-bold tracking-[1px] text-[var(--accentFg)]">
                 [{s.tag}]
               </span>
               <span className="font-semibold line-clamp-1 flex-1">

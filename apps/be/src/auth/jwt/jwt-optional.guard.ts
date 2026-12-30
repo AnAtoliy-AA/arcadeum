@@ -69,7 +69,8 @@ export class JwtOptionalAuthGuard extends AuthGuard('jwt') {
           : 'Authentication failed for this request.',
       );
     }
-    if (user) {
+    // A blocked account is treated as a guest on public endpoints.
+    if (user && !user.blocked) {
       return user as TUser;
     }
 

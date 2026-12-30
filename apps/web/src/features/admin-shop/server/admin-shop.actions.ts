@@ -9,15 +9,10 @@ import type {
 } from '@/features/shop/server/shop.types';
 
 export type AdminShopActionError =
-  | 'validation'
-  | 'not_found'
-  | 'forbidden'
-  | 'already_sold'
-  | 'generic';
+  'validation' | 'not_found' | 'forbidden' | 'already_sold' | 'generic';
 
 export type AdminShopActionResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: AdminShopActionError };
+  { ok: true; data: T } | { ok: false; error: AdminShopActionError };
 
 function classify(status: number): AdminShopActionError {
   if (status === 400) return 'validation';
@@ -111,9 +106,8 @@ export async function searchUsersAction(
 ): Promise<AdminShopActionResult<SearchedUser[]>> {
   if (!query.trim()) return { ok: true, data: [] };
   const res = await serverAuthFetch(
-    `/auth/users/search?q=${encodeURIComponent(query)}&includeSelf=true`,
+    `/auth/users/admin-search?q=${encodeURIComponent(query)}&includeSelf=true`,
   );
   if (!res.ok) return { ok: false, error: classify(res.status) };
   return { ok: true, data: (await res.json()) as SearchedUser[] };
 }
-

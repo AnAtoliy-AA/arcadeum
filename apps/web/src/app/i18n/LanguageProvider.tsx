@@ -44,11 +44,13 @@ function useLazyMessages(locale: Locale, initialMessages?: TranslationBundle) {
     () => initialMessages ?? getMessages(locale ?? DEFAULT_LOCALE),
   );
 
-  const hasFullBundle = useRef(
-    !!(
-      initialMessages?.settings &&
-      Object.keys(initialMessages.settings).length > 0
-    ),
+  // The shell bundle (see shared/i18n/scope.ts) is not the full bundle, but it
+  // has `settings`, which is what marks a server-provided bundle as complete
+  // enough to skip the idle download. Missing route keys call `ensureFull`.
+  const hasFullBundle = useRef(false);
+  const skipIdleLoad = !!(
+    initialMessages?.settings &&
+    Object.keys(initialMessages.settings).length > 0
   );
 
   useEffect(() => {
@@ -58,7 +60,7 @@ function useLazyMessages(locale: Locale, initialMessages?: TranslationBundle) {
     document.documentElement.setAttribute('data-app-ready', 'true');
     document.cookie = `app-language=${locale}; path=/; max-age=31536000; SameSite=Lax`;
 
-    if (hasFullBundle.current) return;
+    if (skipIdleLoad || hasFullBundle.current) return;
 
     let mounted = true;
 
@@ -80,9 +82,15 @@ function useLazyMessages(locale: Locale, initialMessages?: TranslationBundle) {
     return () => {
       mounted = false;
     };
+  }, [locale, skipIdleLoad]);
+
+  const ensureFull = useCallback(() => {
+    if (hasFullBundle.current) return;
+    hasFullBundle.current = true;
+    loadMessages(locale).then((msgs) => setMessages(msgs));
   }, [locale]);
 
-  return messages;
+  return { messages, ensureFull };
 }
 
 export function LanguageProvider({
@@ -94,7 +102,7 @@ export function LanguageProvider({
   locale: Locale;
   initialMessages?: TranslationBundle;
 }) {
-  const messages = useLazyMessages(locale, initialMessages);
+  const { messages, ensureFull } = useLazyMessages(locale, initialMessages);
   const isReady = useIsHydrated();
   const router = useRouter();
   const pathname = usePathname();
@@ -121,8 +129,15 @@ export function LanguageProvider({
   );
 
   const value = useMemo<LanguageContextValue>(
-    () => ({ locale, setLocale, messages, isReady, initialLocale: locale }),
-    [locale, setLocale, messages, isReady],
+    () => ({
+      locale,
+      setLocale,
+      messages,
+      isReady,
+      initialLocale: locale,
+      ensureFull,
+    }),
+    [locale, setLocale, messages, isReady, ensureFull],
   );
 
   return (

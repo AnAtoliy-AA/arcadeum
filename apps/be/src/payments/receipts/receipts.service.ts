@@ -24,7 +24,8 @@ import {
 import { readSellerIdentity } from './seller-identity';
 import { LegalService } from '../../legal/legal.service';
 import { formatReceiptEmail } from './receipt-email';
-import type { ReceiptView } from './receipt.types';
+import type { ReceiptPage, ReceiptView } from './receipt.types';
+import { explorerTxUrl } from './explorer-url';
 
 export const DEFAULT_RECEIPT_RETENTION_YEARS = 10;
 
@@ -144,6 +145,17 @@ export class ReceiptsService {
     }
   }
 
+  /** Marks the receipt of `reference` as refunded, reversed or disputed. */
+  async markRefund(
+    reference: string,
+    refundStatus: 'refunded' | 'reversed' | 'disputed',
+  ): Promise<void> {
+    await this.receiptModel.updateOne(
+      { reference: { $eq: reference } },
+      { $set: { refundStatus, refundedAt: new Date() } },
+    );
+  }
+
   async listForUser(userId: string, limit = 50): Promise<ReceiptView[]> {
     const rows = await this.receiptModel
       .find({ userId: new Types.ObjectId(userId) })
@@ -151,6 +163,51 @@ export class ReceiptsService {
       .limit(Math.min(Math.max(limit, 1), 200))
       .lean<ReceiptLean[]>();
     return rows.map((row) => this.toView(row));
+  }
+
+  /** One page of the buyer's own receipts, newest first. */
+  async listPageForUser(
+    userId: string,
+    page = 1,
+    pageSize = 10,
+  ): Promise<ReceiptPage> {
+    const size = Math.min(Math.max(Math.floor(pageSize), 1), 50);
+    const current = Math.max(Math.floor(page), 1);
+    const owner = { userId: new Types.ObjectId(userId) };
+    const [rows, total] = await Promise.all([
+      this.receiptModel
+        .find(owner)
+        .sort({ issuedAt: -1 })
+        .skip((current - 1) * size)
+        .limit(size)
+        .lean<ReceiptLean[]>(),
+      this.receiptModel.countDocuments(owner),
+    ]);
+    return {
+      items: rows.map((row) => this.toView(row)),
+      total,
+      page: current,
+      pageSize: size,
+    };
+  }
+
+  /**
+   * A single receipt by its human-facing number, only if it belongs to
+   * `userId`. Someone else's (or a missing) receipt is the same `null`, so
+   * callers answer 404 and never reveal that a number exists.
+   */
+  async findForUser(
+    userId: string,
+    receiptNumber: string,
+  ): Promise<ReceiptView | null> {
+    if (!Types.ObjectId.isValid(userId)) return null;
+    const row = await this.receiptModel
+      .findOne({
+        userId: new Types.ObjectId(userId),
+        receiptNumber: { $eq: receiptNumber },
+      })
+      .lean<ReceiptLean | null>();
+    return row ? this.toView(row) : null;
   }
 
   /**
@@ -225,6 +282,7 @@ export class ReceiptsService {
   }
 
   private toView(row: ReceiptLean): ReceiptView {
+    const isArc = row.currency === 'ARC';
     return {
       id: row._id.toString(),
       receiptNumber: row.receiptNumber,
@@ -246,6 +304,10 @@ export class ReceiptsService {
       termsAcceptedAt: row.termsAcceptedAt?.toISOString() ?? null,
       seller: row.seller,
       issuedAt: row.issuedAt.toISOString(),
+      paymentMethod: row.currency === 'ARC' ? 'arc' : 'paypal',
+      status: 'paid',
+      transactionSignature: isArc ? row.reference : null,
+      explorerUrl: isArc ? explorerTxUrl(this.config, row.reference) : null,
     };
   }
 }

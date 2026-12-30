@@ -155,7 +155,7 @@ export const Error = ({
   <div
     data-testid={dataTestId}
     className={cx(
-      'col-span-full block rounded-[12px] border border-[#dc2626] p-4 font-medium text-[#ef4444]',
+      'col-span-full block rounded-[12px] border border-[#dc2626] p-4 font-medium text-[var(--errorFg)]',
       className,
     )}
     style={{ background: 'linear-gradient(135deg, #7f1d1d20, transparent)' }}

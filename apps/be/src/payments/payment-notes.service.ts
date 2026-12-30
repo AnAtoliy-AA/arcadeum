@@ -1,4 +1,9 @@
-import { Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import {
@@ -7,6 +12,7 @@ import {
 } from './schemas/payment-note.schema';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { User, UserDocument } from '../auth/schemas/user.schema';
+import { PaypalGateway } from './lib/paypal.gateway';
 import { escapeRegExp } from '../common/utils/escape-regexp';
 import type {
   AdminPaymentNoteItem,
@@ -60,17 +66,34 @@ export class PaymentNotesService {
     private readonly noteModel: Model<PaymentNoteDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
+    private readonly paypal: PaypalGateway,
   ) {}
 
+  /**
+   * Stores a supporter note only for a real, captured PayPal payment. The
+   * amount and currency come from PayPal, never from the client, and one
+   * order can carry one note.
+   */
   async createNote(
     dto: CreateNoteDto,
     userId?: string,
   ): Promise<PaymentNoteDocument> {
+    const text = sanitizeNoteText(dto.note);
+    if (!text) throw new BadRequestException('payments.noteInvalid');
+
+    const transactionId = dto.transactionId.trim();
+    if (
+      await this.noteModel.exists({ transactionId: { $eq: transactionId } })
+    ) {
+      throw new ConflictException('payments.noteAlreadyExists');
+    }
+
+    const paid = await this.verifyPayment(transactionId);
     const noteData: Partial<PaymentNote> = {
-      note: dto.note.trim(),
-      amount: dto.amount,
-      currency: dto.currency.toUpperCase(),
-      transactionId: dto.transactionId,
+      note: text,
+      amount: paid.amount,
+      currency: paid.currency,
+      transactionId,
       displayName: dto.displayName?.trim(),
       isPublic: dto.isPublic ?? true,
     };
@@ -80,13 +103,39 @@ export class PaymentNotesService {
     }
 
     const note = new this.noteModel(noteData);
-    await note.save();
+    try {
+      await note.save();
+    } catch (err) {
+      if ((err as { code?: number }).code === 11000) {
+        throw new ConflictException('payments.noteAlreadyExists');
+      }
+      throw err;
+    }
 
-    this.logger.log(
-      `Created payment note for transaction ${dto.transactionId}`,
-    );
+    this.logger.log(`Created payment note for transaction ${transactionId}`);
 
     return note;
+  }
+
+  private async verifyPayment(
+    orderId: string,
+  ): Promise<{ amount: number; currency: string }> {
+    let order = await this.paypal.getOrder(orderId);
+    // Same as the gem flow: the buyer approved with Pay Now, capture finishes it.
+    if (order.status === 'APPROVED') {
+      order = await this.paypal.captureOrder(orderId);
+    }
+    const unit = order.purchase_units?.[0]?.amount;
+    const amount = Number(unit?.value);
+    if (
+      order.status !== 'COMPLETED' ||
+      !unit?.currency_code ||
+      !Number.isFinite(amount) ||
+      amount <= 0
+    ) {
+      throw new BadRequestException('payments.noteUnverified');
+    }
+    return { amount, currency: unit.currency_code.toUpperCase() };
   }
 
   async getNotes(page = 0, limit = 20): Promise<PaginatedNotes> {
@@ -211,4 +260,22 @@ export class PaymentNotesService {
 
     return { items, total, page, pageSize };
   }
+}
+
+/** Plain text only: no markup, links or control characters on a public page. */
+export function sanitizeNoteText(raw: string): string {
+  const text = raw
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (
+    /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|ru|xyz|top|ly)\b)/i.test(
+      text,
+    )
+  ) {
+    return '';
+  }
+  return text;
 }

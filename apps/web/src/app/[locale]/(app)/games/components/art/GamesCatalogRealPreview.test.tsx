@@ -16,6 +16,7 @@ describe('GamesCatalogRealPreview', () => {
     'spades_v1',
     'go_v1',
     'pachisi_v1',
+    'tower_defense_v1',
     'glimworm_v1',
     'solitaire_v1',
     'minesweeper_v1',

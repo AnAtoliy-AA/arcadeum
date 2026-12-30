@@ -14,6 +14,7 @@ import {
 import { useSoloTheme } from '@/features/games/store/soloThemeStore';
 import { useGameSound } from '@/shared/lib/game-sounds';
 import { SolitaireThemeProvider } from '../lib/SolitaireThemeContext';
+import { leaderboardDifficulty } from '../lib/daily';
 import { isAllCardsOpen } from '../lib/engine';
 import { useSolitaireStore } from '../store/solitaireStore';
 import type { MoveSource, MoveTarget } from '../types';
@@ -46,6 +47,7 @@ function SolitaireTable() {
   const move = useSolitaireStore((state) => state.move);
   const autoPlaceStep = useSolitaireStore((state) => state.autoPlaceStep);
   const newGame = useSolitaireStore((state) => state.newGame);
+  const newDailyGame = useSolitaireStore((state) => state.newDailyGame);
   const undo = useSolitaireStore((state) => state.undo);
   const setDrawMode = useSolitaireStore((state) => state.setDrawMode);
   const requestHint = useSolitaireStore((state) => state.requestHint);
@@ -55,6 +57,10 @@ function SolitaireTable() {
   const dismissMilestone = useSolitaireStore((state) => state.dismissMilestone);
   const canUndo = useSolitaireStore(
     (state) => state.history.length > 0 && state.finishedAt === null,
+  );
+  // The draw mode picks the leaderboard, so it is fixed once play has started.
+  const drawModeLocked = useSolitaireStore(
+    (state) => state.history.length > 0 || state.finishedAt !== null,
   );
 
   const { play } = useGameSound('solitaire_v1');
@@ -90,6 +96,24 @@ function SolitaireTable() {
     setSelection(null);
     newGame();
   }, [newGame]);
+
+  const handleNewDailyGame = useCallback(() => {
+    setAutoPlacing(false);
+    setSelection(null);
+    newDailyGame();
+  }, [newDailyGame]);
+
+  const difficulty = leaderboardDifficulty(game);
+  const difficultyLabel = game.dailyDate
+    ? t(
+        game.drawMode === 'draw3'
+          ? 'games.solitaire_v1.mode.dailyDraw3'
+          : 'games.solitaire_v1.mode.daily',
+        { date: game.dailyDate },
+      )
+    : game.drawMode === 'draw3'
+      ? t('games.solitaire_v1.mode.draw3')
+      : undefined;
 
   const handleToggleAutoPlace = useCallback(() => {
     setAutoPlacing((running) => {
@@ -156,13 +180,18 @@ function SolitaireTable() {
         onClick={() =>
           setDrawMode(game.drawMode === 'draw1' ? 'draw3' : 'draw1')
         }
+        disabled={drawModeLocked}
         data-testid="solitaire-draw-mode-button"
-        title={t(
-          game.drawMode === 'draw1'
-            ? 'games.solitaire_v1.hud.switchToDraw3'
-            : 'games.solitaire_v1.hud.switchToDraw1',
-        )}
-        className="flex items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 sm:px-2.5 py-1 text-xs font-bold text-[var(--color)] hover:bg-white/20 active:scale-95 transition-all shadow-sm"
+        title={
+          drawModeLocked
+            ? t('games.solitaire_v1.hud.drawModeLocked')
+            : t(
+                game.drawMode === 'draw1'
+                  ? 'games.solitaire_v1.hud.switchToDraw3'
+                  : 'games.solitaire_v1.hud.switchToDraw1',
+              )
+        }
+        className="flex items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 sm:px-2.5 py-1 text-xs font-bold text-[var(--color)] hover:bg-white/20 active:scale-95 transition-all shadow-sm disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white/10 disabled:active:scale-100"
       >
         <span>🎴</span>
         <span className="hidden sm:inline">
@@ -212,6 +241,13 @@ function SolitaireTable() {
         </SoloActionButton>
       )}
       <SoloActionButton
+        onClick={handleNewDailyGame}
+        dataTestId="solitaire-daily-button"
+        icon="📅"
+      >
+        {t('games.solitaire_v1.hud.daily')}
+      </SoloActionButton>
+      <SoloActionButton
         onClick={handleNewGame}
         dataTestId="solitaire-new-game-button"
         icon="🔄"
@@ -224,7 +260,8 @@ function SolitaireTable() {
   return (
     <SoloGameContainer
       gameId="solitaire_v1"
-      difficulty="default"
+      difficulty={difficulty}
+      difficultyLabel={difficultyLabel}
       sortBy="score"
       order="desc"
       maxWidthClassName="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
@@ -275,6 +312,7 @@ function SolitaireTable() {
           onSelect={pause.isPaused ? () => undefined : setSelection}
           onDraw={handleDraw}
           onMove={handleMove}
+          disabled={pause.isPaused}
         />
       </div>
     </SoloGameContainer>

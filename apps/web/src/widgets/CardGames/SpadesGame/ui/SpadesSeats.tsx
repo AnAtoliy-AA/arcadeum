@@ -23,7 +23,7 @@ export function Chip({
         tone === 'danger' &&
           'border-[rgba(220,38,38,0.4)] bg-[rgba(220,38,38,0.15)] text-[var(--heartColor)]',
         tone === 'accent' &&
-          'border-[rgba(var(--accentRGB),0.4)] bg-[rgba(var(--accentRGB),0.2)] text-[var(--accent)]',
+          'border-[rgba(var(--accentRGB),0.4)] bg-[rgba(var(--accentRGB),0.2)] text-[var(--primaryFg)]',
       )}
     >
       {children}
@@ -92,7 +92,7 @@ export const SeatPanel = memo(function SeatPanel({
           {seat.name}
           {seat.isMe ? ' ★' : ''}
           {seat.isPartner && !seat.isMe ? (
-            <span className="rounded bg-[var(--accent)]/25 px-1 text-[9px] font-black text-[var(--accent)] uppercase">
+            <span className="rounded bg-[var(--accent)]/25 px-1 text-[9px] font-black text-[var(--primaryFg)] uppercase">
               {t('games.spades_v1.game.partnerLabel').slice(0, 1)}
             </span>
           ) : null}
@@ -100,7 +100,7 @@ export const SeatPanel = memo(function SeatPanel({
         <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--muted-foreground)] leading-tight">
           {seat.score}
           {seat.bid != null ? (
-            <span className="ml-1 text-[var(--accent)]">
+            <span className="ml-1 text-[var(--primaryFg)]">
               ·{' '}
               {seat.bid === 0
                 ? t('games.spades_v1.game.bidNil')
@@ -118,7 +118,7 @@ export const SeatPanel = memo(function SeatPanel({
       )}
 
       {bidding && seat.bid != null && (
-        <span className="rounded-full border border-[var(--success)]/50 bg-[var(--success)]/25 px-1.5 py-0.5 text-[10px] font-bold text-[var(--success)]">
+        <span className="rounded-full border border-[var(--success)]/50 bg-[var(--success)]/25 px-1.5 py-0.5 text-[10px] font-bold text-[var(--successFg)]">
           ✓
         </span>
       )}

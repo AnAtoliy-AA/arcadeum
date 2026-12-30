@@ -142,6 +142,10 @@ export const enMessages = {
       rewardsClaim: 'Claim',
       addFriend: 'Add Friend',
       friendAdded: 'Friend Request Sent',
+      saveResultsTitle: 'Save your results',
+      saveResultsBody:
+        'Create a free account to keep your stats, rating and rewards.',
+      saveResultsCta: 'Sign up free',
     },
     lobbyRefreshRoom: 'Refresh Room',
     lobbyWaiting: 'Waiting...',
@@ -298,6 +302,9 @@ export const enMessages = {
   lobby: {
     gameSettings: 'Game settings',
     advancedSettings: 'Advanced settings',
+    howToPlayTitle: 'How to play',
+    howToPlayHint:
+      'New here? A quick read before your first move. Tap to hide or show.',
     botsTitle: 'Bots',
     botsHint: 'Fill empty seats with AI players',
     roomCode: 'Room code',
@@ -376,6 +383,14 @@ export const enMessages = {
     difficultyHardDesc: 'Engine-powered, aggressive style',
     difficultyMasterDesc: 'Deep engine analysis, precise play',
     difficultyExpertDesc: 'Maximum strength, world-class level',
+    difficultyHintEasy:
+      'Relaxed opponent. Often misses good moves, so it is a good way to learn.',
+    difficultyHintMedium:
+      'Balanced opponent. Plays sensibly but still slips up now and then.',
+    difficultyHintHard:
+      'Strong opponent. Rarely makes mistakes and plans several moves ahead.',
+    difficultyHintExpert:
+      'Plays at full strength with almost no mistakes. Expect a real challenge.',
   },
   shared: {
     rules: {

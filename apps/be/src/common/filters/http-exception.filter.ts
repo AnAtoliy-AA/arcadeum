@@ -4,6 +4,7 @@ import {
   ExceptionFilter,
   HttpException,
 } from '@nestjs/common';
+import { reportError } from '../error-reporting/error-reporting';
 import { Request, Response } from 'express';
 import { resolveErrorMessageCode } from '../message-code';
 
@@ -48,6 +49,13 @@ export class HttpExceptionFilter implements ExceptionFilter<HttpException> {
       path: request.url,
       ...(details ? { details } : {}),
     };
+
+    if (status >= 500) {
+      reportError(exception, {
+        request: { method: request.method, url: request.url },
+        tags: { status: String(status) },
+      });
+    }
 
     response.status(status).json(body);
   }

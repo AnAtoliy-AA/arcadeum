@@ -35,7 +35,7 @@ export function EnergyBar({
             'linear-gradient(90deg, rgba(236,72,153,0.15), rgba(236,72,153,0.85))',
         }}
       />
-      <span className="absolute right-2 text-[14px] font-bold tracking-[1px] text-[#ffffff]">
+      <span className="absolute right-1 rounded-full bg-[var(--glassBg)] px-2 text-[14px] font-bold tracking-[1px] text-[var(--color)]">
         {label ?? value.toLocaleString()}
       </span>
     </div>

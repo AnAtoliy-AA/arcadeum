@@ -36,6 +36,10 @@
 }
 
 .logo-inner {
+  /* 44px touch target on phones (the text is hidden there, only the mark shows). */
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -60,7 +64,7 @@
 }
 
 .logo-text-top {
-  color: var(--primary);
+  color: var(--primaryFg, var(--primary));
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -0.5px;

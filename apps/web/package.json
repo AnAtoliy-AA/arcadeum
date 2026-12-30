@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.32.79",
+  "version": "1.33.57",
   "private": true,
   "browserslist": [
     "chrome >= 100",
@@ -26,6 +26,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "lhci": "lhci autorun",
+    "smoke": "playwright test -c playwright.smoke.config.ts",
+    "smoke:account": "node smoke/create-account.ts",
     "test:audit": "playwright test e2e/audit/",
     "test": "vitest run",
     "test:watch": "vitest",

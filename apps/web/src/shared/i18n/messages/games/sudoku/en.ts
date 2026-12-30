@@ -8,6 +8,22 @@ export const enMessages = {
     board: {
       loading: 'Setting up…',
     },
+    a11y: {
+      board:
+        'Sudoku, 9 by 9 grid. Arrow keys move, 1 to 9 enter a number, Backspace or Delete clears, N toggles notes, Control Z undoes.',
+      cellEmpty: 'Row {{row}}, column {{col}}: empty',
+      cellGiven: 'Row {{row}}, column {{col}}: {{value}}, given',
+      cellValue: 'Row {{row}}, column {{col}}: {{value}}',
+      cellNotes: 'Row {{row}}, column {{col}}: empty, notes {{notes}}',
+      conflict: 'conflicts with another cell',
+      valueSet: 'Row {{row}} column {{col}} set to {{value}}',
+      valueCleared: 'Row {{row}} column {{col}} cleared',
+      noteAdded: 'Note {{value}} added at row {{row}} column {{col}}',
+      noteRemoved: 'Note {{value}} removed at row {{row}} column {{col}}',
+      mistake: 'Not correct. Mistakes: {{count}}',
+      won: 'Puzzle solved! Every cell is correct',
+      keys: 'Arrows move, 1 to 9 enter, Backspace clears, N notes',
+    },
     hud: {
       time: 'Time',
       mistakes: 'Mistakes',

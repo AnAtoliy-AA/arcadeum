@@ -90,7 +90,7 @@ function Block({
     <p className="m-0">
       <Link
         href={hrefFor(block.link, locale)}
-        className="font-semibold text-[var(--accent)] underline underline-offset-2"
+        className="font-semibold text-[var(--primaryFg)] underline underline-offset-2"
       >
         {fill(block.label, ui, values)}
       </Link>
@@ -165,7 +165,7 @@ export function LegalDocumentView({
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="block rounded-lg px-2 py-1.5 text-[var(--textSecondary)] no-underline hover:bg-[var(--backgroundHover)] hover:text-[var(--color)]"
+                      className="block rounded-lg px-2 py-1.5 max-sm:py-3 text-[var(--textSecondary)] no-underline hover:bg-[var(--backgroundHover)] hover:text-[var(--color)]"
                     >
                       {s.title}
                     </a>

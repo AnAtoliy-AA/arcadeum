@@ -14,7 +14,7 @@ export const fr: typeof en = {
       'Supprimer définitivement votre compte et les données personnelles qui y sont liées.',
     open: 'Supprimer mon compte',
     pendingBadge: 'Suppression programmée',
-    pendingText: 'Votre compte sera supprimé le {date}.',
+    pendingText: 'Votre compte sera supprimé le {{date}}.',
     cancel: 'Annuler la suppression',
     cancelled: 'Suppression annulée. Votre compte reste actif.',
   },
@@ -37,13 +37,13 @@ export const fr: typeof en = {
     ],
     graceTitle: 'Délai de grâce',
     graceText:
-      'Votre compte est supprimé {days} jours après votre confirmation. D’ici là, vous pouvez annuler ici ou dans les Paramètres.',
+      'Votre compte est supprimé {{days}} jours après votre confirmation. D’ici là, vous pouvez annuler ici ou dans les Paramètres.',
     graceNone: 'Votre compte est supprimé dès votre confirmation.',
     signInPrompt: 'Connectez-vous au compte que vous voulez supprimer.',
     signIn: 'Se connecter',
     form: {
       confirmLabel:
-        'Saisissez votre nom d’utilisateur ({username}) pour confirmer',
+        'Saisissez votre nom d’utilisateur ({{username}}) pour confirmer',
       passwordLabel: 'Mot de passe actuel',
       passwordHint:
         'Connexion avec Google, Apple, Discord ou un lien e-mail ? Laissez vide si vous vous êtes connecté au cours des 15 dernières minutes, ou reconnectez-vous d’abord.',
@@ -77,12 +77,12 @@ export const fr: typeof en = {
       'Nous préparons votre fichier. Cela prend généralement une minute.',
     refresh: 'Vérifier à nouveau',
     ready:
-      'Votre fichier est prêt. Le lien de téléchargement fonctionne jusqu’au {date}.',
+      'Votre fichier est prêt. Le lien de téléchargement fonctionne jusqu’au {{date}}.',
     download: 'Télécharger (JSON)',
     failed: 'Impossible de créer votre fichier. Veuillez refaire la demande.',
     expired:
       'Votre dernier fichier a expiré. Vous pouvez en demander un nouveau.',
-    nextAllowed: 'Vous pourrez demander une nouvelle copie après le {date}.',
+    nextAllowed: 'Vous pourrez demander une nouvelle copie après le {{date}}.',
     rateLimited: 'Vous avez demandé une copie récemment. Réessayez plus tard.',
     error: 'Une erreur est survenue. Veuillez réessayer.',
     loadError: 'Impossible de charger l’état de l’export.',
@@ -97,7 +97,7 @@ export const fr: typeof en = {
     emailDescription: 'Actualités, événements et offres spéciales par e-mail.',
     pushLabel: 'Notifications promotionnelles',
     pushDescription: 'Offres et promotions en notifications push.',
-    updatedAt: '(modifié le {date})',
+    updatedAt: '(modifié le {{date}})',
     saveError: 'Impossible d’enregistrer votre choix. Veuillez réessayer.',
     loadError: 'Impossible de charger vos préférences.',
     loading: 'Chargement...',

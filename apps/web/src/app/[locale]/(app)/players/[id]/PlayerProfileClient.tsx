@@ -184,14 +184,12 @@ function Profile({
         wins={player.wins}
         losses={player.losses}
         draws={player.draws}
-        winrate={player.winrate}
         streak={player.streak}
         rating={player.rating}
         elo={player.elo}
         rank={player.rank}
         tier={player.tier}
         xp={profile.xp}
-        level={profile.level}
         prestige={profile.prestige}
       />
 
@@ -219,7 +217,7 @@ function Profile({
             Squad
           </span>
           <div className="flex flex-row items-center gap-3 p-3 rounded-xl border border-[var(--borderColor)] bg-white/5">
-            <span className="font-bold tracking-[1px] text-[var(--mythicAccent)]">
+            <span className="font-bold tracking-[1px] text-[#f472b6]">
               [{squad.tag}]
             </span>
             <span className="font-semibold">{squad.name}</span>

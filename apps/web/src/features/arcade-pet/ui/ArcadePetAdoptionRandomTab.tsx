@@ -90,7 +90,7 @@ export function ArcadePetAdoptionRandomTab({
               </span>
               <span
                 className={`font-bold ${
-                  tier.free ? 'text-[var(--success)]' : 'text-[var(--color)]'
+                  tier.free ? 'text-[var(--successFg)]' : 'text-[var(--color)]'
                 }`}
               >
                 {tier.cost}
@@ -132,7 +132,7 @@ export function ArcadePetAdoptionRandomTab({
                     {pal.title}
                   </span>
                 </div>
-                <span className="truncate text-xs font-medium text-[var(--accent)]">
+                <span className="truncate text-xs font-medium text-[var(--primaryFg)]">
                   ⭐ {signature.name}
                 </span>
                 <span className="line-clamp-1 text-xs text-[var(--textSecondary)]">

@@ -11,6 +11,8 @@ export interface RankingDelta {
 }
 
 export interface RankingPlayerDto {
+  /** Age policy keeps this player private; `username` is a neutral fallback. */
+  isPrivate?: boolean;
   rank: number;
   userId: string;
   username: string;

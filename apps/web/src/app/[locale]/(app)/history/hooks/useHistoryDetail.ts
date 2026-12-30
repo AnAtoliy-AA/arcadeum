@@ -4,6 +4,7 @@ import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useLanguage } from '@/shared/i18n';
 import { formatDateTime } from '@/shared/i18n/formatters';
 import { historyApi } from '@/features/history/api';
+import { usePrivatePlayerLabel } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import { useHistoryStore } from '../store/historyStore';
 import type {
   HistorySummary,
@@ -104,19 +105,18 @@ export function useHistoryDetail({
     }
   }, [selectedEntry, handleCloseModal]);
 
+  const privateLabel = usePrivatePlayerLabel();
   const formatParticipantName = useCallback(
     (participant: HistoryParticipant | undefined | null) => {
       if (!participant) {
         return '';
       }
-      return (
-        participant.displayName ||
-        participant.username ||
-        participant.email?.split('@')[0] ||
-        participant.id
-      );
+      if (participant.isPrivate) {
+        return privateLabel;
+      }
+      return participant.displayName || participant.username || participant.id;
     },
-    [],
+    [privateLabel],
   );
 
   const participantReplacements = useMemo(() => {

@@ -33,19 +33,19 @@ export const FormGroup = memo(function FormGroup({
           <span className="select-none text-[16px] font-semibold tracking-[0.5px] text-[var(--color)]">
             {label}
             {required && (
-              <span className="ml-1 text-[var(--error)]">*</span>
+              <span className="ml-1 text-[var(--errorFg)]">*</span>
             )}
           </span>
         </label>
       )}
       {description && (
-        <span className="block text-[14px] text-[var(--color)] opacity-60">
+        <span className="block text-[14px] text-[var(--color)] opacity-75">
           {description}
         </span>
       )}
       {children}
       {error && (
-        <span className="mt-1 block text-[14px] text-[var(--error)]">
+        <span className="mt-1 block text-[14px] text-[var(--errorFg)]">
           ⚠ {error}
         </span>
       )}

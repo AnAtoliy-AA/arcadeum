@@ -11,6 +11,7 @@ export * from './HeartsSymbol';
 export * from './SpadesSymbol';
 export * from './GoSymbol';
 export * from './PachisiSymbol';
+export * from './TowerDefenseSymbol';
 export * from './SolitaireSymbol';
 export * from './MinesweeperSymbol';
 export * from './SudokuSymbol';

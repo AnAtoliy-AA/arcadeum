@@ -6,8 +6,9 @@ import {
   Max,
   MaxLength,
 } from 'class-validator';
+import type { CreatePaymentRequest } from '@arcadeum/games-core/contracts';
 
-export class CreatePaymentDto {
+export class CreatePaymentDto implements CreatePaymentRequest {
   @IsNumber()
   @IsPositive()
   @Max(10_000)

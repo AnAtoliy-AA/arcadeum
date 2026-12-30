@@ -172,14 +172,14 @@ function renderTicTacToeCell(char: string): {
   let color = '';
   if (char === 'X') {
     content = 'X';
-    color = 'text-[var(--primary)] font-black text-2xl sm:text-3xl';
+    color = 'text-[var(--primaryFg)] font-black text-2xl sm:text-3xl';
   } else if (char === 'O') {
     content = 'O';
     color = 'text-red-400 font-black text-2xl sm:text-3xl';
   } else if (char === '*') {
     content = '★';
     color =
-      'text-[var(--success)] font-black text-xl sm:text-2xl bg-[var(--success)]/15';
+      'text-[var(--successFg)] font-black text-xl sm:text-2xl bg-[var(--success)]/15';
   }
   return {
     className: cx(
@@ -410,7 +410,7 @@ export function BoardDiagram({
       className="my-8 overflow-hidden rounded-2xl border border-[var(--borderColor)] bg-[var(--glassBg)] p-4 sm:p-6 backdrop-blur-xl shadow-xl flex flex-col items-center"
     >
       <figcaption className="w-full text-center mb-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)] uppercase tracking-wider">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--primaryFg)] uppercase tracking-wider">
           Board Schema
         </span>
         <h3 className="mt-1.5 text-lg font-bold text-[var(--color)]">

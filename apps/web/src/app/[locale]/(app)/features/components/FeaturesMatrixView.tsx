@@ -38,7 +38,7 @@ export function FeaturesMatrixView({
             <Typography
               variant="heading"
               uiSize="md"
-              className="font-extrabold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors"
+              className="font-extrabold text-[var(--foreground)] group-hover:text-[var(--primaryFg)] transition-colors"
             >
               {section.title}
             </Typography>

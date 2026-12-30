@@ -44,9 +44,12 @@ import { MailerModule } from '../support/mailer.module';
 import { RateStateModule } from '../common/rate-state';
 import { GeoModule } from '../common/geo/geo.module';
 import { AgePolicyModule } from '../age-policy/age-policy.module';
+import { SessionsModule } from './sessions/sessions.module';
 
 @Module({
   imports: [
+    // PasswordResetService ends a user's sessions after a reset.
+    SessionsModule,
     forwardRef(() => ReferralModule),
     ConfigModule,
     MailerModule,

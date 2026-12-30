@@ -202,7 +202,7 @@ export default function MobileMenu({
           size="md"
           fullWidth
           icon={<LoginIcon size={18} />}
-          className="gap-2"
+          className="shrink-0 gap-2"
           data-testid="mobile-login-button"
         >
           {t('common.actions.login')}

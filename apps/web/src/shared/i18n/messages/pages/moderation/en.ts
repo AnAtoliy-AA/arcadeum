@@ -66,6 +66,14 @@ export const moderationEn = {
   center: {
     signIn: 'Sign in to see your reports and moderation decisions.',
     signInAction: 'Sign in',
+    restrictedTitle: 'Your account is restricted',
+    restrictedBody:
+      'You can still read the reasons for this decision below and file an appeal. Everything else (playing, chat, shop) is switched off while the restriction lasts.',
+    restrictedHow:
+      'How to appeal: open a decision below and write why you think it is wrong. A person reviews every appeal.',
+    restrictedLegal: 'Statement of reasons and your rights (DSA)',
+    restrictedTerms: 'Terms of service',
+    restrictedSignOut: 'Sign out',
     title: 'Reports and decisions',
     subtitle:
       'Track the reports you sent and read any moderation decision about your account.',

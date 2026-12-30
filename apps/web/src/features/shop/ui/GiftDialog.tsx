@@ -176,7 +176,7 @@ export function GiftDialog({
 
         {success ? (
           <div className="flex flex-col items-center gap-2 p-4">
-            <span className="text-[16px] font-bold text-[var(--success)]">
+            <span className="text-[16px] font-bold text-[var(--successFg)]">
               {t('pages.friends.gift.success')}
             </span>
           </div>
@@ -234,7 +234,9 @@ export function GiftDialog({
                         <span>•</span>
                         <span className="capitalize">{item.category}</span>
                         {item.owned ? (
-                          <span className="text-[var(--success)]">• Owned</span>
+                          <span className="text-[var(--successFg)]">
+                            • Owned
+                          </span>
                         ) : (
                           <span className="flex items-center gap-0.5">
                             <span>{CURRENCY_GLYPH[item.priceCurrency]}</span>
@@ -285,7 +287,7 @@ export function GiftDialog({
             )}
 
             {error && (
-              <span className="text-[var(--danger)] text-[13px]">
+              <span className="text-[var(--errorFg)] text-[13px]">
                 {errorMessages[error] || t('pages.friends.gift.error.generic')}
               </span>
             )}

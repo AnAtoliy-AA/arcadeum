@@ -131,7 +131,7 @@ export function StreamControls({
       </div>
       {offline ? (
         <p
-          className="m-0 text-sm text-[var(--warning)]"
+          className="m-0 text-sm text-[var(--warningFg)]"
           data-testid="stream-offline-hint"
         >
           {t('controls.offlineHint')}

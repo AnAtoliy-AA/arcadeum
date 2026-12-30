@@ -97,7 +97,7 @@ export function ClanMvpBoard({ mvps, labels }: ClanMvpBoardProps) {
                   </td>
                   <td className="py-2.5 px-3">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/10 font-bold text-[var(--primary)]">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/10 font-bold text-[var(--primaryFg)]">
                         {entry.equippedAvatarId ? (
                           <CosmeticSprite
                             src={entry.equippedAvatarId}
@@ -126,7 +126,7 @@ export function ClanMvpBoard({ mvps, labels }: ClanMvpBoardProps) {
                     {entry.gamesPlayed}
                   </td>
                   <td className="py-2.5 px-3 text-right">
-                    <span className="inline-flex rounded-full bg-[var(--success)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--success)]">
+                    <span className="inline-flex rounded-full bg-[var(--success)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--successFg)]">
                       {entry.winRate}%
                     </span>
                   </td>

@@ -23,18 +23,18 @@ import {
   UserDataSegregationService,
 } from './services';
 import { LoginLockoutService } from './services/login-lockout.service';
-import { escapeRegExp } from '../common/utils/escape-regexp';
-import {
-  buildAuthUserProfile,
-  ensureUserUsername,
-  resolveDisplayName,
-} from './auth-helpers';
+import { buildAuthUserProfile, ensureUserUsername } from './auth-helpers';
 import type {
   AuthUserProfile,
   AuthTokensResponse,
   OAuthTokenResponse,
-  UserRole,
 } from './lib/types';
+import { issueRestrictedSession } from './lib/restricted-session';
+import {
+  searchUsers,
+  type UserSearchParams,
+  type UserSearchResult,
+} from './lib/user-search';
 import { ReferralService } from '../referrals/referral.service';
 import { InventoryService } from '../shop/services/inventory.service';
 import { SignupRewardService } from './services';
@@ -264,10 +264,6 @@ export class AuthService {
 
     const user = await ensureUserUsername(userDoc, this.userModel);
 
-    if (user.isBlocked) {
-      throw new UnauthorizedException('Account is blocked');
-    }
-
     if (user.deletedAt) {
       throw new UnauthorizedException('Account has been removed');
     }
@@ -279,6 +275,12 @@ export class AuthService {
     }
 
     await this.lockoutService.recordSuccess(email);
+
+    // Only after the password is proven: banned people get an appeal-only
+    // session instead of a refusal they cannot contest.
+    if (user.isBlocked) {
+      return issueRestrictedSession(this.jwt, this.refreshTokenService, user);
+    }
 
     // Existing accounts predate country capture — backfill on login.
     if (!user.countryCode) {
@@ -333,60 +335,8 @@ export class AuthService {
     );
   }
 
-  async searchUsers(params: {
-    query: string;
-    requestingUserId: string;
-    limit?: number;
-    includeSelf?: boolean;
-  }): Promise<
-    Array<{
-      id: string;
-      email: string;
-      username: string;
-      displayName: string;
-      role: UserRole;
-    }>
-  > {
-    const trimmed = params.query?.trim();
-    if (!trimmed) {
-      return [];
-    }
-
-    const limit = Math.min(Math.max(params.limit ?? 10, 1), 25);
-    const pattern = new RegExp(escapeRegExp(trimmed), 'i');
-    const orConditions: Record<string, unknown>[] = [
-      { username: pattern },
-      { usernameNormalized: pattern },
-      { email: pattern },
-      { displayName: pattern },
-    ];
-
-    if (Types.ObjectId.isValid(trimmed)) {
-      orConditions.push({ _id: new Types.ObjectId(trimmed) });
-    }
-
-    const query: Record<string, unknown> = {
-      $or: orConditions,
-    };
-    if (!params.includeSelf) {
-      query._id = { $ne: params.requestingUserId };
-    }
-
-    const users = await this.userModel
-      .find(query)
-      .select('username email usernameNormalized displayName role')
-      .sort({ usernameNormalized: 1 })
-      .limit(limit)
-      .lean()
-      .exec();
-
-    return users.map((user) => ({
-      id: String(user._id),
-      email: user.email,
-      username: user.username,
-      displayName: resolveDisplayName(user),
-      role: user.role ?? 'free',
-    }));
+  searchUsers(params: UserSearchParams): Promise<UserSearchResult[]> {
+    return searchUsers(this.userModel, this.agePolicy, params);
   }
 
   async getUserProfileById(userId: string): Promise<AuthUserProfile> {

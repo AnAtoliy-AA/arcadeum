@@ -5,7 +5,7 @@ import {
   Optional,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, FilterQuery, Types } from 'mongoose';
+import { Model, QueryFilter, Types } from 'mongoose';
 import { GameSession } from '../schemas/game-session.schema';
 import { GameRoom } from '../schemas/game-room.schema';
 import { GameHistoryHidden } from '../schemas/game-history-hidden.schema';
@@ -23,6 +23,7 @@ import { GameHistoryStatsService } from './game-history-stats.service';
 import { GameHistoryRematchService } from './game-history-rematch.service';
 import { escapeRegExp } from '../../common/utils/escape-regexp';
 import { isValidStatus } from '../game-validation.util';
+import { eqString } from '../../common/utils/mongo-eq.util';
 import {
   BaseGameState,
   ChatScope,
@@ -108,7 +109,7 @@ export class GameHistoryService {
       .lean()
       .exec();
     const hiddenRoomIds = hiddenEntries.map((h) => h.roomId);
-    const orFilters: FilterQuery<GameRoom>[] = [
+    const orFilters: QueryFilter<GameRoom>[] = [
       { hostId: userId },
       { 'participants.userId': userId },
     ];
@@ -117,7 +118,7 @@ export class GameHistoryService {
       if (trimmed)
         orFilters.push({ name: new RegExp(escapeRegExp(trimmed), 'i') });
     }
-    const query: FilterQuery<GameRoom> = {
+    const query: QueryFilter<GameRoom> = {
       $or: orFilters,
       _id: { $nin: hiddenRoomIds },
     };
@@ -144,7 +145,7 @@ export class GameHistoryService {
       $or: orFilters,
       _id: { $nin: hiddenRoomIds },
       ...(options.status && !options.grouped
-        ? { status: { $eq: options.status.trim() } }
+        ? { status: eqString<GameRoom['status']>(options.status.trim()) }
         : {}),
     }).exec();
     const rooms = await this.gameRoomModel!.find(query)
@@ -170,15 +171,9 @@ export class GameHistoryService {
       .exec();
     let entries: GameHistorySummary[] | GroupedHistorySummary[];
     if (options.grouped) {
-      entries = await this.builder.buildGroupedHistory(
-        rooms as unknown as GameRoom[],
-        sessions as unknown as GameSession[],
-      );
+      entries = await this.builder.buildGroupedHistory(rooms, sessions, userId);
     } else {
-      entries = await this.builder.buildHistoryList(
-        rooms as unknown as GameRoom[],
-        sessions as unknown as GameSession[],
-      );
+      entries = await this.builder.buildHistoryList(rooms, sessions, userId);
     }
     return {
       entries,
@@ -249,7 +244,8 @@ export class GameHistoryService {
 
     // Get participant summaries
     const participants = await this.builder.getParticipantSummaries(
-      room as unknown as GameRoom,
+      room,
+      userId,
     );
 
     // Find the latest session for this room
@@ -343,9 +339,7 @@ export class GameHistoryService {
       gameName = room.gameId;
     }
 
-    const participants = await this.builder.getParticipantSummaries(
-      room as unknown as GameRoom,
-    );
+    const participants = await this.builder.getParticipantSummaries(room);
 
     const winnerIds: string[] = gameResult?.winnerIds ?? [];
     const isDraw: boolean = gameResult?.isDraw ?? false;
@@ -388,11 +382,8 @@ export class GameHistoryService {
       .exec();
     if (existing) return;
 
-    await this.historyHiddenModel.create({
-      userId,
-      roomId,
-      hiddenAt: new Date(),
-    });
+    // `timestamps: true` on the schema already records when this was hidden.
+    await this.historyHiddenModel.create({ userId, roomId });
   }
 
   async createRematchFromHistory(

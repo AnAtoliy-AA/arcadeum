@@ -14,16 +14,16 @@ const rankBadgeBase =
 
 const rankTierClasses: Record<RankBadgeTier, string> = {
   mythic:
-    'bg-[rgba(236,72,153,0.18)] text-[var(--mythicAccent)] border-[var(--mythicAccent)]',
+    'bg-[rgba(236,72,153,0.18)] text-[var(--accentFg)] border-[var(--mythicAccent)]',
   diamond:
-    'bg-[rgba(34,211,238,0.16)] text-[var(--diamondAccent)] border-[var(--diamondAccent)]',
+    'bg-[rgba(34,211,238,0.16)] text-[color-mix(in_srgb,var(--diamondAccent)_35%,var(--color))] border-[var(--diamondAccent)]',
   platinum:
-    'bg-[rgba(167,139,250,0.16)] text-[var(--platinumAccent)] border-[var(--platinumAccent)]',
-  gold: 'bg-[rgba(250,204,21,0.16)] text-[var(--goldAccent)] border-[var(--goldAccent)]',
+    'bg-[rgba(167,139,250,0.16)] text-[color-mix(in_srgb,var(--platinumAccent)_35%,var(--color))] border-[var(--platinumAccent)]',
+  gold: 'bg-[rgba(250,204,21,0.16)] text-[color-mix(in_srgb,var(--goldAccent)_35%,var(--color))] border-[var(--goldAccent)]',
   silver:
-    'bg-[rgba(148,163,184,0.16)] text-[var(--silverAccent)] border-[var(--silverAccent)]',
+    'bg-[rgba(148,163,184,0.16)] text-[color-mix(in_srgb,var(--silverAccent)_35%,var(--color))] border-[var(--silverAccent)]',
   bronze:
-    'bg-[rgba(180,83,9,0.16)] text-[var(--bronzeAccent)] border-[var(--bronzeAccent)]',
+    'bg-[rgba(180,83,9,0.16)] text-[color-mix(in_srgb,var(--bronzeAccent)_35%,var(--color))] border-[var(--bronzeAccent)]',
 };
 
 export type RankBadgeProps = {

@@ -12,11 +12,11 @@ import {
 } from './stream-settings.model';
 
 describe('stream settings model', () => {
-  it('defaults cover all 12 games and satisfy their own limits', () => {
+  it('defaults cover all 13 games and satisfy their own limits', () => {
     const d = defaultSettings();
-    expect(Object.keys(d.games)).toHaveLength(12);
+    expect(Object.keys(d.games)).toHaveLength(13);
     expect(normalizeSettings(d)).toEqual(d);
-    expect(enabledGameCount(d)).toBe(12);
+    expect(enabledGameCount(d)).toBe(13);
   });
 
   it('never carries a stream key or RTMP URL', () => {
@@ -139,8 +139,8 @@ describe('stream settings model', () => {
     expect(diffSettings(a, a)).toEqual([]);
   });
 
-  it('lists exactly the 12 supported AI-vs-AI games', () => {
-    expect(STREAM_GAME_IDS).toHaveLength(12);
+  it('lists exactly the 13 supported AI-vs-AI games', () => {
+    expect(STREAM_GAME_IDS).toHaveLength(13);
     expect(STREAM_GAME_IDS).not.toContain('texas_holdem_v1');
   });
 });

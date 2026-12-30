@@ -41,6 +41,12 @@ export type LeaderboardPlayerDto = {
   equippedFrameId?: string | null;
   equippedAuraId?: string | null;
   equippedBannerId?: string | null;
+  /**
+   * True when the age policy keeps this player private: `name` is the
+   * neutral fallback and clients show their own localized label and a
+   * silhouette instead of an avatar.
+   */
+  isPrivate?: boolean;
 };
 
 export type MythicPlayerDto = LeaderboardPlayerDto & {
@@ -106,6 +112,10 @@ export type PlayerProfileDto = {
   squad?: SquadDto;
   /** Total XP earned across all seasons. */
   xp: number;
+  /** Level derived from total XP (single source of truth: xp-level). */
+  level: number;
+  /** Number of times the player has prestiged. */
+  prestige: number;
   /** Currently equipped cosmetics. Resolved client-side via the shop catalog. */
   equippedAvatarId?: string | null;
   equippedBadgeId?: string | null;

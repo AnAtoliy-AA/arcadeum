@@ -36,7 +36,7 @@ export function PrivacyCookiesSection({ s }: { s?: CookiesSection }) {
       <div className="flex flex-wrap items-center gap-4">
         <Link
           href={routes.cookies}
-          className="text-sm font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primary)]"
+          className="text-sm font-semibold text-[var(--color)] underline underline-offset-2 hover:text-[var(--primaryFg)]"
           data-testid="privacy-cookie-policy-link"
         >
           {s?.policyLink}

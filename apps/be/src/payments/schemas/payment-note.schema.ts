@@ -18,7 +18,8 @@ export class PaymentNote {
   @Prop({ maxlength: 100 })
   displayName?: string;
 
-  @Prop({ required: true, index: true })
+  /** PayPal order id. One public note per order. */
+  @Prop({ required: true, unique: true })
   transactionId!: string;
 
   @Prop({ default: true })

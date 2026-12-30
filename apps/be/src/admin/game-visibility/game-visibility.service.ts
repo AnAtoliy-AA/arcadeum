@@ -123,7 +123,7 @@ export class GameVisibilityService {
       .findOneAndUpdate(
         { gameId, variantId: null },
         { $set: { tier, updatedBy: adminId } },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean();
     this.invalidateCache();
@@ -154,7 +154,7 @@ export class GameVisibilityService {
       .findOneAndUpdate(
         { gameId, variantId },
         { $set: { tier, updatedBy: adminId } },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean();
     this.invalidateCache();

@@ -45,6 +45,12 @@ export const replayViewerRu = {
     raise: 'Рейз',
     forfeit: 'Сдался',
     ability: 'Использована способность',
+    buildTower: 'Построена башня на {{cell}}',
+    upgradeTower: 'Улучшена башня на {{cell}}',
+    sellTower: 'Продана башня на {{cell}}',
+    endBuild: 'Завершён ход строительства',
+    waveFought:
+      'Волна {{wave}} отражена: побеждено {{killed}} из {{total}}, прорвалось {{leaked}}',
   },
   table: {
     cards: 'Карты',

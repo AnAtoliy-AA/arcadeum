@@ -13,6 +13,7 @@ import {
 import { LoginLockoutService } from './services/login-lockout.service';
 import { buildAuthUserProfile, getOrCreateOAuthUser } from './auth-helpers';
 import type { AuthTokensResponse } from './lib/types';
+import { issueRestrictedSession } from './lib/restricted-session';
 import { GeoLookupService } from '../common/geo/geo-lookup.service';
 
 export class AuthOAuthHandler {
@@ -91,12 +92,12 @@ export class AuthOAuthHandler {
       () => Promise.resolve(),
     );
 
-    if (user.isBlocked) {
-      throw new UnauthorizedException('Account is blocked');
-    }
-
     if (user.deletedAt) {
       throw new UnauthorizedException('Account has been removed');
+    }
+
+    if (user.isBlocked) {
+      return issueRestrictedSession(this.jwt, this.refreshTokenService, user);
     }
 
     if (!user.countryCode) {

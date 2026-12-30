@@ -49,6 +49,8 @@ export type RealLeaderboardEntry = {
   equippedBannerId?: string | null;
   recentForm?: FormResult[];
   currentStreak?: number;
+  /** Age policy keeps this account out of public view. */
+  isPrivate?: boolean;
 };
 
 function hashSeed(input: string): number {
@@ -138,6 +140,7 @@ export function hydratePlayer(
     equippedFrameId: real.equippedFrameId ?? null,
     equippedAuraId: real.equippedAuraId ?? null,
     equippedBannerId: real.equippedBannerId ?? null,
+    ...(real.isPrivate ? { isPrivate: true } : {}),
   };
 }
 

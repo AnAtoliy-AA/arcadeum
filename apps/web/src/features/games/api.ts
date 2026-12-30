@@ -1,5 +1,9 @@
 import { apiClient, ApiClientOptions } from '@/shared/lib/api-client';
 import { HttpStatus } from '@/shared/lib/http-status';
+import {
+  buildCreateRoomRequest,
+  type CreateRoomRequest,
+} from '@arcadeum/games-core/contracts';
 import type {
   GameInitialData,
   GameRoomSummary,
@@ -51,15 +55,7 @@ export interface GetRoomsResponse {
   total: number;
 }
 
-interface CreateRoomPayload {
-  gameId: string;
-  name: string;
-  visibility: 'public' | 'private';
-  maxPlayers?: number;
-  notes?: string;
-  password?: string;
-  gameOptions?: Record<string, unknown>;
-}
+type CreateRoomPayload = CreateRoomRequest;
 
 interface CreateRoomResponse {
   room: GameRoomSummary;
@@ -220,7 +216,11 @@ export const gamesApi = {
     payload: CreateRoomPayload,
     options?: ApiClientOptions,
   ): Promise<CreateRoomResponse> => {
-    return apiClient.post<CreateRoomResponse>('/games/rooms', payload, options);
+    return apiClient.post<CreateRoomResponse>(
+      '/games/rooms',
+      buildCreateRoomRequest(payload),
+      options,
+    );
   },
 
   quickplay: async (

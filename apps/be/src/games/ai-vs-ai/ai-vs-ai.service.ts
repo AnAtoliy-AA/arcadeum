@@ -21,6 +21,7 @@ import {
 import { ChessService } from '../chess/chess.service';
 import { CheckersService } from '../checkers/checkers.service';
 import { TicTacToeService } from '../tic-tac-toe/tic-tac-toe.service';
+import { TowerDefenseService } from '../tower-defense/tower-defense.service';
 import { CascadeService } from '../cascade/cascade.service';
 import { CatDashService } from '../cat-dash/cat-dash.service';
 import { SeaBattleService } from '../sea-battle/sea-battle.service';
@@ -69,6 +70,7 @@ export class AiVsAiService {
     private readonly chessService: ChessService,
     private readonly checkersService: CheckersService,
     private readonly ticTacToeService: TicTacToeService,
+    private readonly towerDefenseService: TowerDefenseService,
     private readonly cascadeService: CascadeService,
     private readonly catDashService: CatDashService,
     @Inject(forwardRef(() => SeaBattleService))
@@ -99,6 +101,8 @@ export class AiVsAiService {
         this.checkersService.startSession(hostId, roomId, false, 0, extras),
       tic_tac_toe_v1: (hostId, roomId, extras) =>
         this.ticTacToeService.startSession(hostId, roomId, false, 0, extras),
+      tower_defense_v1: (hostId, roomId, extras) =>
+        this.towerDefenseService.startSession(hostId, roomId, false, 0, extras),
       cascade_v1: (hostId, roomId, extras) =>
         this.cascadeService.startSession(hostId, roomId, false, 0, extras),
       cat_dash_v1: (hostId, roomId, extras) =>

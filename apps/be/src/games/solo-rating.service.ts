@@ -14,7 +14,22 @@ const SOLO_RATING_DIFFICULTY_MAP: Record<string, number> = {
   medium: 10,
   hard: 16,
   expert: 16,
+  // Solitaire: turning three cards at a time is the harder variant.
+  draw3: 16,
 };
+
+/**
+ * Rating points at stake for a board. Solitaire daily boards are named
+ * `daily-YYYY-MM-DD` (turn one) and `daily-YYYY-MM-DD-draw3` (turn three).
+ */
+function ratingBase(difficulty: string): number {
+  const exact = SOLO_RATING_DIFFICULTY_MAP[difficulty];
+  if (exact !== undefined) return exact;
+  if (difficulty.startsWith('daily-')) {
+    return difficulty.endsWith('-draw3') ? 16 : 10;
+  }
+  return 10;
+}
 
 interface RecordSoloResult {
   userId: string;
@@ -41,7 +56,7 @@ export class SoloRatingService {
   ) {}
 
   async recordResult(result: RecordSoloResult): Promise<SoloRatingDelta> {
-    const base = SOLO_RATING_DIFFICULTY_MAP[result.difficulty] ?? 10;
+    const base = ratingBase(result.difficulty);
 
     let delta: number;
     if (result.won) {
@@ -69,7 +84,7 @@ export class SoloRatingService {
             },
           },
         },
-        { upsert: true, new: true, setDefaultsOnInsert: true },
+        { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true },
       )
       .exec();
 

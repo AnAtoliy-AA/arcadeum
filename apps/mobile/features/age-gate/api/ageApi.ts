@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { resolveApiUrl } from '@/lib/apiBase';
 import { fetchWithRefresh } from '@/lib/fetchWithRefresh';
 import type { SessionTokensSnapshot } from '@/stores/sessionTokens';
-import type { BirthYearMonth } from '../lib/age';
+import { DEFAULT_MINIMUM_AGE, type BirthYearMonth } from '../lib/age';
 
 /** Mirrors apps/be/src/age-policy/lib/age-policy.types.ts (AgeStatus). */
 export type AgeBand =
@@ -49,8 +49,7 @@ export async function declareAge(
   return res.json() as Promise<AgeStatus>;
 }
 
-/** Published 18+ policy, used when /age/policy cannot be reached. */
-export const DEFAULT_MINIMUM_AGE = 18;
+export { DEFAULT_MINIMUM_AGE };
 
 /** Minimum account age from the backend age policy (single source). */
 export function useMinimumAge(): number {

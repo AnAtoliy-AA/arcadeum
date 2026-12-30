@@ -202,6 +202,8 @@ export class IpBlockGuard implements CanActivate {
   constructor(private readonly ipBlockService: IpBlockService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    // process.env is read directly on purpose (CLAUDE.md, Backend exemptions): this
+    // global guard is built with `new` in main.ts before DI exists.
     if (isE2EMode() || process.env.NODE_ENV === 'test') return true;
 
     const request = context.switchToHttp().getRequest<Request>();

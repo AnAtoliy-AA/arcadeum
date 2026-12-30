@@ -5,7 +5,9 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Friendship, FriendshipDocument } from './schemas/friendship.schema';
@@ -20,6 +22,8 @@ export interface FriendView {
   displayName: string | null;
   equippedAvatarId: string | null;
   online: boolean;
+  /** Age policy keeps this player private: show the neutral label, no profile link. */
+  isPrivate?: boolean;
 }
 
 export interface FriendRequestView {
@@ -29,6 +33,7 @@ export interface FriendRequestView {
   displayName: string | null;
   equippedAvatarId: string | null;
   createdAt: string;
+  isPrivate?: boolean;
 }
 
 interface LeanUser {
@@ -52,6 +57,7 @@ export class FriendsService {
     @Inject(FriendsGateway)
     private readonly gateway: FriendsGateway,
     private readonly dispatcher: NotificationDispatcher,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async sendRequest(
@@ -322,7 +328,7 @@ export class FriendsService {
 
     const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
-    return friendIds.map((id) => {
+    const rows = friendIds.map((id) => {
       const user = userMap.get(id);
       return {
         id,
@@ -333,6 +339,7 @@ export class FriendsService {
         online: this.gateway.isUserOnline(id),
       };
     });
+    return maskPrivateRows(rows, (r) => r.userId, this.agePolicy, userId);
   }
 
   async getPendingRequests(userId: string): Promise<{
@@ -390,9 +397,11 @@ export class FriendsService {
       };
     };
 
+    const mask = (rows: FriendRequestView[]) =>
+      maskPrivateRows(rows, (r) => r.userId, this.agePolicy, userId);
     return {
-      incoming: incoming.map(mapRequest),
-      outgoing: outgoing.map(mapRequest),
+      incoming: await mask(incoming.map(mapRequest)),
+      outgoing: await mask(outgoing.map(mapRequest)),
     };
   }
 

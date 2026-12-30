@@ -144,7 +144,7 @@ export function BotSelector({
                     </div>
                   </div>
                   {isActive && (
-                    <span className="text-[var(--primary)] text-sm shrink-0">
+                    <span className="text-[var(--primaryFg)] text-sm shrink-0">
                       ✓
                     </span>
                   )}

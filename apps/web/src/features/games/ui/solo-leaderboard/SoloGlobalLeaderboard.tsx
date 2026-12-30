@@ -11,6 +11,7 @@ import {
   type SoloLeaderboardEntry,
 } from '@/shared/api/soloScores';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar';
+import { usePrivatePlayerLabel } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import { formatDuration } from '../SoloGameStats';
 
 interface SoloGlobalLeaderboardProps {
@@ -86,6 +87,7 @@ export function SoloGlobalLeaderboard({
   showUndoTab = false,
 }: SoloGlobalLeaderboardProps) {
   const router = useRouter();
+  const privateLabel = usePrivatePlayerLabel();
   const routes = useRoutes();
   const { t } = useTranslation();
   const [page, setPage] = useState(0);
@@ -183,7 +185,9 @@ export function SoloGlobalLeaderboard({
           <div className="flex flex-col gap-1.5">
             {entries.map((entry) => {
               const isMe = currentUserId && entry.playerId === currentUserId;
-              const name = entry.displayName || entry.username;
+              const name = entry.isPrivate
+                ? privateLabel
+                : entry.displayName || entry.username;
 
               return (
                 <div
@@ -195,11 +199,13 @@ export function SoloGlobalLeaderboard({
                       : 'border-[var(--glassBorder)] bg-[var(--glassBg)] hover:border-[var(--glassBorderStrong)] hover:bg-[var(--backgroundHover)]',
                   )}
                   onClick={() =>
+                    !entry.isPrivate &&
                     router.push(routes.playerProfile(entry.playerId))
                   }
-                  role="link"
-                  tabIndex={0}
+                  role={entry.isPrivate ? undefined : 'link'}
+                  tabIndex={entry.isPrivate ? undefined : 0}
                   onKeyDown={(e) => {
+                    if (entry.isPrivate) return;
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       router.push(routes.playerProfile(entry.playerId));
@@ -230,6 +236,7 @@ export function SoloGlobalLeaderboard({
                     <EquippedPlayerAvatar
                       size="sm"
                       name={name}
+                      isPrivate={entry.isPrivate}
                       equippedAvatarId={entry.equippedAvatarId}
                       equippedBadgeId={entry.equippedBadgeId}
                       equippedNameColorId={entry.equippedNameColorId}

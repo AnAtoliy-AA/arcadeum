@@ -108,7 +108,7 @@ export class MarketingConsentService {
           $set,
           $push: { history: { $each: events, $slice: -HISTORY_LIMIT } },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean<PreferenceLean | null>();
     return this.toView(row);
@@ -119,6 +119,29 @@ export class MarketingConsentService {
     if (!Types.ObjectId.isValid(userId)) return false;
     const view = await this.get(userId);
     return channel === 'email' ? view.emailMarketing : view.pushPromotions;
+  }
+
+  /**
+   * Bulk variant of `canSend`: the subset of `userIds` (24-hex ObjectIds)
+   * that granted consent for `channel`. Used by batch senders (crons).
+   */
+  async consentedUserIds(
+    userIds: string[],
+    channel: MarketingChannel,
+  ): Promise<Set<string>> {
+    const valid = userIds.filter((id) => Types.ObjectId.isValid(id));
+    if (valid.length === 0) return new Set();
+    const field = channel === 'email' ? 'emailMarketing' : 'pushPromotions';
+    const rows = await this.model
+      .find(
+        {
+          userId: { $in: valid.map((id) => new Types.ObjectId(id)) },
+          [field]: true,
+        },
+        { userId: 1 },
+      )
+      .lean<Array<{ userId: Types.ObjectId }>>();
+    return new Set(rows.map((r) => r.userId.toHexString()));
   }
 
   /** Stateless, non-expiring unsubscribe token (CAN-SPAM: 30+ days valid). */

@@ -231,14 +231,14 @@ export function HandRail({
                   canPlay
                     ? 'text-[#062317]'
                     : isInvalid
-                      ? 'text-[#ef4444]'
+                      ? 'text-[var(--errorFg)]'
                       : 'text-slate-300',
                 )}
               >
                 {combo.label}
               </span>
               {isInvalid && (
-                <span className="text-[9px] font-bold text-[#ef4444] uppercase tracking-[0.5px] mt-0.5">
+                <span className="text-[9px] font-bold text-[var(--errorFg)] uppercase tracking-[0.5px] mt-0.5">
                   ✕ {t('games.table.mobile.cancel')}
                 </span>
               )}

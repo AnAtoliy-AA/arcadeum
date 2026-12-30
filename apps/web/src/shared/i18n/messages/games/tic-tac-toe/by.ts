@@ -221,6 +221,13 @@ export const byMessages = {
       winner: '{{player}} перамог',
       draw: 'Нічыя',
     },
+    a11y: {
+      board:
+        'Поле крыжыкаў-нулікаў {{size}} на {{size}}. Стрэлкі перасоўваюць фокус, Enter або Прабел ставяць знак.',
+      cellEmpty: 'Радок {{row}}, слупок {{col}}: пуста',
+      cellMark: 'Радок {{row}}, слупок {{col}}: {{mark}}',
+      movePlayed: '{{name}} паставіў {{mark}} на {{cell}}',
+    },
     score: {
       x: 'Перамогі X',
       o: 'Перамогі O',

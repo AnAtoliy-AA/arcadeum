@@ -20,7 +20,7 @@ export function ShopSignInBanner({ labels }: ShopSignInBannerProps) {
       <Typography uiSize="xl" weight="700">
         {labels.title}
       </Typography>
-      <Typography uiSize="md" color="#94a3b8">
+      <Typography uiSize="md" color="var(--textSecondary)">
         {labels.body}
       </Typography>
       <div className="flex flex-row items-stretch">

@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { MythicSpotlight, RunnerUpCard } from '@arcadeum/ui';
 import { EquippedPlayerAvatar } from '@/shared/ui/PlayerAvatar';
+import { usePlayerName } from '@/shared/ui/PlayerAvatar/usePrivatePlayerLabel';
 import type {
   LeaderboardPlayer,
   Region,
@@ -38,15 +39,16 @@ export function TopPodiumSection({
   regionLabels,
 }: TopPodiumSectionProps) {
   const router = useRouter();
+  const playerName = usePlayerName();
 
   if (mythic) {
     return (
       <div className="flex flex-row gap-4 flex-wrap items-stretch">
-        <div className="flex-[2] min-w-[360px] relative">
+        <div className="flex-[2] min-w-full sm:min-w-[360px] relative">
           <MythicBloom />
           <MythicSpotlight
             rank={mythic.rank}
-            name={mythic.name}
+            name={playerName(mythic.name, mythic.isPrivate)}
             rating={mythic.rating}
             ratingDelta={mythic.ratingDelta}
             streak={mythic.streak}
@@ -54,7 +56,8 @@ export function TopPodiumSection({
             recentForm={mythic.recentForm}
             portrait={
               <EquippedPlayerAvatar
-                name={mythic.name}
+                name={playerName(mythic.name, mythic.isPrivate)}
+                isPrivate={mythic.isPrivate}
                 size="lg"
                 equippedAvatarId={mythic.equippedAvatarId}
                 equippedBadgeId={mythic.equippedBadgeId}
@@ -77,27 +80,36 @@ export function TopPodiumSection({
             )}
             recentLabel={mythicLabels.recentLabel ?? 'Last 12 matches'}
             challengeLabel={mythicLabels.cta ?? 'View profile'}
-            onChallenge={() => {
-              router.push(`/players/${mythic.id}`);
-            }}
+            onChallenge={
+              mythic.isPrivate
+                ? undefined
+                : () => {
+                    router.push(`/players/${mythic.id}`);
+                  }
+            }
           />
         </div>
         {second ? (
           <div className="flex flex-col items-stretch flex-1 min-w-[220px] gap-3">
             <RunnerUpCard
               place={2}
-              name={second.name}
+              name={playerName(second.name, second.isPrivate)}
               rating={second.rating}
               wins={second.wins}
               winrate={second.winrate}
               region={regionLabel(second.region, regionLabels)}
               placeLabel={mythicLabels.runnerUp ?? 'Runner · Up'}
-              onClick={() => {
-                router.push(`/players/${encodeURIComponent(second.id)}`);
-              }}
+              onClick={
+                second.isPrivate
+                  ? undefined
+                  : () => {
+                      router.push(`/players/${encodeURIComponent(second.id)}`);
+                    }
+              }
               avatar={
                 <EquippedPlayerAvatar
-                  name={second.name}
+                  name={playerName(second.name, second.isPrivate)}
+                  isPrivate={second.isPrivate}
                   size="sm"
                   equippedAvatarId={second.equippedAvatarId}
                   equippedBadgeId={second.equippedBadgeId}
@@ -114,18 +126,23 @@ export function TopPodiumSection({
             {third ? (
               <RunnerUpCard
                 place={3}
-                name={third.name}
+                name={playerName(third.name, third.isPrivate)}
                 rating={third.rating}
                 wins={third.wins}
                 winrate={third.winrate}
                 region={regionLabel(third.region, regionLabels)}
                 placeLabel={mythicLabels.thirdPlace ?? '3rd · Place'}
-                onClick={() => {
-                  router.push(`/players/${encodeURIComponent(third.id)}`);
-                }}
+                onClick={
+                  third.isPrivate
+                    ? undefined
+                    : () => {
+                        router.push(`/players/${encodeURIComponent(third.id)}`);
+                      }
+                }
                 avatar={
                   <EquippedPlayerAvatar
-                    name={third.name}
+                    name={playerName(third.name, third.isPrivate)}
+                    isPrivate={third.isPrivate}
                     size="sm"
                     equippedAvatarId={third.equippedAvatarId}
                     equippedBadgeId={third.equippedBadgeId}
@@ -152,7 +169,7 @@ export function TopPodiumSection({
         className="flex flex-row gap-4 flex-wrap items-stretch"
         aria-hidden="true"
       >
-        <div className="flex-[2] min-w-[360px] h-[340px] rounded-3xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
+        <div className="flex-[2] min-w-full sm:min-w-[360px] h-[340px] rounded-3xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
         <div className="flex flex-col items-stretch flex-1 min-w-[220px] gap-3">
           <div className="h-[164px] rounded-2xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />
           <div className="h-[164px] rounded-2xl border border-[var(--borderColor)]/40 bg-[rgba(255,255,255,0.02)] animate-pulse" />

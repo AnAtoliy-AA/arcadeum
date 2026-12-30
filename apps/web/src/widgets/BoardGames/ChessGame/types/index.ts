@@ -154,6 +154,8 @@ export interface ChessClientState {
   /** Game aborted before both sides moved: no result (optional). */
   isAborted?: boolean;
   drawOfferedBy: string | null;
+  /** Move count at each color's last draw offer (re-offer guard, optional). */
+  drawOfferPlies?: { white: number; black: number };
   takebackOfferedBy: string | null;
   takebackMoveIndex: number | null;
   clocks: Record<PieceColor, PlayerClock> | null;

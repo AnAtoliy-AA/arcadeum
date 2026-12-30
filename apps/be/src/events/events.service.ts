@@ -260,7 +260,7 @@ export class EventsService implements OnModuleInit {
       update.activeGamesCount = Math.max(0, dto.activeGamesCount);
 
     const updated = (await this.eventModel
-      .findByIdAndUpdate(id, { $set: update }, { new: true })
+      .findByIdAndUpdate(id, { $set: update }, { returnDocument: 'after' })
       .lean()
       .exec()) as unknown as LeanEvent | null;
 

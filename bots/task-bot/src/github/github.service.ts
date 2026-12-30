@@ -1,17 +1,21 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { execFileSync, spawn } from 'child_process';
+import { execFileSync } from 'child_process';
 import { mkdirSync, rmSync } from 'fs';
 import { NotificationService } from '../notification/notification.service';
 
 import { GitHubApiService } from './github.api.service';
 import { GitHubGitService } from './github.git.service';
+import { cleanWorkdir, extractRequirements, spawnAsync } from './github.shell';
 import {
-  GitHubIssue,
+  runCheckAndFixCI,
+  runFixPR,
+  type GitHubWorkflowDeps,
+} from './github.workflows';
+import {
   GitHubIssueView,
   GitHubIssueListItem,
   GitHubPRView,
-  GitHubReview,
   GitHubIssueBody,
 } from './github.types';
 
@@ -28,6 +32,15 @@ export class GitHubService {
     private readonly git: GitHubGitService,
     private readonly notificationService: NotificationService,
   ) {}
+
+  private get workflowDeps(): GitHubWorkflowDeps {
+    return {
+      logger: this.logger,
+      git: this.git,
+      notificationService: this.notificationService,
+      fetchErrorLogs: (failedChecks) => this.fetchErrorLogs(failedChecks),
+    };
+  }
 
   createIssue(issue: GitHubIssueBody): string | null {
     return this.api.createIssue(issue);
@@ -64,16 +77,11 @@ export class GitHubService {
     return this.api.getCIFailureLogs(runUrl);
   }
 
-  getPrReviews(
-    prNumber: string,
-  ): Array<{ body: string; state: string }> {
+  getPrReviews(prNumber: string): Array<{ body: string; state: string }> {
     return this.api.getPrReviews(prNumber);
   }
 
-  listIssues(
-    label: string,
-    limit: number,
-  ): GitHubIssueListItem[] {
+  listIssues(label: string, limit: number): GitHubIssueListItem[] {
     return this.api.listIssues(label, limit);
   }
 
@@ -127,21 +135,26 @@ export class GitHubService {
 
       const branchName = `task-${issueNum}-${titleSlug}`;
 
-      this.cleanWorkdir(cwd);
+      cleanWorkdir(cwd);
 
       try {
-        execFileSync('git', ['worktree', 'prune'], { encoding: 'utf-8', cwd: this.getCwd() });
+        execFileSync('git', ['worktree', 'prune'], {
+          encoding: 'utf-8',
+          cwd: this.getCwd(),
+        });
       } catch {
         // ignore prune errors
       }
 
       const branchExists = execFileSync(
-        'git', ['branch', '--list', branchName],
+        'git',
+        ['branch', '--list', branchName],
         { encoding: 'utf-8', cwd },
       ).trim();
       if (branchExists) {
         const aheadCount = execFileSync(
-          'git', ['log', `origin/develop..${branchName}`, '--oneline'],
+          'git',
+          ['log', `origin/develop..${branchName}`, '--oneline'],
           { encoding: 'utf-8', cwd },
         ).trim();
         if (aheadCount) {
@@ -160,7 +173,7 @@ export class GitHubService {
 
       this.git.installDeps(cwd);
 
-      const requirements = this.extractRequirements(data.body);
+      const requirements = extractRequirements(data.body);
       const hasRealRequirements =
         requirements.length > 0 && !requirements.every((r) => r === 'TBD');
 
@@ -199,11 +212,20 @@ export class GitHubService {
         '- Never leave the repo in a dirty state.',
       ].join('\n');
 
-      const escapedPrompt = prompt.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+      const escapedPrompt = prompt
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, '\\n');
 
       const cli = 'opencode';
-      const runArgs = ['run', escapedPrompt, '-m', 'opencode/mimo-v2.5-free', '--dangerously-skip-permissions'];
-      await this.spawnAsync(cli, runArgs, {
+      const runArgs = [
+        'run',
+        escapedPrompt,
+        '-m',
+        'opencode/mimo-v2.5-free',
+        '--dangerously-skip-permissions',
+      ];
+      await spawnAsync(cli, runArgs, {
         cwd,
         timeout: 900_000,
         env: { HUSKY: '0' },
@@ -217,23 +239,35 @@ export class GitHubService {
             timestamp: Date.now(),
             type: 'timeout-prompt',
           });
-          return this.notificationService.waitForTimeoutResponse(`timeout-${issueNum}`, 3 * 60 * 1000);
+          return this.notificationService.waitForTimeoutResponse(
+            `timeout-${issueNum}`,
+            3 * 60 * 1000,
+          );
         },
       }).catch((err) => {
-        this.logger.warn(`AI engine finished with error: ${(err as Error).message} — checking for partial changes`);
+        this.logger.warn(
+          `AI engine finished with error: ${(err as Error).message} — checking for partial changes`,
+        );
       });
 
       execFileSync('git', ['add', '-A'], { encoding: 'utf-8', cwd });
 
       let hasChanges = false;
       try {
-        execFileSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf-8', cwd });
+        execFileSync('git', ['diff', '--cached', '--quiet'], {
+          encoding: 'utf-8',
+          cwd,
+        });
       } catch {
         hasChanges = true;
       }
 
       if (!hasChanges) {
-        return { success: false, message: 'No changes to commit — the AI engine did not produce any modifications.' };
+        return {
+          success: false,
+          message:
+            'No changes to commit — the AI engine did not produce any modifications.',
+        };
       }
 
       const scope = data.title.match(/ARC-\d+/)?.[0] || `task-${issueNum}`;
@@ -245,16 +279,28 @@ export class GitHubService {
         .trim()
         .slice(0, 72);
 
-      execFileSync('git', ['commit', '--no-verify', '-m', `feat(${scope}): ${msg}`], {
-        encoding: 'utf-8',
-        cwd,
-      });
+      execFileSync(
+        'git',
+        ['commit', '--no-verify', '-m', `feat(${scope}): ${msg}`],
+        {
+          encoding: 'utf-8',
+          cwd,
+        },
+      );
 
-      this.logger.log(`Committed on branch ${branchName} — processor will push`);
+      this.logger.log(
+        `Committed on branch ${branchName} — processor will push`,
+      );
 
-      return { success: true, message: `Committed on ${branchName}`, branchName };
+      return {
+        success: true,
+        message: `Committed on ${branchName}`,
+        branchName,
+      };
     } catch (err) {
-      this.logger.error(`Implementation failed for #${issueNum}: ${(err as Error).message}`);
+      this.logger.error(
+        `Implementation failed for #${issueNum}: ${(err as Error).message}`,
+      );
       return {
         success: false,
         message: `Implementation failed: ${(err as Error).message}`,
@@ -272,124 +318,7 @@ export class GitHubService {
       reviewComments?: string;
     },
   ): Promise<{ success: boolean; message: string; branchName?: string }> {
-    try {
-      const { branchName, failedChecks = [], reviewComments = '' } = data;
-
-      const promptParts: string[] = [
-        `Fix all issues on PR #${prNumber} (branch: ${branchName}).`,
-        '',
-      ];
-
-      if (failedChecks.length > 0) {
-        promptParts.push('## CI Failures');
-        for (const f of failedChecks) {
-          promptParts.push(`- ${f.name}`);
-        }
-
-        const errorOutput = this.fetchErrorLogs(failedChecks);
-        if (errorOutput) {
-          promptParts.push('', '## Actual Error Output', '```', errorOutput, '```');
-        }
-
-        promptParts.push(
-          '',
-          'Fix the issues shown in the error output above.',
-          '',
-        );
-      }
-
-      if (reviewComments) {
-        promptParts.push('## Review Comments');
-        promptParts.push(reviewComments);
-        promptParts.push(
-          '',
-          'Address all review feedback. Apply suggestions where provided.',
-          '',
-        );
-      }
-
-      if (failedChecks.length === 0 && !reviewComments) {
-        promptParts.push('No CI failures or review comments found.');
-      }
-
-      promptParts.push(
-        '## Verification',
-        'After making changes, run ALL of these to verify:',
-        '- `pnpm lint`',
-        '- `pnpm --filter web type-check`',
-        '- `pnpm --filter be build`',
-        '- `pnpm --filter be test`',
-        '',
-        '## Rules',
-        '- DO NOT load any skills or plugins.',
-        '- DO NOT explore the codebase beyond what is needed to fix the error.',
-        '- DO NOT run `gh issue list` or `gh issue view`.',
-        '- DO NOT create tasks or use the task/actor tools.',
-        '- DO NOT implement new features — only fix the specific error shown above.',
-        '- Max 500 lines per file.',
-        '- Do not add comments unless asked.',
-        '- Do NOT run `git commit`, `git add`, or `git push` under ANY circumstances.',
-        '- The processor handles all git operations after you finish.',
-        '- Just make code changes and run the verification commands above.',
-      );
-
-      const prompt = promptParts.join('\n');
-      const escapedPrompt = prompt.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
-
-      this.cleanWorkdir(cwd);
-      execFileSync('git', ['fetch', 'origin'], { encoding: 'utf-8', cwd });
-      execFileSync('git', ['checkout', '-B', branchName, `origin/${branchName}`], { encoding: 'utf-8', cwd });
-      try {
-        execFileSync('git', ['config', 'core.hooksPath', '/dev/null'], { encoding: 'utf-8', cwd });
-      } catch {
-        // ignore
-      }
-
-      this.git.installDeps(cwd);
-
-      const cli = 'opencode';
-      const runArgs = ['run', escapedPrompt, '-m', 'opencode/mimo-v2.5-free', '--dangerously-skip-permissions'];
-      await this.spawnAsync(cli, runArgs, {
-        cwd,
-        timeout: 900_000,
-        env: { HUSKY: '0' },
-        onTimeoutApproaching: async () => {
-          await this.notificationService.publish({
-            jobId: `timeout-fix-${prNumber}`,
-            issueNum: prNumber,
-            engine,
-            success: true,
-            message: `AI engine is taking longer than expected on PR #${prNumber}. Continue or abort?`,
-            timestamp: Date.now(),
-            type: 'timeout-prompt',
-          });
-          return this.notificationService.waitForTimeoutResponse(`timeout-fix-${prNumber}`, 3 * 60 * 1000);
-        },
-      }).catch((err) => {
-        this.logger.warn(`AI engine finished with error: ${(err as Error).message} — checking for partial changes`);
-      });
-
-      execFileSync('git', ['add', '-A'], { encoding: 'utf-8', cwd });
-
-      let hasChanges = false;
-      try {
-        execFileSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf-8', cwd });
-      } catch {
-        hasChanges = true;
-      }
-
-      if (!hasChanges) {
-        return { success: true, message: 'No changes needed' };
-      }
-
-      execFileSync('git', ['commit', '--no-verify', '-m', 'fix: resolve CI failures and review feedback'], { encoding: 'utf-8', cwd });
-
-      this.logger.log(`Fixes committed on ${branchName} — processor will push`);
-
-      return { success: true, message: `Fixes committed on ${branchName}`, branchName };
-    } catch (err) {
-      return { success: false, message: `Fix failed: ${(err as Error).message}` };
-    }
+    return runFixPR(this.workflowDeps, prNumber, engine, cwd, data);
   }
 
   async checkAndFixCI(
@@ -401,106 +330,7 @@ export class GitHubService {
       failedChecks: Array<{ name: string; state: string; link: string }>;
     },
   ): Promise<{ success: boolean; message: string; branchName?: string }> {
-    try {
-      const { branchName, failedChecks } = data;
-
-      const failedNames = failedChecks.map((c) => c.name).join(', ');
-      const promptParts: string[] = [
-        `Fix CI failures for PR #${prNumber}: ${failedNames}`,
-        '',
-        'CI failed checks:',
-        ...failedChecks.map((c) => `- ${c.name}: ${c.link}`),
-      ];
-
-      const errorOutput = this.fetchErrorLogs(failedChecks);
-      if (errorOutput) {
-        promptParts.push('', '## Actual Error Output', '```', errorOutput, '```');
-      }
-
-      promptParts.push(
-        '',
-        'Instructions:',
-        '- Fix the issues shown in the error output above.',
-        '- If no error output is available, run the failing commands locally to see errors.',
-        '',
-        '## Verification',
-        'After making changes, run ALL of these to verify:',
-        '- `pnpm lint`',
-        '- `pnpm --filter web type-check`',
-        '- `pnpm --filter be build`',
-        '- `pnpm --filter be test`',
-        '',
-        '## Rules',
-        '- DO NOT load any skills or plugins.',
-        '- DO NOT explore the codebase beyond what is needed to fix the error.',
-        '- DO NOT run `gh issue list` or `gh issue view`.',
-        '- DO NOT create tasks or use the task/actor tools.',
-        '- DO NOT implement new features — only fix the specific error shown above.',
-        '- Max 500 lines per file.',
-        '- Do not add comments unless asked.',
-        '- Do NOT run `git commit`, `git add`, or `git push` under ANY circumstances.',
-        '- The processor handles all git operations after you finish.',
-        '- Just make code changes and run the verification commands above.',
-      );
-
-      const fixPrompt = promptParts.join('\n');
-
-      const escapedPrompt = fixPrompt.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
-
-      this.cleanWorkdir(cwd);
-      execFileSync('git', ['fetch', 'origin'], { encoding: 'utf-8', cwd });
-      execFileSync('git', ['checkout', '-B', branchName, `origin/${branchName}`], { encoding: 'utf-8', cwd });
-      try {
-        execFileSync('git', ['config', 'core.hooksPath', '/dev/null'], { encoding: 'utf-8', cwd });
-      } catch {
-        // ignore
-      }
-
-      this.git.installDeps(cwd);
-
-      const cli = 'opencode';
-      const runArgs = ['run', escapedPrompt, '-m', 'opencode/mimo-v2.5-free', '--dangerously-skip-permissions'];
-      await this.spawnAsync(cli, runArgs, {
-        cwd,
-        timeout: 900_000,
-        env: { HUSKY: '0' },
-        onTimeoutApproaching: async () => {
-          await this.notificationService.publish({
-            jobId: `timeout-ci-${prNumber}`,
-            issueNum: prNumber,
-            engine,
-            success: true,
-            message: `AI engine is taking longer than expected on CI fix for PR #${prNumber}. Continue or abort?`,
-            timestamp: Date.now(),
-            type: 'timeout-prompt',
-          });
-          return this.notificationService.waitForTimeoutResponse(`timeout-ci-${prNumber}`, 3 * 60 * 1000);
-        },
-      }).catch((err) => {
-        this.logger.warn(`AI engine finished with error: ${(err as Error).message} — checking for partial changes`);
-      });
-
-      execFileSync('git', ['add', '-A'], { encoding: 'utf-8', cwd });
-
-      let hasChanges = false;
-      try {
-        execFileSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf-8', cwd });
-      } catch {
-        hasChanges = true;
-      }
-
-      if (!hasChanges) {
-        return { success: true, message: 'No changes needed — CI failures may require manual investigation' };
-      }
-
-      execFileSync('git', ['commit', '--no-verify', '-m', 'fix: resolve CI failures'], { encoding: 'utf-8', cwd });
-
-      this.logger.log(`CI fixes committed on ${branchName} — processor will push`);
-
-      return { success: true, message: `Fixes committed on ${branchName}`, branchName };
-    } catch (err) {
-      return { success: false, message: `CI fix failed: ${(err as Error).message}` };
-    }
+    return runCheckAndFixCI(this.workflowDeps, prNumber, engine, cwd, data);
   }
 
   createWorktree(jobId: string): string {
@@ -523,10 +353,19 @@ export class GitHubService {
         // ignore
       }
       try {
-        execFileSync('git', ['remote', 'set-url', 'origin', 'https://github.com/AnAtoliy-AA/arcadeum.git'], {
-          encoding: 'utf-8',
-          cwd: worktreePath,
-        });
+        execFileSync(
+          'git',
+          [
+            'remote',
+            'set-url',
+            'origin',
+            'https://github.com/AnAtoliy-AA/arcadeum.git',
+          ],
+          {
+            encoding: 'utf-8',
+            cwd: worktreePath,
+          },
+        );
       } catch {
         // ignore
       }
@@ -573,7 +412,11 @@ export class GitHubService {
     for (const { name, cmd } of commands) {
       try {
         this.logger.log(`Verifying: ${name}`);
-        execFileSync(cmd[0], cmd.slice(1), { encoding: 'utf-8', cwd, timeout: 300_000 });
+        execFileSync(cmd[0], cmd.slice(1), {
+          encoding: 'utf-8',
+          cwd,
+          timeout: 300_000,
+        });
         this.logger.log(`✓ ${name} passed`);
       } catch (err) {
         const msg = (err as Error).message.slice(0, 500);
@@ -601,15 +444,6 @@ export class GitHubService {
     this.lastGhCallTime = Date.now();
   }
 
-  private cleanWorkdir(cwd: string): void {
-    try {
-      execFileSync('git', ['checkout', '--', '.'], { encoding: 'utf-8', cwd });
-      execFileSync('git', ['clean', '-fd'], { encoding: 'utf-8', cwd });
-    } catch {
-      // ignore — repo may be in a bad state
-    }
-  }
-
   private fetchErrorLogs(
     failedChecks: Array<{ name: string; state: string; link: string }>,
   ): string {
@@ -622,97 +456,5 @@ export class GitHubService {
       }
     }
     return allLogs.join('\n\n').slice(0, 6000);
-  }
-
-  private extractRequirements(body: string): string[] {
-    const reqSection = body.split('## Requirements')[1];
-    if (!reqSection) return ['TBD'];
-    return reqSection
-      .split('\n')
-      .filter((l) => l.startsWith('- [ ]'))
-      .map((l) => l.replace(/^- \[ \]\s*/, ''));
-  }
-
-  private spawnAsync(
-    cmd: string,
-    args: string[],
-    opts: {
-      cwd: string;
-      timeout?: number;
-      env?: Record<string, string>;
-      onTimeoutApproaching?: () => Promise<'continue' | 'abort'>;
-    },
-  ): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const child = spawn(cmd, args, {
-        cwd: opts.cwd,
-        stdio: ['ignore', 'pipe', 'pipe'],
-        env: { ...process.env, ...opts.env },
-      });
-      let stdout = '';
-      let stderr = '';
-      let settled = false;
-      let currentTimer: NodeJS.Timeout | undefined;
-      let warningTimer: NodeJS.Timeout | undefined;
-      child.stdout?.on('data', (d: Buffer) => (stdout += d.toString()));
-      child.stderr?.on('data', (d: Buffer) => (stderr += d.toString()));
-
-      const killChild = () => {
-        try {
-          process.kill(-child.pid!, 'SIGTERM');
-        } catch {
-          try { child.kill('SIGTERM'); } catch { /* ignore */ }
-        }
-      };
-
-      const startTimer = (remainingMs: number) => {
-        if (currentTimer) clearTimeout(currentTimer);
-        if (warningTimer) clearTimeout(warningTimer);
-
-        const warningMs = Math.max(0, remainingMs - 100_000);
-        if (opts.onTimeoutApproaching && warningMs > 0) {
-          warningTimer = setTimeout(() => {
-            if (settled) return;
-            opts.onTimeoutApproaching!().then((action) => {
-              if (settled) return;
-              if (action === 'abort') {
-                settled = true;
-                killChild();
-                reject(new Error('Aborted by user'));
-              } else {
-                startTimer(900_000);
-              }
-            });
-          }, warningMs);
-        }
-
-        currentTimer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          killChild();
-          reject(new Error(`Timeout after ${Math.round(remainingMs / 1000)}s`));
-        }, remainingMs);
-      };
-
-      if (opts.timeout) {
-        startTimer(opts.timeout);
-      }
-
-      child.on('close', (code) => {
-        if (settled) return;
-        settled = true;
-        if (currentTimer) clearTimeout(currentTimer);
-        if (warningTimer) clearTimeout(warningTimer);
-        if (code === 0) resolve(stdout.trim());
-        else reject(new Error(stderr || `Exit code ${code}`));
-      });
-      child.on('error', (err) => {
-        if (settled) return;
-        settled = true;
-        if (currentTimer) clearTimeout(currentTimer);
-        if (warningTimer) clearTimeout(warningTimer);
-        reject(err);
-      });
-    });
   }
 }

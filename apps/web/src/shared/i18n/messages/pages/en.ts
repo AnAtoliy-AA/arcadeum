@@ -318,6 +318,11 @@ export const en = {
         subtitle: 'Classic cross & circle',
         icon: '🎯',
       },
+      tower_defense_v1: {
+        name: 'Tower Defense',
+        subtitle: 'Co-op wave defense',
+        icon: '🏰',
+      },
     },
     cup: {
       eyebrow: 'Tournament',

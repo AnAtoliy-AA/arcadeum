@@ -26,7 +26,7 @@ export function GamesCatalogCard({
   return (
     <div
       className={`group box-border relative flex flex-col justify-between rounded-2xl bg-[var(--glassBg)] border border-[var(--borderColor)] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-[var(--primary)]/50 text-inherit [content-visibility:auto] [contain-intrinsic-size:auto_400px] ${
-        isDisabled ? 'opacity-70 pointer-events-none' : ''
+        isDisabled ? 'saturate-50 pointer-events-none' : ''
       }`}
     >
       <Link
@@ -83,7 +83,7 @@ export function GamesCatalogCard({
         <div className="box-border p-5 pb-3 flex flex-col flex-1 justify-between gap-3">
           <div className="box-border flex flex-col gap-2">
             <div className="box-border flex items-center justify-between gap-2">
-              <h2 className="box-border m-0 text-xl font-bold text-[var(--color)] group-hover:text-[var(--primary)] transition-colors truncate">
+              <h2 className="box-border m-0 text-xl font-bold text-[var(--color)] group-hover:text-[var(--primaryFg)] transition-colors truncate">
                 {game.name}
               </h2>
             </div>
@@ -106,7 +106,7 @@ export function GamesCatalogCard({
           <Link
             href={`/${locale}/offline/${game.offlineSlug}`}
             data-testid={`games-catalog-offline-${game.id}`}
-            className="box-border inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md bg-[var(--primary)]/15 text-[var(--color)] border border-[var(--primary)]/40 hover:bg-[var(--primary)]/25 transition-colors"
+            className="box-border inline-flex min-h-11 items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md sm:min-h-0 bg-[var(--primary)]/15 text-[var(--color)] border border-[var(--primary)]/40 hover:bg-[var(--primary)]/25 transition-colors"
           >
             📶 {offlineBadgeLabel}
           </Link>

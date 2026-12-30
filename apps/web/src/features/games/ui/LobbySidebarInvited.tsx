@@ -106,7 +106,7 @@ export function LobbySidebarInvited({
                 <LobbyPlayerName className="line-through">
                   {u.displayName}
                 </LobbyPlayerName>
-                <InfoLabel className="text-[#ef4444]">
+                <InfoLabel className="text-[var(--errorFg)]">
                   {declinedLabel}
                 </InfoLabel>
               </PlayerInfo>

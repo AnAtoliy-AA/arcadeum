@@ -1,6 +1,22 @@
 export const esMessages = {
   backgammon_v1: {
     name: 'Backgammon',
+    a11y: {
+      board:
+        'Tablero de backgammon. Usa las flechas para moverte entre puntos y Enter o Espacio para elegir una ficha o un destino.',
+      pointEmpty: 'Punto {{n}}: vacío',
+      pointMine: 'Punto {{n}}: {{count}} de tus fichas',
+      pointTheirs: 'Punto {{n}}: {{count}} fichas del rival',
+      selected: 'seleccionado',
+      legalMove: 'movimiento legal',
+      legalHit: 'movimiento legal, captura una ficha',
+      movePlayed: '{{player}} movió una ficha de {{from}} a {{to}}',
+      movePlayedHit:
+        '{{player}} movió una ficha de {{from}} a {{to}} y capturó una ficha',
+      movePlayedOff: '{{player}} sacó una ficha de {{from}}',
+      fromBar: 'la barra',
+      rolled: '{{player}} sacó {{a}} y {{b}}',
+    },
     description:
       'Clásico juego de mesa de 24 puntos con tiradas de dados, descarte y capturas al bar',
     summary:

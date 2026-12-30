@@ -20,7 +20,7 @@ export function GameSectionHeading({
     <div className="box-border flex items-end justify-between gap-4">
       <div className="box-border flex flex-col gap-2 max-w-2xl">
         {kicker ? (
-          <span className="box-border inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+          <span className="box-border inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--primaryFg)]">
             <span
               aria-hidden="true"
               className="box-border h-0.5 w-6 rounded-full bg-[var(--primary)]"

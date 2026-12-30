@@ -61,11 +61,11 @@ export function CommunityChallengeCard({
         <div className="flex items-start justify-between gap-3 mb-2">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[var(--primary)]/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--primary)] font-mono">
+              <span className="rounded-md bg-[var(--primary)]/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--primaryFg)] font-mono">
                 {challenge.gameId.replace('-', ' ')}
               </span>
               {isComplete && (
-                <span className="rounded-md bg-[var(--success)]/15 px-2 py-0.5 text-xs font-semibold text-[var(--success)]">
+                <span className="rounded-md bg-[var(--success)]/15 px-2 py-0.5 text-xs font-semibold text-[var(--successFg)]">
                   {ll.completed}
                 </span>
               )}
@@ -91,7 +91,7 @@ export function CommunityChallengeCard({
               {challenge.currentProgress.toLocaleString()} /{' '}
               {challenge.target.toLocaleString()}
             </span>
-            <span className="text-[var(--primary)]">
+            <span className="text-[var(--primaryFg)]">
               {challenge.progressPercent}%
             </span>
           </div>

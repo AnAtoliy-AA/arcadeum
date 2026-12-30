@@ -14,6 +14,7 @@ import type { HeartsMessages } from './hearts/index';
 import type { SpadesMessages } from './spades/index';
 import type { GoMessages } from './go/index';
 import type { PachisiMessages } from './pachisi/index';
+import type { TowerDefenseMessages } from './tower-defense/index';
 import type { SolitaireMessages } from './solitaire/index';
 import type { MinesweeperMessages } from './minesweeper/index';
 import type { SudokuMessages } from './sudoku/index';
@@ -35,6 +36,7 @@ export type GamesMessagesBundle = SharedGamesMessages &
   SpadesMessages &
   GoMessages &
   PachisiMessages &
+  TowerDefenseMessages &
   SolitaireMessages &
   MinesweeperMessages &
   SudokuMessages &

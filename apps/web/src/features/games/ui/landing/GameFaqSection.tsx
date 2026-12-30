@@ -35,7 +35,7 @@ export function GameFaqSection({
               <span>{item.question}</span>
               <span
                 aria-hidden="true"
-                className="box-border shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
+                className="box-border shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[var(--primary)]/10 text-[var(--primaryFg)] motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
               >
                 <ChevronDownIcon />
               </span>

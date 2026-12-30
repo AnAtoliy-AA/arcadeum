@@ -1,4 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -81,12 +82,14 @@ export class LeaderboardsSeederService implements OnModuleInit {
     @InjectModel(Squad.name) private readonly squadModel: Model<Squad>,
     @InjectModel(TickerEvent.name)
     private readonly tickerEventModel: Model<TickerEvent>,
+    private readonly config: ConfigService,
   ) {}
 
   async onModuleInit(): Promise<void> {
-    if (process.env.NODE_ENV === 'production') return;
-    if (process.env.NODE_ENV === 'test') return;
-    if (process.env.LEADERBOARDS_AUTO_SEED === 'false') return;
+    const nodeEnv = this.config.get<string>('NODE_ENV');
+    if (nodeEnv === 'production') return;
+    if (nodeEnv === 'test') return;
+    if (this.config.get<string>('LEADERBOARDS_AUTO_SEED') === 'false') return;
     try {
       await this.seedIfEmpty();
     } catch (err) {

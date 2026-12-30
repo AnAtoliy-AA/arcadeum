@@ -129,3 +129,24 @@ describe('describeStep', () => {
     });
   });
 });
+
+describe('describeStep: tower defense (recorded game)', () => {
+  const steps = stepsOf('tower_defense_v1');
+  const described = steps.slice(1).map((s, i) => describeStep(steps[i], s));
+
+  it('describes every move with a localized key', () => {
+    expect(described.every((d) => d?.kind === 'key')).toBe(true);
+  });
+
+  it('names the tile of a placed tower and the wave that was fought', () => {
+    const kinds = new Set(
+      described.map((d) => (d?.kind === 'key' ? d.key : '')),
+    );
+    expect(kinds.has('buildTower')).toBe(true);
+    expect(kinds.has('waveFought') || kinds.has('endBuild')).toBe(true);
+    const build = described.find(
+      (d) => d?.kind === 'key' && d.key === 'buildTower',
+    );
+    expect(build?.kind === 'key' && build.params?.cell).toMatch(/^[A-J]\d$/);
+  });
+});

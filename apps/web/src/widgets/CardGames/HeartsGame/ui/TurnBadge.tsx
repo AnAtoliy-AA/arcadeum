@@ -73,7 +73,7 @@ export const TurnBadge = memo(function TurnBadge({
         <span
           aria-hidden="true"
           className={
-            myTurn ? 'text-[var(--accent)]' : 'text-[var(--heartColor)]'
+            myTurn ? 'text-[var(--primaryFg)]' : 'text-[var(--heartColor)]'
           }
         >
           ♥

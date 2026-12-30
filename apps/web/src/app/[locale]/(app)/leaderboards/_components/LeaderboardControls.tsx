@@ -43,7 +43,7 @@ function SegBtn({
       onClick={onClick}
       data-testid={dataTestId}
       className={cx(
-        'flex flex-row items-center cursor-pointer rounded-lg border px-3 py-2 hover:bg-[rgba(255,255,255,0.04)]',
+        'flex min-h-11 flex-row items-center cursor-pointer rounded-lg border px-3 py-2 hover:bg-[rgba(255,255,255,0.04)]',
         active
           ? 'border-[var(--mythicAccent)] bg-[rgba(236,72,153,0.12)]'
           : 'border-[var(--borderColor)] bg-[rgba(255,255,255,0.02)]',
@@ -104,7 +104,7 @@ export function LeaderboardControls({
               className={cx(
                 'text-[14px]',
                 scope === s
-                  ? 'font-bold text-[var(--mythicAccent)]'
+                  ? 'font-bold text-[var(--accentFg)]'
                   : 'font-medium',
               )}
             >

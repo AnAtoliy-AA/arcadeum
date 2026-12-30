@@ -1,9 +1,12 @@
 import { byBoard, bySettings } from './board-by';
 import { byClock } from './clock-by';
 import { byControls } from './controls-by';
+import { byTools } from './tools-by';
 import { byEndReasons } from './end-reasons-by';
 import { byMoveList } from './move-list-by';
 import { byPlay } from './play-by';
+import { byPuzzleA11y } from './puzzle-a11y-by';
+import { byThemes } from './themes-by';
 
 export const byMessages = {
   chess_v1: {
@@ -12,8 +15,11 @@ export const byMessages = {
     settings: bySettings,
     clock: byClock,
     controls: byControls,
+    tools: byTools,
     endReason: byEndReasons,
     play: byPlay,
+    puzzleA11y: byPuzzleA11y,
+    puzzleThemes: byThemes,
     name: 'Шахматы',
     description:
       'Класічная стратэгічная настольная гульня з поўнымі правіламі, уключаючы рокіраванне, узяцце на праходзе і прэміяцыю',
@@ -282,6 +288,8 @@ export const byMessages = {
     rules: {
       title: 'Правілы шахмат',
       objective: 'Мэта',
+      piecesText:
+        "♔ Кароль: на адну клетку ў любы бок. ♕ Ферзь: на любую адлегласць па прамой або дыяганалі. ♖ Ладдзя: па прамых лініях. ♗ Слон: па дыяганалях. ♘ Конь: скачок літарай Г. ♙ Пешка: на крок наперад (з пачатковай клеткі на два), б'е па дыяганалі.",
       objectiveText:
         'Мат каралю праціўніка. Кароль у маты, калі ён пад шахам і няма легальнага ходу для выратавання.',
       pieces: 'Фігуры',
@@ -385,6 +393,7 @@ export const byMessages = {
     status: {
       turn: 'Хад {{player}}',
       yourTurn: 'Ваш ход',
+      movePlayed: '{{player}} згуляў {{move}}',
       white: 'Белыя',
       black: 'Чорныя',
       toMove: 'ходзяць',
@@ -394,6 +403,7 @@ export const byMessages = {
       draw: 'Нічыя',
       moves: '{{count}} хадоў',
       promotionTitle: 'Прэміяваць пешку ў:',
+      promotionHint: 'Абярыце фігуру, у якую ператворыцца пешка',
       collapse: 'Згарнуць',
       showAll: 'Паказаць усе ({{count}})',
       copied: 'Скапіявана!',

@@ -30,12 +30,24 @@ function make(verify: unknown, ref: string | null = 'REF') {
 }
 
 describe('ArcPaymentService.verifyAndRedeem', () => {
-  it('verifies against the claimed wallet, then claims the signature', async () => {
+  it('ignores a claimed wallet: attacker cannot redeem a victim deposit by naming the payer', async () => {
+    const { svc, solana, registry } = make({ valid: true, reason: 'ok' }, null);
+    await expect(
+      svc.verifyAndRedeem({
+        ...base,
+        userId: 'attacker',
+        senderAddress: 'VICTIM',
+      }),
+    ).rejects.toThrow(new BadRequestException('gems.invalidTransaction'));
+    expect(solana.verifyTransactionDetailed).not.toHaveBeenCalled();
+    expect(registry.redeem).not.toHaveBeenCalled();
+  });
+
+  it('with a wallet claim and own session still binds to the reference only', async () => {
     const { svc, solana, registry } = make({ valid: true, reason: 'ok' });
     await svc.verifyAndRedeem({ ...base, senderAddress: 'W' });
     expect(solana.verifyTransactionDetailed).toHaveBeenCalledWith('sig', 25, {
-      senderAddress: 'W',
-      requiredReference: undefined,
+      requiredReference: 'REF',
     });
     expect(registry.redeem).toHaveBeenCalledWith('sig', 'u1', 'gems', 'pkg1');
   });
@@ -44,7 +56,6 @@ describe('ArcPaymentService.verifyAndRedeem', () => {
     const { svc, solana } = make({ valid: true, reason: 'ok' });
     await svc.verifyAndRedeem(base);
     expect(solana.verifyTransactionDetailed).toHaveBeenCalledWith('sig', 25, {
-      senderAddress: undefined,
       requiredReference: 'REF',
     });
   });

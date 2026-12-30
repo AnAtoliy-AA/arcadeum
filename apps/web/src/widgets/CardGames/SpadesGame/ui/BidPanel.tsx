@@ -49,7 +49,7 @@ export const BidPanel = memo(function BidPanel({
         <span className="text-xs font-bold text-[var(--foreground)]">
           {canBid ? t('games.spades_v1.game.selectBid') : ''}
         </span>
-        <span className="text-xs font-semibold text-[var(--accent)]">
+        <span className="text-xs font-semibold text-[var(--primaryFg)]">
           {selected != null
             ? selected === 0
               ? t('games.spades_v1.game.nilBid')

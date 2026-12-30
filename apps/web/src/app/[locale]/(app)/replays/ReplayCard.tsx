@@ -26,6 +26,7 @@ const GAME_ICONS: Record<string, string> = {
   spades_v1: '♠️',
   texas_holdem_v1: '🂠',
   pachisi_v1: '🎯',
+  tower_defense_v1: '🏰',
   cat_dash_v1: '🐱',
   glimworm_v1: '🪱',
 };
@@ -63,29 +64,29 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
     <Link
       href={`/replay/${replay.replayId}`}
       className={cx(
-        'group flex flex-col gap-3 rounded-xl border border-[rgba(255,255,255,0.06)] p-4',
-        'bg-[rgba(255,255,255,0.02)] transition-all duration-200',
-        'hover:border-[rgba(255,255,255,0.12)] hover:bg-[rgba(255,255,255,0.04)]',
+        'group flex flex-col gap-3 rounded-xl border border-[var(--glassBorder)] p-4',
+        'bg-[var(--glassBg)] transition-all duration-200',
+        'hover:border-[var(--glassBorderHover)] hover:bg-[var(--glassBgHover)]',
       )}
     >
       <div className="flex items-center gap-3">
         <span className="text-[24px]">{icon}</span>
         <div className="flex flex-col">
-          <span className="text-[14px] font-semibold text-[rgba(255,255,255,0.9)]">
+          <span className="text-[14px] font-semibold text-[var(--color)]">
             {gameName}
           </span>
-          <span className="text-[12px] text-[rgba(255,255,255,0.4)]">
+          <span className="text-[12px] text-[var(--textSecondary)]">
             {dateStr}
           </span>
         </div>
       </div>
 
-      <p className="truncate text-[13px] text-[rgba(255,255,255,0.6)]">
+      <p className="truncate text-[13px] text-[var(--textSecondary)]">
         {playerNames}
       </p>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[11px] text-[rgba(255,255,255,0.4)]">
+        <div className="flex items-center gap-2 text-[11px] text-[var(--textSecondary)]">
           <span>
             {t('games.replay.card.moves', {
               count: replay.totalMoves,
@@ -96,7 +97,7 @@ export function ReplayCard({ replay, t }: ReplayCardProps) {
           )}
         </div>
         {resultText && (
-          <span className="text-[11px] font-medium text-[var(--success)]">
+          <span className="text-[11px] font-medium text-[var(--successFg)]">
             {resultText}
           </span>
         )}

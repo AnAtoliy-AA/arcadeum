@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, Suspense, useEffect } from 'react';
 import { useLanguage } from '@/shared/i18n';
 import { useLiveStatsStore } from '@/features/live-stats';
 import { PageLayout } from '@arcadeum/ui/components/PageLayout/PageLayout';
@@ -130,7 +130,7 @@ export default function ContactView({
             />
             <div className="flex flex-col items-stretch gap-4 relative z-10">
               <div className="flex flex-row flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-[1.2px] uppercase text-[var(--accent)] border border-[var(--glassBorder)] bg-[var(--glassBg)]">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-[1.2px] uppercase text-[var(--primaryFg)] border border-[var(--glassBorder)] bg-[var(--glassBg)]">
                   <span
                     aria-hidden="true"
                     className="h-[7px] w-[7px] rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]"
@@ -192,7 +192,9 @@ export default function ContactView({
 
           <div className="flex flex-col gap-6 max-[800px]:flex-row max-[800px]:items-stretch [&>*]:min-w-0">
             <div className="flex flex-col gap-4 max-[800px]:flex-[1.6_1_0] max-[800px]:[&>:last-child]:flex-1">
-              <ContactForm form={form} />
+              <Suspense fallback={null}>
+                <ContactForm form={form} />
+              </Suspense>
               <ContactTips tips={sections?.tips} />
             </div>
             <div className="max-[800px]:flex-1 max-[800px]:flex max-[800px]:flex-col max-[800px]:[&>*]:flex-1 max-[800px]:[&>*]:flex max-[800px]:[&>*]:flex-col max-[800px]:[&>*>:last-child]:flex-1">

@@ -1,4 +1,5 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
+import { AgePolicyService, maskPrivateRows } from '../age-policy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Season } from './schemas/season.schema';
@@ -70,6 +71,7 @@ export class SeasonsService implements OnModuleInit {
     private readonly rankingModel: Model<RankingEntry>,
     @InjectModel(User.name, OCI_CONNECTION)
     private readonly userModel: Model<User>,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   /**
@@ -249,7 +251,7 @@ export class SeasonsService implements OnModuleInit {
             archivedAt: null,
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean<LeanSeason | null>()
       .exec();
@@ -337,16 +339,21 @@ export class SeasonsService implements OnModuleInit {
     };
   }
 
-  private mapDetail(s: LeanSeason): SeasonDetailView {
-    return {
-      ...this.mapSummary(s),
-      archivedAt: s.archivedAt ? s.archivedAt.toISOString() : null,
-      champions: (s.champions ?? []).map((c): SeasonChampionView => ({
+  private async mapDetail(s: LeanSeason): Promise<SeasonDetailView> {
+    const champions = await maskPrivateRows(
+      (s.champions ?? []).map((c): SeasonChampionView => ({
         gameId: c.gameId,
         userId: String(c.userId),
         username: c.username ?? null,
         elo: c.elo,
       })),
+      (c) => c.userId,
+      this.agePolicy,
+    );
+    return {
+      ...this.mapSummary(s),
+      archivedAt: s.archivedAt ? s.archivedAt.toISOString() : null,
+      champions,
     };
   }
 }

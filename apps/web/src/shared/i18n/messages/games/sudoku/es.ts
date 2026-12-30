@@ -8,6 +8,22 @@ export const esMessages = {
     board: {
       loading: 'Preparando…',
     },
+    a11y: {
+      board:
+        'Sudoku, cuadrícula de 9 por 9. Las flechas mueven, del 1 al 9 introducen un número, Retroceso o Supr borra, N alterna las notas, Control Z deshace.',
+      cellEmpty: 'Fila {{row}}, columna {{col}}: vacía',
+      cellGiven: 'Fila {{row}}, columna {{col}}: {{value}}, dato inicial',
+      cellValue: 'Fila {{row}}, columna {{col}}: {{value}}',
+      cellNotes: 'Fila {{row}}, columna {{col}}: vacía, notas {{notes}}',
+      conflict: 'en conflicto con otra casilla',
+      valueSet: 'Fila {{row}} columna {{col}}: puesto {{value}}',
+      valueCleared: 'Fila {{row}} columna {{col}} borrada',
+      noteAdded: 'Nota {{value}} añadida en fila {{row}} columna {{col}}',
+      noteRemoved: 'Nota {{value}} quitada en fila {{row}} columna {{col}}',
+      mistake: 'Incorrecto. Errores: {{count}}',
+      won: '¡Puzle resuelto! Todas las casillas son correctas',
+      keys: 'Flechas mueven, 1 a 9 introducen, Retroceso borra, N notas',
+    },
     hud: {
       time: 'Tiempo',
       mistakes: 'Errores',

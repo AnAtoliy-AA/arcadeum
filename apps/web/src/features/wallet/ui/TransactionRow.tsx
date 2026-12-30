@@ -22,6 +22,7 @@ const REASON_LABELS: Record<WalletReason, string> = {
   gem_to_coin_conversion_credit: 'Coins from conversion',
   referral_bonus: 'Referral bonus',
   referral_tier_bonus: 'Referral tier bonus',
+  challenge_reward: 'Friend challenge reward',
   daily_reward: 'Daily reward',
   shop_purchase: 'Shop purchase',
   shop_purchase_arc: 'Shop purchase (ARC)',
@@ -61,7 +62,7 @@ export function TransactionRow({
     <tr
       data-testid="transaction-row"
       style={{
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: '1px solid var(--glassBorder)',
         transition: 'background 0.15s',
       }}
     >
@@ -69,7 +70,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text-secondary, #a1a1aa)',
+          color: 'var(--textSecondary)',
         }}
       >
         {label}
@@ -91,7 +92,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '13px',
-          color: 'var(--color-text, #e4e4e7)',
+          color: 'var(--color-text, var(--color))',
           whiteSpace: 'nowrap',
         }}
         data-testid="tx-balance-after"
@@ -102,7 +103,7 @@ export function TransactionRow({
         style={{
           padding: '10px 16px',
           fontSize: '12px',
-          color: 'var(--color-text-secondary, #71717a)',
+          color: 'var(--textSecondary)',
           whiteSpace: 'nowrap',
         }}
         title={formatDateTime(createdAt, locale)}

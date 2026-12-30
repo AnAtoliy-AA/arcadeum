@@ -269,4 +269,34 @@ describe('LeaderboardsService', () => {
     );
     expect(profile?.squad?.tag).toBe('EMBR');
   });
+
+  it('getPlayer returns level derived from xp, and prestige', async () => {
+    const id = '64b7f0f0f0f0f0f0f0f0f0f0';
+    historyStats.getLeaderboard.mockResolvedValue({
+      entries: [realEntry(3, id, 'Me', 20, 51)],
+      hasMore: false,
+      total: 1,
+    });
+    squadModel.findOne.mockReturnValue(makeQuery(null));
+    userModel.findById.mockReturnValue({
+      lean: jest.fn().mockResolvedValue({ xp: 1880, prestige: 2 }),
+    });
+    const profile = await service.getPlayer(id);
+    expect(profile?.xp).toBe(1880);
+    // 1606 <= 1880 < 3296 -> level 3 (was missing, so the UI showed level 1).
+    expect(profile?.level).toBe(3);
+    expect(profile?.prestige).toBe(2);
+  });
+
+  it('getPlayer defaults to level 1 / prestige 0 without a user document', async () => {
+    historyStats.getLeaderboard.mockResolvedValue({
+      entries: [realEntry(1, 'bot_1', 'Bot', 5, 5)],
+      hasMore: false,
+      total: 1,
+    });
+    squadModel.findOne.mockReturnValue(makeQuery(null));
+    const profile = await service.getPlayer('bot_1');
+    expect(profile?.level).toBe(1);
+    expect(profile?.prestige).toBe(0);
+  });
 });

@@ -10,10 +10,10 @@ interface Props {
 }
 
 const SYMBOL_COLORS = [
-  'text-[var(--primary)]',
-  'text-[var(--accent)]',
-  'text-[var(--success)]',
-  'text-[var(--warning)]',
+  'text-[var(--primaryFg)]',
+  'text-[var(--primaryFg)]',
+  'text-[var(--successFg)]',
+  'text-[var(--warningFg)]',
 ];
 const FALLBACK_ORDER = ['X', 'O', '△', '□', '◇', '☆'];
 

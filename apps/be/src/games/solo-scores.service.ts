@@ -1,4 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { AgePolicyService } from '../age-policy';
+import { PRIVATE_PLAYER_NAME } from '../age-policy/lib/public-identity';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, type PipelineStage } from 'mongoose';
 import { SoloScore } from './schemas/solo-score.schema';
@@ -6,6 +8,12 @@ import { User } from '../auth/schemas/user.schema';
 import { OCI_CONNECTION } from '../common/providers/mongo-connections.provider';
 import { SoloRatingService } from './solo-rating.service';
 import { XpSettingsService } from '../xp/xp-settings.service';
+import {
+  SOLO_MAX_XP_SESSIONS_PER_DAY,
+  SOLO_MAX_XP_SESSIONS_PER_GAME_DAY,
+  isPlausibleSoloRecord,
+  startOfUtcDay,
+} from './solo-score-plausibility';
 
 interface SyncSoloScoreRecord {
   gameId: string;
@@ -30,6 +38,7 @@ export class SoloScoresService {
     private readonly userModel: Model<User>,
     private readonly soloRatingService: SoloRatingService,
     private readonly xpSettings: XpSettingsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async getLeaderboard(
@@ -156,10 +165,16 @@ export class SoloScoresService {
         : [];
 
     const userMap = new Map(users.map((u) => [String(u._id), u]));
+    const hidden = this.agePolicy
+      ? await this.agePolicy.filterHidden(userIds)
+      : new Set<string>();
 
     const entries = rawEntries.map((e, i) => {
-      const user = userMap.get(e.playerId);
+      const user = hidden.has(e.playerId) ? undefined : userMap.get(e.playerId);
       return {
+        ...(hidden.has(e.playerId)
+          ? { username: PRIVATE_PLAYER_NAME, isPrivate: true }
+          : {}),
         rank: offset + i + 1,
         playerId: e.playerId,
         username: user?.username ?? 'Unknown',
@@ -256,9 +271,46 @@ export class SoloScoresService {
   async syncScores(
     userId: string,
     records: SyncSoloScoreRecord[],
-  ): Promise<{ synced: number; duplicates: number }> {
+  ): Promise<{ synced: number; duplicates: number; rejected?: number }> {
     if (records.length === 0) return { synced: 0, duplicates: 0 };
 
+    // De-duplicate sessionIds inside the batch (the DB check below cannot
+    // see them yet) and drop results no real game could have produced.
+    const seen = new Set<string>();
+    const unique: SyncSoloScoreRecord[] = [];
+    let rejected = 0;
+    let batchDuplicates = 0;
+    for (const r of records) {
+      const key = `${r.gameId}|${r.difficulty}|${r.sessionId}`;
+      if (seen.has(key)) {
+        batchDuplicates++;
+        continue;
+      }
+      seen.add(key);
+      if (!isPlausibleSoloRecord(r)) {
+        rejected++;
+        continue;
+      }
+      unique.push(r);
+    }
+    if (rejected > 0) {
+      this.logger.warn(`Rejected ${rejected} implausible solo records`);
+    }
+    if (unique.length === 0) {
+      return { synced: 0, duplicates: batchDuplicates, rejected };
+    }
+    const result = await this.persistScores(userId, unique);
+    return {
+      synced: result.synced,
+      duplicates: result.duplicates + batchDuplicates,
+      ...(rejected > 0 ? { rejected } : {}),
+    };
+  }
+
+  private async persistScores(
+    userId: string,
+    records: SyncSoloScoreRecord[],
+  ): Promise<{ synced: number; duplicates: number }> {
     const sessionIds = records.map((r) => r.sessionId);
     const existing = await this.soloScoreModel
       .find({
@@ -319,8 +371,13 @@ export class SoloScoresService {
       }
 
       // Award XP for solo games (0.1 coefficient by default, 0 if undo was used)
+      const budget = await this.xpSessionBudget(userId, newRecords);
       for (const r of newRecords) {
         if (r.usedUndo) continue;
+        const left = budget.get(r.gameId) ?? 0;
+        if (left <= 0 || budget.get('*')! <= 0) continue;
+        budget.set(r.gameId, left - 1);
+        budget.set('*', budget.get('*')! - 1);
         try {
           const amount = await this.xpSettings.getXpReward(
             r.gameId,
@@ -348,6 +405,38 @@ export class SoloScoresService {
       );
       return { synced: 0, duplicates };
     }
+  }
+
+  /**
+   * Remaining XP-awarding sessions today per game ('*' = all games), based
+   * on rows stored before this batch. Caps XP farming per user per day.
+   */
+  private async xpSessionBudget(
+    userId: string,
+    batch: SyncSoloScoreRecord[],
+  ): Promise<Map<string, number>> {
+    const since = new Date(startOfUtcDay());
+    const gameIds = [...new Set(batch.map((r) => r.gameId))];
+    const rows = await this.soloScoreModel
+      .aggregate<{ _id: string; n: number }>([
+        { $match: { userId, createdAt: { $gte: since } } },
+        { $group: { _id: '$gameId', n: { $sum: 1 } } },
+      ])
+      .exec();
+    const used = new Map(rows.map((x) => [x._id, x.n]));
+    // The batch itself was already written, so subtract it from usage.
+    const inBatch = new Map<string, number>();
+    for (const r of batch)
+      inBatch.set(r.gameId, (inBatch.get(r.gameId) ?? 0) + 1);
+    let total = 0;
+    for (const [g, n] of used) total += Math.max(0, n - (inBatch.get(g) ?? 0));
+    const budget = new Map<string, number>();
+    for (const g of gameIds) {
+      const before = Math.max(0, (used.get(g) ?? 0) - (inBatch.get(g) ?? 0));
+      budget.set(g, Math.max(0, SOLO_MAX_XP_SESSIONS_PER_GAME_DAY - before));
+    }
+    budget.set('*', Math.max(0, SOLO_MAX_XP_SESSIONS_PER_DAY - total));
+    return budget;
   }
 
   async getRecentGames(

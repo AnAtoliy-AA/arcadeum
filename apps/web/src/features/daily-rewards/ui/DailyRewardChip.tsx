@@ -28,7 +28,7 @@ const CHIP_CLASSNAME =
   'mx-auto mb-3 flex w-full max-w-[480px] items-center gap-3 rounded-xl border border-amber-400/25 px-4 py-3 bg-gradient-to-br from-amber-400/10 to-purple-600/10';
 
 const CTA_CLASSNAME =
-  'w-full rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity bg-gradient-to-br from-amber-400 to-amber-500 text-neutral-950 inline-block no-underline';
+  'inline-flex min-h-11 w-full items-center justify-center rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity bg-gradient-to-br from-amber-400 to-amber-500 text-neutral-950 no-underline';
 
 function isLighthouse(): boolean {
   if (typeof navigator === 'undefined') return false;

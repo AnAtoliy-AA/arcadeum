@@ -7,6 +7,7 @@ function makeService(stockfishReady = false) {
   const realtime = {
     emitToRoom: jest.fn(),
     emitToSpectators: jest.fn(),
+    hasSpectators: jest.fn().mockResolvedValue(true),
     emitSessionSnapshot: jest.fn().mockResolvedValue(undefined),
     getSocketServer: jest.fn().mockReturnValue(null),
   };
@@ -238,5 +239,30 @@ describe('ChessService analysis broadcast (fair play)', () => {
       'chess.session.analyzed',
       expect.anything(),
     );
+  });
+
+  it('skips the engine run mid-game when nobody is spectating', async () => {
+    const { service, realtime, stockfish } = makeService(true);
+    realtime.hasSpectators.mockResolvedValue(false);
+    const state = engine.executeAction(timedState(), 'move', ctx('w'), {
+      fromFile: 'e',
+      fromRank: 2,
+      toFile: 'e',
+      toRank: 4,
+    }).state!;
+    await service['emitSessionUpdate'](session(state));
+    await flush();
+    expect(stockfish.analyzePositionMultiPV).not.toHaveBeenCalled();
+    expect(realtime.emitToSpectators).not.toHaveBeenCalled();
+  });
+});
+
+describe('ChessService resolveOptions', () => {
+  it('keeps a 2 second increment (3+2 blitz)', () => {
+    const { service } = makeService(true);
+    const opts = service['resolveOptions']({
+      timeControl: { type: 'blitz', initialSeconds: 180, incrementSeconds: 2 },
+    });
+    expect(opts.timeControl?.incrementSeconds).toBe(2);
   });
 });

@@ -276,7 +276,7 @@ export class ChessService extends BaseGameService<ChessOptions> {
     const moveCount = session.state?.moveHistory
       ? (session.state.moveHistory as unknown[]).length
       : 0;
-    this.logger.log(
+    this.logger.debug(
       `[Chess] emitSessionUpdate room=${session.roomId} moveCount=${moveCount}`,
     );
     await super.emitSessionUpdate(session);
@@ -326,7 +326,7 @@ export class ChessService extends BaseGameService<ChessOptions> {
       ].includes(rawTc.type)
         ? (rawTc.type as TimeControlType)
         : 'blitz';
-      const inc: TimeIncrement = [0, 1, 3, 5, 10, 15, 30].includes(
+      const inc: TimeIncrement = [0, 1, 2, 3, 5, 10, 15, 30].includes(
         rawTc.incrementSeconds,
       )
         ? (rawTc.incrementSeconds as TimeIncrement)

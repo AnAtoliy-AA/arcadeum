@@ -60,7 +60,11 @@ function EvalTooltip({
       <div className="font-semibold text-[rgba(255,255,255,0.85)]">
         {moveNumber}. {side}
       </div>
-      <div className={point.rawValue >= 0 ? 'text-[#22c55e]' : 'text-[#ef4444]'}>
+      <div
+        className={
+          point.rawValue >= 0 ? 'text-[#22c55e]' : 'text-[var(--errorFg)]'
+        }
+      >
         {formatEval(point.rawValue)} {unitLabel}
         {Math.abs(point.rawValue) >= 500 && (
           <span className="text-[9px] opacity-60 ml-1">(mate)</span>
@@ -78,19 +82,16 @@ export function EvalGraph({
   blackLabel,
   ariaLabel,
 }: EvalGraphProps) {
-  const data = useMemo<EvalPoint[]>(
-    () => {
-      if (process.env.NODE_ENV === 'development') {
-        console.log(`[EvalGraph] received evals (first 10):`, evals.slice(0, 10));
-      }
-      return evals.map((value, ply) => ({
-        ply,
-        value: Math.max(-500, Math.min(500, value)),
-        rawValue: value,
-      }));
-    },
-    [evals],
-  );
+  const data = useMemo<EvalPoint[]>(() => {
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[EvalGraph] received evals (first 10):`, evals.slice(0, 10));
+    }
+    return evals.map((value, ply) => ({
+      ply,
+      value: Math.max(-500, Math.min(500, value)),
+      rawValue: value,
+    }));
+  }, [evals]);
 
   const domain = useMemo<[number, number]>(() => {
     if (data.length === 0) return [-1, 1];

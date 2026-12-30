@@ -88,6 +88,8 @@ export interface ReusableGameLobbyProps {
   optionsSlot?: React.ReactNode;
   headerActionsSlot?: React.ReactNode;
   rulesModalSlot?: React.ReactNode;
+  /** Rule cards shown in the collapsible "How to play" panel (before the first move). */
+  howToPlaySlot?: React.ReactNode;
   extraPlayersCardSlot?: React.ReactNode;
 
   // Enable/disable features

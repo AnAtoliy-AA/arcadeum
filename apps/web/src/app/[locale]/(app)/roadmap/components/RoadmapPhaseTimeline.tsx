@@ -77,9 +77,9 @@ export function RoadmapPhaseTimeline({
                     <div
                       className={`px-2.5 py-0.5 rounded-full border shrink-0 text-xs font-semibold ${
                         isCompleted
-                          ? 'bg-[var(--success)]/15 border-[var(--success)]/30 text-[var(--success)]'
+                          ? 'bg-[var(--success)]/15 border-[var(--success)]/30 text-[var(--successFg)]'
                           : isInProgress
-                            ? 'bg-[var(--warning)]/15 border-[var(--warning)]/30 text-[var(--warning)]'
+                            ? 'bg-[var(--warning)]/15 border-[var(--warning)]/30 text-[var(--warningFg)]'
                             : 'bg-[var(--bgCard)] border-[var(--glassBorder)] text-[var(--foregroundSecondary)]'
                       }`}
                     >

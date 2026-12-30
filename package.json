@@ -1,6 +1,6 @@
 {
   "name": "aicoapp-monorepo",
-  "version": "1.32.79",
+  "version": "1.33.57",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "engines": {
@@ -27,6 +27,7 @@
     "check-sitemap": "node scripts/check-sitemap.js",
     "check-hreflang": "pnpm --filter web run seo:hreflang:audit",
     "docs:check": "node scripts/check-doc-links.js",
+    "audit:dto": "pnpm --filter be exec ts-node --transpile-only --compiler-options '{\"module\":\"commonjs\",\"esModuleInterop\":true}' ../../scripts/audit-dto-contract.ts",
     "puzzles:generate": "node scripts/generate-chess-puzzles.mjs",
     "puzzles:seed": "node scripts/seed-chess-puzzles.mjs",
     "shorts:daily": "node scripts/shorts-factory/daily-runner.js",

@@ -65,7 +65,7 @@ export function StreamCommandList({ items, loading, failed, t }: Props) {
       ) : failed && !items ? (
         <p
           role="alert"
-          className="m-0 text-sm text-[var(--danger)]"
+          className="m-0 text-sm text-[var(--errorFg)]"
           data-testid="stream-commands-error"
         >
           {t('commands.loadError')}

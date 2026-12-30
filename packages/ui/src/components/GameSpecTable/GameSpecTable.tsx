@@ -57,7 +57,7 @@ export function GameSpecTable({
           >
             <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--foreground)] opacity-85">
               {item.icon ? (
-                <span className="text-base text-[var(--primary)]" aria-hidden="true">
+                <span className="text-base text-[var(--primaryFg)]" aria-hidden="true">
                   {item.icon}
                 </span>
               ) : null}

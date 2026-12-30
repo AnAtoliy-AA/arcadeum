@@ -33,8 +33,8 @@ export interface MultiSelectDropdownProps {
 }
 
 const triggerSizeClasses: Record<MultiSelectSize, string> = {
-  sm: 'h-9 px-3 text-xs gap-1.5',
-  md: 'h-10 px-3.5 text-sm gap-2',
+  sm: 'h-9 max-sm:h-11 [@media(pointer:coarse)]:h-11 px-3 text-xs gap-1.5',
+  md: 'h-10 max-sm:h-11 [@media(pointer:coarse)]:h-11 px-3.5 text-sm gap-2',
 };
 
 export function MultiSelectDropdown({
@@ -184,7 +184,7 @@ export function MultiSelectDropdown({
                     : allLabel
                 }
                 onClick={handleSelectAll}
-                className="cursor-pointer text-[11px] font-medium text-[var(--primary)] hover:underline"
+                className="cursor-pointer text-[11px] font-medium text-[var(--primaryFg)] hover:underline"
               >
                 {allLabel}
               </button>

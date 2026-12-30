@@ -87,7 +87,7 @@ describe('GoBoard', () => {
       onCellClick,
     });
     const cell = screen.getByTestId('go-cell-1-1');
-    expect(cell).toHaveProperty('disabled', true);
+    expect(cell).toHaveAttribute('aria-disabled', 'true');
     fireEvent.click(cell);
     expect(onCellClick).not.toHaveBeenCalled();
   });

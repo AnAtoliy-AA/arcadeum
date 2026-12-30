@@ -5,6 +5,19 @@ const APP = appConfig.appName;
 export const byMessages = {
   sea_battle_v1: {
     name: 'Марскі Бой',
+    a11y: {
+      yourFleet: 'Ваш флот',
+      opponentBoard: 'Поле гульца {{player}}',
+      cell: '{{cell}}, {{state}}',
+      empty: 'пуста',
+      ship: 'ваш карабель',
+      hit: 'трапленне',
+      miss: 'міма',
+      sunk: 'патоплены карабель',
+      shot: 'Стрэл у {{cell}} на полі гульца {{player}}: {{result}}',
+      shots: 'Новых стрэлаў на полі гульца {{player}}: {{count}}',
+      sunkShip: 'Карабель на полі гульца {{player}} патоплены',
+    },
     description: 'Класічны марскі бой да 6 гульцоў',
     colors: {
       ship: 'Карабель',
@@ -144,6 +157,7 @@ export const byMessages = {
         shipSunk: '{{ship}} патоплены!',
       },
       lobby: {
+        players: 'Гульцы',
         waitingToStart: 'Чаканне пачатку гульні...',
         playersInLobby: 'Гульцы ў лобі',
         needTwoPlayers: 'Трэба мінімум 2 гульцы',

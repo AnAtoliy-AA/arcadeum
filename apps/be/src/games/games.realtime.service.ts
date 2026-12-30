@@ -1,4 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Server, Socket } from 'socket.io';
 import Redis from 'ioredis';
 import type { GameRoomSummary, GameSessionSummary } from './games.types';
@@ -30,8 +31,8 @@ export class GamesRealtimeService implements OnModuleDestroy {
   private redis: Redis | null = null;
   private readonly peakTracker: PeakTracker;
 
-  constructor() {
-    const redisUrl = process.env.REDIS_URL;
+  constructor(private readonly configService: ConfigService) {
+    const redisUrl = this.configService.get<string>('REDIS_URL');
     if (redisUrl) {
       this.redis = new Redis(redisUrl, {
         maxRetriesPerRequest: 3,
@@ -405,6 +406,15 @@ export class GamesRealtimeService implements OnModuleDestroy {
     this.server
       .to(this.roomChannel(roomId))
       .emit(event, maybeEncrypt(payload as Record<string, unknown>));
+  }
+
+  /** Cluster-aware check for anyone watching the room as a spectator. */
+  async hasSpectators(roomId: string): Promise<boolean> {
+    if (!this.server) return false;
+    const sockets = await this.server
+      .in(this.spectatorChannel(roomId))
+      .fetchSockets();
+    return sockets.length > 0;
   }
 
   emitToSpectators(roomId: string, event: string, payload: unknown): void {

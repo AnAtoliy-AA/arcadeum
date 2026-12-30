@@ -118,7 +118,7 @@ function DailyLeaderboardModalImpl({
                     <span
                       className={
                         isUser
-                          ? 'text-[var(--primary)] font-bold'
+                          ? 'text-[var(--primaryFg)] font-bold'
                           : 'text-[var(--textPrimary)]'
                       }
                     >

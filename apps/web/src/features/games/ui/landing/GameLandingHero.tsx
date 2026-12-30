@@ -97,7 +97,7 @@ export function GameLandingHero({
   ].filter((fact) => Boolean(fact.value));
 
   const tertiaryClass =
-    'box-border inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-sm font-medium text-[var(--foreground)] opacity-90 hover:bg-[var(--primary)]/10 hover:text-[var(--primary)] hover:opacity-100 motion-safe:transition-colors bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--primary)]';
+    'box-border inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-sm font-medium text-[var(--foreground)] opacity-90 hover:bg-[var(--primary)]/10 hover:text-[var(--primaryFg)] hover:opacity-100 motion-safe:transition-colors bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--primary)]';
 
   const playLabel = ctaPlayHumanLabel ?? t('games.landing.playNow');
 
@@ -132,7 +132,7 @@ export function GameLandingHero({
               {title}
             </h1>
             {subtitle ? (
-              <p className="box-border m-0 text-lg sm:text-xl lg:text-2xl font-medium text-[var(--primary)] leading-snug">
+              <p className="box-border m-0 text-lg sm:text-xl lg:text-2xl font-medium text-[var(--primaryFg)] leading-snug">
                 {subtitle}
               </p>
             ) : null}
@@ -143,7 +143,7 @@ export function GameLandingHero({
             ) : null}
             {directAnswer ? (
               <div className="box-border flex flex-col gap-1.5 p-4 rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/10 backdrop-blur-sm max-w-2xl">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--primaryFg)]">
                   <span aria-hidden="true">✦</span>
                   <span>{t('games.landing.overview')}</span>
                 </div>
@@ -257,10 +257,13 @@ export function GameLandingHero({
                   key={fact.key}
                   className="box-border inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--borderColor)] bg-[var(--glassBg)] backdrop-blur-sm"
                 >
-                  <span className="box-border text-[var(--primary)]">
-                    {FACT_ICONS[fact.key]}
-                  </span>
-                  <dt className="box-border text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground)] opacity-65">
+                  <dt className="box-border inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground)] opacity-65">
+                    <span
+                      aria-hidden="true"
+                      className="box-border text-[var(--primaryFg)]"
+                    >
+                      {FACT_ICONS[fact.key]}
+                    </span>
                     {fact.label}
                   </dt>
                   <dd className="box-border m-0 text-sm font-semibold text-[var(--foreground)]">

@@ -1,4 +1,11 @@
-import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnApplicationBootstrap,
+  Optional,
+} from '@nestjs/common';
+import { AgePolicyService } from '../../age-policy/age-policy.service';
+import { PRIVATE_PLAYER_NAME } from '../../age-policy/lib/public-identity';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import {
@@ -60,6 +67,7 @@ export class WeeklyCupsService implements OnApplicationBootstrap {
     private readonly settingModel: Model<TournamentSettingDocument>,
     private readonly bracketsService: TournamentsBracketsService,
     private readonly dispatcher: NotificationDispatcher,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
@@ -122,7 +130,7 @@ export class WeeklyCupsService implements OnApplicationBootstrap {
     const doc = await this.settingModel.findOneAndUpdate(
       { key: def.settingKey },
       { $set: updateFields },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
 
     const config: WeeklyCupConfig = {
@@ -342,13 +350,26 @@ export class WeeklyCupsService implements OnApplicationBootstrap {
       description: localized.description,
     };
 
+    // Players the age policy keeps private appear as "Private player".
+    const hidden = this.agePolicy
+      ? await this.agePolicy.filterHidden(
+          (doc.registrations ?? []).map((reg) => reg.userId.toString()),
+        )
+      : new Set<string>();
     const captains: WeeklyCupCaptain[] = (doc.registrations ?? []).map(
-      (reg, index) => ({
-        userId: reg.userId.toString(),
-        displayName: reg.displayName ?? null,
-        seed: index + 1,
-        waitlist: !!reg.waitlist,
-      }),
+      (reg, index) => {
+        const userId = reg.userId.toString();
+        const isPrivate = hidden.has(userId) && userId !== callerUserId;
+        return {
+          userId,
+          displayName: isPrivate
+            ? PRIVATE_PLAYER_NAME
+            : (reg.displayName ?? null),
+          seed: index + 1,
+          waitlist: !!reg.waitlist,
+          ...(isPrivate ? { isPrivate: true } : {}),
+        };
+      },
     );
 
     const bracketRes = doc.bracket

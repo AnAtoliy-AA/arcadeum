@@ -111,7 +111,12 @@ export function PreviewRail({
         />
       </div>
 
-      <div className={s.railSummary}>
+      <div
+        className={s.railSummary}
+        tabIndex={0}
+        role="group"
+        aria-label={t('createRoom.summary.title')}
+      >
         <Row label={t('createRoom.summary.room')} value={displayTitle} />
         <Row label={t('createRoom.summary.game')} value={game.title} />
         {game.hasThemes && themeName ? (

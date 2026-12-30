@@ -18,6 +18,7 @@ import {
 } from '@/shared/i18n/useTranslation';
 import { GameResultModal } from '@/features/games/ui/GameResultModal';
 import { GameRulesModal } from '@/features/games/ui/GameRulesModal';
+import { HowToPlayPanel } from '@/features/games/ui/HowToPlayPanel';
 import { getSoloRules, getRulesIcon } from './soloRulesHelper';
 import { useFullscreen } from '@/features/games/hooks/useFullscreen';
 import type { GameResultStats } from '@/features/games/ui/GameResultStatsGrid';
@@ -76,6 +77,8 @@ export interface SoloStatItem {
 export interface SoloGameContainerProps {
   gameId: string;
   difficulty: string;
+  /** Human-readable name for the badge; falls back to the raw difficulty. */
+  difficultyLabel?: string;
   sortBy?: 'score' | 'durationMs';
   order?: 'asc' | 'desc';
   layout?: 'split' | 'stacked';
@@ -118,6 +121,7 @@ export interface SoloGameContainerProps {
 export function SoloGameContainer({
   gameId,
   difficulty,
+  difficultyLabel,
   sortBy = 'score',
   order = 'desc',
   layout = 'split',
@@ -210,11 +214,15 @@ export function SoloGameContainer({
       <div className="flex w-full flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         <div className="flex items-center gap-1.5 shrink-0">
           <SoloGameSwitcher currentGameId={gameId} />
-          {!controls && difficulty && difficulty !== 'default' && (
-            <span className="rounded-md border border-[var(--glassBorder)] bg-[var(--backgroundHover)] px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--textSecondary)]">
-              {difficulty}
-            </span>
-          )}
+          {!controls &&
+            (difficultyLabel || (difficulty && difficulty !== 'default')) && (
+              <span
+                data-testid="solo-difficulty-badge"
+                className="rounded-md border border-[var(--glassBorder)] bg-[var(--backgroundHover)] px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--textSecondary)]"
+              >
+                {difficultyLabel ?? difficulty}
+              </span>
+            )}
         </div>
 
         {renderedHud && (
@@ -449,6 +457,18 @@ export function SoloGameContainer({
             )}
           </div>
         )}
+
+        <div className="mx-auto mt-3 w-full max-w-3xl px-1.5 sm:px-4">
+          <HowToPlayPanel gameId={gameId}>
+            <GameRulesModal
+              open
+              onClose={() => {}}
+              title={`${modal.gameName} Rules`}
+              rules={rules}
+              panel
+            />
+          </HowToPlayPanel>
+        </div>
 
         <GameRulesModal
           open={showRules}

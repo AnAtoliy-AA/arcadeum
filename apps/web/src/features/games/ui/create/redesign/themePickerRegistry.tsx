@@ -12,6 +12,7 @@ import { CatDashBoardPoster } from './art/CatDashBoardPoster';
 import { BackgammonBoardPoster } from './art/BackgammonBoardPoster';
 import { GoBoardPoster } from './art/GoBoardPoster';
 import { PachisiBoardPoster } from './art/PachisiBoardPoster';
+import { TowerDefenseBoardPoster } from './art/TowerDefenseBoardPoster';
 import { HeartsBoardPoster } from './art/HeartsBoardPoster';
 import { SpadesBoardPoster } from './art/SpadesBoardPoster';
 import {
@@ -23,6 +24,7 @@ import {
   CAT_DASH_THEMES,
   BACKGAMMON_THEMES,
   PACHISI_THEMES,
+  TOWER_DEFENSE_THEMES,
   GLIMWORM_THEMES,
   GO_THEMES,
   HEARTS_THEMES,
@@ -131,4 +133,9 @@ export const THEME_PICKER_REGISTRY: Record<GameId, ThemePickerEntry> = {
   pachisi_v1: entry(PACHISI_THEMES, 'theme-picker-pachisi', (t) => (
     <PachisiBoardPoster size="sm" theme={t} />
   )),
+  tower_defense_v1: entry(
+    TOWER_DEFENSE_THEMES,
+    'theme-picker-tower-defense',
+    (t) => <TowerDefenseBoardPoster size="sm" theme={t} />,
+  ),
 };

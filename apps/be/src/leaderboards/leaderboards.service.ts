@@ -1,4 +1,6 @@
-import { Inject, Injectable, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Optional, forwardRef } from '@nestjs/common';
+import { AgePolicyService } from '../age-policy';
+import { maskPrivateEntries } from './leaderboards.privacy';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import {
@@ -10,6 +12,7 @@ import { Cup } from './schemas/cup.schema';
 import { Squad } from './schemas/squad.schema';
 import { TickerEvent } from './schemas/ticker-event.schema';
 import { User } from '../auth/schemas/user.schema';
+import { levelFromXp } from '../xp/lib/xp-level';
 import { LeaderboardsGateway } from './leaderboards.gateway';
 import { LeaderboardsCacheService } from './leaderboards.cache';
 import { GameHistoryStatsService } from '../games/history/game-history-stats.service';
@@ -104,6 +107,7 @@ export class LeaderboardsService {
     private readonly historyStats: GameHistoryStatsService,
     @Inject(forwardRef(() => FriendsService))
     private readonly friendsService: FriendsService,
+    @Optional() private readonly agePolicy?: AgePolicyService,
   ) {}
 
   // De-dupe in-flight upstream calls so concurrent requests don't all run
@@ -242,11 +246,13 @@ export class LeaderboardsService {
     let equippedGameSkinId: string | null = null;
     let equippedBackgroundId: string | null = null;
     let xp = 0;
+    let prestige = 0;
     if (Types.ObjectId.isValid(userId)) {
       const userDoc = await this.userModel
         .findById(userId, {
           displayName: 1,
           xp: 1,
+          prestige: 1,
           equippedAvatarId: 1,
           equippedBadgeId: 1,
           equippedNameColorId: 1,
@@ -259,6 +265,7 @@ export class LeaderboardsService {
         .lean<{
           displayName?: string | null;
           xp?: number | null;
+          prestige?: number | null;
           equippedAvatarId?: string | null;
           equippedBadgeId?: string | null;
           equippedNameColorId?: string | null;
@@ -273,6 +280,7 @@ export class LeaderboardsService {
           primary.entry.displayName = userDoc.displayName.trim();
         }
         xp = userDoc.xp ?? 0;
+        prestige = userDoc.prestige ?? 0;
         equippedAvatarId = userDoc.equippedAvatarId ?? null;
         equippedBadgeId = userDoc.equippedBadgeId ?? null;
         equippedNameColorId = userDoc.equippedNameColorId ?? null;
@@ -289,6 +297,8 @@ export class LeaderboardsService {
       modeRanks,
       squad,
       xp,
+      level: levelFromXp(xp),
+      prestige,
       equippedAvatarId,
       equippedBadgeId,
       equippedNameColorId,
@@ -334,12 +344,17 @@ export class LeaderboardsService {
       opponentType,
     );
 
-    let scopeFiltered = real.entries;
+    const entries = await maskPrivateEntries(
+      real.entries,
+      this.agePolicy,
+      args.selfUserId,
+    );
+    let scopeFiltered = entries;
     if (args.scope === 'friends' && args.selfUserId) {
       const friendIds = await this.friendsService.getFriendIds(args.selfUserId);
       const friendIdSet = new Set(friendIds);
       friendIdSet.add(args.selfUserId);
-      scopeFiltered = real.entries.filter((e) => friendIdSet.has(e.playerId));
+      scopeFiltered = entries.filter((e) => friendIdSet.has(e.playerId));
     }
 
     const filtered = trimmedQ
@@ -355,7 +370,7 @@ export class LeaderboardsService {
 
     // Mythic + podium come from page 1's top of the unfiltered window so a
     // search that hides the top players still shows the real mythic.
-    const top = real.entries.slice(0, 3).map((e) => hydratePlayer(e));
+    const top = entries.slice(0, 3).map((e) => hydratePlayer(e));
     const podium: LeaderboardSnapshotDto['podium'] =
       page === 1 && top[0] && top[1] && top[2]
         ? [top[0], top[1], top[2]]
@@ -389,7 +404,7 @@ export class LeaderboardsService {
         .exec(),
     ]);
 
-    const regionAgg = aggregateRegionsFromReal(real.entries);
+    const regionAgg = aggregateRegionsFromReal(entries);
 
     const squadsDto: SquadDto[] = squadsDocs.map((s, i) => ({
       id: s.squadId,
@@ -416,7 +431,7 @@ export class LeaderboardsService {
       : null;
 
     const selfRaw = args.selfUserId
-      ? real.entries.find((e) => e.playerId === args.selfUserId)
+      ? entries.find((e) => e.playerId === args.selfUserId)
       : undefined;
     const self: LeaderboardPlayerDto | null = selfRaw
       ? hydratePlayer(selfRaw)

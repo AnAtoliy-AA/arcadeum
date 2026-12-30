@@ -190,7 +190,7 @@ export class DataExportService {
     const claimed = await this.exportModel.findOneAndUpdate(
       { _id: id, status: { $in: ['pending', 'processing'] } },
       { $set: { status: 'processing' } },
-      { new: true },
+      { returnDocument: 'after' },
     );
     if (!claimed) return false;
     try {

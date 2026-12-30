@@ -96,4 +96,15 @@ export const adminStatisticsEn = {
     totalParticipants: 'Registrations',
     noCountries: 'No geographic data available',
   },
+  challenges: {
+    title: 'Friend challenge funnel (30 days)',
+    subtitle: 'From a shared challenge link to a paid inviter reward',
+    created: 'Links created',
+    accepted: 'Opened by a friend',
+    completed: 'Friend finished a game',
+    rewarded: 'Inviter rewarded',
+    payoutLabel: 'Coins paid to inviters',
+    empty: 'No challenge links were created in the last 30 days.',
+    error: 'Challenge statistics are unavailable right now.',
+  },
 };

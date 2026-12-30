@@ -30,6 +30,7 @@ import {
 } from './ShopCatalogEmpty';
 import type { ShopCardLabels } from './ShopCard';
 import { ShopResumeCheckout } from './ShopResumeCheckout';
+import { ReceiptsLink } from '@/features/receipts/ui/ReceiptsLink';
 import type {
   EffectiveShopItem,
   FeaturedDropView,
@@ -261,10 +262,10 @@ export function ShopPageView({
                   💎
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-bold text-amber-300">
+                  <span className="text-sm font-bold text-[var(--goldFg)]">
                     {labels.freeRewardsBanner?.title ?? 'Free Rewards & Quests'}
                   </span>
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-[var(--textSecondary)]">
                     {labels.freeRewardsBanner?.subtitle ??
                       'Subscribe to our official social networks to earn free gems and bonus coins!'}
                   </span>
@@ -273,7 +274,7 @@ export function ShopPageView({
               <Link
                 href="/rewards"
                 data-testid="shop-rewards-cta"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-amber-500/20 hover:bg-amber-300 no-underline transition-all active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-amber-500/20 hover:bg-amber-300 no-underline transition-all active:scale-[0.98]"
               >
                 {labels.freeRewardsBanner?.cta ?? 'Claim Free Gems'} →
               </Link>
@@ -399,6 +400,8 @@ export function ShopPageView({
             />
           </div>
         </div>
+
+        {isAuthenticated && <ReceiptsLink />}
 
         <PurchaseConfirmDialog
           item={purchaseTarget}

@@ -1,9 +1,12 @@
 import { ruBoard, ruSettings } from './board-ru';
 import { ruClock } from './clock-ru';
 import { ruControls } from './controls-ru';
+import { ruTools } from './tools-ru';
 import { ruEndReasons } from './end-reasons-ru';
 import { ruMoveList } from './move-list-ru';
 import { ruPlay } from './play-ru';
+import { ruPuzzleA11y } from './puzzle-a11y-ru';
+import { ruThemes } from './themes-ru';
 
 export const ruMessages = {
   chess_v1: {
@@ -12,8 +15,11 @@ export const ruMessages = {
     settings: ruSettings,
     clock: ruClock,
     controls: ruControls,
+    tools: ruTools,
     endReason: ruEndReasons,
     play: ruPlay,
+    puzzleA11y: ruPuzzleA11y,
+    puzzleThemes: ruThemes,
     name: 'Шахматы',
     description:
       'Классическая стратегическая настольная игра с полными правилами, включая рокировку, взятие на проходе и превращение пешки',
@@ -283,6 +289,8 @@ export const ruMessages = {
     rules: {
       title: 'Правила шахмат',
       objective: 'Цель',
+      piecesText:
+        '♔ Король: на одну клетку в любую сторону. ♕ Ферзь: на любое расстояние по прямой или диагонали. ♖ Ладья: по прямым линиям. ♗ Слон: по диагоналям. ♘ Конь: прыжок буквой Г. ♙ Пешка: на шаг вперёд (с начальной клетки на два), бьёт по диагонали.',
       objectiveText:
         'Мат королю противника. Король попадает в мат, когда стоит под шахом и нет легального хода для спасения.',
       pieces: 'Фигуры',
@@ -386,6 +394,7 @@ export const ruMessages = {
     status: {
       turn: 'Ход {{player}}',
       yourTurn: 'Ваш ход',
+      movePlayed: '{{player}} сыграл {{move}}',
       white: 'Белые',
       black: 'Чёрные',
       toMove: 'ходят',
@@ -395,6 +404,7 @@ export const ruMessages = {
       draw: 'Ничья',
       moves: '{{count}} ходов',
       promotionTitle: 'Превратить пешку в:',
+      promotionHint: 'Выберите фигуру, в которую превратится пешка',
       collapse: 'Свернуть',
       showAll: 'Показать все ({{count}})',
       copied: 'Скопировано!',

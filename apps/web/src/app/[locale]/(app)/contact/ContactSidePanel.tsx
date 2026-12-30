@@ -74,7 +74,7 @@ export function ContactSidePanel({
         <Typography weight="700" className="mt-2">
           <a
             href={`mailto:${appConfig.supportEmail}`}
-            className="text-[var(--accent)] underline"
+            className="text-[var(--primaryFg)] underline"
           >
             {appConfig.supportEmail}
           </a>

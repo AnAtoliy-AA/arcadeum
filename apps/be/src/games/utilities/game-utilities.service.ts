@@ -47,7 +47,7 @@ export class GameUtilitiesService {
     const users = validUserIds.length
       ? await this.userModel
           .find({ _id: { $in: validUserIds } })
-          .select('username displayName email')
+          .select('username displayName')
           .exec()
       : [];
 
@@ -58,12 +58,9 @@ export class GameUtilitiesService {
       userMap.set(userId, {
         id: userId,
         username: user.username || null,
-        email: user.email || null,
+        email: null,
         displayName:
-          user.displayName?.trim() ||
-          user.username ||
-          user.email ||
-          'Unknown User',
+          user.displayName?.trim() || user.username || 'Unknown User',
       });
     });
 
@@ -91,7 +88,7 @@ export class GameUtilitiesService {
     }
     const user = await this.userModel
       .findById(userId)
-      .select('username displayName email')
+      .select('username displayName')
       .lean()
       .exec();
 
@@ -102,7 +99,6 @@ export class GameUtilitiesService {
     return (
       (user as { displayName?: string }).displayName?.trim() ||
       user.username ||
-      user.email ||
       'Unknown User'
     );
   }

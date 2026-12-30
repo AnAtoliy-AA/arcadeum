@@ -82,7 +82,7 @@ export function ParticipationMenu({
         aria-label={t('games.lounge.filters.participationLabel')}
         onClick={() => setIsOpen((prev) => !prev)}
         className={cx(
-          'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all select-none cursor-pointer',
+          'inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all select-none cursor-pointer',
           isFiltered
             ? 'border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--color)] shadow-sm'
             : 'border-[var(--glassBorder)] bg-[var(--backgroundHover)] text-[var(--textSecondary)] hover:bg-[var(--glassBgHover)] hover:text-[var(--color)]',

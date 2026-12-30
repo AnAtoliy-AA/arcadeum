@@ -137,7 +137,7 @@ describe('TournamentsService (integration)', () => {
       );
       const tournamentId = await createTournament({ entryFeeCoins: 30 });
 
-      await tournaments.register(tournamentId, userId, 'TestUser');
+      await tournaments.register(tournamentId, userId, 'TestUser', '127.0.0.1');
 
       await expectCoins(userId, 70);
 
@@ -159,7 +159,7 @@ describe('TournamentsService (integration)', () => {
       const tournamentId = await createTournament({ entryFeeCoins: 200 });
 
       await expect(
-        tournaments.register(tournamentId, userId, null),
+        tournaments.register(tournamentId, userId, null, '127.0.0.1'),
       ).rejects.toThrow();
 
       await expectCoins(userId, 50);
@@ -186,9 +186,9 @@ describe('TournamentsService (integration)', () => {
       const tournamentId = await createTournament({ entryFeeCoins: 30 });
 
       // First register
-      await tournaments.register(tournamentId, userId, null);
+      await tournaments.register(tournamentId, userId, null, '127.0.0.1');
       // Second register (already registered — idempotent path via early return)
-      await tournaments.register(tournamentId, userId, null);
+      await tournaments.register(tournamentId, userId, null, '127.0.0.1');
 
       await expectCoins(userId, 70); // debited only once
 
@@ -212,7 +212,7 @@ describe('TournamentsService (integration)', () => {
       );
       const tournamentId = await createTournament({ entryFeeCoins: 30 });
 
-      await tournaments.register(tournamentId, userId, null);
+      await tournaments.register(tournamentId, userId, null, '127.0.0.1');
       await tournaments.unregister(tournamentId, userId);
 
       await expectCoins(userId, 100); // back to start
@@ -235,8 +235,8 @@ describe('TournamentsService (integration)', () => {
       await wallet.credit(u2, 'coins', 100, 'admin_grant', `seed-${u2}`);
       const tournamentId = await createTournament({ entryFeeCoins: 40 });
 
-      await tournaments.register(tournamentId, u1, null);
-      await tournaments.register(tournamentId, u2, null);
+      await tournaments.register(tournamentId, u1, null, '127.0.0.1');
+      await tournaments.register(tournamentId, u2, null, '127.0.0.1');
 
       // Transition to cancelled — should refund both
       await tournaments.transition(tournamentId, 'cancelled');
@@ -261,7 +261,7 @@ describe('TournamentsService (integration)', () => {
       );
       const tournamentId = await createTournament({ entryFeeCoins: 40 });
 
-      await tournaments.register(tournamentId, userId, null);
+      await tournaments.register(tournamentId, userId, null, '127.0.0.1');
       // User self-unregisters — already refunded
       await tournaments.unregister(tournamentId, userId);
 
@@ -295,7 +295,7 @@ describe('TournamentsService (integration)', () => {
       });
 
       // Register and advance to live
-      await tournaments.register(tournamentId, winnerId, null);
+      await tournaments.register(tournamentId, winnerId, null, '127.0.0.1');
       await tournaments.transition(tournamentId, 'live');
 
       await tournaments.markComplete(tournamentId, winnerId);
@@ -317,7 +317,7 @@ describe('TournamentsService (integration)', () => {
         prizePoolCoins: 500,
       });
 
-      await tournaments.register(tournamentId, winnerId, null);
+      await tournaments.register(tournamentId, winnerId, null, '127.0.0.1');
       await tournaments.transition(tournamentId, 'live');
 
       await tournaments.markComplete(tournamentId, winnerId);

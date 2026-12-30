@@ -80,14 +80,14 @@ export function GameLandingLiveStats({ gameId }: GameLandingLiveStatsProps) {
       : `${stats.waitingPlayers} ${t('home.liveWaitingPlayersSub')}`;
 
   const pill =
-    'flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium text-[var(--textPrimary)] transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]';
+    'flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium text-[var(--textPrimary)] transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]';
 
   return (
     <div
       data-testid="game-landing-live-stats"
       className="box-border flex flex-wrap items-center gap-2.5 rounded-2xl border border-[var(--glassBorder)] bg-[var(--glassBg)] p-3 text-xs backdrop-blur-md"
     >
-      <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[var(--success)]">
+      <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[var(--successFg)]">
         <span aria-hidden className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-75 motion-safe:animate-ping" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--success)]" />

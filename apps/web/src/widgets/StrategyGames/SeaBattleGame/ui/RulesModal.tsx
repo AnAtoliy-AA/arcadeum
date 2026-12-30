@@ -7,6 +7,8 @@ import { GameRulesModal } from '@/features/games/ui/GameRulesModal';
 interface RulesModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Render only the rule cards (lobby "How to play" panel). */
+  panel?: boolean;
 }
 
 const SECTIONS = [
@@ -20,6 +22,7 @@ const SECTIONS = [
 export const RulesModal = memo(function RulesModal({
   isOpen,
   onClose,
+  panel,
 }: RulesModalProps) {
   const { t } = useTranslation();
 
@@ -42,6 +45,7 @@ export const RulesModal = memo(function RulesModal({
       title={t('games.sea_battle_v1.rules.title')}
       icon="⚓"
       rules={rules}
+      panel={panel}
     />
   );
 });

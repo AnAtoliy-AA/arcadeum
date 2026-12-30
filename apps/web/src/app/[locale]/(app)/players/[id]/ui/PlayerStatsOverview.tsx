@@ -6,14 +6,13 @@ export interface PlayerStatsOverviewProps {
   wins: number;
   losses: number;
   draws: number;
-  winrate: number;
   streak?: number;
   rating: number;
   elo?: number;
   rank: number;
   tier: string;
+  /** Total XP. The displayed level is derived from this, never passed in. */
   xp?: number;
-  level?: number;
   prestige?: number;
 }
 
@@ -39,23 +38,23 @@ export function PlayerStatsOverview({
   wins,
   losses,
   draws,
-  winrate,
   streak,
   rating,
   elo,
   rank,
   tier,
   xp = 0,
-  level = 1,
   prestige = 0,
 }: PlayerStatsOverviewProps) {
   const totalGames = wins + losses + draws;
-  const winPercent = Math.round(winrate * 100);
+  // All three rates come from the same counts so they always add up.
+  const winPercent = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
   const lossPercent =
     totalGames > 0 ? Math.round((losses / totalGames) * 100) : 0;
   const drawPercent =
     totalGames > 0 ? Math.round((draws / totalGames) * 100) : 0;
-  const { progress, xpInLevel, xpNeeded } = xpProgress(xp);
+  // Level and progress share one source (xp) so they can never disagree.
+  const { level, progress, xpInLevel, xpNeeded } = xpProgress(xp);
 
   return (
     <div
@@ -70,7 +69,7 @@ export function PlayerStatsOverview({
           <span className="rounded-md border border-[var(--borderColor)] bg-white/5 px-2.5 py-1 text-[var(--color)]">
             {rating} Rating
           </span>
-          {elo ? (
+          {elo && elo !== rating ? (
             <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-sky-300">
               {elo} ELO
             </span>

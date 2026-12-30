@@ -9,6 +9,7 @@ import { appConfig } from '@/shared/config/app-config';
 import { JsonLd } from '@/shared/ui/JsonLd';
 import { WebVitalsReporter } from '@/shared/seo/WebVitalsReporter';
 import { AnalyticsProvider } from '@/shared/analytics/AnalyticsProvider';
+import { ErrorReporterClient } from '@/shared/error-reporting/ErrorReporterClient';
 import { VercelAnalytics } from './VercelAnalytics';
 import { PRECONSENT_SCRIPT } from '@/features/consent/lib/preconsent-script';
 
@@ -219,6 +220,7 @@ export default async function RootLayout({
             </a>
             <WebVitalsReporter />
             <AnalyticsProvider />
+            <ErrorReporterClient />
             {process.env.NODE_ENV === 'production' && process.env.VERCEL && (
               <VercelAnalytics />
             )}

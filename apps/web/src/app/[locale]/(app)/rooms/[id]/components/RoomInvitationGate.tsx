@@ -65,7 +65,7 @@ export function RoomInvitationGate({
         {t('games.roomPage.invitation.subtitle')}
       </p>
       {failed && (
-        <p role="alert" className="text-sm text-[var(--error)]">
+        <p role="alert" className="text-sm text-[var(--errorFg)]">
           {t('games.roomPage.invitation.error')}
         </p>
       )}

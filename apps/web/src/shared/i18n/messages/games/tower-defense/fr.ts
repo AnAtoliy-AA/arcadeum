@@ -194,6 +194,18 @@ export const frMessages = {
         yourTurn: 'À vous de construire',
         waveStarted: 'La vague {{wave}} commence',
         waveCleared: 'Vague {{wave}} terminée',
+        towerBuilt: '{{tower}} construite sur la case {{x}}, {{y}}',
+        towerUpgraded: '{{tower}} améliorée au niveau {{level}}',
+        towerSold: '{{tower}} vendue',
+        waveResult:
+          'Vague {{wave}} terminée : {{killed}} sur {{total}} vaincus, santé de la base {{health}}',
+        won: 'Base défendue',
+        lost: 'Base tombée',
+      },
+      stats: {
+        waves: 'Vagues survécues',
+        towers: 'Tours construites',
+        kills: 'Ennemis vaincus',
       },
     },
     towers: {

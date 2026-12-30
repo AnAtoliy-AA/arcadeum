@@ -251,7 +251,7 @@ export class SeasonsService implements OnModuleInit {
             archivedAt: null,
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean<LeanSeason | null>()
       .exec();

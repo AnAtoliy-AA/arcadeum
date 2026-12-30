@@ -8,6 +8,22 @@ export const frMessages = {
     board: {
       loading: 'Préparation…',
     },
+    a11y: {
+      board:
+        'Sudoku, grille de 9 sur 9. Les flèches déplacent, les chiffres de 1 à 9 saisissent un nombre, Retour arrière ou Suppr efface, N active les notes, Contrôle Z annule.',
+      cellEmpty: 'Ligne {{row}}, colonne {{col}} : vide',
+      cellGiven: 'Ligne {{row}}, colonne {{col}} : {{value}}, donné',
+      cellValue: 'Ligne {{row}}, colonne {{col}} : {{value}}',
+      cellNotes: 'Ligne {{row}}, colonne {{col}} : vide, notes {{notes}}',
+      conflict: 'en conflit avec une autre case',
+      valueSet: 'Ligne {{row}} colonne {{col}} : {{value}} placé',
+      valueCleared: 'Ligne {{row}} colonne {{col}} effacée',
+      noteAdded: 'Note {{value}} ajoutée ligne {{row}} colonne {{col}}',
+      noteRemoved: 'Note {{value}} retirée ligne {{row}} colonne {{col}}',
+      mistake: 'Incorrect. Erreurs : {{count}}',
+      won: 'Puzzle résolu ! Toutes les cases sont correctes',
+      keys: 'Flèches pour se déplacer, 1 à 9 pour saisir, Retour arrière efface, N notes',
+    },
     hud: {
       time: 'Temps',
       mistakes: 'Erreurs',

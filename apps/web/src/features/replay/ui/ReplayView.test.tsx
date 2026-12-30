@@ -170,6 +170,7 @@ describe('ReplayView: every game renders its board at every end', () => {
     hearts_v1: 'replay-board-table',
     spades_v1: 'replay-board-table',
     texas_holdem_v1: 'replay-board-table',
+    tower_defense_v1: 'replay-board-tower-defense',
   };
   for (const [gameId, testId] of Object.entries(BOARD)) {
     it(gameId, () => {
@@ -182,6 +183,48 @@ describe('ReplayView: every game renders its board at every end', () => {
       ).not.toBeInTheDocument();
     });
   }
+});
+
+describe('ReplayView: tower defense', () => {
+  const replay = fixtureToReplay(fixture('tower_defense_v1'));
+
+  it('starts with an empty map and shows towers as moves are stepped', () => {
+    show(replay);
+    expect(screen.queryAllByTestId(/^replay-td-tower-/)).toHaveLength(0);
+    expect(screen.getByTestId('replay-td-base')).toHaveTextContent('20/20');
+    act(() => key('ArrowRight'));
+    expect(screen.getAllByTestId(/^replay-td-tower-/)).toHaveLength(1);
+    act(() => key('ArrowRight'));
+    expect(screen.getAllByTestId(/^replay-td-tower-/).length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it('jumps to the last move: every tower and the finished game are shown', () => {
+    show(replay);
+    act(() => key('End'));
+    const last = replay.frames?.at(-1)?.snapshot;
+    if (last?.kind !== 'tower_defense') throw new Error('bad fixture');
+    expect(screen.getAllByTestId(/^replay-td-tower-/)).toHaveLength(
+      last.towers.length,
+    );
+    expect(screen.getByTestId('replay-td-base')).toHaveTextContent(
+      `${last.baseHealth}/${last.maxBaseHealth}`,
+    );
+    expect(
+      within(screen.getByTestId('replay-board-tower-defense')).getByText(
+        'games.tower_defense_v1.gameOver.won',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('labels every tile for screen readers', () => {
+    show(replay);
+    act(() => key('End'));
+    const cells = screen.getAllByRole('gridcell');
+    expect(cells).toHaveLength(10 * 7);
+    expect(cells.every((c) => c.getAttribute('aria-label'))).toBe(true);
+  });
 });
 
 describe('ReplayView: older replays', () => {

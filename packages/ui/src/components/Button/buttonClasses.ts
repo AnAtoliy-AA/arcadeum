@@ -40,18 +40,18 @@ export type ButtonSizeKey = 'sm' | 'md' | 'lg' | 'auto';
 
 /** height / horizontal padding / vertical padding / radius */
 export const buttonSizes: Record<ButtonSizeKey, string> = {
-  sm: 'h-9 px-4 py-2 rounded-[12px]',
+  sm: 'h-9 max-sm:h-11 [@media(pointer:coarse)]:h-11 px-4 py-2 rounded-[12px]',
   md: 'h-12 px-6 py-3 rounded-[16px]',
   lg: 'h-[60px] px-8 py-4 rounded-[20px]',
-  auto: 'h-auto min-h-9 px-3 py-2 rounded-[12px]',
+  auto: 'h-auto min-h-9 max-sm:min-h-11 [@media(pointer:coarse)]:min-h-11 px-3 py-2 rounded-[12px]',
 };
 
 /** Size classes without padding — used when a variant or `padding` owns spacing. */
 export const buttonSizesWithoutPadding: Record<ButtonSizeKey, string> = {
-  sm: 'h-9 rounded-[12px]',
+  sm: 'h-9 max-sm:h-11 [@media(pointer:coarse)]:h-11 rounded-[12px]',
   md: 'h-12 rounded-[16px]',
   lg: 'h-[60px] rounded-[20px]',
-  auto: 'h-auto min-h-9 rounded-[12px]',
+  auto: 'h-auto min-h-9 max-sm:min-h-11 [@media(pointer:coarse)]:min-h-11 rounded-[12px]',
 };
 
 /**
@@ -256,6 +256,8 @@ export const buttonVariants: Record<string, string> = {
     'border',
     'border-[var(--glassBorder)]',
     'h-[28px]',
+    'max-sm:h-11',
+    '[@media(pointer:coarse)]:h-11',
     'px-3',
     'rounded-[16px]',
     'text-[var(--color)]',
@@ -275,6 +277,8 @@ export const buttonVariants: Record<string, string> = {
     'border',
     'border-[var(--goldAccent,#ffd166)]',
     'h-[28px]',
+    'max-sm:h-11',
+    '[@media(pointer:coarse)]:h-11',
     'px-3',
     'rounded-[16px]',
     'text-[var(--goldAccent,#ffd166)]',

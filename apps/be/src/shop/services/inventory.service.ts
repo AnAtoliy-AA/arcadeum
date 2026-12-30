@@ -304,7 +304,7 @@ export class InventoryService {
           { $set: { [equipKey]: itemId } },
           {
             session,
-            new: true,
+            returnDocument: 'after',
             projection: {
               equippedAvatarId: 1,
               equippedBadgeId: 1,
@@ -332,7 +332,7 @@ export class InventoryService {
         { _id: userId },
         { $set: { [equipKey]: null } },
         {
-          new: true,
+          returnDocument: 'after',
           projection: {
             equippedAvatarId: 1,
             equippedBadgeId: 1,

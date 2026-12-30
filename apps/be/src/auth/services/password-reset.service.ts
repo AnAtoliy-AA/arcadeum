@@ -10,6 +10,7 @@ import {
   PasswordResetTokenDocument,
 } from '../schemas/password-reset-token.schema';
 import { MailerService } from '../../support/lib/mailer.service';
+import { SessionRevocationService } from '../sessions/session-revocation.service';
 
 const TOKEN_BYTES = 32;
 const TOKEN_TTL_MS = 15 * 60 * 1000;
@@ -31,6 +32,7 @@ export class PasswordResetService {
     private readonly tokenModel: Model<PasswordResetTokenDocument>,
     private readonly mailer: MailerService,
     private readonly config: ConfigService,
+    private readonly sessions: SessionRevocationService,
   ) {}
 
   /**
@@ -104,20 +106,43 @@ export class PasswordResetService {
     newPassword: string,
   ): Promise<{ ok: boolean }> {
     const tokenHash = hashToken(token);
+    // Claim the token in one atomic step, so two parallel requests can never
+    // both use the same reset link. The returned record is the one before the
+    // update, which is all that is needed here (the user id).
     const record = await this.tokenModel
-      .findOne({ tokenHash, consumedAt: null, expiresAt: { $gt: new Date() } })
+      .findOneAndUpdate(
+        { tokenHash, consumedAt: null, expiresAt: { $gt: new Date() } },
+        { $set: { consumedAt: new Date() } },
+      )
       .exec();
     if (!record) {
       return { ok: false };
     }
 
-    const passwordHash = await bcrypt.hash(newPassword, PASSWORD_SALT_ROUNDS);
-    await this.userModel
-      .updateOne({ _id: record.userId }, { $set: { passwordHash } })
-      .exec();
+    try {
+      const passwordHash = await bcrypt.hash(newPassword, PASSWORD_SALT_ROUNDS);
+      await this.userModel
+        .updateOne({ _id: record.userId }, { $set: { passwordHash } })
+        .exec();
+    } catch (err) {
+      // The password was not changed, so give the link back: the user can try
+      // again instead of needing a new email. This request holds the claim and
+      // the token's expiry still applies.
+      await this.tokenModel
+        .updateOne({ _id: record._id }, { $set: { consumedAt: null } })
+        .exec()
+        .catch((releaseErr: unknown) =>
+          this.logger.error(
+            `Could not release reset token ${String(record._id)}: ${String(releaseErr)}`,
+          ),
+        );
+      throw err;
+    }
 
-    record.consumedAt = new Date();
-    await record.save();
+    // The owner proved control of the email, so anyone already signed in with
+    // the old credentials (for example a thief holding a refresh token) must
+    // be signed out.
+    await this.sessions.onPasswordChanged(String(record.userId));
 
     return { ok: true };
   }

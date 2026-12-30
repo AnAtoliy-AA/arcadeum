@@ -9,12 +9,14 @@ import { Model } from 'mongoose';
 import {
   ChessCosmetic,
   type ChessCosmeticDocument,
+  type CosmeticType,
 } from './chess-cosmetic.schema';
 import {
   ChessUserCosmetic,
   type ChessUserCosmeticDocument,
 } from './chess-user-cosmetic.schema';
 import { OCI_CONNECTION } from '../../../common/providers/mongo-connections.provider';
+import { eqString } from '../../../common/utils/mongo-eq.util';
 
 @Injectable()
 export class ChessCosmeticsService {
@@ -22,7 +24,7 @@ export class ChessCosmeticsService {
 
   constructor(
     @InjectModel(ChessCosmetic.name, OCI_CONNECTION)
-    private readonly cosmeticModel: Model<ChessCosmeticDocument>,
+    private readonly cosmeticModel: Model<ChessCosmetic>,
     @InjectModel(ChessUserCosmetic.name, OCI_CONNECTION)
     private readonly userCosmeticModel: Model<ChessUserCosmeticDocument>,
   ) {}
@@ -32,7 +34,10 @@ export class ChessCosmeticsService {
   }
 
   async getCosmeticsByType(type: string): Promise<ChessCosmeticDocument[]> {
-    return this.cosmeticModel.find({ type }).sort({ price: 1 }).exec();
+    return this.cosmeticModel
+      .find({ type: eqString<CosmeticType>(type) })
+      .sort({ price: 1 })
+      .exec();
   }
 
   async getCosmetic(id: string): Promise<ChessCosmeticDocument> {

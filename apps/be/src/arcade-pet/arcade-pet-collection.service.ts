@@ -134,7 +134,7 @@ export class ArcadePetCollectionService {
       const saved = await this.model.findOneAndUpdate(
         { userId: { $eq: userObjectId }, revision: { $eq: current.revision } },
         { $set: fields, $inc: { revision: 1 } },
-        { new: true },
+        { returnDocument: 'after' },
       );
       if (saved) return { status: 'ok', collection: this.toResponse(saved) };
     } catch (error) {

@@ -27,7 +27,7 @@ export function SocialIcon({
       aria-label={ariaLabel}
       data-testid={dataTestId}
       className={cx(
-        'flex h-10 w-10 items-center justify-center rounded-[10px] border',
+        'flex h-11 w-11 items-center justify-center rounded-[10px] border',
         'bg-[var(--glassBg)] border-[var(--glassBorder)] text-[var(--color)]',
         'transition-all duration-200',
         'hover:scale-[1.1] hover:rotate-[8deg] hover:border-[var(--primary)]',

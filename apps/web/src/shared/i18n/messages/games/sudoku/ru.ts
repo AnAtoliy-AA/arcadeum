@@ -8,6 +8,22 @@ export const ruMessages = {
     board: {
       loading: 'Готовим поле…',
     },
+    a11y: {
+      board:
+        'Судоку, сетка 9 на 9. Стрелки перемещают, цифры от 1 до 9 вводят число, Backspace или Delete стирает, N переключает заметки, Control Z отменяет.',
+      cellEmpty: 'Строка {{row}}, столбец {{col}}: пусто',
+      cellGiven: 'Строка {{row}}, столбец {{col}}: {{value}}, дано',
+      cellValue: 'Строка {{row}}, столбец {{col}}: {{value}}',
+      cellNotes: 'Строка {{row}}, столбец {{col}}: пусто, заметки {{notes}}',
+      conflict: 'конфликт с другой клеткой',
+      valueSet: 'Строка {{row}} столбец {{col}}: поставлено {{value}}',
+      valueCleared: 'Строка {{row}} столбец {{col}} очищена',
+      noteAdded: 'Заметка {{value}} добавлена: строка {{row}} столбец {{col}}',
+      noteRemoved: 'Заметка {{value}} убрана: строка {{row}} столбец {{col}}',
+      mistake: 'Неверно. Ошибок: {{count}}',
+      won: 'Головоломка решена! Все клетки верны',
+      keys: 'Стрелки перемещают, цифры 1-9 вводят, Backspace стирает, N заметки',
+    },
     hud: {
       time: 'Время',
       mistakes: 'Ошибки',

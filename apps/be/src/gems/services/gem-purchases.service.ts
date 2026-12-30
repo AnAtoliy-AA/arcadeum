@@ -13,6 +13,7 @@ import { GemPackage, GemPackageDocument } from '../schemas/gem-package.schema';
 import {
   GemPurchase,
   GemPurchaseDocument,
+  type GemPurchaseStatus,
 } from '../schemas/gem-purchase.schema';
 import { PaypalGateway } from '../../payments/lib/paypal.gateway';
 import { WalletService } from '../../wallet/wallet.service';
@@ -40,7 +41,7 @@ interface GemPurchaseLean {
   paypalOrderId: string;
   amountUsd: number;
   gems: number;
-  status: 'pending' | 'completed' | 'failed' | 'cancelled';
+  status: GemPurchaseStatus;
   createdAt: Date;
   finalizedAt?: Date;
 }

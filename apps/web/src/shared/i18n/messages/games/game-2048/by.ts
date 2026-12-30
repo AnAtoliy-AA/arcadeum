@@ -10,6 +10,30 @@ export const byMessages = {
       controlsHint:
         'Стрэлкі або WASD на кампутары · свайп або панэль ніжэй на тэлефоне',
     },
+    a11y: {
+      board:
+        'Поле 2048, 4 на 4. Стрэлкі або W A S D зрушваюць пліткі, Control Z адмяняе ход.',
+      cellEmpty: 'Радок {{row}}, слупок {{col}}: пуста',
+      cellTile: 'Радок {{row}}, слупок {{col}}: {{value}}',
+      up: 'уверх',
+      down: 'уніз',
+      left: 'улева',
+      right: 'управа',
+      moveUp: 'Зрушыць уверх',
+      moveDown: 'Зрушыць уніз',
+      moveLeft: 'Зрушыць улева',
+      moveRight: 'Зрушыць управа',
+      slid: 'Зрух {{direction}}. Рахунак {{score}}',
+      merged: 'Аб’яднаны {{a}} і {{b}}, рахунак {{score}}',
+      mergedMany:
+        'Аб’яднана пар: {{count}}, найбольшая {{max}}, рахунак {{score}}',
+      blocked: 'Зрух {{direction}} немагчымы',
+      reached: 'Вы атрымалі {{tile}}! Рахунак {{score}}',
+      lost: 'Гульня скончана, хадоў не засталося. Рахунак {{score}}',
+      keys: 'Стрэлкі або W A S D зрушваюць пліткі',
+      orWord: 'ці',
+      toSlide: 'каб зрушыць',
+    },
     hud: {
       score: 'Рахунак',
       best: 'Рэкорд',

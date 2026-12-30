@@ -1,12 +1,12 @@
-import { FilterQuery } from 'mongoose';
+import { QueryFilter } from 'mongoose';
 import { GameRoom } from '../schemas/game-room.schema';
 import { ListRoomsFilters } from './game-rooms.types';
 import { escapeRegExp } from '../../common/utils/escape-regexp';
 import { validateGameId, isValidStatus } from '../game-validation.util';
 
 export class GameRoomsQueryBuilder {
-  static buildListQuery(filters: ListRoomsFilters): FilterQuery<GameRoom> {
-    const query: FilterQuery<GameRoom> = {};
+  static buildListQuery(filters: ListRoomsFilters): QueryFilter<GameRoom> {
+    const query: QueryFilter<GameRoom> = {};
 
     if (filters.gameId) {
       validateGameId(filters.gameId);
@@ -52,7 +52,7 @@ export class GameRoomsQueryBuilder {
 
     query['gameOptions.rematchCancelledAt'] = { $exists: false };
 
-    const extraAnd: FilterQuery<GameRoom>[] = [];
+    const extraAnd: QueryFilter<GameRoom>[] = [];
     if (filters.openSeats) {
       extraAnd.push({
         $expr: {
@@ -74,14 +74,14 @@ export class GameRoomsQueryBuilder {
       });
     }
 
-    let searchOr: FilterQuery<GameRoom>['$or'] | undefined;
+    let searchOr: QueryFilter<GameRoom>['$or'] | undefined;
     if (filters.search) {
       const escaped = escapeRegExp(filters.search);
       const searchRegex = { $regex: escaped, $options: 'i' };
       searchOr = [{ name: searchRegex }, { inviteCode: filters.search }];
     }
 
-    let anonOr: FilterQuery<GameRoom>['$or'] | undefined;
+    let anonOr: QueryFilter<GameRoom>['$or'] | undefined;
 
     if (filters.participation && filters.userId) {
       switch (filters.participation) {
@@ -119,7 +119,8 @@ export class GameRoomsQueryBuilder {
         { 'participants.userId': filters.userId },
       ];
     } else {
-      query.hostId = { ...((query.hostId as object) || {}), $not: /^anon_/ };
+      // No other branch has set hostId here, so there is nothing to merge.
+      query.hostId = { $not: /^anon_/ };
     }
 
     if (searchOr && anonOr) {

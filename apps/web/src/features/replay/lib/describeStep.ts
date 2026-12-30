@@ -114,6 +114,47 @@ function describeShot(cur: ReplaySnapshot | null) {
   return key('shot', { cell });
 }
 
+function describeTowerDefense(
+  action: string,
+  prev: ReplaySnapshot | null,
+  cur: ReplaySnapshot | null,
+): StepDescription | null {
+  const pair = sameKind('tower_defense', prev, cur);
+  if (!pair) return null;
+  const [before, after] = pair;
+  const cellOf = (t: { x: number; y: number }) => gridLabel(t.y, t.x);
+  if (action === 'place_tower') {
+    const known = new Set(before.towers.map((t) => t.id));
+    const added = after.towers.find((t) => !known.has(t.id));
+    return added ? key('buildTower', { cell: cellOf(added) }) : null;
+  }
+  if (action === 'upgrade_tower') {
+    const up = after.towers.find(
+      (t) =>
+        (before.towers.find((b) => b.id === t.id)?.level ?? t.level) < t.level,
+    );
+    return up ? key('upgradeTower', { cell: cellOf(up) }) : null;
+  }
+  if (action === 'sell_tower') {
+    const known = new Set(after.towers.map((t) => t.id));
+    const gone = before.towers.find((t) => !known.has(t.id));
+    return gone ? key('sellTower', { cell: cellOf(gone) }) : null;
+  }
+  if (action === 'end_turn') {
+    const w = after.lastWave;
+    if (w && w.wave !== before.lastWave?.wave) {
+      return key('waveFought', {
+        wave: w.wave,
+        killed: w.killed,
+        total: w.enemiesTotal,
+        leaked: w.leaked,
+      });
+    }
+    return key('endBuild');
+  }
+  return null;
+}
+
 const ACTION_KEYS: Array<[RegExp, ReplayActionKey]> = [
   [/^(forfeit|resign)/, 'forfeit'],
   [/^(pass|pass_turn)$/, 'pass'],
@@ -156,6 +197,9 @@ export function describeStep(
     return describeCheckers(prevSnap, cur) ?? key('move');
   if (cur?.kind === 'sea_battle' && /attack|torpedo|barrage/.test(action)) {
     return describeShot(cur) ?? key('move');
+  }
+  if (cur?.kind === 'tower_defense') {
+    return describeTowerDefense(action, prevSnap, cur) ?? key('move');
   }
   if (action.includes('roll')) {
     return step.dice && step.dice.length > 0

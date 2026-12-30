@@ -14,7 +14,7 @@ import type { ArcRedemptionKind } from '../schemas/arc-redeemed-signature.schema
 export interface ArcPaymentRequest {
   userId: string;
   signature: string;
-  /** Payer wallet. Optional when the payment came through a Solana Pay session. */
+  /** @deprecated Ignored: wallet claims are not proof of ownership. */
   senderAddress?: string;
   expectedAmount: number;
   kind: ArcRedemptionKind;
@@ -37,22 +37,20 @@ export class ArcPaymentService {
   ) {}
 
   async verifyAndRedeem(req: ArcPaymentRequest): Promise<RedeemOutcome> {
-    const sender = req.senderAddress?.trim() || undefined;
-    let requiredReference: string | undefined;
-    if (!sender) {
-      // No wallet given: the signature must come from this user's own Solana
-      // Pay session, otherwise anyone could redeem someone else's deposit.
-      requiredReference =
-        this.solanaPay.referenceFor(req.userId, req.signature) ?? undefined;
-      if (!requiredReference) {
-        throw new BadRequestException(`${req.kind}.invalidTransaction`);
-      }
+    // A claimed `senderAddress` proves nothing (wallet addresses and
+    // signatures are public chain data), so it is never trusted. The
+    // signature must come from this user's own Solana Pay session, and the
+    // transaction must carry that session's single-use reference account.
+    const requiredReference =
+      this.solanaPay.referenceFor(req.userId, req.signature) ?? undefined;
+    if (!requiredReference) {
+      throw new BadRequestException(`${req.kind}.invalidTransaction`);
     }
 
     const result = await this.solana.verifyTransactionDetailed(
       req.signature,
       req.expectedAmount,
-      { senderAddress: sender, requiredReference },
+      { requiredReference },
     );
     if (!result.valid) throw this.toException(req.kind, result.reason);
 

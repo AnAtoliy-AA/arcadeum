@@ -38,7 +38,7 @@ Comprehensive list of all implemented features across the platform.
 
 ### Single-Player Puzzle Games
 
-- Solitaire (Klondike): Turn 1 or Turn 3, a daily deal that is the same for every player each UTC day, and a separate leaderboard for each mode and each daily deal
+- Solitaire (Klondike): Turn 1 or Turn 3, a daily deal that is the same for every player each UTC day, and a separate leaderboard for each mode and each daily deal. Cards can be dragged with mouse, pen or touch (valid drop zones highlight, rejected drops snap back, reduced motion respected), as well as tapped, double-tapped to send to a foundation, or played with the keyboard
 - Minesweeper (Beginner/Intermediate/Expert)
 - Sudoku (Easy/Medium/Hard)
 - 2048
@@ -423,13 +423,13 @@ Dedicated rules for each AI crawler, allowing public content:
 ## 23. Recent additions (November to December 2026)
 
 - **Chess**: server-authoritative clocks with millisecond precision, FIDE-correct draws, castling, SAN, takebacks and timeouts, resign confirmation, draw decline, early abort, real game-over reason, history navigation with keyboard, engine aids hidden from seated players, bot search in worker threads, server-validated puzzles, localized square labels and coordinate toggle
-- **Tower Defense** (beta): co-op turn-based waves for 1-4 players with bot support, server-authoritative engine, deterministic wave replay on the client, landing page with SEO and OG image, offline entry, leaderboard and stream lists, i18n in all five locales
+- **Tower Defense** (beta): co-op turn-based waves for 1-4 players with bot support, server-authoritative engine, deterministic wave replay on the client, landing page with SEO and OG image, offline entry, leaderboard and stream lists, i18n in all five locales, screen reader announcements for builds and waves, result stats
 - **Game quality** (December 2026): collapsible How to play panel in every lobby and solo game (5 locales, remembered per device), a one-line hint for each bot level (Easy to Expert), level behaviour tests for Checkers, Sea Battle and Backgammon, 721 offline Lichess (CC0) chess puzzles loaded lazily, localized Checkers board labels, and the promotion checklist in [plans/game-promotion-2026-12.md](plans/game-promotion-2026-12.md)
 - **Pachisi**: 2v2 team play, 4th player fix, hints, accessibility and animation polish
 - **Arcade Pet**: backend hardening, home booth, away report, accessible modals
 - **Home Activity section**: live and recent activity in one feed
 - **Rooms**: reworked rooms browser and create-room flow, real roster for started rooms, capacity locked at start
-- **Replays**: every recorded move can be stepped through for all games
+- **Replays**: every recorded move can be stepped through for the 14 replay-enabled engines (Tower Defense records the map, towers, wave, base health and gold per move; the wave itself is a deterministic simulation and shows its outcome, not enemy positions)
 - **Post-match**: runs on leave and abandon too, idempotent stats, admin XP backfill for unrewarded live games
 - **Economy and payments**: purchases require sign-in, checkout consent, ARC risk acknowledgement, purchase receipts, sanctions geo-block ([ARC_PAYMENTS.md](ARC_PAYMENTS.md))
 - **Age policy**: configurable 18+ or teen mode, neutral age gate, restrictions on chat, profile, activity feed and prize tournaments

@@ -45,6 +45,12 @@ export const replayViewerEn = {
     raise: 'Raised',
     forfeit: 'Resigned',
     ability: 'Used an ability',
+    buildTower: 'Built a tower at {{cell}}',
+    upgradeTower: 'Upgraded a tower at {{cell}}',
+    sellTower: 'Sold a tower at {{cell}}',
+    endBuild: 'Ended the build turn',
+    waveFought:
+      'Wave {{wave}} fought: {{killed}} of {{total}} defeated, {{leaked}} leaked',
   },
   table: {
     cards: 'Cards',

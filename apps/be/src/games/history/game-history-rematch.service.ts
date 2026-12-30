@@ -50,7 +50,7 @@ export class GameHistoryRematchService {
       .findOneAndUpdate(
         { _id: originalRoomId, rematchPending: { $ne: true } },
         { $set: { rematchPending: true } },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean()
       .exec();
@@ -63,7 +63,7 @@ export class GameHistoryRematchService {
         .findOneAndUpdate(
           { _id: originalRoomId, rematchPending: { $ne: true } },
           { $set: { rematchPending: true } },
-          { new: true },
+          { returnDocument: 'after' },
         )
         .lean()
         .exec();
@@ -88,16 +88,17 @@ export class GameHistoryRematchService {
           `Original room not found: ${originalRoomId}`,
         );
       }
-      const existingRematchRoomId = (
-        exists.gameOptions as Record<string, unknown> | undefined
-      )?.rematchRoomId as string | undefined;
+      const existingRematchRoomId = exists.gameOptions?.rematchRoomId as
+        string | undefined;
 
       const existingRoom = existingRematchRoomId
         ? await this.primary.findById(existingRematchRoomId).exec()
         : await this.primary
             .findOne({
               'gameOptions.rematchPreviousRoomId': originalRoomId,
-              status: { $in: ['lobby', 'active'] },
+              // Room statuses are lobby, in_progress and completed; 'active'
+              // is a session status and never matched a room.
+              status: { $in: ['lobby', 'in_progress'] },
             })
             .sort({ createdAt: -1 })
             .exec();

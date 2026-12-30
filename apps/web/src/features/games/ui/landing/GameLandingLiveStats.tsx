@@ -80,7 +80,7 @@ export function GameLandingLiveStats({ gameId }: GameLandingLiveStatsProps) {
       : `${stats.waitingPlayers} ${t('home.liveWaitingPlayersSub')}`;
 
   const pill =
-    'flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium text-[var(--textPrimary)] transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]';
+    'flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium text-[var(--textPrimary)] transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]';
 
   return (
     <div

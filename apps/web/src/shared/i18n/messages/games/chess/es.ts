@@ -5,6 +5,7 @@ import { esTools } from './tools-es';
 import { esEndReasons } from './end-reasons-es';
 import { esMoveList } from './move-list-es';
 import { esPlay } from './play-es';
+import { esPuzzleA11y } from './puzzle-a11y-es';
 import { esThemes } from './themes-es';
 
 export const esMessages = {
@@ -17,6 +18,7 @@ export const esMessages = {
     tools: esTools,
     endReason: esEndReasons,
     play: esPlay,
+    puzzleA11y: esPuzzleA11y,
     puzzleThemes: esThemes,
     name: 'Ajedrez',
     description:

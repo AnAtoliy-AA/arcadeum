@@ -109,7 +109,7 @@ export function ClaimButton({
         onClick={handleClick}
         disabled={disabled}
         aria-disabled={disabled}
-        className="w-full rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity disabled:cursor-not-allowed"
+        className="min-h-11 w-full rounded-[10px] border-none px-5 py-3 text-center text-[14px] font-bold transition-opacity disabled:cursor-not-allowed"
         style={{
           background: disabled
             ? 'rgba(255,255,255,0.06)'

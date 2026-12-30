@@ -17,6 +17,8 @@ import {
   projectTrickGame,
 } from './replay-project-tables';
 
+import { projectTowerDefense } from './replay-project-strategy';
+
 type Projector = (state: Rec) => ReplaySnapshot;
 
 const PROJECTORS: Record<string, Projector> = {
@@ -33,6 +35,7 @@ const PROJECTORS: Record<string, Projector> = {
   hearts_v1: projectTrickGame,
   spades_v1: projectTrickGame,
   texas_holdem_v1: projectHoldem,
+  tower_defense_v1: projectTowerDefense,
 };
 
 export function hasReplayProjector(gameId: string): boolean {

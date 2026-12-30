@@ -202,7 +202,7 @@ export class ArcadePetEconomyService {
                 }
               : {}),
           },
-          { new: true },
+          { returnDocument: 'after' },
         );
       }
       return await this.model.create({

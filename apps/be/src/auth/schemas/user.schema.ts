@@ -109,18 +109,24 @@ export class User {
   @Prop({ type: String, default: null })
   blockedReason?: string | null;
 
+  /** Set when a PayPal refund, reversal or dispute left the account owing gems. */
+  @Prop({ type: Date, default: null })
+  paymentFlaggedAt?: Date | null;
+
+  @Prop({ type: String, default: null })
+  paymentFlagReason?: string | null;
+
   @Prop({ type: Date, default: null })
   deletedAt?: Date | null;
 }
 
-export type UserDocument = User & Document;
+export type UserDocument = User & Document & { id: string };
 export const UserSchema = SchemaFactory.createForClass(User);
 
-UserSchema.pre<UserDocument>('save', function setNormalizedUsername(next) {
+UserSchema.pre<UserDocument>('save', function setNormalizedUsername() {
   if (this.isModified('username') && this.username) {
     this.usernameNormalized = this.username.toLowerCase();
   }
-  next();
 });
 
 UserSchema.index({ username: 1 });

@@ -62,7 +62,7 @@ export class XpSettingsService {
       .findOneAndUpdate(
         { _id: userId },
         { $inc: { xp: amount } },
-        { new: true, projection: { xp: 1 } },
+        { returnDocument: 'after', projection: { xp: 1 } },
       )
       .lean<{ xp?: number } | null>();
     if (!updated) {
@@ -119,7 +119,7 @@ export class XpSettingsService {
     await this.settingsModel.findOneAndUpdate(
       { scope },
       { $set: update },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     );
   }
 

@@ -22,8 +22,8 @@ workspace; those items are marked "verify by hand" and are what soak time is for
 | How to play               | Collapsible panel before the first move, rules in 5 locales (added in this PR) |
 | Known bugs                | None open that blocks a fair match                                             |
 
-Replays exist for 13 engines: tic-tac-toe, chess, checkers, go, sea battle, backgammon, pachisi, cat dash,
-critical, cascade, hearts, spades and Texas Hold'em. Glimworm, Tower Defense and the four solo games have none.
+Replays exist for 14 engines: tic-tac-toe, chess, checkers, go, sea battle, backgammon, pachisi, cat dash,
+critical, cascade, hearts, spades, Texas Hold'em and Tower Defense. Glimworm and the four solo games have none.
 Solo games are single player and report to the solo leaderboards instead of the match history.
 
 ## Verdicts
@@ -74,10 +74,23 @@ status: 'experimental',  ->  status: 'beta',
 ### Tower Defense (`beta`) - blocked
 
 - Rules, bot (3 tiers) and service have specs (5 backend, 4 web).
-- **No replay projection** (not in the 13 engines above): finished matches have no replay.
-- **No e2e spec**, and the shipping commit marked its gameplay shorts entry unverified.
-- Phone usability not verified (grid board with a tower palette).
-- Needs: a replay projection for towers and waves, one e2e, a manual phone pass. Then ready for `active`.
+- Replay projection: **done** (`projectTowerDefense`, a `tower_defense` snapshot per move: towers, wave, base health,
+  gold and kills per player, last wave outcome; the viewer has a map board). Tested with a real bot-played game
+  fixture. Enemies are not stored per step (the wave is a deterministic simulation resolved in one `end_turn`),
+  so a replay shows the wave result, not enemy movement.
+- Gameplay e2e: **done** (`apps/web/e2e/tower-defense-gameplay.spec.ts`, chromium, mocked socket with real engine
+  states): picks a tower and places it with the mouse, places another with the keyboard (roving focus, Enter), ends
+  the turn, sees the wave summary, reaches the defeat and victory screens with the new stats grid (waves survived,
+  towers built, kills) and checks that the profile (XP) is re-read on game end. Also covers phone width (390px, no
+  horizontal scroll, palette buttons at least 44px high) and the stream scene.
+- Accessibility: the map grid now has real `row` elements, and a live region announces your builds, upgrades and
+  sales, the wave result (defeated, base health), your turn and the final result (5 locales).
+- Gameplay shorts entry (`scripts/shorts-factory/gameplay.js`, `tower-defense`): its selectors (`td-board`,
+  `td-end-turn`, `td-palette-*`, `td-tile-*`) all exist and are exercised by the e2e above, and the stream scene
+  (`/stream/{roomId}`) renders the board inside the 16:9 capture. **Not verified**: a real shorts render (needs the
+  bot account, ffmpeg and a running stack) and a real `stream-director` run; the stub director was not run.
+- Phone usability: board fits 390px with no horizontal scroll (e2e). A real-device pass is still owed.
+- Remaining before `active`: a manual phone pass, soak time and a look at balance by the owner (balance was not touched).
 
 ### Beta games, quick table
 

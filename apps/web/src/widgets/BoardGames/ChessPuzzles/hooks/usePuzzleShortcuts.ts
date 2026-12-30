@@ -2,6 +2,9 @@
 
 import { useEffect } from 'react';
 
+const INTERACTIVE_SELECTOR =
+  'button, a[href], input, select, textarea, [role="gridcell"], [role="button"], [role="option"], [role="menuitem"], [role="dialog"]';
+
 interface UsePuzzleShortcutsOptions {
   enabled?: boolean;
   onNext?: () => void;
@@ -39,9 +42,15 @@ export function usePuzzleShortcuts({
         return;
       }
 
+      // Browser and screen reader shortcuts (Ctrl+S, Alt+Left, ...) stay theirs.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
       switch (e.key) {
         case ' ':
         case 'Enter':
+          // On a focused square, button or link Space and Enter activate that
+          // control (select a piece, press Retry); they must not also skip.
+          if (target?.closest(INTERACTIVE_SELECTOR)) break;
           if (onNext) {
             e.preventDefault();
             onNext();

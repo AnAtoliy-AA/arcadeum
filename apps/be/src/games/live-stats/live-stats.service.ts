@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model, Types, type QueryFilter } from 'mongoose';
 import { GameRoom } from '../schemas/game-room.schema';
 import {
   PlayerStatRecord,
@@ -65,7 +65,7 @@ export class LiveStatsService {
     const twoHoursAgoDate = new Date(twoHoursAgo);
 
     const publicHostFilter = { $not: /^anon_/ };
-    const baseRoomFilter = {
+    const baseRoomFilter: QueryFilter<GameRoom> = {
       visibility: { $ne: 'private' },
       hostId: publicHostFilter,
       updatedAt: { $gte: twoHoursAgoDate },

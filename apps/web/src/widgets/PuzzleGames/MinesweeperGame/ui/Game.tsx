@@ -19,7 +19,9 @@ import { useGameSound } from '@/shared/lib/game-sounds';
 import { MinesweeperThemeProvider } from '../lib/MinesweeperThemeContext';
 import { useMinesweeperStore } from '../store/minesweeperStore';
 import type { Difficulty } from '../types';
+import { useMinesweeperAnnouncement } from '../hooks/useMinesweeperAnnouncement';
 import { MinesweeperBoard } from './MinesweeperBoard';
+import { LiveRegion } from '@/shared/lib/a11y';
 import { MinesweeperMilestoneToast } from './MinesweeperMilestoneToast';
 
 const DIFFICULTY_OPTIONS: Array<{ value: Difficulty }> = [
@@ -75,6 +77,7 @@ function MinesweeperTable() {
       state.game.status === 'playing',
   );
 
+  const announcement = useMinesweeperAnnouncement(game);
   const [flagMode, setFlagMode] = useState(false);
   const [isPressing, setIsPressing] = useState(false);
   const { play } = useGameSound('minesweeper_v1');
@@ -383,6 +386,7 @@ function MinesweeperTable() {
           milestone={activeMilestone}
           onDismiss={dismissMilestone}
         />
+        <LiveRegion message={announcement} />
         <MinesweeperBoard
           game={game}
           flagMode={flagMode}
@@ -390,6 +394,9 @@ function MinesweeperTable() {
           onFlag={handleFlag}
           onPressingChange={setIsPressing}
         />
+        <p className="mt-2 hidden text-xs text-[var(--textSecondary)] md:block">
+          {t('games.minesweeper_v1.a11y.keys')}
+        </p>
       </div>
     </SoloGameContainer>
   );

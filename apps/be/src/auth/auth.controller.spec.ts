@@ -11,6 +11,7 @@ function build() {
       refreshToken: 'r',
       refreshTokenExpiresAt: new Date(Date.now() + 1000),
     }),
+    logout: jest.fn().mockResolvedValue(undefined),
   };
   const config = {
     get: jest.fn((k: string) =>
@@ -108,10 +109,30 @@ describe('AuthController', () => {
     expect(legacyDev?.[1]).not.toHaveProperty('domain');
   });
 
-  it('POST /auth/logout clears live and legacy host-only cookies on prod', () => {
+  it('POST /auth/logout revokes the cookie token, falling back to the body token', async () => {
+    const { controller, authService } = build();
+    const res = { cookie: jest.fn(), clearCookie: jest.fn() };
+    const host = { get: () => 'api.arcadeum.games' };
+    await controller.logout(
+      { refreshToken: 'body-token' },
+      { cookies: { refresh_token: 'cookie-token' }, ...host } as never,
+      res as never,
+    );
+    expect(authService.logout).toHaveBeenLastCalledWith('cookie-token');
+    await controller.logout(
+      { refreshToken: 'body-token' },
+      { cookies: {}, ...host } as never,
+      res as never,
+    );
+    expect(authService.logout).toHaveBeenLastCalledWith('body-token');
+    expect(res.clearCookie).toHaveBeenCalled();
+  });
+
+  it('POST /auth/logout clears live and legacy host-only cookies on prod', async () => {
     const { controller } = build();
     const res = { cookie: jest.fn(), clearCookie: jest.fn() };
-    controller.logout(
+    await controller.logout(
+      {},
       { get: () => 'api.arcadeum.games' } as never,
       res as never,
     );
@@ -124,10 +145,11 @@ describe('AuthController', () => {
     expect(refresh.some(([, o]) => !('domain' in o))).toBe(true);
   });
 
-  it('POST /auth/logout on staging clears domain-wide and host-only dev_ cookies', () => {
+  it('POST /auth/logout on staging clears domain-wide and host-only dev_ cookies', async () => {
     const { controller } = build();
     const res = { cookie: jest.fn(), clearCookie: jest.fn() };
-    controller.logout(
+    await controller.logout(
+      {},
       { get: () => 'api-dev.arcadeum.games' } as never,
       res as never,
     );

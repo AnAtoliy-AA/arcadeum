@@ -21,8 +21,12 @@ import type {
   IssuedRefreshToken,
 } from '../lib/types';
 
-/** Cap for the legacy-format fallback scan: ~50 bcrypt compares worst case. */
-const LEGACY_TOKEN_SCAN_LIMIT = 50;
+/**
+ * Default cap for the legacy-format fallback scan (bcrypt compares per
+ * request). The scan is reachable without authentication, so it stays small;
+ * `REFRESH_LEGACY_SCAN_LIMIT=0` retires the legacy format entirely.
+ */
+const DEFAULT_LEGACY_TOKEN_SCAN_LIMIT = 5;
 
 /** Default window in which a just-rotated token is still accepted. */
 const DEFAULT_REFRESH_GRACE_SECONDS = 30;
@@ -105,13 +109,16 @@ export class RefreshTokenService {
       }
     }
 
+    const scanLimit = this.legacyScanLimit();
+    if (scanLimit === 0) return null;
+
     const candidates = await this.refreshModel
       .find({
         revoked: false,
         expiresAt: { $gt: new Date() },
       })
       .sort({ createdAt: -1 })
-      .limit(LEGACY_TOKEN_SCAN_LIMIT)
+      .limit(scanLimit)
       .exec();
     for (const candidate of candidates) {
       if (await bcrypt.compare(raw, candidate.tokenHash)) {
@@ -120,6 +127,38 @@ export class RefreshTokenService {
     }
 
     return null;
+  }
+
+  private legacyScanLimit(): number {
+    const raw = Number(this.config.get<string>('REFRESH_LEGACY_SCAN_LIMIT'));
+    return Number.isInteger(raw) && raw >= 0
+      ? raw
+      : DEFAULT_LEGACY_TOKEN_SCAN_LIMIT;
+  }
+
+  /**
+   * Revoke the token a client presents on logout. Only the indexed lookup is
+   * used (no bcrypt scan), so an unauthenticated logout call stays cheap.
+   * Rotated ancestors are already revoked, so the presented token is the
+   * only live member of its family. Never throws.
+   */
+  async revokeByRawToken(raw: string): Promise<void> {
+    if (!raw || !raw.includes('.')) return;
+    const tokenId = this.extractRefreshTokenId(raw);
+    if (!tokenId) return;
+    try {
+      const stored = await this.refreshModel.findOne({ tokenId });
+      if (!stored || stored.revoked) return;
+      if (!(await bcrypt.compare(raw, stored.tokenHash))) return;
+      await this.refreshModel.updateOne(
+        { _id: stored._id, revoked: false },
+        { $set: { revoked: true } },
+      );
+    } catch (err) {
+      this.logger.warn(
+        `Could not revoke refresh token on logout: ${(err as Error).message}`,
+      );
+    }
   }
 
   /**

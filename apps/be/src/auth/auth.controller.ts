@@ -270,19 +270,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponse> {
-    const cookieToken = (req.cookies as Record<string, string>)?.[
-      resolveCookieNames(req).refresh
-    ];
-    // Cookies written before this feature are plain text; accept them so
-    // existing sessions survive the deploy and get re-encrypted on next
-    // refresh.
-    // The cookie is the source of truth (it is rotated on every refresh), so
-    // it wins over a possibly stale body token; the body is the fallback for
-    // clients without cookies (mobile).
-    const fromCookie = cookieToken
-      ? (decryptTokenCookie(cookieToken, this.cookieKey) ?? cookieToken)
-      : '';
-    const rawToken = fromCookie || dto.refreshToken || '';
+    const rawToken = this.readRefreshToken(req, dto);
     const result = await this.authService.refreshToken(rawToken);
     setTokenCookies(
       res,
@@ -297,9 +285,34 @@ export class AuthController {
     return result;
   }
 
+  /**
+   * Refresh token of the request. The cookie is the source of truth (it is
+   * rotated on every refresh), so it wins over a possibly stale body token;
+   * the body is the fallback for clients without cookies (mobile). Cookies
+   * written before encryption was introduced are plain text and still
+   * accepted so existing sessions survive and get re-encrypted on refresh.
+   */
+  private readRefreshToken(req: Request, dto: RefreshTokenRequestDto): string {
+    const cookieToken = (req.cookies as Record<string, string>)?.[
+      resolveCookieNames(req).refresh
+    ];
+    const fromCookie = cookieToken
+      ? (decryptTokenCookie(cookieToken, this.cookieKey) ?? cookieToken)
+      : '';
+    return fromCookie || dto.refreshToken || '';
+  }
+
+  // Revokes the presented refresh token before the cookies are cleared, so a
+  // copied token (mobile body token, leaked cookie) dies with the logout.
+  // Never fails the request: logging out must always succeed for the client.
   @Post('logout')
   @HttpCode(204)
-  logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): void {
+  async logout(
+    @Body() dto: RefreshTokenRequestDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<void> {
+    await this.authService.logout(this.readRefreshToken(req, dto));
     clearTokenCookies(res, req, this.cookieDomain);
   }
 

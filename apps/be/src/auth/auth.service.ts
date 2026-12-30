@@ -161,29 +161,24 @@ export class AuthService {
     });
 
     await this.dataSegregation.provisionSegregatedUserData({
-      userId: (created as UserDocument).id as string,
+      userId: (created as UserDocument).id,
       email,
       passwordHash,
       username,
     });
 
-    await this.agePolicy.recordRegistration(
-      (created as UserDocument).id as string,
-      dob,
-    );
+    await this.agePolicy.recordRegistration((created as UserDocument).id, dob);
 
     if (data.referralCode) {
       try {
         const referrerId = await this.referralService.trackReferral(
           data.referralCode,
-          (created as UserDocument).id as string,
+          (created as UserDocument).id,
         );
         if (referrerId) {
           await this.friendshipModel.create({
             requesterId: new Types.ObjectId(referrerId),
-            addresseeId: new Types.ObjectId(
-              (created as UserDocument).id as string,
-            ),
+            addresseeId: new Types.ObjectId((created as UserDocument).id),
             status: 'accepted',
           });
         }
@@ -192,10 +187,10 @@ export class AuthService {
       }
     }
 
-    await this.grantStarterItems((created as UserDocument).id as string);
-    await this.signupReward.grant((created as UserDocument).id as string);
+    await this.grantStarterItems((created as UserDocument).id);
+    await this.signupReward.grant((created as UserDocument).id);
 
-    void this.attachCountryFromIp((created as UserDocument).id as string, ip);
+    void this.attachCountryFromIp((created as UserDocument).id, ip);
 
     return buildAuthUserProfile(created);
   }
@@ -333,6 +328,11 @@ export class AuthService {
       (user) => buildAuthUserProfile(user),
       (user) => ensureUserUsername(user, this.userModel),
     );
+  }
+
+  /** Revokes the presented refresh token; never throws. */
+  async logout(rawToken: string): Promise<void> {
+    await this.refreshTokenService.revokeByRawToken(rawToken);
   }
 
   searchUsers(params: UserSearchParams): Promise<UserSearchResult[]> {

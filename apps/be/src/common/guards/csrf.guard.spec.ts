@@ -21,6 +21,30 @@ describe('CsrfGuard', () => {
     ).toBe(true);
   });
 
+  it('lets the RFC 8058 one-click unsubscribe POST through with no browser headers', () => {
+    expect(
+      guard.canActivate(
+        ctx({
+          method: 'POST',
+          path: '/privacy/marketing/unsubscribe/one-click',
+          headers: {},
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it('keeps CSRF on the other marketing routes (the JSON unsubscribe and consent changes)', () => {
+    for (const path of [
+      '/privacy/marketing/unsubscribe',
+      '/privacy/marketing/unsubscribe/one-click/x',
+      '/privacy/marketing',
+    ]) {
+      expect(() =>
+        guard.canActivate(ctx({ method: 'POST', path, headers: {} })),
+      ).toThrow(ForbiddenException);
+    }
+  });
+
   it('does not exempt look-alike paths', () => {
     expect(() =>
       guard.canActivate(

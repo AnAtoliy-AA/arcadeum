@@ -10,9 +10,15 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
  * Server-to-server endpoints that cannot send browser headers. Each one
- * authenticates its payload another way (PayPal webhook: signature check).
+ * authenticates its payload another way (PayPal webhook: signature check;
+ * RFC 8058 one-click unsubscribe: mail clients POST with no Origin, Referer
+ * or X-Requested-With, and the HMAC-signed token in the query can only
+ * switch marketing off, never read or change anything else).
  */
-const CSRF_EXEMPT_PATHS = new Set(['/payments/paypal/webhook']);
+const CSRF_EXEMPT_PATHS = new Set([
+  '/payments/paypal/webhook',
+  '/privacy/marketing/unsubscribe/one-click',
+]);
 
 @Injectable()
 export class CsrfGuard implements CanActivate {

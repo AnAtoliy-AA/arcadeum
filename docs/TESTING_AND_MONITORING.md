@@ -113,3 +113,7 @@ Repository secrets the owner must create (the workflow never creates secrets; wi
 ### Adding a journey
 
 Add `smoke/<name>.smoke.ts`, and list it in the `signed-in` or `signed-out` project `testMatch` in the config. Use `data-testid` selectors, `expect.poll` instead of sleeps, read-only calls where possible, and make any write idempotent. Keep the whole suite under 5 minutes.
+
+## Production health check
+
+`.github/workflows/health-check.yml` runs every 6 hours (and on manual dispatch). It requests `https://arcadeum.games` (following the locale redirect) and the API health endpoint (`https://api.arcadeum.games/health`, overridable with the `HEALTH_CHECK_URL` repository secret). Each URL is tried up to 3 times, 10 seconds apart, and only a 2xx answer counts. On failure the workflow opens one issue titled "Production health check failed" (or comments on the already open one); the next successful run closes it. No labels are required.

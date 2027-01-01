@@ -270,6 +270,10 @@ function TowerDefenseGameImpl({
               endTurn();
             }}
             onSkipReplay={replay.skip}
+            speed={replay.speed}
+            paused={replay.paused}
+            onSetSpeed={replay.setSpeed}
+            onTogglePause={replay.togglePause}
           />
           {statusText ? (
             <p
@@ -292,6 +296,7 @@ function TowerDefenseGameImpl({
             placingType={activePlacing}
             ownerColors={ownerColors}
             disabled={!canBuild}
+            stepMs={replay.paused ? 0 : 100 / replay.speed}
             onCellClick={handleCellClick}
             onTowerClick={handleTowerClick}
             onDeselect={clearSelection}

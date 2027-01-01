@@ -1,0 +1,37 @@
+# Tower Defense gameplay upgrade (2026-12)
+
+Goal: make Tower Defense (`tower_defense_v1`, beta) more fun and easier to play, in small PRs, highest player value first. The registry status stays `beta`.
+
+## Audit
+
+Method: read the engine (`packages/games-core/src/games/tower-defense`), the widget and the design spec. This audit is from code, the existing balance simulation and the unit tests; it was not play-tested in a browser.
+
+What the game already has (so it is not on the list): four towers (arrow, cannon with splash, frost with slow, sniper), three upgrade levels, sell with a 60% refund, four enemy types with a boss every fifth wave, three lengths (6 / 12 / 20 waves), bot opponents by difficulty, a range circle on hover and selection, enemy health bars, keyboard and screen reader support, and a deterministic wave replay.
+
+The game is turn-based: players build, then the server resolves the wave and the client replays it. "Real-time" controls therefore apply to the replay, not to the simulation.
+
+### What feels weak
+
+| Area          | Finding                                                                                                                        | Value  | Plan                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------ | -------------------------------------------------------------- |
+| Pacing        | The wave replay plays at a fixed speed (up to about 12 s) and can only be skipped, never sped up or paused.                    | High   | PR 1: pause and 1x / 2x / 4x speed, remembered per browser     |
+| Planning      | "Next wave: N enemies" tells nothing about what is coming.                                                                     | High   | PR 1: per-type preview (counts by enemy)                       |
+| Variety       | Only four enemy types and no counter-play (no armored or flying enemy). Every tower is good against everything.                | High   | PR 2: armored and flying enemies, shaped so towers have roles  |
+| Difficulty    | One difficulty per length. No way to make it easier for newcomers or harder for veterans, and no reason to replay after a win. | Medium | PR 3: Easy / Normal / Hard presets                             |
+| Targeting     | Towers always shoot the enemy furthest along the path.                                                                         | Medium | Left: needs a tower state field and a replay projection change |
+| Result screen | Shows waves survived, towers built, kills. No gold spent, no best run.                                                         | Medium | PR 4: extra stats and personal best                            |
+| Phones        | Tiles are about 36 px wide on a 360 px screen, below the 44 px target. Palette buttons are fine.                               | Medium | Left: a confirm step for placement                             |
+| Restart flow  | Rematch and post-match already exist through the shared end modals.                                                            | Low    | Nothing                                                        |
+
+### Constraints found
+
+- `simulateWave` is shared by the server, offline mode and the client replay, and the replay page re-runs it from a stored tower snapshot. Any change to enemy stats or the wave composition changes how old recorded waves play out. New state fields must be optional so old rooms and replays still load.
+- Frames store an enemy type as an index into `ENEMY_TYPES`, so new types must be appended.
+- Solo score sync plausibility (#1863) must be checked before any new score is submitted.
+
+## Delivery
+
+1. Replay speed, pause and next wave preview (this PR).
+2. New enemy types and balance check with the bot.
+3. Difficulty presets.
+4. Result stats and best run.

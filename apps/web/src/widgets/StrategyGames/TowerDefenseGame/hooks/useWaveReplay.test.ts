@@ -113,4 +113,25 @@ describe('useWaveReplay', () => {
     rerender({ r: report(1) });
     expect(result.current.replaying).toBe(false);
   });
+
+  it('runs faster at 4x, stops while paused, and remembers the speed', () => {
+    window.localStorage.clear();
+    const { result, rerender } = setup(null);
+    rerender({ r: report(1) });
+    act(() => result.current.setSpeed(4));
+    expect(window.localStorage.getItem('arcadeum:td:replay-speed')).toBe('4');
+    act(() => {
+      vi.advanceTimersByTime(110);
+    });
+    expect(result.current.frame?.step).toBeGreaterThanOrEqual(3);
+    act(() => result.current.togglePause());
+    const at = result.current.frame?.step;
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(result.current.paused).toBe(true);
+    expect(result.current.frame?.step).toBe(at);
+    act(() => result.current.togglePause());
+    expect(result.current.paused).toBe(false);
+  });
 });

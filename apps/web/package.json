@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.34.0",
+  "version": "1.34.3",
   "private": true,
   "browserslist": [
     "chrome >= 100",

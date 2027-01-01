@@ -27,16 +27,26 @@ export const TOWER_GLYPH: Record<TowerType, string> = {
   cannon: '💣',
   frost: '❄️',
   sniper: '🎯',
+  tesla: '⚡',
 };
 
 /** Indexed like ENEMY_TYPES, because replay frames store the type as an index. */
-export const ENEMY_GLYPH: readonly string[] = ['👾', '🐗', '🦏', '🐉'];
+export const ENEMY_GLYPH: readonly string[] = [
+  '👾',
+  '🐗',
+  '🦏',
+  '🐉',
+  '🛡️',
+  '🦇',
+];
 
 export const ENEMY_GLYPH_BY_TYPE: Record<EnemyType, string> = {
   grunt: ENEMY_GLYPH[0],
   runner: ENEMY_GLYPH[1],
   tank: ENEMY_GLYPH[2],
   boss: ENEMY_GLYPH[3],
+  armored: ENEMY_GLYPH[4],
+  flyer: ENEMY_GLYPH[5],
 };
 
 /** Milliseconds each simulation step stays on screen during a wave replay. */

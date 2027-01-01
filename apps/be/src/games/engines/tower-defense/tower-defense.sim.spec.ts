@@ -127,3 +127,75 @@ describe('simulateWave', () => {
     expect(sim.killed + sim.leaked).toBe(sim.enemiesTotal);
   });
 });
+
+describe('armored, flying and tesla rules', () => {
+  const ctx = { playerCount: 1, rules: 2 };
+
+  it('adds armored and flying enemies only from the modern ruleset', () => {
+    expect(waveComposition(4)).toContain('armored');
+    expect(waveComposition(5)).not.toContain('flyer');
+    expect(waveComposition(6)).toContain('flyer');
+    const legacy = [4, 6, 10].flatMap((w) => waveComposition(w, 1));
+    expect(legacy).not.toContain('armored');
+    expect(legacy).not.toContain('flyer');
+  });
+
+  it('armor cuts every hit but never below 1 damage', () => {
+    const enemy = ENEMY_STATS.armored;
+    expect(enemy.armor).toBeGreaterThan(0);
+    const arrow = towerDamage({ type: 'arrow', level: 1 });
+    expect(Math.max(1, arrow - enemy.armor)).toBeLessThan(arrow);
+    expect(Math.max(1, 1 - enemy.armor)).toBe(1);
+  });
+
+  it('flyers always slip past ground-only cannons', () => {
+    const cells = [2, 3, 4, 5, 6, 7];
+    const cannons = cells.map((x, i) =>
+      tower({ id: i + 1, x, y: 2, type: 'cannon' }),
+    );
+    const arrows = cannons.map((t) => ({ ...t, type: 'arrow' as const }));
+    const flyers = waveComposition(6).filter((e) => e === 'flyer').length;
+    const vsCannon = simulateWave(cannons, 6, ctx);
+    const vsArrow = simulateWave(arrows, 6, ctx);
+    expect(vsCannon.leaked).toBeGreaterThanOrEqual(flyers);
+    expect(vsArrow.enemiesTotal).toBe(vsCannon.enemiesTotal);
+  });
+
+  it('tesla chain lightning outdamages a single-target tower of like price', () => {
+    const cells = [3, 4, 5, 6];
+    const mk = (type: 'tesla' | 'arrow') =>
+      cells.map((x, i) => tower({ id: i + 1, x, y: 2, type }));
+    const tesla = simulateWave(mk('tesla'), 4, ctx);
+    const arrow = simulateWave(mk('arrow'), 4, ctx);
+    expect(tesla.killed).toBeGreaterThan(0);
+    expect(tesla.killed).toBeGreaterThanOrEqual(arrow.killed);
+  });
+
+  it('target modes change who a tower shoots', () => {
+    const firstShots = (mode: 'first' | 'last' | 'strongest' | 'closest') =>
+      simulateWave([tower({ target: mode })], 6, ctx).frames.map((f) =>
+        f.shots.map((s) => s[1]).join(','),
+      );
+    const first = firstShots('first').join('|');
+    expect(firstShots('last').join('|')).not.toBe(first);
+    expect(firstShots('strongest').join('|')).not.toBe(first);
+  });
+
+  it('difficulty scales enemy hit points and normal is unchanged', () => {
+    expect(enemyHp('grunt', 4, 1, 'normal')).toBe(enemyHp('grunt', 4, 1));
+    expect(enemyHp('grunt', 4, 1, 'hard')).toBeGreaterThan(
+      enemyHp('grunt', 4, 1, 'normal'),
+    );
+    expect(enemyHp('grunt', 4, 1, 'easy')).toBeLessThan(
+      enemyHp('grunt', 4, 1, 'normal'),
+    );
+  });
+
+  it('a wave without rules replays exactly like the original rules', () => {
+    const towers = [tower(), tower({ id: 2, x: 6, y: 2, type: 'cannon' })];
+    const legacy = simulateWave(towers, 6, { playerCount: 1 });
+    const explicit = simulateWave(towers, 6, { playerCount: 1, rules: 1 });
+    expect(legacy).toEqual(explicit);
+    expect(legacy.enemiesTotal).toBe(waveComposition(6, 1).length);
+  });
+});

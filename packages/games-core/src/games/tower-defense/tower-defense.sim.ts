@@ -3,7 +3,11 @@ import {
   ENEMY_TYPES,
   LEVEL_DAMAGE_BONUS,
   MAX_WAVE_STEPS,
+  DEFAULT_TARGET_MODE,
+  DIFFICULTY_SETTINGS,
   PLAYER_HP_SCALE,
+  RULES_VERSION,
+  type TowerDefenseDifficulty,
   SPAWN_GAP,
   TOWER_STATS,
   WAVE_HP_ACCEL,
@@ -26,7 +30,13 @@ export function towerDamage(tower: Pick<Tower, 'type' | 'level'>): number {
 }
 
 /** Ordered enemy types for a wave (deterministic). */
-export function waveComposition(wave: number): EnemyType[] {
+export function waveComposition(
+  wave: number,
+  rules: number = RULES_VERSION,
+): EnemyType[] {
+  const modern = rules >= 2;
+  const armored = modern && wave >= 4 ? Math.floor((wave - 2) / 2) : 0;
+  const flyers = modern && wave >= 6 ? wave - 4 : 0;
   const grunts = 5 + 3 * wave;
   const runners = wave >= 2 ? Math.floor(wave * 2) : 0;
   const tanks = wave >= 3 ? wave - 2 : 0;
@@ -35,6 +45,8 @@ export function waveComposition(wave: number): EnemyType[] {
     ...Array<EnemyType>(grunts).fill('grunt'),
     ...Array<EnemyType>(runners).fill('runner'),
     ...Array<EnemyType>(tanks).fill('tank'),
+    ...Array<EnemyType>(armored).fill('armored'),
+    ...Array<EnemyType>(flyers).fill('flyer'),
     ...Array<EnemyType>(boss).fill('boss'),
   ];
 }
@@ -44,8 +56,10 @@ export function enemyHp(
   type: EnemyType,
   wave: number,
   playerCount: number,
+  difficulty: TowerDefenseDifficulty = 'normal',
 ): number {
   const scale =
+    DIFFICULTY_SETTINGS[difficulty].hpScale *
     (1 + WAVE_HP_GROWTH * (wave - 1) + WAVE_HP_ACCEL * (wave - 1) ** 2) *
     (1 + PLAYER_HP_SCALE * Math.max(0, playerCount - 1));
   return Math.round(ENEMY_STATS[type].hp * scale);
@@ -55,6 +69,9 @@ export function enemyHp(
 export function clearBonus(wave: number): number {
   return 10 + 3 * wave;
 }
+
+/** Chain lightning reaches enemies within this squared distance (1.5 cells). */
+const CHAIN_RADIUS_SQ = 2.25;
 
 interface SimEnemy {
   id: number;
@@ -69,6 +86,40 @@ interface SimEnemy {
 export interface SimContext {
   mode?: TowerDefenseMode;
   playerCount: number;
+  difficulty?: TowerDefenseDifficulty;
+  /** Ruleset of the wave; omit for the original (version 1) rules. */
+  rules?: number;
+}
+
+/** Picks the enemy a tower shoots at, following its target mode. */
+function pickTarget(tower: Tower, candidates: SimEnemy[]): SimEnemy | null {
+  let best: SimEnemy | null = null;
+  const mode = tower.target ?? DEFAULT_TARGET_MODE;
+  for (const e of candidates) {
+    if (!best) {
+      best = e;
+      continue;
+    }
+    let better: boolean;
+    switch (mode) {
+      case 'last':
+        better = e.idx < best.idx;
+        break;
+      case 'strongest':
+        better = e.hp > best.hp || (e.hp === best.hp && e.idx > best.idx);
+        break;
+      case 'closest': {
+        const de = distSq(tower, PATH[e.idx]);
+        const db = distSq(tower, PATH[best.idx]);
+        better = de < db || (de === db && e.idx > best.idx);
+        break;
+      }
+      default:
+        better = e.idx > best.idx;
+    }
+    if (better) best = e;
+  }
+  return best;
 }
 
 /**
@@ -80,7 +131,9 @@ export function simulateWave(
   wave: number,
   ctx: SimContext,
 ): WaveSimulation {
-  const queue = waveComposition(wave);
+  const rules = ctx.rules ?? 1;
+  const difficulty = ctx.difficulty ?? 'normal';
+  const queue = waveComposition(wave, rules);
   const ordered = [...towers].sort((a, b) => a.id - b.id);
   const cooldowns = new Map<number, number>();
   for (const t of ordered) cooldowns.set(t.id, 0);
@@ -100,7 +153,7 @@ export function simulateWave(
     // 1. Spawn.
     if (spawned < queue.length && step % SPAWN_GAP === 0) {
       const type = queue[spawned++];
-      const hp = enemyHp(type, wave, ctx.playerCount);
+      const hp = enemyHp(type, wave, ctx.playerCount, difficulty);
       enemies.push({
         id: nextId++,
         type,
@@ -137,21 +190,37 @@ export function simulateWave(
       }
       const stats = TOWER_STATS[tower.type];
       const r2 = stats.range * stats.range;
-      let target: SimEnemy | null = null;
-      for (const e of enemies) {
-        if (e.hp <= 0 || e.idx > lastIdx) continue;
-        if (distSq(tower, PATH[e.idx]) > r2) continue;
-        if (!target || e.idx > target.idx) target = e;
-      }
+      const candidates = enemies.filter(
+        (e) =>
+          e.hp > 0 &&
+          e.idx <= lastIdx &&
+          distSq(tower, PATH[e.idx]) <= r2 &&
+          !(stats.groundOnly && ENEMY_STATS[e.type].flying),
+      );
+      const target = pickTarget(tower, candidates);
       if (!target) continue;
       cooldowns.set(tower.id, stats.cooldown - 1);
       shots.push([tower.id, target.id]);
       const dmg = towerDamage(tower);
       const hit: SimEnemy[] = [target];
+      if (stats.chain > 0) {
+        const center = PATH[target.idx];
+        const jumps = enemies
+          .filter((e) => e !== target && e.hp > 0 && e.idx <= lastIdx)
+          .filter((e) => distSq(center, PATH[e.idx]) <= CHAIN_RADIUS_SQ)
+          .sort(
+            (a, b) =>
+              distSq(center, PATH[a.idx]) - distSq(center, PATH[b.idx]) ||
+              a.id - b.id,
+          )
+          .slice(0, stats.chain);
+        hit.push(...jumps);
+      }
       if (stats.splash > 0) {
         const center = PATH[target.idx];
         for (const e of enemies) {
           if (e === target || e.hp <= 0 || e.idx > lastIdx) continue;
+          if (ENEMY_STATS[e.type].flying) continue;
           const c = PATH[e.idx];
           if (
             Math.abs(c.x - center.x) <= stats.splash &&
@@ -161,7 +230,7 @@ export function simulateWave(
         }
       }
       for (const e of hit) {
-        e.hp -= dmg;
+        e.hp -= Math.max(1, dmg - ENEMY_STATS[e.type].armor);
         if (stats.slow > 0) e.slow = Math.max(e.slow, stats.slow);
         if (e.hp <= 0) {
           killed++;

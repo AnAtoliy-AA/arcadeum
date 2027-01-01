@@ -319,7 +319,7 @@ export class ChatService {
       .lean()
       .exec();
     messages.reverse();
-    return this.chatHelper.toMessageViews(messages as unknown as Message[]);
+    return this.chatHelper.toMessageViews(messages);
   }
 
   async isUserParticipant(chatId: string, userId: string): Promise<boolean> {

@@ -17,7 +17,7 @@ export async function loadRoomEntity(
     : ociRoomModel.findById(roomId);
   const room = options.lean ? await query.lean().exec() : await query.exec();
   if (!room) throw new NotFoundException(`Room not found: ${roomId}`);
-  return room as GameRoom;
+  return room;
 }
 
 export async function mirrorRoomToAtlas(

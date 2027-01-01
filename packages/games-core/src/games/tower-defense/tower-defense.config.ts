@@ -1,4 +1,4 @@
-import { MODES } from './tower-defense.constants';
+import { DIFFICULTIES, MODES } from './tower-defense.constants';
 import { isAiDifficulty } from '../../lib/ai-difficulty';
 
 export function validateTowerDefenseConfig(
@@ -9,6 +9,12 @@ export function validateTowerDefenseConfig(
   if (difficulty !== undefined && !isAiDifficulty(difficulty)) return false;
   const mode = options?.mode;
   if (mode !== undefined && !(MODES as readonly unknown[]).includes(mode))
+    return false;
+  const level = options?.difficulty;
+  if (
+    level !== undefined &&
+    !(DIFFICULTIES as readonly unknown[]).includes(level)
+  )
     return false;
   return true;
 }

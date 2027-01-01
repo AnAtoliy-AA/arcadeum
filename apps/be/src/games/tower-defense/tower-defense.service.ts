@@ -13,9 +13,12 @@ import { GameSessionsService } from '../sessions/game-sessions.service';
 import { GamesRealtimeService } from '../games.realtime.service';
 import {
   DEFAULT_OPTIONS,
+  DIFFICULTIES,
   MAX_PLAYERS,
   MIN_PLAYERS,
   MODES,
+  type TargetMode,
+  type TowerDefenseDifficulty,
   type TowerDefenseMode,
 } from '../engines/tower-defense/tower-defense.constants';
 import type {
@@ -66,6 +69,15 @@ export class TowerDefenseService extends BaseGameService<TowerDefenseOptions> {
     return this.runAction(userId, roomId, 'sell_tower', { towerId });
   }
 
+  setTarget(
+    userId: string,
+    roomId: string,
+    towerId: number,
+    target: TargetMode,
+  ) {
+    return this.runAction(userId, roomId, 'set_target', { towerId, target });
+  }
+
   endTurn(userId: string, roomId: string) {
     return this.runAction(userId, roomId, 'end_turn', {});
   }
@@ -75,12 +87,19 @@ export class TowerDefenseService extends BaseGameService<TowerDefenseOptions> {
       theme: string;
       variant: string;
       mode: string;
+      difficulty: string;
       aiDifficulty: string;
     }>;
     const mode = (MODES as readonly string[]).includes(r.mode ?? '')
       ? (r.mode as TowerDefenseMode)
       : DEFAULT_OPTIONS.mode;
+    const difficulty = (DIFFICULTIES as readonly string[]).includes(
+      r.difficulty ?? '',
+    )
+      ? (r.difficulty as TowerDefenseDifficulty)
+      : DEFAULT_OPTIONS.difficulty;
     return {
+      difficulty,
       theme: r.theme ?? r.variant ?? DEFAULT_OPTIONS.theme,
       mode,
       aiDifficulty: isAiDifficulty(r.aiDifficulty)

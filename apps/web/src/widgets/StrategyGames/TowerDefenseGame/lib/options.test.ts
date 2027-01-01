@@ -23,7 +23,7 @@ describe('resolveTowerDefenseOptions', () => {
   });
 
   it('ignores an unknown mode', () => {
-    expect(resolveTowerDefenseOptions({ mode: 'endless' }).mode).toBe(
+    expect(resolveTowerDefenseOptions({ mode: 'forever' }).mode).toBe(
       'classic',
     );
   });

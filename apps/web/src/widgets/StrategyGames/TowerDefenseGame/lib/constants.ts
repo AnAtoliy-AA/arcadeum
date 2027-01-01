@@ -45,6 +45,11 @@ export const REPLAY_FRAME_MS = 110;
 export const REPLAY_FAST_FRAME_MS = 60;
 export const REPLAY_FAST_THRESHOLD = 150;
 
+/** Playback speed multipliers offered while a wave replays. */
+export const REPLAY_SPEEDS = [1, 2, 4] as const;
+export type ReplaySpeed = (typeof REPLAY_SPEEDS)[number];
+export const REPLAY_SPEED_STORAGE_KEY = 'arcadeum:td:replay-speed';
+
 /** Fallback seat colors when a theme provides fewer than four player colors. */
 export const FALLBACK_PLAYER_COLORS = [
   '#38bdf8',

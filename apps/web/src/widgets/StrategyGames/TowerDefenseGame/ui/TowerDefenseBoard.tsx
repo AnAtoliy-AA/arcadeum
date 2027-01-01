@@ -29,6 +29,8 @@ interface TowerDefenseBoardProps {
   ownerColors: Record<string, string>;
   /** Dims the cursor when the viewer cannot build right now (towers stay inspectable). */
   disabled: boolean;
+  /** Duration of one enemy step animation (shorter at higher replay speeds). */
+  stepMs?: number;
   onCellClick: (x: number, y: number) => void;
   onTowerClick: (towerId: number) => void;
   onDeselect: () => void;
@@ -44,6 +46,7 @@ function TowerDefenseBoardImpl({
   placingType,
   ownerColors,
   disabled,
+  stepMs = 100,
   onCellClick,
   onTowerClick,
   onDeselect,
@@ -277,7 +280,7 @@ function TowerDefenseBoardImpl({
               style={{
                 left: `${(cell.x + 0.5) * CELL_PCT_X}%`,
                 top: `${(cell.y + 0.5) * CELL_PCT_Y}%`,
-                transition: 'left 100ms linear, top 100ms linear',
+                transition: `left ${stepMs}ms linear, top ${stepMs}ms linear`,
                 fontSize: '5cqw',
                 lineHeight: 1,
               }}

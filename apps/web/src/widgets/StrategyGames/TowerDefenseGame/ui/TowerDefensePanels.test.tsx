@@ -98,6 +98,10 @@ describe('WaveHud', () => {
     isGameOver: false,
     onEndTurn: vi.fn(),
     onSkipReplay: vi.fn(),
+    speed: 1 as const,
+    paused: false,
+    onSetSpeed: vi.fn(),
+    onTogglePause: vi.fn(),
   };
 
   it('shows the wave, gold and base health', () => {
@@ -129,6 +133,27 @@ describe('WaveHud', () => {
     expect(screen.queryByTestId('td-end-turn')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
     expect(hud.onSkipReplay).toHaveBeenCalled();
+  });
+
+  it('offers pause and 1x/2x/4x speed controls while replaying', () => {
+    render(<WaveHud {...hud} replaying speed={2} />);
+    fireEvent.click(screen.getByTestId('td-pause'));
+    expect(hud.onTogglePause).toHaveBeenCalled();
+    expect(screen.getByTestId('td-speed-2')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    fireEvent.click(screen.getByTestId('td-speed-4'));
+    expect(hud.onSetSpeed).toHaveBeenCalledWith(4);
+  });
+
+  it('previews the next wave by enemy type and hides it while replaying', () => {
+    const { rerender } = render(<WaveHud {...hud} wave={5} />);
+    const preview = screen.getByTestId('td-wave-preview');
+    expect(preview).toHaveTextContent('20 Grunt');
+    expect(preview).toHaveTextContent('1 Boss');
+    rerender(<WaveHud {...hud} wave={5} replaying />);
+    expect(screen.queryByTestId('td-wave-preview')).toBeNull();
   });
 
   it('warns about a boss wave', () => {

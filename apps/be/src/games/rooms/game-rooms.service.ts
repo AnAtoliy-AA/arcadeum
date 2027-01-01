@@ -429,6 +429,8 @@ export class GameRoomsService {
     return getRoomParticipantIds(room);
   }
   async getRoomRaw(roomId: string): Promise<GameRoom | null> {
+    // Room ids arrive from socket payloads: never pass a non-string to a query.
+    if (typeof roomId !== 'string') return null;
     return this.ociRoomModel.findById(roomId).lean().exec();
   }
 

@@ -1,62 +1,101 @@
 name: Production Health Check
 
-permissions: read-all
+# Scheduled smoke test of the production web app and backend API.
+# On failure it opens ONE issue (or comments on the open one); a later
+# successful run closes that issue automatically.
+
+permissions: {}
 
 on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
+env:
+  WEB_URL: https://arcadeum.games
+  DEFAULT_API_HEALTH_URL: https://api.arcadeum.games/health
+  ISSUE_TITLE: Production health check failed
+
 jobs:
   health-check:
     name: Smoke test production
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       issues: write
     steps:
-      - name: Check Web
-        id: web
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "https://arcadeum.gg" || echo "000")
-          echo "status=$STATUS" >> $GITHUB_OUTPUT
-          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then
-            echo "::error::Web returned status $STATUS"
-            exit 1
-          fi
-          echo "Web: OK ($STATUS)"
-
-      - name: Check Backend API
-        id: api
+      - name: Check Web and Backend API
+        id: check
         env:
-          HEALTH_URL: ${{ secrets.HEALTH_CHECK_URL }}
+          HEALTH_URL_SECRET: ${{ secrets.HEALTH_CHECK_URL }}
         run: |
-          if [ -z "$HEALTH_URL" ]; then
-            echo "::warning::HEALTH_CHECK_URL secret not configured (skipped)"
-            exit 0
-          fi
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$HEALTH_URL" || echo "000")
-          if [ "$STATUS" = "000" ]; then
-            echo "::warning::HEALTH_CHECK_URL secret not configured (skipped)"
-            exit 0
-          fi
-          echo "status=$STATUS" >> $GITHUB_OUTPUT
-          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then
-            echo "::error::Backend health returned status $STATUS"
-            exit 1
-          fi
-          echo "Backend: OK ($STATUS)"
+          API_URL="${HEALTH_URL_SECRET:-$DEFAULT_API_HEALTH_URL}"
 
-      - name: Create issue on failure
+          # Follow redirects (the site answers 308 to the locale page) and
+          # retry so one transient network blip does not fail the run.
+          probe() {
+            local url="$1" status="000"
+            for attempt in 1 2 3; do
+              status=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$url" || true)
+              [ -z "$status" ] && status="000"
+              if [ "$status" -ge 200 ] && [ "$status" -lt 300 ]; then
+                break
+              fi
+              echo "Attempt $attempt for $url returned $status" >&2
+              [ "$attempt" -lt 3 ] && sleep 10
+            done
+            echo "$status"
+          }
+
+          WEB_STATUS=$(probe "$WEB_URL")
+          API_STATUS=$(probe "$API_URL")
+          echo "web_status=$WEB_STATUS" >> "$GITHUB_OUTPUT"
+          echo "api_status=$API_STATUS" >> "$GITHUB_OUTPUT"
+          echo "Web: $WEB_STATUS, Backend: $API_STATUS"
+
+          FAILED=0
+          if [ "$WEB_STATUS" -lt 200 ] || [ "$WEB_STATUS" -ge 300 ]; then
+            echo "::error::Web returned status $WEB_STATUS"
+            FAILED=1
+          fi
+          if [ "$API_STATUS" -lt 200 ] || [ "$API_STATUS" -ge 300 ]; then
+            echo "::error::Backend health returned status $API_STATUS"
+            FAILED=1
+          fi
+          exit "$FAILED"
+
+      - name: Open or update the failure issue
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          WEB_STATUS: ${{ steps.check.outputs.web_status }}
+          API_STATUS: ${{ steps.check.outputs.api_status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          gh issue create \
-            --title "Production health check failed" \
-            --body "Automated health check failed at $(date -u).
-          Web status: ${{ steps.web.outputs.status }}
-          Backend status: ${{ steps.api.outputs.status }}
-          [View workflow run]($RUN_URL)" \
-            --label "bug,production"
+          BODY="Automated health check failed at $(date -u).
+
+          - Web status: ${WEB_STATUS:-unknown}
+          - Backend status: ${API_STATUS:-unknown}
+
+          [View workflow run]($RUN_URL)"
+          EXISTING=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" \
+            --json number,title --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body "$BODY"
+          fi
+
+      - name: Close the failure issue after recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" \
+            --json number,title --jq ".[] | select(.title == \"$ISSUE_TITLE\") | .number" |
+          while read -r n; do
+            gh issue close "$n" --comment "Production is healthy again ($RUN_URL)."
+          done

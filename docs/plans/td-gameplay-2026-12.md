@@ -35,3 +35,11 @@ The game is turn-based: players build, then the server resolves the wave and the
 2. New enemy types and balance check with the bot.
 3. Difficulty presets.
 4. Result stats and best run.
+
+## Status
+
+| PR  | Scope                                                                            | State                           |
+| --- | -------------------------------------------------------------------------------- | ------------------------------- |
+| 1   | Replay pause and speed, next wave preview                                        | see PR list in the final report |
+| 2   | Engine: armored and flying enemies, Tesla, targeting, difficulty, endless, stats | see PR list                     |
+| 3   | Lobby difficulty and endless, target mode panel, rules text                      | this PR                         |

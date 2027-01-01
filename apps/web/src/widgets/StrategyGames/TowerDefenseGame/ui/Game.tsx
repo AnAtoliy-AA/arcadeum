@@ -63,14 +63,20 @@ function TowerDefenseGameImpl({
     session,
   } = useTowerDefenseState({ roomId, currentUserId, initialSession });
 
-  const { startSession, placeTower, upgradeTower, sellTower, endTurn } =
-    useTowerDefenseActions({
-      roomId,
-      userId: currentUserId,
-      onActionStart: (action) => {
-        if (action === 'start') setStartBusy(true);
-      },
-    });
+  const {
+    startSession,
+    placeTower,
+    upgradeTower,
+    sellTower,
+    setTarget,
+    endTurn,
+  } = useTowerDefenseActions({
+    roomId,
+    userId: currentUserId,
+    onActionStart: (action) => {
+      if (action === 'start') setStartBusy(true);
+    },
+  });
 
   const options = useMemo(
     () => resolveTowerDefenseOptions(room?.gameOptions),
@@ -316,6 +322,7 @@ function TowerDefenseGameImpl({
                 sellTower(selectedTower.id);
                 setSelectedTowerId(null);
               }}
+              onSetTarget={(target) => setTarget(selectedTower.id, target)}
               onClose={clearSelection}
             />
           ) : (

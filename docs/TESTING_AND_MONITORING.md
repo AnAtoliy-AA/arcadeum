@@ -113,3 +113,9 @@ Repository secrets the owner must create (the workflow never creates secrets; wi
 ### Adding a journey
 
 Add `smoke/<name>.smoke.ts`, and list it in the `signed-in` or `signed-out` project `testMatch` in the config. Use `data-testid` selectors, `expect.poll` instead of sleeps, read-only calls where possible, and make any write idempotent. Keep the whole suite under 5 minutes.
+
+## CI build artifact and Lighthouse gate
+
+- The `Build` job uploads one `build-outputs` artifact (`build-artifacts.tgz`) that the e2e, Lighthouse and URL jobs download. It is a gzip tarball of the web `.next` output, the backend `dist` and `packages/games-core/dist`. It excludes `apps/web/.next/cache` (build cache, never needed at runtime) and `*.map` source maps. It is uploaded with `compression-level: 0` so it is not compressed twice.
+- Every download runs twice at most: the first attempt uses `continue-on-error`, the second runs only if the first failed. This absorbs the occasional GitHub `digest-mismatch` / "Artifact not found" infra flake. Digest verification stays on, so corrupt data is never used.
+- Lighthouse runs each URL 3 times (`numberOfRuns: 3`) and asserts on the median run (`aggregationMethod: median-run`). The thresholds (performance 90, others 100) are unchanged.

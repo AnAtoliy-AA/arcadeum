@@ -60,6 +60,8 @@ export function useWaveReplay(report: WaveReport | null) {
       const sim = simulateWave(report.towers, report.wave, {
         mode: report.mode,
         playerCount: report.playerCount,
+        difficulty: report.difficulty,
+        rules: report.rules,
       });
       setActive({
         wave: report.wave,

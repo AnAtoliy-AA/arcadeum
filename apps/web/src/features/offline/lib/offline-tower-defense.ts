@@ -21,6 +21,10 @@ export const towerDefenseOfflineEntry: OfflineGameEntry = {
       action: 'sell_tower',
       mapPayload: (p) => ({ towerId: p.towerId }),
     },
+    set_target: {
+      action: 'set_target',
+      mapPayload: (p) => ({ towerId: p.towerId, target: p.target }),
+    },
     end_turn: { action: 'end_turn' },
     forfeit: { action: 'forfeit' },
   },

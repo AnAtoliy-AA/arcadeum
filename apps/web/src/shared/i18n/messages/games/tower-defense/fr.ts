@@ -9,6 +9,7 @@ export const frMessages = {
       quick: { name: 'Rapide', description: '6 vagues' },
       classic: { name: 'Classique', description: '12 vagues' },
       marathon: { name: 'Marathon', description: '20 vagues' },
+      endless: { name: 'Sans fin', description: "Jusqu'à la chute de la base" },
     },
     landing: {
       meta: {
@@ -33,7 +34,7 @@ export const frMessages = {
           body: 'Défendez seul ou faites équipe avec des amis et des bots',
         },
         towers: {
-          title: '4 types de tours',
+          title: '5 types de tours',
           body: 'Tours à flèches, canon, glace et sniper avec trois niveaux d’amélioration',
         },
         waves: {
@@ -87,7 +88,7 @@ export const frMessages = {
         playersBadge: '1 à 4 joueurs',
         durationBadge: '10-25 min',
         difficultyBadge: 'Moyenne',
-        chipTowers: '4 types de tours',
+        chipTowers: '5 types de tours',
         chipWaves: 'Vagues de boss',
         chipCoop: 'Coopératif',
         chipAiBots: 'Bots IA',
@@ -138,6 +139,17 @@ export const frMessages = {
       },
     },
     lobby: {
+      difficulty: {
+        easy: {
+          name: 'Facile',
+          description: "Plus d'or et de vie de base, ennemis plus faibles",
+        },
+        normal: { name: 'Normal', description: 'Le défi standard' },
+        hard: {
+          name: 'Difficile',
+          description: "Moins d'or et de vie de base, ennemis plus coriaces",
+        },
+      },
       mode: 'Durée de la partie',
       modeHint: 'Le nombre de vagues que votre équipe doit survivre.',
       startWithBots: 'Démarrer avec des bots',
@@ -151,6 +163,7 @@ export const frMessages = {
         'Votre tour : construisez et améliorez, puis terminez votre tour',
       waiting: 'En attente que {{name}} termine de construire',
       waveLabel: 'Vague {{wave}} / {{total}}',
+      waveLabelEndless: 'Vague {{wave}}',
       baseLabel: 'Base',
       goldLabel: 'Or',
       killsLabel: 'Victoires',
@@ -231,12 +244,18 @@ export const frMessages = {
         name: 'Sniper',
         description: 'Grande portée et gros dégâts, mais recharge lente.',
       },
+      tesla: {
+        name: 'Tesla',
+        description: 'La foudre en chaîne saute sur les ennemis proches.',
+      },
     },
     enemies: {
       grunt: 'Soldat',
       runner: 'Coureur',
       tank: 'Tank',
       boss: 'Boss',
+      armored: 'Blindé',
+      flyer: 'Volant',
     },
     rules: {
       title: 'Règles de Tower Defense',

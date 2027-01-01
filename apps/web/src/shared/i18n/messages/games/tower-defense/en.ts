@@ -9,6 +9,7 @@ export const enMessages = {
       quick: { name: 'Quick', description: '6 waves' },
       classic: { name: 'Classic', description: '12 waves' },
       marathon: { name: 'Marathon', description: '20 waves' },
+      endless: { name: 'Endless', description: 'Until the base falls' },
     },
     landing: {
       meta: {
@@ -33,7 +34,7 @@ export const enMessages = {
           body: 'Defend solo or team up with friends and AI bots',
         },
         towers: {
-          title: '4 Tower Types',
+          title: '5 tower types',
           body: 'Arrow, cannon, frost and sniper towers with three upgrade levels',
         },
         waves: {
@@ -85,7 +86,7 @@ export const enMessages = {
         playersBadge: '1-4 players',
         durationBadge: '10-25 min',
         difficultyBadge: 'Medium',
-        chipTowers: '4 tower types',
+        chipTowers: '5 tower types',
         chipWaves: 'Boss waves',
         chipCoop: 'Co-op',
         chipAiBots: 'AI bots',
@@ -136,6 +137,17 @@ export const enMessages = {
       },
     },
     lobby: {
+      difficulty: {
+        easy: {
+          name: 'Easy',
+          description: 'More gold and base health, weaker enemies',
+        },
+        normal: { name: 'Normal', description: 'The standard challenge' },
+        hard: {
+          name: 'Hard',
+          description: 'Less gold and base health, tougher enemies',
+        },
+      },
       mode: 'Game length',
       modeHint: 'How many waves your team must survive.',
       startWithBots: 'Start with bots',
@@ -148,6 +160,7 @@ export const enMessages = {
       yourTurn: 'Your turn: build and upgrade, then end your turn',
       waiting: 'Waiting for {{name}} to finish building',
       waveLabel: 'Wave {{wave}} / {{total}}',
+      waveLabelEndless: 'Wave {{wave}}',
       baseLabel: 'Base',
       goldLabel: 'Gold',
       killsLabel: 'Kills',
@@ -227,12 +240,18 @@ export const enMessages = {
         name: 'Sniper',
         description: 'Huge range and damage, but reloads slowly.',
       },
+      tesla: {
+        name: 'Tesla',
+        description: 'Chain lightning jumps to nearby enemies.',
+      },
     },
     enemies: {
       grunt: 'Grunt',
       runner: 'Runner',
       tank: 'Tank',
       boss: 'Boss',
+      armored: 'Armored',
+      flyer: 'Flyer',
     },
     rules: {
       title: 'Tower Defense Rules',

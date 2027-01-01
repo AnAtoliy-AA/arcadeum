@@ -72,10 +72,12 @@ function WaveHudImpl({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="font-bold text-[var(--color)]">
-          {t('games.tower_defense_v1.game.waveLabel', {
-            wave: Math.min(wave, totalWaves),
-            total: totalWaves,
-          })}
+          {totalWaves > 0
+            ? t('games.tower_defense_v1.game.waveLabel', {
+                wave: Math.min(wave, totalWaves),
+                total: totalWaves,
+              })
+            : t('games.tower_defense_v1.game.waveLabelEndless', { wave })}
         </span>
         <span
           data-testid="td-gold"

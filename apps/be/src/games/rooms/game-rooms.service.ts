@@ -180,7 +180,7 @@ export class GameRoomsService {
     });
 
     const summaries = await this.gameRoomsMapper.prepareRoomSummaryBatch(
-      unique as unknown as GameRoom[],
+      unique,
       viewerId,
       true,
     );
@@ -214,10 +214,7 @@ export class GameRoomsService {
       .lean()
       .exec();
     if (!room) throw new NotFoundException('Room not found');
-    return this.gameRoomsMapper.prepareRoomSummary(
-      room as unknown as import('../schemas/game-room.schema').GameRoom,
-      viewerId,
-    );
+    return this.gameRoomsMapper.prepareRoomSummary(room, viewerId);
   }
 
   async getRoom(roomId: string, userId?: string): Promise<GameRoomSummary> {
@@ -432,10 +429,7 @@ export class GameRoomsService {
     return getRoomParticipantIds(room);
   }
   async getRoomRaw(roomId: string): Promise<GameRoom | null> {
-    return this.ociRoomModel
-      .findById(roomId)
-      .lean()
-      .exec() as Promise<GameRoom | null>;
+    return this.ociRoomModel.findById(roomId).lean().exec();
   }
 
   async updateRoomOptions(

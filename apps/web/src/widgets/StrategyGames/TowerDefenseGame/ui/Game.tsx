@@ -191,7 +191,7 @@ function TowerDefenseGameImpl({
   const resultStats = useMemo(() => {
     if (!snapshot || !isGameOver) return undefined;
     const survived =
-      snapshot.result === 'victory'
+      snapshot.result === 'victory' && snapshot.totalWaves > 0
         ? snapshot.totalWaves
         : Math.max(0, (snapshot.lastWave?.wave ?? 1) - 1);
     return {
@@ -199,7 +199,10 @@ function TowerDefenseGameImpl({
         {
           id: 'waves',
           label: t('games.tower_defense_v1.game.stats.waves'),
-          value: `${survived} / ${snapshot.totalWaves}`,
+          value:
+            snapshot.totalWaves > 0
+              ? `${survived} / ${snapshot.totalWaves}`
+              : survived,
         },
         {
           id: 'towers',

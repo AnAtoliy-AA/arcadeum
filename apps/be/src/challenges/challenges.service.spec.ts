@@ -21,6 +21,7 @@ describe('ChallengesService', () => {
   let roomModel: { findById: jest.Mock };
   let userModel: { findById: jest.Mock };
   let wallet: { credit: jest.Mock };
+  let rewardDayModel: { findOneAndUpdate: jest.Mock; updateOne: jest.Mock };
   let settings: Record<string, number>;
   let service: ChallengesService;
 
@@ -54,12 +55,17 @@ describe('ChallengesService', () => {
     roomModel = { findById: jest.fn().mockReturnValue(chain(room())) };
     userModel = { findById: jest.fn().mockReturnValue(chain(null)) };
     wallet = { credit: jest.fn().mockResolvedValue({}) };
+    rewardDayModel = {
+      findOneAndUpdate: jest.fn().mockResolvedValue({ total: 20 }),
+      updateOne: jest.fn().mockResolvedValue({}),
+    };
     service = new ChallengesService(
       challengeModel as never,
       roomModel as never,
       userModel as never,
       wallet as never,
       { getNumber: (k: string) => Promise.resolve(settings[k] ?? 0) } as never,
+      rewardDayModel as never,
     );
   });
 
@@ -122,18 +128,34 @@ describe('ChallengesService', () => {
   });
 
   describe('onRoomGameCompleted', () => {
+    const friend = new Types.ObjectId().toHexString();
     const open = {
       _id: new Types.ObjectId(),
       inviterId,
       inviterIsGuest: false,
       gameId: 'chess_v1',
+      inviterIpHash: 'inviter-ip',
+      visitors: [{ userId: friend, ipHash: 'friend-ip' }],
     };
+    const run = (
+      players: string[] = [inviterId, friend],
+      durationMs: number | undefined = 60_000,
+    ) => service.onRoomGameCompleted(roomId, players, durationMs);
+    const blockedWith = (reason: string) =>
+      expect(challengeModel.updateOne).toHaveBeenCalledWith(
+        { _id: open._id },
+        {
+          $set: expect.objectContaining({
+            blockedReason: reason,
+          }) as unknown,
+        },
+      );
     beforeEach(() => {
       challengeModel.find.mockReturnValue(chain([open]));
     });
 
-    it('pays the inviter once when a friend finished', async () => {
-      await service.onRoomGameCompleted(roomId, [inviterId, 'friend']);
+    it('pays the inviter once when a registered friend finished', async () => {
+      await run();
       expect(wallet.credit).toHaveBeenCalledWith(
         inviterId,
         'coins',
@@ -145,31 +167,94 @@ describe('ChallengesService', () => {
     });
 
     it('does not pay when only the inviter and bots played', async () => {
-      await service.onRoomGameCompleted(roomId, [inviterId, 'bot_1']);
+      await run([inviterId, 'bot_1']);
       expect(wallet.credit).not.toHaveBeenCalled();
       expect(challengeModel.findOneAndUpdate).not.toHaveBeenCalled();
     });
 
-    it('skips payout above the daily cap', async () => {
-      challengeModel.aggregate.mockResolvedValue([{ total: 90 }]);
-      await service.onRoomGameCompleted(roomId, [inviterId, 'friend']);
+    it('never pays for a guest friend', async () => {
+      await run([inviterId, 'anon_abcd1234']);
       expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('friend_guest');
+    });
+
+    it('blocks and flags a friend on the inviter network', async () => {
+      challengeModel.find.mockReturnValue(
+        chain([
+          { ...open, visitors: [{ userId: friend, ipHash: 'inviter-ip' }] },
+        ]),
+      );
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('same_ip');
+    });
+
+    it('blocks a friend who never opened the link', async () => {
+      challengeModel.find.mockReturnValue(chain([{ ...open, visitors: [] }]));
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('no_link_visit');
+    });
+
+    it('blocks and flags a game that was too short', async () => {
+      await run([inviterId, friend], 3_000);
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('too_short');
+    });
+
+    it('caps rewards per network per day', async () => {
+      challengeModel.countDocuments.mockResolvedValue(3);
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('ip_cap');
+    });
+
+    it('does not repay the same inviter and friend pair', async () => {
+      challengeModel.countDocuments
+        .mockResolvedValueOnce(0)
+        .mockResolvedValueOnce(0)
+        .mockResolvedValueOnce(1);
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('pair_repeat');
+    });
+
+    it('skips payout when the atomic daily budget is exhausted', async () => {
+      rewardDayModel.findOneAndUpdate.mockResolvedValue(null);
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+      blockedWith('daily_cap');
+    });
+
+    it('treats a duplicate-key race on the day row as cap reached', async () => {
+      rewardDayModel.findOneAndUpdate.mockRejectedValue({ code: 11000 });
+      await run();
+      expect(wallet.credit).not.toHaveBeenCalled();
+    });
+
+    it('releases the reserved budget when the wallet credit fails', async () => {
+      wallet.credit.mockRejectedValue(new Error('boom'));
+      await run();
+      expect(rewardDayModel.updateOne).toHaveBeenCalledWith(
+        expect.any(Object),
+        { $inc: { total: -20 } },
+      );
     });
 
     it('never pays guest inviters or when disabled', async () => {
       challengeModel.find.mockReturnValue(
         chain([{ ...open, inviterIsGuest: true }]),
       );
-      await service.onRoomGameCompleted(roomId, [inviterId, 'friend']);
+      await run();
       settings.challenge_inviter_reward_coins = 0;
       challengeModel.find.mockReturnValue(chain([open]));
-      await service.onRoomGameCompleted(roomId, [inviterId, 'friend']);
+      await run();
       expect(wallet.credit).not.toHaveBeenCalled();
     });
 
     it('does not double pay when the claim is lost', async () => {
       challengeModel.findOneAndUpdate.mockResolvedValue(null);
-      await service.onRoomGameCompleted(roomId, [inviterId, 'friend']);
+      await run();
       expect(wallet.credit).not.toHaveBeenCalled();
     });
   });

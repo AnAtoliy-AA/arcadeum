@@ -118,7 +118,13 @@ export class GamePostMatchService implements OnModuleInit {
     await this.archiveService.archiveSessionToAtlas(session);
 
     try {
-      await this.challenges?.onRoomGameCompleted(session.roomId, players);
+      const durationMs =
+        Date.parse(session.updatedAt) - Date.parse(session.createdAt);
+      await this.challenges?.onRoomGameCompleted(
+        session.roomId,
+        players,
+        Number.isFinite(durationMs) ? durationMs : undefined,
+      );
     } catch (err) {
       this.logger.warn(
         `Challenge completion failed for session ${session.id}: ${(err as Error).message}`,

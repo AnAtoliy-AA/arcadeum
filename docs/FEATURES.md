@@ -62,7 +62,7 @@ Comprehensive list of all implemented features across the platform.
 - Quickplay matchmaking (bot matches)
 - Matchmaking queue for human opponents
 - Room invite codes
-- Challenge a friend: opaque, expiring (7 days) share links from the post-game screen that open a landing page (`/{locale}/challenge/{token}`); the friend joins as a guest with one tap, no sign-up; guests are offered sign-up to save results; the registered inviter earns a small, capped coin reward (Admin > Economy) when the friend finishes a game
+- Challenge a friend: opaque, expiring (7 days) share links from the post-game screen that open a landing page (`/{locale}/challenge/{token}`); the friend joins as a guest with one tap, no sign-up; guests are offered sign-up to save results; the registered inviter earns a small, capped coin reward (Admin > Economy) when a registered friend, on a different network, finishes a real game (guest friends and same-network or too-short games earn nothing and suspicious ones are flagged for admins)
 - Room kick player
 - Room spectator/watch mode
 - Room leave

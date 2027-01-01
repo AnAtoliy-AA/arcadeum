@@ -8,11 +8,16 @@ import { EconomyModule } from '../economy/economy.module';
 import { ChallengesController } from './challenges.controller';
 import { ChallengesService } from './challenges.service';
 import { Challenge, ChallengeSchema } from './schemas/challenge.schema';
+import {
+  ChallengeRewardDay,
+  ChallengeRewardDaySchema,
+} from './schemas/challenge-reward-day.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: Challenge.name, schema: ChallengeSchema },
+      { name: ChallengeRewardDay.name, schema: ChallengeRewardDaySchema },
       { name: User.name, schema: UserSchema },
     ]),
     MongooseModule.forFeature(

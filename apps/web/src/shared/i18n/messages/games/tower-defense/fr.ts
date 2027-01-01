@@ -212,6 +212,12 @@ export const frMessages = {
         rules: 'Comment jouer',
         dismiss: 'Compris',
       },
+      autoStart: 'Lancement automatique des vagues',
+      autoStartIn: 'Prochaine vague dans {{seconds}} s',
+      confirm: {
+        label: 'Confirmer la construction',
+        build: 'Construire {{tower}} ({{cost}})',
+      },
       target: {
         first: 'Premier',
         last: 'Dernier',

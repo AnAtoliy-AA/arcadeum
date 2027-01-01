@@ -206,6 +206,12 @@ export const enMessages = {
         rules: 'How to play',
         dismiss: 'Got it',
       },
+      autoStart: 'Auto-start waves',
+      autoStartIn: 'Next wave in {{seconds}}s',
+      confirm: {
+        label: 'Confirm placement',
+        build: 'Build {{tower}} ({{cost}})',
+      },
       target: {
         first: 'First',
         last: 'Last',

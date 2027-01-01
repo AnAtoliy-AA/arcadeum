@@ -207,6 +207,12 @@ export const byMessages = {
         rules: 'Як гуляць',
         dismiss: 'Зразумела',
       },
+      autoStart: 'Аўтазапуск хваль',
+      autoStartIn: 'Наступная хваля праз {{seconds}} с',
+      confirm: {
+        label: 'Пацвердзіце пабудову',
+        build: 'Пабудаваць: {{tower}} ({{cost}})',
+      },
       target: {
         first: 'Першы',
         last: 'Апошні',

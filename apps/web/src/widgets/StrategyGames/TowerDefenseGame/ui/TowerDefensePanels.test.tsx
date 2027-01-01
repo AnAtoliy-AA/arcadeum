@@ -6,6 +6,7 @@ import { WaveHud } from './WaveHud';
 import { TowerInfoPanel } from './TowerInfoPanel';
 import { WaveSummary } from './WaveSummary';
 import { FirstTimeHint } from './FirstTimeHint';
+import { PlacementConfirm } from './PlacementConfirm';
 import type { Tower, WaveReport } from '../types';
 
 vi.mock('@/shared/i18n/useTranslation', () => ({
@@ -103,6 +104,9 @@ describe('WaveHud', () => {
     paused: false,
     onSetSpeed: vi.fn(),
     onTogglePause: vi.fn(),
+    autoStart: false,
+    onToggleAutoStart: vi.fn(),
+    autoStartLeft: null as number | null,
   };
 
   it('shows the wave, gold and base health', () => {
@@ -155,6 +159,16 @@ describe('WaveHud', () => {
     expect(preview).toHaveTextContent('1 Boss');
     rerender(<WaveHud {...hud} wave={5} replaying />);
     expect(screen.queryByTestId('td-wave-preview')).toBeNull();
+  });
+
+  it('offers auto-start to the player who starts the wave, with a countdown', () => {
+    const { rerender } = render(<WaveHud {...hud} endsRound />);
+    fireEvent.click(screen.getByTestId('td-auto-start'));
+    expect(hud.onToggleAutoStart).toHaveBeenCalled();
+    rerender(<WaveHud {...hud} endsRound autoStart autoStartLeft={3} />);
+    expect(screen.getByText('Next wave in 3s')).toBeInTheDocument();
+    rerender(<WaveHud {...hud} endsRound={false} />);
+    expect(screen.queryByTestId('td-auto-start')).toBeNull();
   });
 
   it('warns about a boss wave', () => {
@@ -313,6 +327,9 @@ describe('WaveHud sound toggle', () => {
         paused={false}
         onSetSpeed={vi.fn()}
         onTogglePause={vi.fn()}
+        autoStart={false}
+        onToggleAutoStart={vi.fn()}
+        autoStartLeft={null}
       />,
     );
     const toggle = screen.getByTestId('td-sound');
@@ -322,5 +339,26 @@ describe('WaveHud sound toggle', () => {
       'aria-pressed',
       'true',
     );
+  });
+});
+
+describe('PlacementConfirm', () => {
+  it('confirms or cancels a tapped tile with large buttons', () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    render(
+      <PlacementConfirm
+        type="cannon"
+        onConfirm={onConfirm}
+        onCancel={onCancel}
+      />,
+    );
+    expect(screen.getByTestId('td-confirm-build')).toHaveTextContent(
+      'Build Cannon (75)',
+    );
+    fireEvent.click(screen.getByTestId('td-confirm-build'));
+    fireEvent.click(screen.getByTestId('td-confirm-cancel'));
+    expect(onConfirm).toHaveBeenCalled();
+    expect(onCancel).toHaveBeenCalled();
   });
 });

@@ -211,6 +211,12 @@ export const esMessages = {
         rules: 'Cómo jugar',
         dismiss: 'Entendido',
       },
+      autoStart: 'Inicio automático de oleadas',
+      autoStartIn: 'Próxima oleada en {{seconds}} s',
+      confirm: {
+        label: 'Confirmar construcción',
+        build: 'Construir {{tower}} ({{cost}})',
+      },
       target: {
         first: 'Primero',
         last: 'Último',

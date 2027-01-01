@@ -27,6 +27,8 @@ interface TowerDefenseBoardProps {
   prevFrame?: WaveFrame | null;
   /** Big centered text at the start of a wave (for example "Wave 3"). */
   banner?: string | null;
+  /** Touch devices: the tile waiting for a confirm tap. */
+  pendingCell?: { x: number; y: number } | null;
   /** Called when a placement is tried on a tile that cannot be built on. */
   onInvalidCell?: (x: number, y: number) => void;
   selectedTowerId: number | null;
@@ -51,6 +53,7 @@ function TowerDefenseBoardImpl({
   frame,
   prevFrame = null,
   banner = null,
+  pendingCell = null,
   onInvalidCell,
   selectedTowerId,
   placingType,
@@ -107,6 +110,13 @@ function TowerDefenseBoardImpl({
     t(`games.tower_defense_v1.towers.${type}.name`);
 
   const rangeTarget = useMemo(() => {
+    if (placingType && pendingCell) {
+      return {
+        x: pendingCell.x,
+        y: pendingCell.y,
+        range: TOWER_STATS[placingType].range,
+      };
+    }
     if (placingType && hover && !isPathCell(hover.x, hover.y)) {
       return { x: hover.x, y: hover.y, range: TOWER_STATS[placingType].range };
     }
@@ -118,7 +128,7 @@ function TowerDefenseBoardImpl({
           range: TOWER_STATS[selected.type].range,
         }
       : null;
-  }, [placingType, hover, selectedTowerId, towerById]);
+  }, [placingType, pendingCell, hover, selectedTowerId, towerById]);
 
   const enemyById = new Map(frame?.enemies.map((e) => [e[0], e]) ?? []);
   const last = PATH[PATH.length - 1];
@@ -193,11 +203,14 @@ function TowerDefenseBoardImpl({
           className="relative flex items-center justify-center transition-[filter] duration-150 hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--td-accent)]"
           style={{
             background: shade,
-            boxShadow: selected
-              ? 'inset 0 0 0 2px var(--td-highlight)'
-              : ring
-                ? `inset 0 0 0 2px ${ring}`
-                : 'inset 0 0 0 1px var(--td-border)',
+            boxShadow:
+              pendingCell?.x === x && pendingCell.y === y
+                ? 'inset 0 0 0 3px var(--td-highlight)'
+                : selected
+                  ? 'inset 0 0 0 2px var(--td-highlight)'
+                  : ring
+                    ? `inset 0 0 0 2px ${ring}`
+                    : 'inset 0 0 0 1px var(--td-border)',
             fontSize: '5cqw',
             cursor: disabled ? 'default' : 'pointer',
           }}
@@ -253,6 +266,7 @@ function TowerDefenseBoardImpl({
         containerType: 'inline-size',
         background: 'var(--td-board)',
         border: '1px solid var(--td-border)',
+        touchAction: 'manipulation',
       }}
       {...gridProps}
     >

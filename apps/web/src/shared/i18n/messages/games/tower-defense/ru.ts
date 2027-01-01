@@ -209,6 +209,12 @@ export const ruMessages = {
         rules: 'Как играть',
         dismiss: 'Понятно',
       },
+      autoStart: 'Автозапуск волн',
+      autoStartIn: 'Следующая волна через {{seconds}} с',
+      confirm: {
+        label: 'Подтвердите постройку',
+        build: 'Построить: {{tower}} ({{cost}})',
+      },
       target: {
         first: 'Первый',
         last: 'Последний',

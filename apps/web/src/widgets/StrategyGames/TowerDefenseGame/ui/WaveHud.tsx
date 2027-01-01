@@ -30,6 +30,10 @@ interface WaveHudProps {
   paused: boolean;
   onSetSpeed: (speed: ReplaySpeed) => void;
   onTogglePause: () => void;
+  autoStart: boolean;
+  onToggleAutoStart: () => void;
+  /** Seconds until the wave starts by itself; null when no countdown runs. */
+  autoStartLeft: number | null;
 }
 
 function WaveHudImpl({
@@ -48,6 +52,9 @@ function WaveHudImpl({
   paused,
   onSetSpeed,
   onTogglePause,
+  autoStart,
+  onToggleAutoStart,
+  autoStartLeft,
 }: WaveHudProps) {
   const { t } = useTranslation();
   const { soundEnabled, setSoundEnabled } = useSoundSetting();
@@ -183,17 +190,36 @@ function WaveHudImpl({
               </Button>
             </div>
           ) : (
-            <Button
-              variant="primary"
-              size="sm"
-              disabled={!canEndTurn}
-              onClick={onEndTurn}
-              data-testid="td-end-turn"
-            >
-              {endsRound
-                ? t('games.tower_defense_v1.game.startWave')
-                : t('games.tower_defense_v1.game.endTurn')}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              {canEndTurn && endsRound ? (
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs text-[var(--textSecondary)]">
+                  <input
+                    type="checkbox"
+                    checked={autoStart}
+                    onChange={onToggleAutoStart}
+                    data-testid="td-auto-start"
+                    className="h-5 w-5 accent-[var(--primary)]"
+                  />
+                  {autoStartLeft !== null
+                    ? t('games.tower_defense_v1.game.autoStartIn', {
+                        seconds: autoStartLeft,
+                      })
+                    : t('games.tower_defense_v1.game.autoStart')}
+                </label>
+              ) : null}
+              <Button
+                variant="primary"
+                size="sm"
+                className="min-h-[44px]"
+                disabled={!canEndTurn}
+                onClick={onEndTurn}
+                data-testid="td-end-turn"
+              >
+                {endsRound
+                  ? t('games.tower_defense_v1.game.startWave')
+                  : t('games.tower_defense_v1.game.endTurn')}
+              </Button>
+            </div>
           )}
         </div>
       ) : null}

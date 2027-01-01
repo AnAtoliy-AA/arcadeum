@@ -13,9 +13,13 @@ const puzzle = CURATED_PUZZLES.find((p) => p.moves.length === 3)!;
 // and never announces "Correct move" (the result already says it all).
 
 async function pinDailyPuzzle(page: Page) {
-  await page.route('**/chess/puzzles/daily', (route) =>
-    route.fulfill({ json: puzzle }),
-  );
+  // The page itself lives at /en/games/chess/puzzles/daily: only answer the
+  // API call (fetch/xhr), never the document request.
+  await page.route('**/chess/puzzles/daily', (route) => {
+    const type = route.request().resourceType();
+    if (type !== 'fetch' && type !== 'xhr') return route.fallback();
+    return route.fulfill({ json: puzzle });
+  });
 }
 
 const blackToMove = puzzle.fen.split(' ')[1] === 'b';

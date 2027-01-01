@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.3] - 2027-01-01
+
+### Fixed
+- point production health check at the real domain, retry and dedupe issues
+
+
 ## [1.34.2] - 2027-01-01
 
 ### Fixed

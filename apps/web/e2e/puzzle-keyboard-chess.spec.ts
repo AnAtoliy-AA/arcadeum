@@ -3,18 +3,21 @@ import { test, navigateTo, mockSession } from './fixtures/test-utils';
 import { CURATED_PUZZLES } from '../src/features/chess/lib/curated-puzzles';
 
 /**
- * The daily puzzle comes from the curated list by date, the same formula as
- * `getCuratedDailyPuzzle`, on the server and in the browser alike. Computing
- * it here keeps the spec independent of the day it runs on.
+ * The page replaces the curated daily puzzle with the API (or the bundled
+ * bank) daily puzzle once it loads, and both change by day. The spec pins one
+ * puzzle and serves it from the mocked daily endpoint, so it never depends on
+ * the date or on a reachable backend.
  */
-function todaysPuzzle() {
-  const now = new Date();
-  const seed =
-    now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
-  return CURATED_PUZZLES[seed % CURATED_PUZZLES.length]!;
+const puzzle = CURATED_PUZZLES.find((p) => p.moves.length === 3)!;
+// Needs an opponent reply: a one-move puzzle jumps straight to "Puzzle solved"
+// and never announces "Correct move" (the result already says it all).
+
+async function pinDailyPuzzle(page: Page) {
+  await page.route('**/chess/puzzles/daily', (route) =>
+    route.fulfill({ json: puzzle }),
+  );
 }
 
-const puzzle = todaysPuzzle();
 const blackToMove = puzzle.fen.split(' ')[1] === 'b';
 
 /** Focus a square, then walk to another one with the arrow keys. */
@@ -62,6 +65,7 @@ const announced = (page: Page) =>
 test.describe('Chess puzzle keyboard and screen reader play', () => {
   test.beforeEach(async ({ page }) => {
     await mockSession(page);
+    await pinDailyPuzzle(page);
     await recordAnnouncements(page);
   });
 
@@ -104,7 +108,7 @@ test.describe('Chess puzzle keyboard and screen reader play', () => {
     await expect(page.getByTestId('a11y-live-region')).toHaveText(
       'Puzzle solved',
     );
-    expect(await announced(page)).toContain('Correct move');
+    await expect.poll(() => announced(page)).toContain('Correct move');
   });
 
   test('announces a wrong move and R retries the same puzzle', async ({

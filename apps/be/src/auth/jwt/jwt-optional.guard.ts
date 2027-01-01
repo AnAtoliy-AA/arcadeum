@@ -90,7 +90,10 @@ export class JwtOptionalAuthGuard extends AuthGuard('jwt') {
     // so a format-valid unsigned id still gets a stable guest identity for
     // personalizing public read endpoints — but never a real user role.
     // A validly signed id (legacy) keeps the legacy 'user' role.
-    const signatureValid = verifyAnonymousSignature(anonId, anonSig, secret);
+    // An empty secret means "signatures disabled": HMAC with an empty key is
+    // computable by anyone, so it must never upgrade a guest to role 'user'.
+    const signatureValid =
+      verifyAnonymousSignature(anonId, anonSig, secret) && secret.length > 0;
     const idFormatValid = ANON_ID_REGEX.test(anonId);
 
     if (!idFormatValid) {

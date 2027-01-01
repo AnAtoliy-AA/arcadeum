@@ -177,7 +177,8 @@ export class RefreshTokenService {
     buildUserProfile: (user: UserDocument) => AuthUserProfile,
     ensureUserUsername: (user: UserDocument) => Promise<UserDocument>,
   ): Promise<AuthTokensResponse> {
-    const candidate = rawToken?.trim();
+    // cookie-parser turns `j:` cookies into objects, so guard the runtime type
+    const candidate = typeof rawToken === 'string' ? rawToken.trim() : '';
     if (!candidate) {
       throw new UnauthorizedException('Missing refresh token');
     }

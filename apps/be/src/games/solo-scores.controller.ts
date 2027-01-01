@@ -49,8 +49,8 @@ export class SoloScoresController {
     if (!safeGameId || !safeDifficulty) {
       throw new BadRequestException('gameId and difficulty are required');
     }
-    const limitNum = limit ? parseInt(limit, 10) : 20;
-    const offsetNum = offset ? parseInt(offset, 10) : 0;
+    const limitNum = clampInt(limit, 20, 1, 100);
+    const offsetNum = clampInt(offset, 0, 0, 10_000);
     const parsedUsedUndo =
       usedUndo === 'true' ? true : usedUndo === 'false' ? false : undefined;
     return this.soloScoresService.getLeaderboard(
@@ -103,4 +103,16 @@ export class SoloScoresController {
       limitNum,
     );
   }
+}
+
+/** Parse a query integer, falling back on NaN and clamping to [min, max]. */
+export function clampInt(
+  raw: string | undefined,
+  fallback: number,
+  min: number,
+  max: number,
+): number {
+  const n = raw === undefined ? NaN : parseInt(raw, 10);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
 }

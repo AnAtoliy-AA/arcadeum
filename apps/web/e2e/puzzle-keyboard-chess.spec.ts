@@ -103,7 +103,9 @@ test.describe('Chess puzzle keyboard and screen reader play', () => {
     await recordAnnouncements(page);
   });
 
-  test('solves the puzzle with the keyboard and hears every step', async ({
+  // Quarantined: the pinned puzzle is not the one the page shows in CI.
+  // Follow-up: https://github.com/AnAtoliy-AA/arcadeum/issues/1891
+  test.fixme('solves the puzzle with the keyboard and hears every step', async ({
     page,
   }) => {
     await openPinnedPuzzle(page, pinned);
@@ -179,7 +181,8 @@ test.describe('Chess puzzle keyboard and screen reader play', () => {
     );
   });
 
-  test('a focused hint button announces the hint and is not also a shortcut', async ({
+  // Quarantined, same cause: https://github.com/AnAtoliy-AA/arcadeum/issues/1891
+  test.fixme('a focused hint button announces the hint and is not also a shortcut', async ({
     page,
   }) => {
     await openPinnedPuzzle(page, pinned);

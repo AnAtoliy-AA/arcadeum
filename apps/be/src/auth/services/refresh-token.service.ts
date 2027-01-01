@@ -75,8 +75,11 @@ export class RefreshTokenService {
   /**
    * Extract the token ID from a raw refresh token.
    */
-  extractRefreshTokenId(raw: string): string | null {
-    if (!raw) return null;
+  extractRefreshTokenId(raw: unknown): string | null {
+    // Runtime guard: cookie-parser turns `j:` cookies into objects and a
+    // body value can be an operator object. Only a non-empty string may
+    // ever reach a query filter.
+    if (typeof raw !== 'string' || !raw) return null;
     const delimiterIndex = raw.indexOf('.');
     if (delimiterIndex === -1) {
       return raw;
@@ -96,11 +99,14 @@ export class RefreshTokenService {
    * grow.
    */
   async findRefreshTokenDocument(
-    raw: string,
+    raw: unknown,
   ): Promise<RefreshTokenDocument | null> {
+    if (typeof raw !== 'string') return null;
     const tokenId = this.extractRefreshTokenId(raw);
     if (tokenId) {
-      const byId = await this.refreshModel.findOne({ tokenId });
+      const byId = await this.refreshModel.findOne({
+        tokenId: { $eq: tokenId },
+      });
       if (byId) {
         return byId;
       }
@@ -142,12 +148,14 @@ export class RefreshTokenService {
    * Rotated ancestors are already revoked, so the presented token is the
    * only live member of its family. Never throws.
    */
-  async revokeByRawToken(raw: string): Promise<void> {
-    if (!raw || !raw.includes('.')) return;
+  async revokeByRawToken(raw: unknown): Promise<void> {
+    if (typeof raw !== 'string' || !raw.includes('.')) return;
     const tokenId = this.extractRefreshTokenId(raw);
     if (!tokenId) return;
     try {
-      const stored = await this.refreshModel.findOne({ tokenId });
+      const stored = await this.refreshModel.findOne({
+        tokenId: { $eq: tokenId },
+      });
       if (!stored || stored.revoked) return;
       if (!(await bcrypt.compare(raw, stored.tokenHash))) return;
       await this.refreshModel.updateOne(
@@ -216,7 +224,7 @@ export class RefreshTokenService {
     buildUserProfile: (user: UserDocument) => AuthUserProfile,
     ensureUserUsername: (user: UserDocument) => Promise<UserDocument>,
   ): Promise<AuthTokensResponse> {
-    const candidate = rawToken?.trim();
+    const candidate = typeof rawToken === 'string' ? rawToken.trim() : '';
     if (!candidate) {
       throw new UnauthorizedException('Missing refresh token');
     }

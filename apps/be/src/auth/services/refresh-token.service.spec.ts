@@ -115,7 +115,9 @@ describe('RefreshTokenService.revokeByRawToken (logout)', () => {
   it('revokes a live token that matches', async () => {
     const { service, refreshModel } = build(doc());
     await service.revokeByRawToken(raw);
-    expect(refreshModel.findOne).toHaveBeenCalledWith({ tokenId: 'tok-id' });
+    expect(refreshModel.findOne).toHaveBeenCalledWith({
+      tokenId: { $eq: 'tok-id' },
+    });
     expect(refreshModel.updateOne).toHaveBeenCalledWith(
       { _id: 'doc1', revoked: false },
       { $set: { revoked: true } },
@@ -195,5 +197,60 @@ describe('RefreshTokenService legacy token scan limit', () => {
     const { service, find } = buildScan(undefined);
     await service.findRefreshTokenDocument('id.secret');
     expect(find).not.toHaveBeenCalled();
+  });
+});
+
+describe('RefreshTokenService rejects operator-object tokens (NoSQL injection)', () => {
+  const operatorPayloads: unknown[] = [
+    { $ne: null },
+    { $gt: '' },
+    { tokenId: { $ne: null } },
+    ['a.b'],
+    42,
+    null,
+    undefined,
+  ];
+
+  it.each(operatorPayloads)(
+    'findRefreshTokenDocument(%j) never reaches the database',
+    async (payload) => {
+      const { service, refreshModel } = build({ tokenId: 'x' });
+      const find = jest.fn();
+      Object.assign(refreshModel, { find });
+      await expect(service.findRefreshTokenDocument(payload)).resolves.toBe(
+        null,
+      );
+      expect(refreshModel.findOne).not.toHaveBeenCalled();
+      expect(find).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(operatorPayloads)(
+    'revokeByRawToken(%j) is a no-op',
+    async (payload) => {
+      const { service, refreshModel } = build({ tokenId: 'x' });
+      await service.revokeByRawToken(payload);
+      expect(refreshModel.findOne).not.toHaveBeenCalled();
+      expect(refreshModel.updateOne).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(operatorPayloads)(
+    'refreshToken(%j) answers 401 without a query',
+    async (payload) => {
+      const { service, refreshModel } = build({ tokenId: 'x' });
+      await expect(
+        service.refreshToken(payload as never, profile, ensure),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(refreshModel.findOne).not.toHaveBeenCalled();
+    },
+  );
+
+  it('looks a real token up with an $eq filter, never a bare value', async () => {
+    const { service, refreshModel } = build(null as never);
+    await service.findRefreshTokenDocument('abc.def');
+    expect(refreshModel.findOne).toHaveBeenCalledWith({
+      tokenId: { $eq: 'abc' },
+    });
   });
 });

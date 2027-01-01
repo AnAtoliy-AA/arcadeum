@@ -38,6 +38,7 @@ import {
   useAutoStart,
 } from '../hooks/useAutoStart';
 import { PlacementConfirm } from './PlacementConfirm';
+import { useBestRun } from '../hooks/useBestRun';
 import { buildResultStats } from '../lib/resultStats';
 import { useTowerDefenseFeel } from '../hooks/useTowerDefenseFeel';
 import { playTdSound } from '../lib/sfx';
@@ -238,10 +239,13 @@ function TowerDefenseGameImpl({
     myTurn,
     currentUserId,
   });
+  const bestRun = useBestRun(snapshot, isGameOver);
   const resultStats = useMemo(
     () =>
-      snapshot && isGameOver ? buildResultStats(snapshot, me, t) : undefined,
-    [snapshot, isGameOver, me, t],
+      snapshot && isGameOver
+        ? buildResultStats(snapshot, me, t, bestRun)
+        : undefined,
+    [snapshot, isGameOver, me, t, bestRun],
   );
 
   if (!room) return null;

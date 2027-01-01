@@ -250,6 +250,11 @@ export const byMessages = {
         lost: 'База ўпала',
       },
       stats: {
+        defeated: 'Пераможана ворагаў',
+        goldSpent: 'Патрачана золата',
+        newBest: 'Новы рэкорд',
+        best: 'Лепшы заход',
+        bestValue: '{{waves}} хваль, складанасць: {{level}}',
         waves: 'Пройдзена хваляў',
         towers: 'Пабудавана вежаў',
         kills: 'Знішчана ворагаў',

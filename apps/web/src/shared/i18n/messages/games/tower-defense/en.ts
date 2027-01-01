@@ -249,6 +249,11 @@ export const enMessages = {
         lost: 'Base fallen',
       },
       stats: {
+        defeated: 'Enemies defeated',
+        goldSpent: 'Gold spent',
+        newBest: 'New best run',
+        best: 'Best run',
+        bestValue: '{{waves}} waves on {{level}}',
         waves: 'Waves survived',
         towers: 'Towers built',
         kills: 'Kills',

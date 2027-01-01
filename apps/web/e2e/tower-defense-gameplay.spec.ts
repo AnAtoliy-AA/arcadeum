@@ -249,6 +249,12 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
     await expect(page.getByTestId('game-result-modal')).toContainText(
       /towers built/i,
     );
+    await expect(page.getByTestId('game-result-modal')).toContainText(
+      /enemies defeated/i,
+    );
+    await expect(page.getByTestId('game-result-modal')).toContainText(
+      /gold spent/i,
+    );
     await authMe;
   });
 

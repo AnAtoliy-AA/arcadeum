@@ -252,6 +252,11 @@ export const ruMessages = {
         lost: 'База пала',
       },
       stats: {
+        defeated: 'Побеждено врагов',
+        goldSpent: 'Потрачено золота',
+        newBest: 'Новый рекорд',
+        best: 'Лучший забег',
+        bestValue: '{{waves}} волн, сложность: {{level}}',
         waves: 'Пройдено волн',
         towers: 'Построено башен',
         kills: 'Победы над врагами',

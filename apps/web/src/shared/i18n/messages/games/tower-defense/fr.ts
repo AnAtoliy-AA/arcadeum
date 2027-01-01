@@ -255,6 +255,11 @@ export const frMessages = {
         lost: 'Base tombée',
       },
       stats: {
+        defeated: 'Ennemis vaincus',
+        goldSpent: 'Or dépensé',
+        newBest: 'Nouveau record',
+        best: 'Meilleure partie',
+        bestValue: '{{waves}} vagues en {{level}}',
         waves: 'Vagues survécues',
         towers: 'Tours construites',
         kills: 'Ennemis vaincus',

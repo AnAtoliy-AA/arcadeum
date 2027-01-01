@@ -254,6 +254,11 @@ export const esMessages = {
         lost: 'La base ha caído',
       },
       stats: {
+        defeated: 'Enemigos derrotados',
+        goldSpent: 'Oro gastado',
+        newBest: 'Nueva mejor partida',
+        best: 'Mejor partida',
+        bestValue: '{{waves}} oleadas en {{level}}',
         waves: 'Oleadas superadas',
         towers: 'Torres construidas',
         kills: 'Derrotas',

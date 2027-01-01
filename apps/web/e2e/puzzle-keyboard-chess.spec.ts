@@ -12,14 +12,36 @@ const puzzle = CURATED_PUZZLES.find((p) => p.moves.length === 3)!;
 // Needs an opponent reply: a one-move puzzle jumps straight to "Puzzle solved"
 // and never announces "Correct move" (the result already says it all).
 
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET, OPTIONS',
+};
+
+/**
+ * Serves the pinned puzzle and returns a promise that settles once the page
+ * has received it. The backend lives on another origin, so the mocked answer
+ * needs CORS headers (and a preflight answer), or the page silently falls
+ * back to the bundled puzzle bank.
+ */
 async function pinDailyPuzzle(page: Page) {
+  let served!: () => void;
+  const servedPromise = new Promise<void>((resolve) => {
+    served = resolve;
+  });
   // The page itself lives at /en/games/chess/puzzles/daily: only answer the
   // API call (fetch/xhr), never the document request.
-  await page.route('**/chess/puzzles/daily', (route) => {
-    const type = route.request().resourceType();
+  await page.route('**/chess/puzzles/daily', async (route) => {
+    const request = route.request();
+    const type = request.resourceType();
     if (type !== 'fetch' && type !== 'xhr') return route.fallback();
-    return route.fulfill({ json: puzzle });
+    if (request.method() === 'OPTIONS') {
+      return route.fulfill({ status: 204, headers: CORS });
+    }
+    await route.fulfill({ json: puzzle, headers: CORS });
+    served();
   });
+  return { served: servedPromise };
 }
 
 const blackToMove = puzzle.fen.split(' ')[1] === 'b';
@@ -66,17 +88,25 @@ const announced = (page: Page) =>
     () => (window as unknown as { __announced: string[] }).__announced,
   );
 
+/** Opens the daily puzzle once the pinned puzzle has reached the page. */
+async function openPinnedPuzzle(page: Page, pinned: { served: Promise<void> }) {
+  await navigateTo(page, '/en/games/chess/puzzles/daily');
+  await pinned.served;
+}
+
 test.describe('Chess puzzle keyboard and screen reader play', () => {
+  let pinned: { served: Promise<void> };
+
   test.beforeEach(async ({ page }) => {
     await mockSession(page);
-    await pinDailyPuzzle(page);
+    pinned = await pinDailyPuzzle(page);
     await recordAnnouncements(page);
   });
 
   test('solves the puzzle with the keyboard and hears every step', async ({
     page,
   }) => {
-    await navigateTo(page, '/en/games/chess/puzzles/daily');
+    await openPinnedPuzzle(page, pinned);
     const board = page.getByRole('grid', { name: /Chess puzzle board/ });
     await expect(board).toBeVisible();
     await expect(board).toHaveAccessibleName(/Arrow keys move between squares/);
@@ -118,7 +148,7 @@ test.describe('Chess puzzle keyboard and screen reader play', () => {
   test('announces a wrong move and R retries the same puzzle', async ({
     page,
   }) => {
-    await navigateTo(page, '/en/games/chess/puzzles/daily');
+    await openPinnedPuzzle(page, pinned);
     const live = page.getByTestId('a11y-live-region');
     const solution = puzzle.moves[0]!;
     const from = solution.slice(0, 2);
@@ -152,7 +182,7 @@ test.describe('Chess puzzle keyboard and screen reader play', () => {
   test('a focused hint button announces the hint and is not also a shortcut', async ({
     page,
   }) => {
-    await navigateTo(page, '/en/games/chess/puzzles/daily');
+    await openPinnedPuzzle(page, pinned);
     const hint = page.getByTestId('puzzle-hint-btn');
     await expect(hint).toBeVisible();
     await hint.focus();

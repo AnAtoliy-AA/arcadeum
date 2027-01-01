@@ -30,6 +30,9 @@ import { WaveHud } from './WaveHud';
 import { PlayersStrip } from './PlayersStrip';
 import { WaveSummary } from './WaveSummary';
 import { RulesModal } from './RulesModal';
+import { FirstTimeHint } from './FirstTimeHint';
+import { useTowerDefenseFeel } from '../hooks/useTowerDefenseFeel';
+import { playTdSound } from '../lib/sfx';
 
 function TowerDefenseGameImpl({
   roomId,
@@ -77,6 +80,14 @@ function TowerDefenseGameImpl({
       if (action === 'start') setStartBusy(true);
     },
   });
+
+  const placeTowerSfx = useCallback(
+    (type: TowerType, x: number, y: number) => {
+      playTdSound('place');
+      placeTower(type, x, y);
+    },
+    [placeTower],
+  );
 
   const options = useMemo(
     () => resolveTowerDefenseOptions(room?.gameOptions),
@@ -140,6 +151,21 @@ function TowerDefenseGameImpl({
   // Build selection: a tower type to place, or a placed tower to inspect.
   const [placingType, setPlacingType] = useState<TowerType | null>(null);
   const [selectedTowerId, setSelectedTowerId] = useState<number | null>(null);
+  const feel = useTowerDefenseFeel({
+    replay,
+    result: snapshot?.result ?? null,
+    t,
+  });
+  const {
+    notice,
+    setNotice,
+    bannerText,
+    hintSeen,
+    dismissHint,
+    hintRulesOpen,
+    setHintRulesOpen,
+    handleInvalidCell,
+  } = feel;
 
   const towers = replay.towers ?? snapshot?.towers ?? [];
   const selectedTower =
@@ -171,12 +197,16 @@ function TowerDefenseGameImpl({
         return;
       }
       const cost = TOWER_STATS[activePlacing].cost;
-      if (gold < cost) return;
-      placeTower(activePlacing, x, y);
+      if (gold < cost) {
+        playTdSound('error');
+        setNotice(t('games.tower_defense_v1.game.notEnoughGold'));
+        return;
+      }
+      placeTowerSfx(activePlacing, x, y);
       // Keep the type armed for quick repeat builds while gold lasts.
       if (gold - cost < cost) setPlacingType(null);
     },
-    [activePlacing, gold, placeTower],
+    [activePlacing, gold, placeTowerSfx, setNotice, t],
   );
 
   const handleTowerClick = useCallback((id: number) => {
@@ -287,20 +317,39 @@ function TowerDefenseGameImpl({
           {statusText ? (
             <p
               data-testid="td-status"
-              className="text-center text-xs text-[var(--textSecondary)]"
+              role="status"
+              className={
+                notice
+                  ? 'text-center text-xs font-semibold text-[#ef4444]'
+                  : 'text-center text-xs text-[var(--textSecondary)]'
+              }
             >
-              {activePlacing
-                ? t('games.tower_defense_v1.game.placing', {
-                    tower: t(
-                      `games.tower_defense_v1.towers.${activePlacing}.name`,
-                    ),
-                  })
-                : statusText}
+              {notice
+                ? notice
+                : activePlacing
+                  ? t('games.tower_defense_v1.game.placing', {
+                      tower: t(
+                        `games.tower_defense_v1.towers.${activePlacing}.name`,
+                      ),
+                    })
+                  : statusText}
             </p>
+          ) : null}
+          {!hintSeen &&
+          canBuild &&
+          snapshot.wave === 1 &&
+          towers.length === 0 ? (
+            <FirstTimeHint
+              onOpenRules={() => setHintRulesOpen(true)}
+              onDismiss={dismissHint}
+            />
           ) : null}
           <TowerDefenseBoard
             towers={towers}
             frame={replay.frame}
+            prevFrame={replay.prevFrame}
+            banner={bannerText}
+            onInvalidCell={handleInvalidCell}
             selectedTowerId={selectedTower?.id ?? null}
             placingType={activePlacing}
             ownerColors={ownerColors}
@@ -317,8 +366,12 @@ function TowerDefenseGameImpl({
               isOwner={selectedTower.ownerId === currentUserId}
               canManage={canBuild && selectedTower.ownerId === currentUserId}
               gold={gold}
-              onUpgrade={() => upgradeTower(selectedTower.id)}
+              onUpgrade={() => {
+                playTdSound('upgrade');
+                upgradeTower(selectedTower.id);
+              }}
               onSell={() => {
+                playTdSound('sell');
                 sellTower(selectedTower.id);
                 setSelectedTowerId(null);
               }}
@@ -369,8 +422,11 @@ function TowerDefenseGameImpl({
         t={t}
       />
       <RulesModal
-        open={!!showRulesOpen}
-        onClose={onShowRulesClose ?? (() => {})}
+        open={!!showRulesOpen || hintRulesOpen}
+        onClose={() => {
+          setHintRulesOpen(false);
+          onShowRulesClose?.();
+        }}
       />
     </>
   );

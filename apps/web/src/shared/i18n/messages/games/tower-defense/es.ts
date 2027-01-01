@@ -197,6 +197,20 @@ export const esMessages = {
         bonus: 'Bonificación de oleada: +{{gold}} de oro',
         dismiss: 'Continuar',
       },
+      sound: 'Efectos de sonido',
+      invalidTile:
+        'Solo puedes construir en casillas de hierba, no en el camino enemigo',
+      banner: 'Oleada {{wave}}',
+      bannerBoss: 'Oleada de jefe {{wave}}',
+      hint: {
+        title: 'Cómo empezar',
+        step1:
+          'Elige una torre abajo y toca una casilla de hierba para construirla.',
+        step2: 'Las curvas del camino son los mejores sitios.',
+        step3: 'Pulsa Iniciar oleada cuando estés listo.',
+        rules: 'Cómo jugar',
+        dismiss: 'Entendido',
+      },
       target: {
         first: 'Primero',
         last: 'Último',

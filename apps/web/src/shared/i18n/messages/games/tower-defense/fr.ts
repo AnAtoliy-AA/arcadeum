@@ -198,6 +198,20 @@ export const frMessages = {
         bonus: 'Bonus de vague : +{{gold}} or',
         dismiss: 'Continuer',
       },
+      sound: 'Effets sonores',
+      invalidTile:
+        "On ne peut construire que sur l'herbe, pas sur le chemin des ennemis",
+      banner: 'Vague {{wave}}',
+      bannerBoss: 'Vague de boss {{wave}}',
+      hint: {
+        title: 'Pour commencer',
+        step1:
+          "Choisissez une tour ci-dessous, puis touchez une case d'herbe pour la construire.",
+        step2: 'Les virages du chemin sont les meilleurs endroits.',
+        step3: 'Appuyez sur Lancer la vague quand vous êtes prêt.',
+        rules: 'Comment jouer',
+        dismiss: 'Compris',
+      },
       target: {
         first: 'Premier',
         last: 'Dernier',

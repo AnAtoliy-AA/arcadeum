@@ -3,6 +3,7 @@
 import { memo, useMemo } from 'react';
 import { Button } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useSoundSetting } from '@/shared/hooks/useSoundSetting';
 import { ENEMY_TYPES } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import { waveComposition } from '@arcadeum/games-core/games/tower-defense/tower-defense.sim';
 import {
@@ -49,6 +50,7 @@ function WaveHudImpl({
   onTogglePause,
 }: WaveHudProps) {
   const { t } = useTranslation();
+  const { soundEnabled, setSoundEnabled } = useSoundSetting();
   const upcoming = useMemo(() => waveComposition(wave), [wave]);
   const hasBoss = upcoming.includes('boss');
   const preview = useMemo(
@@ -79,6 +81,16 @@ function WaveHudImpl({
               })
             : t('games.tower_defense_v1.game.waveLabelEndless', { wave })}
         </span>
+        <button
+          type="button"
+          data-testid="td-sound"
+          aria-pressed={soundEnabled}
+          aria-label={t('games.tower_defense_v1.game.sound')}
+          onClick={() => setSoundEnabled(!soundEnabled)}
+          className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glassBorder)] text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        >
+          <span aria-hidden="true">{soundEnabled ? '🔊' : '🔇'}</span>
+        </button>
         <span
           data-testid="td-gold"
           className="font-bold text-[#facc15]"
@@ -103,7 +115,11 @@ function WaveHudImpl({
             className="h-full rounded-full transition-[width] duration-500"
             style={{
               width: `${healthPct}%`,
-              background: low ? '#ef4444' : '#22c55e',
+              background: low
+                ? '#ef4444'
+                : healthPct <= 60
+                  ? '#facc15'
+                  : '#22c55e',
             }}
           />
         </div>

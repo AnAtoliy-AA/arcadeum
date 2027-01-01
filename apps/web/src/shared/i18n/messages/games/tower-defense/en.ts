@@ -194,6 +194,18 @@ export const enMessages = {
         bonus: 'Wave bonus: +{{gold}} gold',
         dismiss: 'Continue',
       },
+      sound: 'Sound effects',
+      invalidTile: 'You can only build on grass tiles, not on the enemy path',
+      banner: 'Wave {{wave}}',
+      bannerBoss: 'Boss wave {{wave}}',
+      hint: {
+        title: 'How to start',
+        step1: 'Pick a tower below, then tap a grass tile to build it.',
+        step2: 'Corners where the path bends are the best spots.',
+        step3: 'Press Start wave when you are ready.',
+        rules: 'How to play',
+        dismiss: 'Got it',
+      },
       target: {
         first: 'First',
         last: 'Last',

@@ -38,8 +38,9 @@ The game is turn-based: players build, then the server resolves the wave and the
 
 ## Status
 
-| PR  | Scope                                                                            | State                           |
-| --- | -------------------------------------------------------------------------------- | ------------------------------- |
-| 1   | Replay pause and speed, next wave preview                                        | see PR list in the final report |
-| 2   | Engine: armored and flying enemies, Tesla, targeting, difficulty, endless, stats | see PR list                     |
-| 3   | Lobby difficulty and endless, target mode panel, rules text                      | this PR                         |
+| PR  | Scope                                                                                                                      | State                           |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 1   | Replay pause and speed, next wave preview                                                                                  | see PR list in the final report |
+| 2   | Engine: armored and flying enemies, Tesla, targeting, difficulty, endless, stats                                           | see PR list                     |
+| 3   | Lobby difficulty and endless, target mode panel, rules text                                                                | this PR                         |
+| 4   | Feel and clarity: damage numbers, health colors, wave banner, invalid placement feedback, sound with mute, first-game hint | this PR                         |

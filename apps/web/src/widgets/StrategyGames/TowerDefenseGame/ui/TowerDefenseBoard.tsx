@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useBoardKeyboardNavigation } from '@/shared/lib/a11y';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import {
@@ -14,6 +14,7 @@ import {
   isPathCell,
 } from '@arcadeum/games-core/games/tower-defense/tower-defense.map';
 import { ENEMY_GLYPH, TOWER_GLYPH } from '../lib/constants';
+import { hitEvents, hpColor } from '../lib/hits';
 import { towerDefenseVars } from '../lib/theme';
 import { useTowerDefenseTheme } from '../lib/TowerDefenseThemeContext';
 import type { Tower, TowerType, WaveFrame } from '../types';
@@ -22,6 +23,12 @@ interface TowerDefenseBoardProps {
   towers: Tower[];
   /** Current replay frame; null outside a wave. */
   frame: WaveFrame | null;
+  /** The frame before `frame`; lets the board show damage numbers. */
+  prevFrame?: WaveFrame | null;
+  /** Big centered text at the start of a wave (for example "Wave 3"). */
+  banner?: string | null;
+  /** Called when a placement is tried on a tile that cannot be built on. */
+  onInvalidCell?: (x: number, y: number) => void;
   selectedTowerId: number | null;
   /** Tower type the player is about to place, if any. */
   placingType: TowerType | null;
@@ -42,6 +49,9 @@ const CELL_PCT_Y = 100 / GRID_HEIGHT;
 function TowerDefenseBoardImpl({
   towers,
   frame,
+  prevFrame = null,
+  banner = null,
+  onInvalidCell,
   selectedTowerId,
   placingType,
   ownerColors,
@@ -54,6 +64,14 @@ function TowerDefenseBoardImpl({
   const { t } = useTranslation();
   const theme = useTowerDefenseTheme();
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
+  const [flash, setFlash] = useState<{ x: number; y: number } | null>(null);
+  const hits = useMemo(() => hitEvents(prevFrame, frame), [prevFrame, frame]);
+
+  useEffect(() => {
+    if (!flash) return;
+    const id = window.setTimeout(() => setFlash(null), 450);
+    return () => window.clearTimeout(id);
+  }, [flash]);
 
   const towerAt = useMemo(() => {
     const map = new Map<string, Tower>();
@@ -70,8 +88,12 @@ function TowerDefenseBoardImpl({
       const tower = towerAt.get(`${col},${row}`);
       if (tower) onTowerClick(tower.id);
       else if (!isPathCell(col, row)) onCellClick(col, row);
+      else if (placingType) {
+        setFlash({ x: col, y: row });
+        onInvalidCell?.(col, row);
+      }
     },
-    [towerAt, onTowerClick, onCellClick],
+    [towerAt, onTowerClick, onCellClick, onInvalidCell, placingType],
   );
 
   const { gridProps, getCellProps } = useBoardKeyboardNavigation({
@@ -120,10 +142,23 @@ function TowerDefenseBoardImpl({
             role="gridcell"
             aria-label={t('games.tower_defense_v1.game.pathAria', { x, y })}
             data-testid={`td-path-${x}-${y}`}
+            onClick={() => {
+              if (!placingType) return;
+              setFlash({ x, y });
+              onInvalidCell?.(x, y);
+            }}
+            onMouseEnter={() => placingType && setHover({ x, y })}
+            onMouseLeave={() => setHover(null)}
             className="flex items-center justify-center"
             style={{
               background: 'var(--td-path)',
-              boxShadow: 'inset 0 0 0 1px var(--td-path-edge)',
+              boxShadow:
+                flash?.x === x && flash.y === y
+                  ? 'inset 0 0 0 3px #ef4444'
+                  : hover?.x === x && hover.y === y && placingType
+                    ? 'inset 0 0 0 2px #ef4444'
+                    : 'inset 0 0 0 1px var(--td-path-edge)',
+              cursor: placingType ? 'not-allowed' : undefined,
               fontSize: '5cqw',
             }}
             {...cellProps}
@@ -298,14 +333,55 @@ function TowerDefenseBoardImpl({
                   className="block h-full rounded-full"
                   style={{
                     width: `${Math.max(0, (hp / maxHp) * 100)}%`,
-                    background: 'var(--td-success)',
+                    background: hpColor(hp / maxHp),
                   }}
                 />
               </span>
             </div>
           );
         })}
+        {hits.map((h) => (
+          <span
+            key={h.key}
+            data-testid="td-hit"
+            className="td-hit absolute -translate-x-1/2 font-extrabold"
+            style={{
+              left: `${(h.x + 0.5) * CELL_PCT_X}%`,
+              top: `${(h.y + 0.1) * CELL_PCT_Y}%`,
+              fontSize: '2.6cqw',
+              color: h.amount === null ? '#facc15' : '#ffffff',
+              textShadow: '0 1px 2px rgba(0,0,0,0.9)',
+            }}
+          >
+            {h.amount === null ? '💥' : `-${h.amount}`}
+          </span>
+        ))}
       </div>
+
+      {banner ? (
+        <div
+          aria-hidden="true"
+          data-testid="td-banner"
+          className="td-banner pointer-events-none absolute inset-x-0 top-[38%] text-center font-black uppercase tracking-widest"
+          style={{
+            fontSize: '6cqw',
+            color: '#ffffff',
+            textShadow: '0 2px 8px rgba(0,0,0,0.85)',
+          }}
+        >
+          {banner}
+        </div>
+      ) : null}
+
+      <style>{`
+        @keyframes td-float { from { transform: translate(-50%, 0); opacity: 1; } to { transform: translate(-50%, -140%); opacity: 0; } }
+        @keyframes td-banner { 0% { opacity: 0; transform: scale(0.9); } 15% { opacity: 1; transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+        .td-hit { animation: td-float 600ms ease-out forwards; }
+        .td-banner { animation: td-banner 1500ms ease-out forwards; }
+        @media (prefers-reduced-motion: reduce) {
+          .td-hit, .td-banner { animation: none; }
+        }
+      `}</style>
     </div>
   );
 }

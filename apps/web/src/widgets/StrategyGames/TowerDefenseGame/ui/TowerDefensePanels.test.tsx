@@ -5,6 +5,7 @@ import { TowerPalette } from './TowerPalette';
 import { WaveHud } from './WaveHud';
 import { TowerInfoPanel } from './TowerInfoPanel';
 import { WaveSummary } from './WaveSummary';
+import { FirstTimeHint } from './FirstTimeHint';
 import type { Tower, WaveReport } from '../types';
 
 vi.mock('@/shared/i18n/useTranslation', () => ({
@@ -276,5 +277,50 @@ describe('WaveSummary', () => {
     expect(screen.queryByText(/The base took/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(onDismiss).toHaveBeenCalled();
+  });
+});
+
+describe('FirstTimeHint', () => {
+  it('explains the first steps and can open the rules or be dismissed', () => {
+    const onOpenRules = vi.fn();
+    const onDismiss = vi.fn();
+    render(<FirstTimeHint onOpenRules={onOpenRules} onDismiss={onDismiss} />);
+    expect(screen.getByTestId('td-hint')).toHaveTextContent(/Pick a tower/);
+    fireEvent.click(screen.getByTestId('td-hint-rules'));
+    fireEvent.click(screen.getByTestId('td-hint-dismiss'));
+    expect(onOpenRules).toHaveBeenCalled();
+    expect(onDismiss).toHaveBeenCalled();
+  });
+});
+
+describe('WaveHud sound toggle', () => {
+  it('is a 44px toggle that flips the sound setting', () => {
+    window.localStorage.clear();
+    render(
+      <WaveHud
+        wave={1}
+        totalWaves={6}
+        baseHealth={20}
+        maxBaseHealth={20}
+        gold={100}
+        replaying={false}
+        endsRound
+        canEndTurn
+        isGameOver={false}
+        onEndTurn={vi.fn()}
+        onSkipReplay={vi.fn()}
+        speed={1}
+        paused={false}
+        onSetSpeed={vi.fn()}
+        onTogglePause={vi.fn()}
+      />,
+    );
+    const toggle = screen.getByTestId('td-sound');
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(toggle);
+    expect(screen.getByTestId('td-sound')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 });

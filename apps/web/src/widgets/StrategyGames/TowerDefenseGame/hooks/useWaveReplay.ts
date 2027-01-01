@@ -105,12 +105,18 @@ export function useWaveReplay(report: WaveReport | null) {
   }, []);
 
   const frame = active && !finished ? (active.frames[index] ?? null) : null;
+  const prevFrame =
+    active && !finished && index > 0
+      ? (active.frames[index - 1] ?? null)
+      : null;
   return {
     replaying: !!active && !finished,
     wave: active?.wave ?? null,
     /** Towers as they stood when the replayed wave started. */
     towers: active && !finished ? active.towers : null,
     frame,
+    /** The frame before `frame`, to work out what just happened. */
+    prevFrame,
     progress: frameCount > 0 ? Math.min(1, index / frameCount) : 0,
     skip,
     paused,

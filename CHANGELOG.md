@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.2] - 2027-01-01
+
+### Fixed
+- an empty ANONYMOUS_ID_SECRET no longer upgrades guests to users (ARC-000) (ARC-000)
+
+
 ## [1.34.1] - 2027-01-01
 
 ### Changed

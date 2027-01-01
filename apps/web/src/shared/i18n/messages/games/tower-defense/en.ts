@@ -35,7 +35,7 @@ export const enMessages = {
         },
         towers: {
           title: '5 tower types',
-          body: 'Arrow, cannon, frost and sniper towers with three upgrade levels',
+          body: 'Arrow, cannon, frost, sniper and tesla towers with three upgrade levels',
         },
         waves: {
           title: 'Escalating Waves',
@@ -49,7 +49,7 @@ export const enMessages = {
       steps: {
         create: {
           title: 'Create a room',
-          body: 'Pick a mode (6, 12 or 20 waves) and a theme.',
+          body: 'Pick a mode (6, 12, 20 or endless waves), a difficulty and a theme.',
         },
         join: {
           title: 'Invite your team',
@@ -113,7 +113,7 @@ export const enMessages = {
         towers: {
           question: 'What do the towers do?',
           answer:
-            'Arrow towers are cheap and fast. Cannons deal splash damage. Frost towers slow enemies. Snipers hit hard from far away. Each tower can be upgraded twice.',
+            'Arrow towers are cheap and fast. Cannons deal splash damage to ground enemies. Frost towers slow enemies. Snipers hit hard from far away. Tesla towers chain lightning between enemies, and you can set each tower to target the first, last, strongest or closest enemy. Each tower can be upgraded twice.',
         },
         gold: {
           question: 'How do I earn gold?',
@@ -123,7 +123,7 @@ export const enMessages = {
         modes: {
           question: 'How long is a game?',
           answer:
-            'Quick has 6 waves, Classic has 12 and Marathon has 20. Most games take 10 to 25 minutes.',
+            'Quick has 6 waves, Classic has 12, Marathon has 20 and Endless lasts until the base falls. Pick Easy, Normal or Hard. Most games take 10 to 25 minutes.',
         },
         offline: {
           question: 'Can I play offline?',

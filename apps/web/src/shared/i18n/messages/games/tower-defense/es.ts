@@ -36,7 +36,7 @@ export const esMessages = {
         },
         towers: {
           title: '5 tipos de torre',
-          body: 'Torres de flechas, cañón, hielo y francotirador con tres niveles de mejora',
+          body: 'Torres de flechas, cañón, hielo, francotirador y tesla con tres niveles de mejora',
         },
         waves: {
           title: 'Oleadas crecientes',
@@ -50,7 +50,7 @@ export const esMessages = {
       steps: {
         create: {
           title: 'Crea una sala',
-          body: 'Elige un modo (6, 12 o 20 oleadas) y un tema.',
+          body: 'Elige un modo (6, 12, 20 oleadas o infinito), una dificultad y un tema.',
         },
         join: {
           title: 'Invita a tu equipo',
@@ -115,7 +115,7 @@ export const esMessages = {
         towers: {
           question: '¿Qué hacen las torres?',
           answer:
-            'Las torres de flechas son baratas y rápidas. Los cañones hacen daño en área. Las de hielo ralentizan. Los francotiradores golpean fuerte desde lejos. Cada torre se puede mejorar dos veces.',
+            'Las torres de flechas son baratas y rápidas. Los cañones dañan en área a los enemigos terrestres. Las de hielo ralentizan. Los francotiradores golpean fuerte desde lejos. Las tesla lanzan rayos en cadena entre enemigos, y puedes elegir para cada torre el primer, último, más fuerte o más cercano enemigo. Cada torre se puede mejorar dos veces.',
         },
         gold: {
           question: '¿Cómo consigo oro?',
@@ -125,7 +125,7 @@ export const esMessages = {
         modes: {
           question: '¿Cuánto dura una partida?',
           answer:
-            'Rápida tiene 6 oleadas, Clásica 12 y Maratón 20. La mayoría de las partidas duran de 10 a 25 minutos.',
+            'Rápido tiene 6 oleadas, Clásico 12, Maratón 20 e Infinito dura hasta que cae la base. Elige Fácil, Normal o Difícil. La mayoría de las partidas duran de 10 a 25 minutos.',
         },
         offline: {
           question: '¿Puedo jugar sin conexión?',

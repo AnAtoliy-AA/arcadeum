@@ -35,7 +35,7 @@ export const frMessages = {
         },
         towers: {
           title: '5 types de tours',
-          body: 'Tours à flèches, canon, glace et sniper avec trois niveaux d’amélioration',
+          body: "Tours flèche, canon, givre, sniper et tesla avec trois niveaux d'amélioration",
         },
         waves: {
           title: 'Vagues croissantes',
@@ -49,7 +49,7 @@ export const frMessages = {
       steps: {
         create: {
           title: 'Créez un salon',
-          body: 'Choisissez un mode (6, 12 ou 20 vagues) et un thème.',
+          body: 'Choisissez un mode (6, 12, 20 vagues ou sans fin), une difficulté et un thème.',
         },
         join: {
           title: 'Invitez votre équipe',
@@ -115,7 +115,7 @@ export const frMessages = {
         towers: {
           question: 'À quoi servent les tours ?',
           answer:
-            'Les tours à flèches sont peu chères et rapides. Les canons infligent des dégâts de zone. Les tours de glace ralentissent. Les snipers frappent fort de loin. Chaque tour peut être améliorée deux fois.',
+            'Les tours flèche sont bon marché et rapides. Les canons infligent des dégâts de zone aux ennemis terrestres. Les tours de givre ralentissent. Les snipers frappent fort de loin. Les tesla enchaînent la foudre entre les ennemis, et vous réglez chaque tour sur le premier, le dernier, le plus fort ou le plus proche. Chaque tour peut être améliorée deux fois.',
         },
         gold: {
           question: "Comment gagner de l'or ?",
@@ -125,7 +125,7 @@ export const frMessages = {
         modes: {
           question: 'Combien de temps dure une partie ?',
           answer:
-            'Rapide compte 6 vagues, Classique 12 et Marathon 20. La plupart des parties durent de 10 à 25 minutes.',
+            "Rapide compte 6 vagues, Classique 12, Marathon 20 et Sans fin dure jusqu'à la chute de la base. Choisissez Facile, Normal ou Difficile. La plupart des parties durent de 10 à 25 minutes.",
         },
         offline: {
           question: 'Puis-je jouer hors ligne ?',

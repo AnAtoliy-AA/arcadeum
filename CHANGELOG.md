@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.8] - 2027-01-02
+
+### Added
+- result screen with enemies defeated, gold spent and best run per difficulty
+- tap then confirm placement on touch, landscape layout and auto-start waves
+- damage numbers, wave banner, invalid placement feedback, sound and first-game hint
+
+### Documentation
+- landing copy and promotion plan for the gameplay upgrade
+
+
 ## [1.34.7] - 2027-01-02
 
 ### Fixed

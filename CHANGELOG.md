@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.12] - 2027-01-02
+
+### Documentation
+- record M9 and M10 fixes and the open anti-abuse items\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+
 ## [1.34.11] - 2027-01-02
 
 ### Fixed

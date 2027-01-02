@@ -1,6 +1,6 @@
 {
   "name": "aicoapp-monorepo",
-  "version": "1.34.9",
+  "version": "1.34.10",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "engines": {

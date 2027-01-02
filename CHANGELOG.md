@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.10] - 2027-01-02
+
+### Documentation
+- record fix status for logout, CSRF, chat, gateway and magic link fixes (ARC-000) (ARC-000)
+
+
 ## [1.34.9] - 2027-01-02
 
 ### Fixed

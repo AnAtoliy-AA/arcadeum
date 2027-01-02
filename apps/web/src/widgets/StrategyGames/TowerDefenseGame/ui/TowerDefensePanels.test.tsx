@@ -176,6 +176,7 @@ describe('TowerInfoPanel', () => {
     gold: 500,
     onUpgrade: vi.fn(),
     onSell: vi.fn(),
+    onSetTarget: vi.fn(),
     onClose: vi.fn(),
   };
 
@@ -186,6 +187,29 @@ describe('TowerInfoPanel', () => {
     fireEvent.click(screen.getByTestId('td-sell'));
     expect(base.onUpgrade).toHaveBeenCalled();
     expect(base.onSell).toHaveBeenCalled();
+  });
+
+  it('shows the target mode and lets the owner change it', () => {
+    render(<TowerInfoPanel {...base} tower={tower({ target: 'strongest' })} />);
+    expect(screen.getByTestId('td-target-strongest')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('td-target-first')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    fireEvent.click(screen.getByTestId('td-target-closest'));
+    expect(base.onSetTarget).toHaveBeenCalledWith('closest');
+  });
+
+  it('defaults to targeting the first enemy and locks others out', () => {
+    render(<TowerInfoPanel {...base} canManage={false} isOwner={false} />);
+    expect(screen.getByTestId('td-target-first')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(screen.getByTestId('td-target-last')).toBeDisabled();
   });
 
   it('disables upgrade without enough gold, and at max level', () => {

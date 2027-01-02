@@ -137,6 +137,8 @@ export const enMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Difficulty',
+      difficultyHint: 'Changes starting gold, base health and enemy toughness.',
       difficulty: {
         easy: {
           name: 'Easy',
@@ -192,7 +194,18 @@ export const enMessages = {
         bonus: 'Wave bonus: +{{gold}} gold',
         dismiss: 'Continue',
       },
+      target: {
+        first: 'First',
+        last: 'Last',
+        strongest: 'Strongest',
+        closest: 'Closest',
+        firstHint: 'Enemy furthest along the path',
+        lastHint: 'Enemy closest to the entrance',
+        strongestHint: 'Enemy with the most health',
+        closestHint: 'Enemy nearest to this tower',
+      },
       info: {
+        target: 'Targeting',
         level: 'Level {{level}}',
         maxLevel: 'Max level',
         damage: 'Damage',
@@ -268,7 +281,10 @@ export const enMessages = {
       gold: 'You earn gold when your towers defeat enemies, and everyone gets a bonus for each cleared wave. Spend it wisely: corners where the path bends let towers reach more of it.',
       towersTitle: 'Towers',
       towersBody:
-        'Arrow: cheap and fast. Cannon: splash damage. Frost: slows enemies. Sniper: long range, heavy damage.',
+        'Arrow: cheap and fast. Cannon: splash damage, ground only. Frost: slows enemies. Sniper: long range, heavy damage. Tesla: chain lightning hits up to three enemies. Set each tower to target the first, last, strongest or closest enemy.',
+      enemiesTitle: 'Enemies',
+      enemies:
+        'Runners are fast. Tanks are slow and tough. Armored enemies shrug off weak hits, so use cannons, snipers and upgrades. Flyers skip past cannons, so keep arrows, frost, tesla or snipers nearby. A boss arrives every fifth wave.',
     },
     gameOver: {
       won: 'Base defended',

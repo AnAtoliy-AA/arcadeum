@@ -10,8 +10,8 @@ import {
 import { GameThemePicker } from '@/features/games/ui/GameThemePicker';
 import { useRoomOptions } from '@/features/games/hooks/useRoomOptions';
 import {
+  DIFFICULTIES,
   MODES,
-  WAVES_BY_MODE,
 } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import type { TowerDefenseUiOptions } from '../types';
 
@@ -40,8 +40,17 @@ export function TowerDefenseLobbyOptions({
   const items = MODES.map((mode) => ({
     id: mode,
     label: t(`games.tower_defense_v1.variants.${mode}.name`),
-    description: `${t(`games.tower_defense_v1.variants.${mode}.description`)} (${WAVES_BY_MODE[mode]})`,
+    description: t(`games.tower_defense_v1.variants.${mode}.description`),
     testId: `td-mode-${mode}`,
+  }));
+
+  const levels = DIFFICULTIES.map((level) => ({
+    id: level,
+    label: t(`games.tower_defense_v1.lobby.difficulty.${level}.name`),
+    description: t(
+      `games.tower_defense_v1.lobby.difficulty.${level}.description`,
+    ),
+    testId: `td-difficulty-${level}`,
   }));
 
   return (
@@ -58,6 +67,18 @@ export function TowerDefenseLobbyOptions({
           aria-label={t('games.tower_defense_v1.lobby.mode')}
           showDescription={false}
           onChange={(mode) => setOption({ mode })}
+        />
+      </LobbyOptionGroup>
+      <LobbyOptionGroup
+        title={t('games.tower_defense_v1.lobby.difficultyTitle')}
+        hint={t('games.tower_defense_v1.lobby.difficultyHint')}
+      >
+        <LobbyChoice
+          items={levels}
+          value={options.difficulty}
+          disabled={!isHost}
+          aria-label={t('games.tower_defense_v1.lobby.difficultyTitle')}
+          onChange={(difficulty) => setOption({ difficulty })}
         />
       </LobbyOptionGroup>
       <LobbyOptionGroup title={t('games.create.sectionVariant')}>

@@ -218,6 +218,10 @@ export class ChatGateway {
     const chat = await this.chatService.findOrCreateChat({
       chatId,
       users: normalizedUsers,
+      // Only a participant may open an existing chat, and joining never
+      // adds anyone (a chat id alone is not a credential).
+      requesterId: authUserId,
+      addParticipants: false,
     });
 
     await client.join(chat.chatId);

@@ -35,6 +35,10 @@ export class ChessBroadcastService {
     return broadcast;
   }
 
+  hasBroadcast(broadcastId: string): boolean {
+    return this.broadcasts.has(broadcastId);
+  }
+
   getBroadcast(broadcastId: string): Broadcast {
     const broadcast = this.broadcasts.get(broadcastId);
     if (!broadcast) throw new NotFoundException('Broadcast not found');

@@ -2,7 +2,13 @@
  * Magic link authentication service.
  * Handles magic link token generation, validation, and consumption.
  */
-import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  Logger,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as crypto from 'crypto';
@@ -13,9 +19,23 @@ import { RefreshTokenService } from './refresh-token.service';
 import { buildAuthUserProfile } from '../auth-helpers';
 import type { AuthTokensResponse } from '../lib/types';
 import { issueRestrictedSession } from '../lib/restricted-session';
+import { AgePolicyService } from '../../age-policy/age-policy.service';
+import { AuthService } from '../auth.service';
 
 const MAGIC_LINK_EXPIRY_MINUTES = 15;
 const MAGIC_LINK_TOKEN_LENGTH = 32;
+/** Unused links kept per email; older ones are dropped, never all of them. */
+const MAX_LIVE_LINKS_PER_EMAIL = 5;
+
+/**
+ * Tokens are stored as SHA-256 hashes (in the existing `token` field, so the
+ * unique index keeps working), like password reset tokens. A read-only DB leak
+ * then does not hand out sign-in links. The token is 256 random bits, so an
+ * unsalted fast hash is enough.
+ */
+export function hashMagicLinkToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
 
 @Injectable()
 export class MagicLinkService {
@@ -28,6 +48,9 @@ export class MagicLinkService {
     private readonly userModel: Model<UserDocument>,
     private readonly jwt: JwtService,
     private readonly refreshTokenService: RefreshTokenService,
+    private readonly agePolicy: AgePolicyService,
+    @Inject(forwardRef(() => AuthService))
+    private readonly authService: AuthService,
   ) {}
 
   /**
@@ -48,16 +71,25 @@ export class MagicLinkService {
     // Find existing user if any
     const user = await this.userModel.findOne({ email: normalizedEmail });
 
-    // Invalidate any existing unused magic links for this email
-    await this.magicLinkModel.updateMany(
-      { email: normalizedEmail, used: false },
-      { $set: { used: true } },
-    );
+    // Do not invalidate outstanding links here: anyone could otherwise
+    // cancel a victim's pending link by requesting a new one for their
+    // address. Keep only the newest few unused links instead.
+    const stale = await this.magicLinkModel
+      .find({ email: normalizedEmail, used: false })
+      .sort({ createdAt: -1 })
+      .skip(MAX_LIVE_LINKS_PER_EMAIL - 1)
+      .select('_id')
+      .lean();
+    if (stale.length > 0) {
+      await this.magicLinkModel.updateMany(
+        { _id: { $in: stale.map((row) => row._id) } },
+        { $set: { used: true } },
+      );
+    }
 
-    // Create new magic link
     await this.magicLinkModel.create({
       email: normalizedEmail,
-      token,
+      token: hashMagicLinkToken(token),
       expiresAt,
       userId: user?._id,
     });
@@ -74,58 +106,55 @@ export class MagicLinkService {
 
   /**
    * Verify a magic link token and return auth tokens.
+   *
+   * A link for an unknown email creates an account, so it goes through the
+   * same gates as registration: the age declaration is required and checked
+   * BEFORE the link is consumed (a rejected or missing birth date leaves the
+   * link usable), and the account is created by `AuthService.register`
+   * (age record, data segregation, starter items, signup reward).
    */
-  async verifyMagicLink(token: string): Promise<AuthTokensResponse> {
+  async verifyMagicLink(
+    token: string,
+    dob: { birthYear?: number; birthMonth?: number } = {},
+    ip?: string | null,
+  ): Promise<AuthTokensResponse> {
     if (typeof token !== 'string' || token.trim().length === 0) {
       throw new UnauthorizedException('Invalid or expired magic link');
     }
-    const normalizedToken = token.trim();
-    const magicLink = await this.magicLinkModel.findOne({
-      token: { $eq: normalizedToken },
+    const tokenHash = hashMagicLinkToken(token.trim());
+    const live = await this.magicLinkModel.findOne({
+      token: { $eq: tokenHash },
       used: false,
       expiresAt: { $gt: new Date() },
     });
-
-    if (!magicLink) {
+    if (!live) {
       throw new UnauthorizedException('Invalid or expired magic link');
     }
 
-    // Mark as used
-    magicLink.used = true;
-    await magicLink.save();
+    const existing = live.userId
+      ? await this.userModel.findById(live.userId)
+      : await this.userModel.findOne({ email: live.email });
 
-    // Find or create user
-    let user = magicLink.userId
-      ? await this.userModel.findById(magicLink.userId)
-      : await this.userModel.findOne({ email: magicLink.email });
-
-    if (!user) {
-      // Create new user with magic link
-      const username = magicLink.email.split('@')[0] || 'user';
-      const baseUsername = username.replace(/[^a-zA-Z0-9_-]/g, '');
-      let candidate =
-        baseUsername.length >= 3
-          ? baseUsername
-          : `user${crypto.randomInt(1000, 10000)}`;
-      let normalized = candidate.toLowerCase();
-      let suffix = 1;
-
-      while (await this.userModel.exists({ usernameNormalized: normalized })) {
-        candidate = `${baseUsername}${suffix}`;
-        normalized = candidate.toLowerCase();
-        suffix += 1;
-      }
-
-      const bcrypt = await import('bcrypt');
-      const placeholderPassword = await bcrypt.hash(crypto.randomUUID(), 10);
-
-      user = await this.userModel.create({
-        email: magicLink.email,
-        passwordHash: placeholderPassword,
-        username: candidate,
-        usernameNormalized: normalized,
+    if (!existing) {
+      // New account: the same age gate as password sign-up, before anything
+      // is consumed or stored.
+      this.agePolicy.assertRegistrationAllowed({
+        birthYear: dob.birthYear,
+        birthMonth: dob.birthMonth,
       });
     }
+
+    // Atomic single use: two parallel verifies cannot both win.
+    const claimed = await this.magicLinkModel.findOneAndUpdate(
+      { _id: live._id, used: false, expiresAt: { $gt: new Date() } },
+      { $set: { used: true } },
+    );
+    if (!claimed) {
+      throw new UnauthorizedException('Invalid or expired magic link');
+    }
+
+    const user: UserDocument =
+      existing ?? (await this.createUserFromMagicLink(live.email, dob, ip));
 
     if (user.deletedAt) {
       throw new UnauthorizedException('Account has been removed');
@@ -156,5 +185,43 @@ export class MagicLinkService {
       refreshTokenExpiresAt: refresh.expiresAt,
       user: buildAuthUserProfile(user),
     };
+  }
+
+  private async createUserFromMagicLink(
+    email: string,
+    dob: { birthYear?: number; birthMonth?: number },
+    ip?: string | null,
+  ): Promise<UserDocument> {
+    const local = email.split('@')[0] ?? '';
+    const base = local.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 16);
+    let candidate =
+      base.length >= 3 ? base : `user${crypto.randomInt(1000, 10000)}`;
+    let suffix = 1;
+    while (
+      await this.userModel.exists({
+        usernameNormalized: candidate.toLowerCase(),
+      })
+    ) {
+      candidate = `${base.length >= 3 ? base : 'user'}${suffix}`;
+      suffix += 1;
+    }
+    // Nobody knows this password: the account is entered through links or a
+    // later "forgot password" reset. It satisfies the register password rule.
+    const password = `Aa1${crypto.randomBytes(24).toString('base64url')}`;
+    await this.authService.register(
+      {
+        email,
+        password,
+        username: candidate,
+        birthYear: dob.birthYear,
+        birthMonth: dob.birthMonth,
+      },
+      ip,
+    );
+    const created = await this.userModel.findOne({ email });
+    if (!created) {
+      throw new UnauthorizedException('Invalid or expired magic link');
+    }
+    return created;
   }
 }

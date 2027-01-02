@@ -139,6 +139,9 @@ export const frMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Difficulté',
+      difficultyHint:
+        "Change l'or de départ, la vie de la base et la robustesse des ennemis.",
       difficulty: {
         easy: {
           name: 'Facile',
@@ -195,7 +198,18 @@ export const frMessages = {
         bonus: 'Bonus de vague : +{{gold}} or',
         dismiss: 'Continuer',
       },
+      target: {
+        first: 'Premier',
+        last: 'Dernier',
+        strongest: 'Plus fort',
+        closest: 'Plus proche',
+        firstHint: "L'ennemi le plus avancé sur le chemin",
+        lastHint: "L'ennemi le plus proche de l'entrée",
+        strongestHint: "L'ennemi avec le plus de vie",
+        closestHint: "L'ennemi le plus proche de cette tour",
+      },
       info: {
+        target: 'Cible',
         level: 'Niveau {{level}}',
         maxLevel: 'Niveau max',
         damage: 'Dégâts',
@@ -272,7 +286,10 @@ export const frMessages = {
       gold: "Vous gagnez de l'or quand vos tours battent des ennemis, et chacun reçoit un bonus par vague terminée. Dépensez-le bien : dans les virages du chemin, les tours couvrent plus de terrain.",
       towersTitle: 'Tours',
       towersBody:
-        'Flèches : peu chères et rapides. Canon : dégâts de zone. Glace : ralentit. Sniper : longue portée, gros dégâts.',
+        "Flèche : bon marché et rapide. Canon : dégâts de zone, sol uniquement. Givre : ralentit les ennemis. Sniper : grande portée et gros dégâts. Tesla : la foudre en chaîne touche jusqu'à trois ennemis. Réglez chaque tour sur le premier, le dernier, le plus fort ou le plus proche.",
+      enemiesTitle: 'Ennemis',
+      enemies:
+        'Les coureurs sont rapides. Les tanks sont lents et résistants. Les blindés ignorent les coups faibles : utilisez canons, snipers et améliorations. Les volants passent au-dessus des canons : gardez des flèches, du givre, des tesla ou des snipers à proximité. Un boss arrive toutes les cinq vagues.',
     },
     gameOver: {
       won: 'Base défendue',

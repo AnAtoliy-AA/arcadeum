@@ -97,4 +97,11 @@ describe('RefreshTokenService.refreshToken grace window', () => {
     ).rejects.toThrow(UnauthorizedException);
     expect(refreshModel.create).not.toHaveBeenCalled();
   });
+
+  it('rejects a non-string token (cookie-parser j: object) with 401, not 500', async () => {
+    const { service } = build(doc({}));
+    await expect(
+      service.refreshToken({ a: 1 } as unknown as string, profile, ensure),
+    ).rejects.toThrow(UnauthorizedException);
+  });
 });

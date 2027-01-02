@@ -139,6 +139,9 @@ export const esMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Dificultad',
+      difficultyHint:
+        'Cambia el oro inicial, la vida de la base y la dureza de los enemigos.',
       difficulty: {
         easy: {
           name: 'Fácil',
@@ -194,7 +197,18 @@ export const esMessages = {
         bonus: 'Bonificación de oleada: +{{gold}} de oro',
         dismiss: 'Continuar',
       },
+      target: {
+        first: 'Primero',
+        last: 'Último',
+        strongest: 'Más fuerte',
+        closest: 'Más cercano',
+        firstHint: 'El enemigo más avanzado en el camino',
+        lastHint: 'El enemigo más cercano a la entrada',
+        strongestHint: 'El enemigo con más vida',
+        closestHint: 'El enemigo más cercano a esta torre',
+      },
       info: {
+        target: 'Objetivo',
         level: 'Nivel {{level}}',
         maxLevel: 'Nivel máximo',
         damage: 'Daño',
@@ -271,7 +285,10 @@ export const esMessages = {
       gold: 'Ganas oro cuando tus torres derrotan enemigos y todos reciben una bonificación por cada oleada superada. Gástalo con cabeza: en las curvas del camino las torres alcanzan más tramo.',
       towersTitle: 'Torres',
       towersBody:
-        'Flechas: baratas y rápidas. Cañón: daño en área. Hielo: ralentiza. Francotirador: largo alcance y daño alto.',
+        'Flecha: barata y rápida. Cañón: daño en área, solo terrestre. Hielo: ralentiza enemigos. Francotirador: gran alcance y daño. Tesla: el rayo en cadena golpea hasta a tres enemigos. Elige para cada torre el primer, último, más fuerte o más cercano enemigo.',
+      enemiesTitle: 'Enemigos',
+      enemies:
+        'Los corredores son rápidos. Los tanques son lentos y resistentes. Los blindados ignoran los golpes débiles, así que usa cañones, francotiradores y mejoras. Los voladores esquivan los cañones, así que mantén cerca flechas, hielo, tesla o francotiradores. Cada quinta oleada llega un jefe.',
     },
     gameOver: {
       won: 'Base defendida',

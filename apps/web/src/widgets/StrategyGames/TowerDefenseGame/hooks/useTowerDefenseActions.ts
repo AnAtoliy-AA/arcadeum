@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { gameSocket } from '@/shared/lib/socket';
-import type { TowerType } from '../types';
+import type { TargetMode, TowerType } from '../types';
 
 interface UseTowerDefenseActionsOptions {
   roomId: string;
@@ -71,6 +71,20 @@ export function useTowerDefenseActions({
     [roomId, userId, onActionStart],
   );
 
+  const setTarget = useCallback(
+    (towerId: number, target: TargetMode) => {
+      if (!userId) return;
+      onActionStart?.('set_target');
+      gameSocket.emit('towerDefense.session.set_target', {
+        roomId,
+        userId,
+        towerId,
+        target,
+      });
+    },
+    [roomId, userId, onActionStart],
+  );
+
   const endTurn = useCallback(() => {
     if (!userId) return;
     onActionStart?.('end_turn');
@@ -88,6 +102,7 @@ export function useTowerDefenseActions({
     placeTower,
     upgradeTower,
     sellTower,
+    setTarget,
     endTurn,
     forfeit,
   };

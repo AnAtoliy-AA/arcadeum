@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.5] - 2027-01-02
+
+### Fixed
+- harden workflows against script injection, pin third-party actions (M7)
+
+
 ## [1.34.4] - 2027-01-01
 
 ### Added

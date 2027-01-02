@@ -369,7 +369,11 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponse> {
-    const result = await this.magicLink.verifyMagicLink(dto.token);
+    const result = await this.magicLink.verifyMagicLink(
+      dto.token,
+      { birthYear: dto.birthYear, birthMonth: dto.birthMonth },
+      req.ip,
+    );
     setTokenCookies(
       res,
       req,

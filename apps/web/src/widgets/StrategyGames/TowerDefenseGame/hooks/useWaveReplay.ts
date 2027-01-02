@@ -6,6 +6,9 @@ import {
   REPLAY_FAST_FRAME_MS,
   REPLAY_FAST_THRESHOLD,
   REPLAY_FRAME_MS,
+  REPLAY_SPEEDS,
+  REPLAY_SPEED_STORAGE_KEY,
+  type ReplaySpeed,
 } from '../lib/constants';
 import type { Tower, WaveFrame, WaveReport } from '../types';
 
@@ -23,6 +26,15 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function readStoredSpeed(): ReplaySpeed {
+  try {
+    const raw = Number(window.localStorage.getItem(REPLAY_SPEED_STORAGE_KEY));
+    return REPLAY_SPEEDS.find((s) => s === raw) ?? 1;
+  } catch {
+    return 1;
+  }
+}
+
 /**
  * Animates the wave the server just resolved. The simulation is deterministic
  * and shared with the backend (`@arcadeum/games-core`), so the client replays
@@ -36,6 +48,10 @@ export function useWaveReplay(report: WaveReport | null) {
   const [seenWave, setSeenWave] = useState(report?.wave ?? 0);
   const [active, setActive] = useState<ActiveReplay | null>(null);
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [speed, setSpeedState] = useState<ReplaySpeed>(() =>
+    typeof window === 'undefined' ? 1 : readStoredSpeed(),
+  );
 
   // Derive the replay during render when a new wave report arrives.
   if (report && report.wave > seenWave) {
@@ -44,6 +60,8 @@ export function useWaveReplay(report: WaveReport | null) {
       const sim = simulateWave(report.towers, report.wave, {
         mode: report.mode,
         playerCount: report.playerCount,
+        difficulty: report.difficulty,
+        rules: report.rules,
       });
       setActive({
         wave: report.wave,
@@ -51,21 +69,22 @@ export function useWaveReplay(report: WaveReport | null) {
         towers: report.towers,
       });
       setIndex(0);
+      setPaused(false);
     }
   }
 
   const frameCount = active?.frames.length ?? 0;
   useEffect(() => {
-    if (!active) return;
+    if (!active || paused) return;
     const ms =
-      frameCount > REPLAY_FAST_THRESHOLD
+      (frameCount > REPLAY_FAST_THRESHOLD
         ? REPLAY_FAST_FRAME_MS
-        : REPLAY_FRAME_MS;
+        : REPLAY_FRAME_MS) / speed;
     const id = window.setInterval(() => {
       setIndex((i) => i + 1);
     }, ms);
     return () => window.clearInterval(id);
-  }, [active, frameCount]);
+  }, [active, frameCount, paused, speed]);
 
   const finished = !!active && index >= frameCount;
   useEffect(() => {
@@ -75,6 +94,15 @@ export function useWaveReplay(report: WaveReport | null) {
   }, [finished]);
 
   const skip = useCallback(() => setActive(null), []);
+  const togglePause = useCallback(() => setPaused((p) => !p), []);
+  const setSpeed = useCallback((next: ReplaySpeed) => {
+    setSpeedState(next);
+    try {
+      window.localStorage.setItem(REPLAY_SPEED_STORAGE_KEY, String(next));
+    } catch {
+      // Storage can be blocked; the speed still applies for this session.
+    }
+  }, []);
 
   const frame = active && !finished ? (active.frames[index] ?? null) : null;
   return {
@@ -85,5 +113,9 @@ export function useWaveReplay(report: WaveReport | null) {
     frame,
     progress: frameCount > 0 ? Math.min(1, index / frameCount) : 0,
     skip,
+    paused,
+    togglePause,
+    speed,
+    setSpeed,
   };
 }

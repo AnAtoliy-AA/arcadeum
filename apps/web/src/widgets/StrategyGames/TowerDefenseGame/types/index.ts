@@ -1,6 +1,9 @@
 import type { BaseGameWidgetProps } from '@/features/games/types/base';
 import type { ChatLogEntry } from '@/widgets/GameChat';
-import type { TowerDefenseMode } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
+import type {
+  TowerDefenseDifficulty,
+  TowerDefenseMode,
+} from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import type { TowerDefenseState } from '@arcadeum/games-core/games/tower-defense/tower-defense.types';
 
 export type TowerDefenseGameProps = BaseGameWidgetProps;
@@ -14,6 +17,8 @@ export type {
 } from '@arcadeum/games-core/games/tower-defense/tower-defense.types';
 export type {
   EnemyType,
+  TargetMode,
+  TowerDefenseDifficulty,
   TowerDefenseMode,
   TowerType,
 } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
@@ -47,4 +52,5 @@ export interface TowerDefenseUiOptions {
   /** Legacy alias of `theme`, kept for older room data. */
   variant: TowerDefenseTheme;
   mode: TowerDefenseMode;
+  difficulty: TowerDefenseDifficulty;
 }

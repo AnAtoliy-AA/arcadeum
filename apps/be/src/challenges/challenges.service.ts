@@ -256,7 +256,7 @@ export class ChallengesService {
       .exec();
     if (!challenge) throw new NotFoundException('Challenge not found');
     // Lean documents carry the same fields; only Document methods are absent.
-    return challenge as unknown as Challenge;
+    return challenge;
   }
 
   private async statusOf(challenge: Challenge): Promise<ChallengeStatus> {

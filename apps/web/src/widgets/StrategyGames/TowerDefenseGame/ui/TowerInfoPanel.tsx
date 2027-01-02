@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 import { Button } from '@arcadeum/ui';
+import { cx } from '@arcadeum/ui/utils/cx';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import {
   MAX_TOWER_LEVEL,
@@ -12,8 +13,9 @@ import {
   sellValue,
   upgradeCost,
 } from '@arcadeum/games-core/games/tower-defense/tower-defense.validators';
+import { TARGET_MODES } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import { TOWER_GLYPH } from '../lib/constants';
-import type { Tower } from '../types';
+import type { TargetMode, Tower } from '../types';
 
 interface TowerInfoPanelProps {
   tower: Tower;
@@ -24,6 +26,7 @@ interface TowerInfoPanelProps {
   gold: number;
   onUpgrade: () => void;
   onSell: () => void;
+  onSetTarget: (target: TargetMode) => void;
   onClose: () => void;
 }
 
@@ -35,6 +38,7 @@ function TowerInfoPanelImpl({
   gold,
   onUpgrade,
   onSell,
+  onSetTarget,
   onClose,
 }: TowerInfoPanelProps) {
   const { t } = useTranslation();
@@ -97,6 +101,43 @@ function TowerInfoPanelImpl({
           </dd>
         </div>
       </dl>
+
+      <div
+        role="radiogroup"
+        aria-label={t('games.tower_defense_v1.game.info.target')}
+        data-testid="td-target-modes"
+        className="flex flex-col gap-1.5"
+      >
+        <span className="text-xs text-[var(--textMuted)]">
+          {t('games.tower_defense_v1.game.info.target')}
+        </span>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {TARGET_MODES.map((mode) => {
+            const active = (tower.target ?? 'first') === mode;
+            return (
+              <button
+                key={mode}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                disabled={!canManage}
+                data-testid={`td-target-${mode}`}
+                onClick={() => onSetTarget(mode)}
+                title={t(`games.tower_defense_v1.game.target.${mode}Hint`)}
+                className={cx(
+                  'min-h-[44px] rounded-lg border px-2 text-xs font-semibold transition',
+                  'border-[var(--glassBorder)] text-[var(--color)] disabled:cursor-not-allowed disabled:opacity-60',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]',
+                  active &&
+                    'border-[var(--primary)] bg-[var(--primary)]/15 ring-1 ring-[var(--primary)]',
+                )}
+              >
+                {t(`games.tower_defense_v1.game.target.${mode}`)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {isOwner ? (
         <div className="grid grid-cols-2 gap-2">

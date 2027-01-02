@@ -375,7 +375,7 @@ describe('TowerDefenseEngine', () => {
   describe('config and actions', () => {
     it('validates modes and AI difficulty', () => {
       expect(engine.validateConfig({ options: { mode: 'quick' } })).toBe(true);
-      expect(engine.validateConfig({ options: { mode: 'endless' } })).toBe(
+      expect(engine.validateConfig({ options: { mode: 'forever' } })).toBe(
         false,
       );
       expect(engine.validateConfig({ options: { aiDifficulty: 'nope' } })).toBe(

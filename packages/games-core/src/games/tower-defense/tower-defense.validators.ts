@@ -5,11 +5,13 @@ import {
   MAX_TOWER_LEVEL,
   SELL_REFUND_RATIO,
   TOWER_STATS,
+  TARGET_MODES,
   TOWER_TYPES,
 } from './tower-defense.constants';
 import { isPathCell } from './tower-defense.map';
 import type {
   PlaceTowerPayload,
+  SetTargetPayload,
   Tower,
   TowerDefensePlayer,
   TowerDefenseState,
@@ -39,7 +41,8 @@ function activePlayer(
   state: TowerDefenseState,
   userId: string,
 ): { player: TowerDefensePlayer } | { error: string } {
-  if (state.phase !== GAME_PHASE.PLAYING) return { error: 'Game is not active' };
+  if (state.phase !== GAME_PHASE.PLAYING)
+    return { error: 'Game is not active' };
   const player = state.players.find((p) => p.playerId === userId);
   if (!player || !player.alive) return { error: 'Player not in game' };
   return { player };
@@ -85,7 +88,8 @@ function ownTower(
 ): { tower: Tower } | { error: string } {
   const tower = state.towers.find((t) => t.id === payload?.towerId);
   if (!tower) return { error: 'Tower not found' };
-  if (tower.ownerId !== userId) return { error: 'You can only manage your own towers' };
+  if (tower.ownerId !== userId)
+    return { error: 'You can only manage your own towers' };
   return { tower };
 }
 
@@ -114,6 +118,20 @@ export function validateSellTower(
   if (!turn.ok) return turn;
   const res = ownTower(state, payload, userId);
   if ('error' in res) return fail(res.error);
+  return ok();
+}
+
+export function validateSetTarget(
+  state: TowerDefenseState,
+  payload: SetTargetPayload | undefined,
+  userId: string,
+): Validation {
+  const turn = requireTurn(state, userId);
+  if (!turn.ok) return turn;
+  const res = ownTower(state, payload, userId);
+  if ('error' in res) return fail(res.error);
+  if (!(TARGET_MODES as readonly unknown[]).includes(payload?.target))
+    return fail('Unknown target mode');
   return ok();
 }
 

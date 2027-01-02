@@ -184,10 +184,20 @@ export class ChatService {
     return lookup;
   }
 
-  // Find an existing one-on-one chat or create a new one
+  /**
+   * Find an existing chat or create a new one.
+   *
+   * With `requesterId` set (every socket path), an existing chat is only
+   * opened for one of its participants: anyone else who learns a chat id
+   * gets a WsException and is never added to `users`. `addParticipants:
+   * false` (joinChat) also stops a member from adding other users; only a
+   * sent message, which goes through the age and friend checks, may do that.
+   */
   async findOrCreateChat(options: {
     chatId: string;
     users: string[];
+    requesterId?: string;
+    addParticipants?: boolean;
   }): Promise<Chat> {
     const normalizedChatId = options.chatId?.trim?.() ?? '';
     if (!normalizedChatId) {
@@ -225,6 +235,12 @@ export class ChatService {
       await chat.save();
     } else {
       const existing = new Set(chat.users.map((id) => id.toString()));
+      if (options.requesterId !== undefined) {
+        if (!existing.has(options.requesterId.trim())) {
+          throw new WsException('You are not a participant of this chat.');
+        }
+        if (options.addParticipants === false) return chat;
+      }
       let mutated = false;
       for (const userId of uniqueUsers) {
         if (!existing.has(userId)) {
@@ -267,6 +283,7 @@ export class ChatService {
     const chat = await this.findOrCreateChat({
       chatId: sanitizedChatId,
       users: [sanitizedSenderId, ...candidateUserIds],
+      requesterId: sanitizedSenderId,
     });
 
     const participants = this.chatHelper.normalizeUserIds(chat.users ?? []);
@@ -319,7 +336,7 @@ export class ChatService {
       .lean()
       .exec();
     messages.reverse();
-    return this.chatHelper.toMessageViews(messages as unknown as Message[]);
+    return this.chatHelper.toMessageViews(messages);
   }
 
   async isUserParticipant(chatId: string, userId: string): Promise<boolean> {

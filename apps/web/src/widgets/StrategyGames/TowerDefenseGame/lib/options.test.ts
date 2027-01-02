@@ -7,13 +7,19 @@ describe('resolveTowerDefenseOptions', () => {
       theme: 'zen',
       variant: 'zen',
       mode: 'classic',
+      difficulty: 'normal',
     });
   });
 
   it('reads theme and mode, mirroring the legacy variant alias', () => {
     expect(
       resolveTowerDefenseOptions({ theme: 'galaxy', mode: 'marathon' }),
-    ).toEqual({ theme: 'galaxy', variant: 'galaxy', mode: 'marathon' });
+    ).toEqual({
+      theme: 'galaxy',
+      variant: 'galaxy',
+      mode: 'marathon',
+      difficulty: 'normal',
+    });
   });
 
   it('falls back to the legacy variant field for older rooms', () => {
@@ -23,8 +29,20 @@ describe('resolveTowerDefenseOptions', () => {
   });
 
   it('ignores an unknown mode', () => {
-    expect(resolveTowerDefenseOptions({ mode: 'endless' }).mode).toBe(
+    expect(resolveTowerDefenseOptions({ mode: 'forever' }).mode).toBe(
       'classic',
     );
+  });
+
+  it('reads the difficulty and the endless mode, ignoring unknown levels', () => {
+    const r = resolveTowerDefenseOptions({
+      mode: 'endless',
+      difficulty: 'hard',
+    });
+    expect(r.mode).toBe('endless');
+    expect(r.difficulty).toBe('hard');
+    expect(
+      resolveTowerDefenseOptions({ difficulty: 'insane' }).difficulty,
+    ).toBe('normal');
   });
 });

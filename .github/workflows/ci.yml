@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -58,13 +58,14 @@ jobs:
         run: pnpm exec turbo run build --filter web --filter be
 
       - name: Bundle Build Artifacts
-        run: tar -cvf build-artifacts.tar apps/web/.next apps/web/public/build-id.json apps/web/public/game-sizes.json apps/be/dist packages/games-core/dist
+        run: tar --exclude='apps/web/.next/cache' --exclude='*.map' -czf build-artifacts.tgz apps/web/.next apps/web/public/build-id.json apps/web/public/game-sizes.json apps/be/dist packages/games-core/dist
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v7
         with:
           name: build-outputs
-          path: build-artifacts.tar
+          path: build-artifacts.tgz
+          compression-level: 0
           retention-days: 1
 
   test-backend:
@@ -81,7 +82,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -110,7 +111,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -138,7 +139,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -217,7 +218,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -228,13 +229,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Retry once: the large artifact download occasionally fails with
+      # "digest-mismatch" / "Artifact not found" (GitHub infra flake). The
+      # digest check stays on (default `error`) so corrupt data is never used.
       - name: Download Build Artifacts
+        id: dl-build
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: build-outputs
+
+      - name: Download Build Artifacts (retry)
+        if: steps.dl-build.outcome == 'failure'
         uses: actions/download-artifact@v8
         with:
           name: build-outputs
 
       - name: Extract Build Artifacts
-        run: tar -xf build-artifacts.tar
+        run: tar -xzf build-artifacts.tgz
 
       - name: Verify Builds
         run: |
@@ -303,7 +315,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -314,13 +326,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Retry once: the large artifact download occasionally fails with
+      # "digest-mismatch" / "Artifact not found" (GitHub infra flake). The
+      # digest check stays on (default `error`) so corrupt data is never used.
       - name: Download Build Artifacts
+        id: dl-build
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: build-outputs
+
+      - name: Download Build Artifacts (retry)
+        if: steps.dl-build.outcome == 'failure'
         uses: actions/download-artifact@v8
         with:
           name: build-outputs
 
       - name: Extract Build Artifacts
-        run: tar -xvf build-artifacts.tar
+        run: tar -xvzf build-artifacts.tgz
 
       - name: Generate Lighthouse URLs from routes
         run: node apps/web/scripts/generate-lhci-urls.mjs
@@ -356,7 +379,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -367,13 +390,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Retry once: the large artifact download occasionally fails with
+      # "digest-mismatch" / "Artifact not found" (GitHub infra flake). The
+      # digest check stays on (default `error`) so corrupt data is never used.
       - name: Download Build Artifacts
+        id: dl-build
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: build-outputs
+
+      - name: Download Build Artifacts (retry)
+        if: steps.dl-build.outcome == 'failure'
         uses: actions/download-artifact@v8
         with:
           name: build-outputs
 
       - name: Extract Build Artifacts
-        run: tar -xvf build-artifacts.tar
+        run: tar -xvzf build-artifacts.tgz
 
       - name: Start Backend server
         run: |
@@ -489,7 +523,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -500,13 +534,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Retry once: the large artifact download occasionally fails with
+      # "digest-mismatch" / "Artifact not found" (GitHub infra flake). The
+      # digest check stays on (default `error`) so corrupt data is never used.
       - name: Download Build Artifacts
+        id: dl-build
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: build-outputs
+
+      - name: Download Build Artifacts (retry)
+        if: steps.dl-build.outcome == 'failure'
         uses: actions/download-artifact@v8
         with:
           name: build-outputs
 
       - name: Extract Build Artifacts
-        run: tar -xvf build-artifacts.tar
+        run: tar -xvzf build-artifacts.tgz
 
       - name: Cache Playwright Browsers
         uses: actions/cache@v6

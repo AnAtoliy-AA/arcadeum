@@ -29,6 +29,7 @@ describe('TowerDefenseService', () => {
     expect(resolve(undefined)).toEqual({
       theme: 'adventure',
       mode: 'classic',
+      difficulty: 'normal',
       aiDifficulty: 'medium',
     });
   });
@@ -36,7 +37,21 @@ describe('TowerDefenseService', () => {
   it('reads theme, mode and difficulty', () => {
     expect(
       resolve({ theme: 'zen', mode: 'marathon', aiDifficulty: 'expert' }),
-    ).toEqual({ theme: 'zen', mode: 'marathon', aiDifficulty: 'expert' });
+    ).toEqual({
+      theme: 'zen',
+      mode: 'marathon',
+      difficulty: 'normal',
+      aiDifficulty: 'expert',
+    });
+  });
+
+  it('reads the difficulty level and rejects unknown ones', () => {
+    expect(resolve({ difficulty: 'hard' })).toMatchObject({
+      difficulty: 'hard',
+    });
+    expect(resolve({ difficulty: 'nightmare' })).toMatchObject({
+      difficulty: 'normal',
+    });
   });
 
   it('accepts the legacy variant field as the theme', () => {
@@ -44,7 +59,7 @@ describe('TowerDefenseService', () => {
   });
 
   it('rejects an unknown mode or difficulty instead of trusting the client', () => {
-    expect(resolve({ mode: 'endless', aiDifficulty: 'godlike' })).toMatchObject(
+    expect(resolve({ mode: 'forever', aiDifficulty: 'godlike' })).toMatchObject(
       { mode: 'classic', aiDifficulty: 'medium' },
     );
   });

@@ -193,6 +193,20 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
     await publish(page, state);
     await expect(next).toHaveAttribute('aria-label', /Cannon.*level 1/i);
 
+    // Pick a targeting mode for the new tower (radio group, 44px targets).
+    await page.getByTestId('td-tile-3-2').click();
+    await expect(page.getByTestId('td-target-first')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await page.getByTestId('td-target-strongest').click();
+    await expect
+      .poll(
+        async () =>
+          (await emitted(page, 'towerDefense.session.set_target'))[0]?.payload,
+      )
+      .toMatchObject({ towerId: 2, target: 'strongest' });
+
     // 3. End the turn; the bot ends its turn and the wave is simulated.
     await page.getByTestId('td-end-turn').click();
     await expect
@@ -257,7 +271,7 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow).toBe(false);
-    for (const type of ['arrow', 'cannon', 'frost', 'sniper']) {
+    for (const type of ['arrow', 'cannon', 'frost', 'sniper', 'tesla']) {
       const palette = await page
         .getByTestId(`td-palette-${type}`)
         .boundingBox();

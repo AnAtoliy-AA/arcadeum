@@ -9,6 +9,7 @@ export const frMessages = {
       quick: { name: 'Rapide', description: '6 vagues' },
       classic: { name: 'Classique', description: '12 vagues' },
       marathon: { name: 'Marathon', description: '20 vagues' },
+      endless: { name: 'Sans fin', description: "Jusqu'à la chute de la base" },
     },
     landing: {
       meta: {
@@ -33,7 +34,7 @@ export const frMessages = {
           body: 'Défendez seul ou faites équipe avec des amis et des bots',
         },
         towers: {
-          title: '4 types de tours',
+          title: '5 types de tours',
           body: 'Tours à flèches, canon, glace et sniper avec trois niveaux d’amélioration',
         },
         waves: {
@@ -87,7 +88,7 @@ export const frMessages = {
         playersBadge: '1 à 4 joueurs',
         durationBadge: '10-25 min',
         difficultyBadge: 'Moyenne',
-        chipTowers: '4 types de tours',
+        chipTowers: '5 types de tours',
         chipWaves: 'Vagues de boss',
         chipCoop: 'Coopératif',
         chipAiBots: 'Bots IA',
@@ -138,6 +139,20 @@ export const frMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Difficulté',
+      difficultyHint:
+        "Change l'or de départ, la vie de la base et la robustesse des ennemis.",
+      difficulty: {
+        easy: {
+          name: 'Facile',
+          description: "Plus d'or et de vie de base, ennemis plus faibles",
+        },
+        normal: { name: 'Normal', description: 'Le défi standard' },
+        hard: {
+          name: 'Difficile',
+          description: "Moins d'or et de vie de base, ennemis plus coriaces",
+        },
+      },
       mode: 'Durée de la partie',
       modeHint: 'Le nombre de vagues que votre équipe doit survivre.',
       startWithBots: 'Démarrer avec des bots',
@@ -151,6 +166,7 @@ export const frMessages = {
         'Votre tour : construisez et améliorez, puis terminez votre tour',
       waiting: 'En attente que {{name}} termine de construire',
       waveLabel: 'Vague {{wave}} / {{total}}',
+      waveLabelEndless: 'Vague {{wave}}',
       baseLabel: 'Base',
       goldLabel: 'Or',
       killsLabel: 'Victoires',
@@ -163,6 +179,11 @@ export const frMessages = {
       bossIncoming: 'Un boss arrive',
       replaying: 'Vague {{wave}} en cours',
       skip: 'Passer',
+      playback: 'Lecture',
+      pause: 'Pause',
+      resume: 'Reprendre',
+      speedAria: 'Vitesse de lecture {{speed}}x',
+      previewLabel: 'Ennemis de la vague {{wave}}',
       pickTower: 'Choisissez une tour, puis touchez une case libre',
       placing: 'Placement : {{tower}}. Touchez une case libre.',
       cancelPlacing: 'Annuler',
@@ -177,7 +198,18 @@ export const frMessages = {
         bonus: 'Bonus de vague : +{{gold}} or',
         dismiss: 'Continuer',
       },
+      target: {
+        first: 'Premier',
+        last: 'Dernier',
+        strongest: 'Plus fort',
+        closest: 'Plus proche',
+        firstHint: "L'ennemi le plus avancé sur le chemin",
+        lastHint: "L'ennemi le plus proche de l'entrée",
+        strongestHint: "L'ennemi avec le plus de vie",
+        closestHint: "L'ennemi le plus proche de cette tour",
+      },
       info: {
+        target: 'Cible',
         level: 'Niveau {{level}}',
         maxLevel: 'Niveau max',
         damage: 'Dégâts',
@@ -226,12 +258,18 @@ export const frMessages = {
         name: 'Sniper',
         description: 'Grande portée et gros dégâts, mais recharge lente.',
       },
+      tesla: {
+        name: 'Tesla',
+        description: 'La foudre en chaîne saute sur les ennemis proches.',
+      },
     },
     enemies: {
       grunt: 'Soldat',
       runner: 'Coureur',
       tank: 'Tank',
       boss: 'Boss',
+      armored: 'Blindé',
+      flyer: 'Volant',
     },
     rules: {
       title: 'Règles de Tower Defense',
@@ -248,7 +286,10 @@ export const frMessages = {
       gold: "Vous gagnez de l'or quand vos tours battent des ennemis, et chacun reçoit un bonus par vague terminée. Dépensez-le bien : dans les virages du chemin, les tours couvrent plus de terrain.",
       towersTitle: 'Tours',
       towersBody:
-        'Flèches : peu chères et rapides. Canon : dégâts de zone. Glace : ralentit. Sniper : longue portée, gros dégâts.',
+        "Flèche : bon marché et rapide. Canon : dégâts de zone, sol uniquement. Givre : ralentit les ennemis. Sniper : grande portée et gros dégâts. Tesla : la foudre en chaîne touche jusqu'à trois ennemis. Réglez chaque tour sur le premier, le dernier, le plus fort ou le plus proche.",
+      enemiesTitle: 'Ennemis',
+      enemies:
+        'Les coureurs sont rapides. Les tanks sont lents et résistants. Les blindés ignorent les coups faibles : utilisez canons, snipers et améliorations. Les volants passent au-dessus des canons : gardez des flèches, du givre, des tesla ou des snipers à proximité. Un boss arrive toutes les cinq vagues.',
     },
     gameOver: {
       won: 'Base défendue',

@@ -30,7 +30,7 @@ function TowerPaletteImpl({
       role="group"
       aria-label={t('games.tower_defense_v1.game.pickTower')}
       data-testid="td-palette"
-      className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-5"
     >
       {TOWER_TYPES.map((type) => {
         const stats = TOWER_STATS[type];

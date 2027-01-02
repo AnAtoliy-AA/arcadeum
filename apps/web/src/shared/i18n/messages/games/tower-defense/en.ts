@@ -9,6 +9,7 @@ export const enMessages = {
       quick: { name: 'Quick', description: '6 waves' },
       classic: { name: 'Classic', description: '12 waves' },
       marathon: { name: 'Marathon', description: '20 waves' },
+      endless: { name: 'Endless', description: 'Until the base falls' },
     },
     landing: {
       meta: {
@@ -33,7 +34,7 @@ export const enMessages = {
           body: 'Defend solo or team up with friends and AI bots',
         },
         towers: {
-          title: '4 Tower Types',
+          title: '5 tower types',
           body: 'Arrow, cannon, frost and sniper towers with three upgrade levels',
         },
         waves: {
@@ -85,7 +86,7 @@ export const enMessages = {
         playersBadge: '1-4 players',
         durationBadge: '10-25 min',
         difficultyBadge: 'Medium',
-        chipTowers: '4 tower types',
+        chipTowers: '5 tower types',
         chipWaves: 'Boss waves',
         chipCoop: 'Co-op',
         chipAiBots: 'AI bots',
@@ -136,6 +137,19 @@ export const enMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Difficulty',
+      difficultyHint: 'Changes starting gold, base health and enemy toughness.',
+      difficulty: {
+        easy: {
+          name: 'Easy',
+          description: 'More gold and base health, weaker enemies',
+        },
+        normal: { name: 'Normal', description: 'The standard challenge' },
+        hard: {
+          name: 'Hard',
+          description: 'Less gold and base health, tougher enemies',
+        },
+      },
       mode: 'Game length',
       modeHint: 'How many waves your team must survive.',
       startWithBots: 'Start with bots',
@@ -148,6 +162,7 @@ export const enMessages = {
       yourTurn: 'Your turn: build and upgrade, then end your turn',
       waiting: 'Waiting for {{name}} to finish building',
       waveLabel: 'Wave {{wave}} / {{total}}',
+      waveLabelEndless: 'Wave {{wave}}',
       baseLabel: 'Base',
       goldLabel: 'Gold',
       killsLabel: 'Kills',
@@ -160,6 +175,11 @@ export const enMessages = {
       bossIncoming: 'Boss incoming',
       replaying: 'Wave {{wave}} in progress',
       skip: 'Skip',
+      playback: 'Playback',
+      pause: 'Pause',
+      resume: 'Resume',
+      speedAria: 'Playback speed {{speed}}x',
+      previewLabel: 'Wave {{wave}} enemies',
       pickTower: 'Pick a tower, then tap a free tile',
       placing: 'Placing {{tower}}. Tap a free tile.',
       cancelPlacing: 'Cancel',
@@ -174,7 +194,18 @@ export const enMessages = {
         bonus: 'Wave bonus: +{{gold}} gold',
         dismiss: 'Continue',
       },
+      target: {
+        first: 'First',
+        last: 'Last',
+        strongest: 'Strongest',
+        closest: 'Closest',
+        firstHint: 'Enemy furthest along the path',
+        lastHint: 'Enemy closest to the entrance',
+        strongestHint: 'Enemy with the most health',
+        closestHint: 'Enemy nearest to this tower',
+      },
       info: {
+        target: 'Targeting',
         level: 'Level {{level}}',
         maxLevel: 'Max level',
         damage: 'Damage',
@@ -222,12 +253,18 @@ export const enMessages = {
         name: 'Sniper',
         description: 'Huge range and damage, but reloads slowly.',
       },
+      tesla: {
+        name: 'Tesla',
+        description: 'Chain lightning jumps to nearby enemies.',
+      },
     },
     enemies: {
       grunt: 'Grunt',
       runner: 'Runner',
       tank: 'Tank',
       boss: 'Boss',
+      armored: 'Armored',
+      flyer: 'Flyer',
     },
     rules: {
       title: 'Tower Defense Rules',
@@ -244,7 +281,10 @@ export const enMessages = {
       gold: 'You earn gold when your towers defeat enemies, and everyone gets a bonus for each cleared wave. Spend it wisely: corners where the path bends let towers reach more of it.',
       towersTitle: 'Towers',
       towersBody:
-        'Arrow: cheap and fast. Cannon: splash damage. Frost: slows enemies. Sniper: long range, heavy damage.',
+        'Arrow: cheap and fast. Cannon: splash damage, ground only. Frost: slows enemies. Sniper: long range, heavy damage. Tesla: chain lightning hits up to three enemies. Set each tower to target the first, last, strongest or closest enemy.',
+      enemiesTitle: 'Enemies',
+      enemies:
+        'Runners are fast. Tanks are slow and tough. Armored enemies shrug off weak hits, so use cannons, snipers and upgrades. Flyers skip past cannons, so keep arrows, frost, tesla or snipers nearby. A boss arrives every fifth wave.',
     },
     gameOver: {
       won: 'Base defended',

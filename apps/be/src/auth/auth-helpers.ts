@@ -106,8 +106,8 @@ export async function getOrCreateOAuthUser(
     displayName: name?.trim() || undefined,
   });
 
-  await grantStarterItems((created as UserDocument).id as string);
-  await grantSignupReward((created as UserDocument).id as string);
+  await grantStarterItems((created as UserDocument).id);
+  await grantSignupReward((created as UserDocument).id);
 
   return created;
 }

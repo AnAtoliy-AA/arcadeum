@@ -4,14 +4,50 @@ export const MIN_PLAYERS = 1;
 export const MAX_PLAYERS = 4;
 
 /** Gameplay rule presets: how many waves must be survived. */
-export const MODES = ['quick', 'classic', 'marathon'] as const;
+export const MODES = ['quick', 'classic', 'marathon', 'endless'] as const;
 export type TowerDefenseMode = (typeof MODES)[number];
 
 export const WAVES_BY_MODE: Record<TowerDefenseMode, number> = {
   quick: 6,
   classic: 12,
   marathon: 20,
+  /** 0 = no last wave: play until the base falls. */
+  endless: 0,
 };
+
+/** Endless runs count as a win once this many waves were survived. */
+export const ENDLESS_WIN_WAVES = 10;
+
+export const DIFFICULTIES = ['easy', 'normal', 'hard'] as const;
+export type TowerDefenseDifficulty = (typeof DIFFICULTIES)[number];
+
+export interface DifficultySettings {
+  startGold: number;
+  baseHealth: number;
+  /** Multiplier on enemy hit points. */
+  hpScale: number;
+}
+
+/** `normal` keeps the original balance exactly. */
+export const DIFFICULTY_SETTINGS: Record<
+  TowerDefenseDifficulty,
+  DifficultySettings
+> = {
+  easy: { startGold: 150, baseHealth: 25, hpScale: 0.8 },
+  normal: { startGold: 120, baseHealth: 20, hpScale: 1 },
+  hard: { startGold: 110, baseHealth: 16, hpScale: 1.15 },
+};
+
+/**
+ * Ruleset of a resolved wave. Reports without `rules` come from before
+ * armored/flying enemies, tesla towers and targeting existed; they replay
+ * with the original rules so old games and replays stay consistent.
+ */
+export const RULES_VERSION = 2;
+
+export const TARGET_MODES = ['first', 'last', 'strongest', 'closest'] as const;
+export type TargetMode = (typeof TARGET_MODES)[number];
+export const DEFAULT_TARGET_MODE: TargetMode = 'first';
 
 export const GAME_PHASE = {
   LOBBY: 'lobby',
@@ -49,7 +85,13 @@ export const MAX_WAVE_STEPS = 600;
 /** Steps between two enemies leaving the spawn point. */
 export const SPAWN_GAP = 2;
 
-export const TOWER_TYPES = ['arrow', 'cannon', 'frost', 'sniper'] as const;
+export const TOWER_TYPES = [
+  'arrow',
+  'cannon',
+  'frost',
+  'sniper',
+  'tesla',
+] as const;
 export type TowerType = (typeof TOWER_TYPES)[number];
 
 export interface TowerStats {
@@ -63,19 +105,76 @@ export interface TowerStats {
   splash: number;
   /** Steps of slow applied on hit (0 = none). */
   slow: number;
+  /** Extra enemies a shot jumps to (0 = none). */
+  chain: number;
+  /** Ground-only towers cannot target flying enemies. */
+  groundOnly: boolean;
 }
 
 export const TOWER_STATS: Record<TowerType, TowerStats> = {
-  arrow: { cost: 40, range: 2, damage: 8, cooldown: 1, splash: 0, slow: 0 },
-  cannon: { cost: 75, range: 2, damage: 22, cooldown: 2, splash: 1, slow: 0 },
-  frost: { cost: 60, range: 2, damage: 3, cooldown: 1, splash: 0, slow: 3 },
-  sniper: { cost: 100, range: 4, damage: 45, cooldown: 3, splash: 0, slow: 0 },
+  arrow: {
+    cost: 40,
+    range: 2,
+    damage: 8,
+    cooldown: 1,
+    splash: 0,
+    slow: 0,
+    chain: 0,
+    groundOnly: false,
+  },
+  cannon: {
+    cost: 75,
+    range: 2,
+    damage: 22,
+    cooldown: 2,
+    splash: 1,
+    slow: 0,
+    chain: 0,
+    groundOnly: true,
+  },
+  frost: {
+    cost: 60,
+    range: 2,
+    damage: 3,
+    cooldown: 1,
+    splash: 0,
+    slow: 3,
+    chain: 0,
+    groundOnly: false,
+  },
+  sniper: {
+    cost: 100,
+    range: 4,
+    damage: 45,
+    cooldown: 3,
+    splash: 0,
+    slow: 0,
+    chain: 0,
+    groundOnly: false,
+  },
+  tesla: {
+    cost: 90,
+    range: 2,
+    damage: 14,
+    cooldown: 2,
+    splash: 0,
+    slow: 0,
+    chain: 2,
+    groundOnly: false,
+  },
 };
 
 /** Damage multiplier per level above 1. */
 export const LEVEL_DAMAGE_BONUS = 0.6;
 
-export const ENEMY_TYPES = ['grunt', 'runner', 'tank', 'boss'] as const;
+export const ENEMY_TYPES = [
+  'grunt',
+  'runner',
+  'tank',
+  'boss',
+  'armored',
+  'flyer',
+] as const;
 export type EnemyType = (typeof ENEMY_TYPES)[number];
 
 export interface EnemyStats {
@@ -86,17 +185,31 @@ export interface EnemyStats {
   reward: number;
   /** Base health lost if it reaches the end. */
   damage: number;
+  /** Flat damage removed from every hit (a hit always deals at least 1). */
+  armor: number;
+  /** Flying enemies cannot be hit by ground-only towers. */
+  flying: boolean;
 }
 
 export const ENEMY_STATS: Record<EnemyType, EnemyStats> = {
-  grunt: { hp: 30, speed: 1, reward: 5, damage: 1 },
-  runner: { hp: 18, speed: 2, reward: 6, damage: 1 },
-  tank: { hp: 90, speed: 0.75, reward: 12, damage: 2 },
-  boss: { hp: 400, speed: 0.5, reward: 60, damage: 5 },
+  grunt: { hp: 30, speed: 1, reward: 5, damage: 1, armor: 0, flying: false },
+  runner: { hp: 18, speed: 2, reward: 6, damage: 1, armor: 0, flying: false },
+  tank: { hp: 90, speed: 0.75, reward: 12, damage: 2, armor: 0, flying: false },
+  boss: { hp: 400, speed: 0.5, reward: 60, damage: 5, armor: 0, flying: false },
+  armored: {
+    hp: 70,
+    speed: 0.75,
+    reward: 10,
+    damage: 2,
+    armor: 5,
+    flying: false,
+  },
+  flyer: { hp: 16, speed: 2, reward: 7, damage: 1, armor: 0, flying: true },
 };
 
 export const DEFAULT_OPTIONS = {
   theme: 'adventure',
   mode: 'classic' as TowerDefenseMode,
+  difficulty: 'normal' as TowerDefenseDifficulty,
   aiDifficulty: 'medium' as AiDifficulty,
 };

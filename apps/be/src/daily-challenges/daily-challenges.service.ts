@@ -95,9 +95,7 @@ export class DailyChallengesService {
       .exec();
     if (!definition) return;
 
-    const progress = await this.getOrCreateProgress(userId, date, [
-      definition as unknown as DailyChallengeDefinitionDocument,
-    ]);
+    const progress = await this.getOrCreateProgress(userId, date, [definition]);
     const userChallenge = progress.challenges.find(
       (c) => c.challengeId === challengeId,
     );
@@ -134,7 +132,7 @@ export class DailyChallengesService {
 
     const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
     const progress = await this.getOrCreateProgress(userId, safeDate, [
-      definition as unknown as DailyChallengeDefinitionDocument,
+      definition,
     ]);
     const userChallenge = progress.challenges.find(
       (c) => c.challengeId === challengeId,
@@ -223,10 +221,7 @@ export class DailyChallengesService {
     if (typeof dayOfWeek !== 'number') {
       return Promise.resolve([]);
     }
-    return this.definitionModel
-      .find({ dayInWeek: dayOfWeek })
-      .lean()
-      .exec() as unknown as Promise<DailyChallengeDefinition[]>;
+    return this.definitionModel.find({ dayInWeek: dayOfWeek }).lean().exec();
   }
 
   private async getOrCreateProgress(
@@ -240,7 +235,7 @@ export class DailyChallengesService {
       .lean()
       .exec();
     if (existing) {
-      return existing as unknown as UserDailyChallengeDocument;
+      return existing;
     }
     const challenges = definitions.map((def) => ({
       challengeId: def.challengeId,

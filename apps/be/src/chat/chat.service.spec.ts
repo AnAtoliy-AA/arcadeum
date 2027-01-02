@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { WsException } from '@nestjs/websockets';
 import { getModelToken } from '@nestjs/mongoose';
 import { ChatService } from './chat.service';
 import { Chat } from './schemas/chat.schema';
@@ -11,6 +12,7 @@ describe('ChatService', () => {
   let service: ChatService;
   let module: TestingModule;
   const chatPolicyMock = { enforce: jest.fn() };
+  let chatModelRef: ReturnType<typeof createModelMock>;
   const createModelMock = () => ({
     findOne: jest.fn(),
     find: jest.fn(),
@@ -22,6 +24,7 @@ describe('ChatService', () => {
 
   beforeEach(async () => {
     const chatModelMock = createModelMock();
+    chatModelRef = chatModelMock;
     const messageModelMock = createModelMock();
     const userModelMock = createModelMock();
     const chatHelperMock = {
@@ -80,5 +83,74 @@ describe('ChatService', () => {
       ['u2'],
       expect.any(Function),
     );
+  });
+
+  describe('findOrCreateChat membership (socket paths)', () => {
+    const existingChat = () => ({
+      chatId: 'c1',
+      users: ['alice', 'bob'],
+      save: jest.fn().mockResolvedValue(undefined),
+    });
+    const mockExisting = (chat: ReturnType<typeof existingChat>) => {
+      chatModelRef.findOne.mockReturnValue({
+        exec: jest.fn().mockResolvedValue(chat),
+      });
+    };
+
+    it('rejects a non-member opening an existing chat and never adds them', async () => {
+      const chat = existingChat();
+      mockExisting(chat);
+      await expect(
+        service.findOrCreateChat({
+          chatId: 'c1',
+          users: ['mallory'],
+          requesterId: 'mallory',
+          addParticipants: false,
+        }),
+      ).rejects.toBeInstanceOf(WsException);
+      expect(chat.users).toEqual(['alice', 'bob']);
+      expect(chat.save).not.toHaveBeenCalled();
+    });
+
+    it('rejects a non-member who tries to add themselves by sending a message', async () => {
+      const chat = existingChat();
+      mockExisting(chat);
+      await expect(
+        service.saveMessage({
+          chatId: 'c1',
+          senderId: 'mallory',
+          receiverIds: ['alice'],
+          content: 'hi',
+        }),
+      ).rejects.toBeInstanceOf(WsException);
+      expect(chat.users).toEqual(['alice', 'bob']);
+      expect(chat.save).not.toHaveBeenCalled();
+    });
+
+    it('lets a member rejoin without changing the participant list', async () => {
+      const chat = existingChat();
+      mockExisting(chat);
+      const result = await service.findOrCreateChat({
+        chatId: 'c1',
+        users: ['alice', 'mallory'],
+        requesterId: 'alice',
+        addParticipants: false,
+      });
+      expect(result).toBe(chat);
+      expect(chat.users).toEqual(['alice', 'bob']);
+      expect(chat.save).not.toHaveBeenCalled();
+    });
+
+    it('lets a member add a new receiver through a sent message path', async () => {
+      const chat = existingChat();
+      mockExisting(chat);
+      await service.findOrCreateChat({
+        chatId: 'c1',
+        users: ['alice', 'carol'],
+        requesterId: 'alice',
+      });
+      expect(chat.users).toEqual(['alice', 'bob', 'carol']);
+      expect(chat.save).toHaveBeenCalled();
+    });
   });
 });

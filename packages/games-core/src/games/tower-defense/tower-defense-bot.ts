@@ -32,7 +32,7 @@ const FROST_UTILITY_DPS = 6;
 function dpsValue(type: TowerType, level: number): number {
   const stats = TOWER_STATS[type];
   const dmg = towerDamage({ type, level });
-  const splash = stats.splash > 0 ? 1.6 : 1;
+  const splash = stats.splash > 0 ? 1.6 : 1 + 0.5 * stats.chain;
   const utility = stats.slow > 0 ? FROST_UTILITY_DPS : 0;
   return (dmg * splash) / stats.cooldown + utility;
 }
@@ -41,8 +41,7 @@ type Tier = 'easy' | 'medium' | 'best';
 
 function tierFor(difficulty: string | undefined): Tier {
   if (difficulty === 'beginner' || difficulty === 'easy') return 'easy';
-  if (difficulty === 'intermediate' || difficulty === 'medium')
-    return 'medium';
+  if (difficulty === 'intermediate' || difficulty === 'medium') return 'medium';
   return 'best';
 }
 
@@ -56,7 +55,10 @@ function tierFor(difficulty: string | undefined): Tier {
  * doubles back inside their range.
  */
 export class TowerDefenseBot {
-  pickMove(state: TowerDefenseState, botId: string): TowerDefenseBotMove | null {
+  pickMove(
+    state: TowerDefenseState,
+    botId: string,
+  ): TowerDefenseBotMove | null {
     if (currentPlayerId(state) !== botId) return null;
     const player = state.players.find((p) => p.playerId === botId);
     if (!player?.alive) return null;
@@ -109,8 +111,7 @@ export class TowerDefenseBot {
         dpsValue(tower.type, tower.level + 1) -
         dpsValue(tower.type, tower.level);
       const score =
-        (pathCoverage(tower.x, tower.y, TOWER_STATS[tower.type].range) *
-          gain) /
+        (pathCoverage(tower.x, tower.y, TOWER_STATS[tower.type].range) * gain) /
         cost;
       if (score <= 0) continue;
       options.push({

@@ -9,6 +9,7 @@ export const esMessages = {
       quick: { name: 'Rápida', description: '6 oleadas' },
       classic: { name: 'Clásica', description: '12 oleadas' },
       marathon: { name: 'Maratón', description: '20 oleadas' },
+      endless: { name: 'Infinito', description: 'Hasta que caiga la base' },
     },
     landing: {
       meta: {
@@ -34,7 +35,7 @@ export const esMessages = {
           body: 'Defiende solo o forma equipo con amigos y bots',
         },
         towers: {
-          title: '4 tipos de torre',
+          title: '5 tipos de torre',
           body: 'Torres de flechas, cañón, hielo y francotirador con tres niveles de mejora',
         },
         waves: {
@@ -87,7 +88,7 @@ export const esMessages = {
         playersBadge: '1-4 jugadores',
         durationBadge: '10-25 min',
         difficultyBadge: 'Media',
-        chipTowers: '4 tipos de torre',
+        chipTowers: '5 tipos de torre',
         chipWaves: 'Oleadas de jefe',
         chipCoop: 'Cooperativo',
         chipAiBots: 'Bots de IA',
@@ -138,6 +139,20 @@ export const esMessages = {
       },
     },
     lobby: {
+      difficultyTitle: 'Dificultad',
+      difficultyHint:
+        'Cambia el oro inicial, la vida de la base y la dureza de los enemigos.',
+      difficulty: {
+        easy: {
+          name: 'Fácil',
+          description: 'Más oro y vida de base, enemigos más débiles',
+        },
+        normal: { name: 'Normal', description: 'El reto estándar' },
+        hard: {
+          name: 'Difícil',
+          description: 'Menos oro y vida de base, enemigos más duros',
+        },
+      },
       mode: 'Duración de la partida',
       modeHint: 'Cuántas oleadas debe sobrevivir tu equipo.',
       startWithBots: 'Empezar con bots',
@@ -150,6 +165,7 @@ export const esMessages = {
       yourTurn: 'Tu turno: construye y mejora, luego termina tu turno',
       waiting: 'Esperando a que {{name}} termine de construir',
       waveLabel: 'Oleada {{wave}} / {{total}}',
+      waveLabelEndless: 'Oleada {{wave}}',
       baseLabel: 'Base',
       goldLabel: 'Oro',
       killsLabel: 'Bajas',
@@ -162,6 +178,11 @@ export const esMessages = {
       bossIncoming: 'Llega un jefe',
       replaying: 'Oleada {{wave}} en curso',
       skip: 'Saltar',
+      playback: 'Reproducción',
+      pause: 'Pausa',
+      resume: 'Reanudar',
+      speedAria: 'Velocidad de reproducción {{speed}}x',
+      previewLabel: 'Enemigos de la oleada {{wave}}',
       pickTower: 'Elige una torre y toca una casilla libre',
       placing: 'Colocando {{tower}}. Toca una casilla libre.',
       cancelPlacing: 'Cancelar',
@@ -176,7 +197,18 @@ export const esMessages = {
         bonus: 'Bonificación de oleada: +{{gold}} de oro',
         dismiss: 'Continuar',
       },
+      target: {
+        first: 'Primero',
+        last: 'Último',
+        strongest: 'Más fuerte',
+        closest: 'Más cercano',
+        firstHint: 'El enemigo más avanzado en el camino',
+        lastHint: 'El enemigo más cercano a la entrada',
+        strongestHint: 'El enemigo con más vida',
+        closestHint: 'El enemigo más cercano a esta torre',
+      },
       info: {
+        target: 'Objetivo',
         level: 'Nivel {{level}}',
         maxLevel: 'Nivel máximo',
         damage: 'Daño',
@@ -225,12 +257,18 @@ export const esMessages = {
         name: 'Francotirador',
         description: 'Gran alcance y daño, pero recarga lento.',
       },
+      tesla: {
+        name: 'Tesla',
+        description: 'El rayo en cadena salta a los enemigos cercanos.',
+      },
     },
     enemies: {
       grunt: 'Soldado',
       runner: 'Corredor',
       tank: 'Tanque',
       boss: 'Jefe',
+      armored: 'Blindado',
+      flyer: 'Volador',
     },
     rules: {
       title: 'Reglas de Defensa de torres',
@@ -247,7 +285,10 @@ export const esMessages = {
       gold: 'Ganas oro cuando tus torres derrotan enemigos y todos reciben una bonificación por cada oleada superada. Gástalo con cabeza: en las curvas del camino las torres alcanzan más tramo.',
       towersTitle: 'Torres',
       towersBody:
-        'Flechas: baratas y rápidas. Cañón: daño en área. Hielo: ralentiza. Francotirador: largo alcance y daño alto.',
+        'Flecha: barata y rápida. Cañón: daño en área, solo terrestre. Hielo: ralentiza enemigos. Francotirador: gran alcance y daño. Tesla: el rayo en cadena golpea hasta a tres enemigos. Elige para cada torre el primer, último, más fuerte o más cercano enemigo.',
+      enemiesTitle: 'Enemigos',
+      enemies:
+        'Los corredores son rápidos. Los tanques son lentos y resistentes. Los blindados ignoran los golpes débiles, así que usa cañones, francotiradores y mejoras. Los voladores esquivan los cañones, así que mantén cerca flechas, hielo, tesla o francotiradores. Cada quinta oleada llega un jefe.',
     },
     gameOver: {
       won: 'Base defendida',

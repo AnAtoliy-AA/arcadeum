@@ -5,12 +5,17 @@ import { TowerDefenseService } from './tower-defense/tower-defense.service';
 import type { TowerDefenseOptions } from './engines/tower-defense/tower-defense.types';
 import { BaseGameGateway, maybeEncrypt } from './common/base-game.gateway';
 import {
+  TARGET_MODES,
   TOWER_TYPES,
+  type TargetMode,
   type TowerType,
 } from './engines/tower-defense/tower-defense.constants';
 
 const isTowerType = (v: unknown): v is TowerType =>
   typeof v === 'string' && (TOWER_TYPES as readonly string[]).includes(v);
+
+const isTargetMode = (v: unknown): v is TargetMode =>
+  typeof v === 'string' && (TARGET_MODES as readonly string[]).includes(v);
 
 const isInt = (v: unknown): v is number =>
   typeof v === 'number' && Number.isInteger(v);
@@ -65,6 +70,20 @@ export class TowerDefenseGateway extends BaseGameGateway<TowerDefenseOptions> {
           client.emit(
             'towerDefense.session.tower_sold',
             maybeEncrypt({ roomId, userId, towerId }),
+          );
+        },
+      ),
+      'towerDefense.session.set_target': this.wrapHandler(
+        'set target',
+        async (client, payload, roomId, userId) => {
+          const { towerId, target } = payload ?? {};
+          if (!isInt(towerId) || !isTargetMode(target)) {
+            throw new WsException('towerId and target are required');
+          }
+          await this.gameService.setTarget(userId, roomId, towerId, target);
+          client.emit(
+            'towerDefense.session.target_set',
+            maybeEncrypt({ roomId, userId, towerId, target }),
           );
         },
       ),

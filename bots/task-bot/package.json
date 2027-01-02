@@ -1,6 +1,6 @@
 {
   "name": "task-bot",
-  "version": "1.34.10",
+  "version": "1.34.11",
   "description": "Telegram bot for automated task implementation",
   "private": true,
   "license": "UNLICENSED",

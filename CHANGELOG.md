@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.11] - 2027-01-02
+
+### Fixed
+- server signed guest ids with one time legacy adoption (M10)
+
+
 ## [1.34.10] - 2027-01-02
 
 ### Documentation

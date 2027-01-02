@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
 import {
   ConnectedSocket,
   MessageBody,
@@ -9,10 +11,12 @@ import {
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
+  WsException,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { corsOriginMatcher } from '../common/utils/cors.util';
 import { resolveJwtSecret } from '../common/utils/jwt-secret.util';
+import { ClanMember, ClanMemberDocument } from './schemas/clan-member.schema';
 
 interface JwtPayload {
   sub: string;
@@ -34,6 +38,8 @@ export class ClansGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    @InjectModel(ClanMember.name)
+    private readonly clanMembers: Model<ClanMemberDocument>,
   ) {}
 
   async handleConnection(client: Socket): Promise<void> {
@@ -87,9 +93,24 @@ export class ClansGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { clanId: string },
   ): Promise<void> {
-    if (data?.clanId) {
-      await this.joinClanRoom(client, data.clanId);
+    if (!data?.clanId) return;
+    // The clan room carries member, invite-adjacent and war events, so only
+    // members of that clan may subscribe to it.
+    const userId = (client.data as Record<string, unknown>)?.['userId'];
+    if (
+      typeof userId !== 'string' ||
+      typeof data.clanId !== 'string' ||
+      !Types.ObjectId.isValid(userId) ||
+      !Types.ObjectId.isValid(data.clanId)
+    ) {
+      throw new WsException('Not a member of this clan.');
     }
+    const member = await this.clanMembers.exists({
+      clanId: new Types.ObjectId(data.clanId),
+      userId: new Types.ObjectId(userId),
+    });
+    if (!member) throw new WsException('Not a member of this clan.');
+    await this.joinClanRoom(client, data.clanId);
   }
 
   @SubscribeMessage('clans.leave-room')

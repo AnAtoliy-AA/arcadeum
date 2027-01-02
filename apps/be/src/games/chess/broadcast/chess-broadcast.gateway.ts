@@ -32,10 +32,14 @@ export class ChessBroadcastGateway
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { broadcastId: string },
   ): void {
-    void client.join(`broadcast-${data.broadcastId}`);
-    void this.broadcastService.incrementViewerCount(data.broadcastId);
-    const broadcast = this.broadcastService.getBroadcast(data.broadcastId);
-    this.server.to(`broadcast-${data.broadcastId}`).emit('viewer-count', {
+    const broadcastId = data?.broadcastId;
+    if (typeof broadcastId !== 'string' || !broadcastId) return;
+    // Unknown ids answer with nothing instead of an unhandled exception.
+    if (!this.broadcastService.hasBroadcast(broadcastId)) return;
+    void client.join(`broadcast-${broadcastId}`);
+    void this.broadcastService.incrementViewerCount(broadcastId);
+    const broadcast = this.broadcastService.getBroadcast(broadcastId);
+    this.server.to(`broadcast-${broadcastId}`).emit('viewer-count', {
       count: broadcast.viewerCount,
     });
   }
@@ -45,35 +49,22 @@ export class ChessBroadcastGateway
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { broadcastId: string },
   ): void {
-    void client.leave(`broadcast-${data.broadcastId}`);
-    void this.broadcastService.decrementViewerCount(data.broadcastId);
-    const broadcast = this.broadcastService.getBroadcast(data.broadcastId);
-    this.server.to(`broadcast-${data.broadcastId}`).emit('viewer-count', {
+    const broadcastId = data?.broadcastId;
+    if (typeof broadcastId !== 'string' || !broadcastId) return;
+    void client.leave(`broadcast-${broadcastId}`);
+    if (!this.broadcastService.hasBroadcast(broadcastId)) return;
+    void this.broadcastService.decrementViewerCount(broadcastId);
+    const broadcast = this.broadcastService.getBroadcast(broadcastId);
+    this.server.to(`broadcast-${broadcastId}`).emit('viewer-count', {
       count: broadcast.viewerCount,
     });
   }
 
-  @SubscribeMessage('add-commentary')
-  handleAddCommentary(
-    @MessageBody() data: { broadcastId: string; commentary: string },
-  ): void {
-    const broadcast = this.broadcastService.addCommentary(
-      data.broadcastId,
-      data.commentary,
-    );
-    this.server.to(`broadcast-${data.broadcastId}`).emit('commentary', {
-      commentary: broadcast.commentary,
-    });
-  }
-
-  @SubscribeMessage('game-update')
-  handleGameUpdate(
-    @MessageBody() data: { broadcastId: string; state: unknown },
-  ): void {
-    this.server
-      .to(`broadcast-${data.broadcastId}`)
-      .emit('game-state', data.state);
-  }
+  // Commentary and game state are pushed by the server through
+  // ChessBroadcastService. There is deliberately no client-callable
+  // `add-commentary` or `game-update` event: this namespace has no
+  // authentication, so any visitor could otherwise inject text or board state
+  // into every viewer of any broadcast.
 
   private readonly logger = {
     log: (msg: string) => console.log(`[BroadcastGateway] ${msg}`),

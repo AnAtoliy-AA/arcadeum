@@ -19,9 +19,10 @@ jobs:
       - name: Calculate diff size and label
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          BASE=${{ github.event.pull_request.base.sha }}
-          HEAD=${{ github.event.pull_request.head.sha }}
 
           ADDED=$(git diff --numstat "$BASE" "$HEAD" | awk '{s+=$1} END {print s+0}')
           DELETED=$(git diff --numstat "$BASE" "$HEAD" | awk '{s+=$2} END {print s+0}')
@@ -43,5 +44,5 @@ jobs:
 
           echo "Label: $SIZE"
 
-          gh pr edit ${{ github.event.pull_request.number }} \
+          gh pr edit "$PR_NUMBER" \
             --add-label "$SIZE" || true

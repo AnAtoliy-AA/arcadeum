@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.7] - 2027-01-02
+
+### Fixed
+- only strings reach refresh token lookups, use $eq (ARC-000) (ARC-000)
+- logout revokes the refresh token, cheaper legacy scan (ARC-000) (ARC-000)
+
+
 ## [1.34.6] - 2027-01-02
 
 ### Added

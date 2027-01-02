@@ -1,6 +1,7 @@
 import { CLIENT_TIMEOUT, SSR_TIMEOUT } from '../config/app-config';
 import { resolveApiFallbackUrl, resolveApiUrl } from './api-base';
 import { HttpStatus } from './http-status';
+import { ensureGuestSession, getAnonymousSignature } from './guest-session';
 
 function defaultTimeout(): number {
   return typeof window === 'undefined' ? SSR_TIMEOUT : CLIENT_TIMEOUT;
@@ -37,10 +38,10 @@ function mirrorAnonymousIdCookie(id: string): void {
 /**
  * Returns the persisted anonymous id, generating one if needed.
  *
- * Anonymous identities are NOT signed client-side: a signing secret in the
- * browser bundle is public by definition. The backend treats unsigned
- * (format-validated) anon ids as unprivileged guests — this only ever
- * personalizes public read endpoints.
+ * Guest ids are signed by the backend, never in the browser (a secret in the
+ * bundle would be public). A fresh id is minted locally first, then swapped
+ * for a server issued one; an old unsigned id is adopted once by the server.
+ * Guests are always unprivileged.
  */
 export async function getOrCreateAnonymousId(): Promise<string | null> {
   if (typeof window === 'undefined') return null;
@@ -68,6 +69,10 @@ export async function getOrCreateAnonymousId(): Promise<string | null> {
     id = `anon_${randomPart}`;
     localStorage.setItem(ANONYMOUS_ID_KEY, id);
   }
+
+  // Swap in a server signed id (adopting this one once if it is unsigned).
+  const session = await ensureGuestSession(id);
+  if (session && session.anonymousId !== id) id = session.anonymousId;
 
   mirrorAnonymousIdCookie(id);
 
@@ -102,6 +107,8 @@ export interface ApiClientOptions extends Omit<RequestInit, 'cache'> {
    * In the browser the id is picked up from localStorage automatically.
    */
   anonymousId?: string;
+  /** Server issued signature for `anonymousId` (SSR reads it from a cookie). */
+  anonymousSignature?: string;
   data?: unknown;
   timeout?: number;
   cache?: RequestCache;
@@ -237,6 +244,7 @@ export const apiClient = {
     const {
       token,
       anonymousId,
+      anonymousSignature,
       data,
       headers: customHeaders,
       timeout,
@@ -257,6 +265,10 @@ export const apiClient = {
     const anonId = anonymousId ?? (await getOrCreateAnonymousId());
     if (anonId) {
       (headers as Record<string, string>)['x-anonymous-id'] = anonId;
+      const anonSig = anonymousSignature ?? getAnonymousSignature();
+      if (anonSig) {
+        (headers as Record<string, string>)['x-anonymous-signature'] = anonSig;
+      }
     }
 
     const isDev = process.env.NODE_ENV === 'development';

@@ -5,6 +5,13 @@ import {
   getAnonymousId,
 } from './api-client';
 
+// The guest session bootstrap has its own tests (guest-session.test.ts); here
+// it must not consume the fetch mocks queued by these specs.
+vi.mock('./guest-session', () => ({
+  ensureGuestSession: vi.fn().mockResolvedValue(null),
+  getAnonymousSignature: vi.fn(() => null),
+}));
+
 // Mock global fetch
 global.fetch = vi.fn();
 

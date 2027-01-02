@@ -1,4 +1,5 @@
 import { io, type Socket, type Manager } from 'socket.io-client';
+import { getAnonymousSignature } from './guest-session';
 import { resolveApiUrl } from './api-base';
 import {
   maybeEncrypt,
@@ -53,6 +54,11 @@ let _walletSock: AuthenticatedSocket | null = null;
 let _clansSock: AuthenticatedSocket | null = null;
 let _notificationsSocket: AuthenticatedSocket | null = null;
 
+function signatureAuth(): { anonSig?: string } {
+  const anonSig = getAnonymousSignature();
+  return anonSig ? { anonSig } : {};
+}
+
 export function getGamesSocket(): AuthenticatedSocket {
   if (!_gamesSocket) {
     _gamesSocket = getManager().socket('/games') as AuthenticatedSocket;
@@ -61,7 +67,10 @@ export function getGamesSocket(): AuthenticatedSocket {
     const sock = _gamesSocket;
     sock.io?.on('reconnect_attempt', () => {
       if (currentAnonId) {
-        sock.auth = { anonId: currentAnonId };
+        sock.auth = {
+          anonId: currentAnonId,
+          ...signatureAuth(),
+        };
         if (sock.io?.opts) {
           sock.io.opts.query = {
             ...(sock.io.opts.query as Record<string, string>),
@@ -321,7 +330,9 @@ export function connectSocketsAnonymous(userId?: string): void {
   if (currentAuthToken) disconnectSockets();
   const gamesSock = getGamesSocket();
   currentAnonId = targetAnonId;
-  gamesSock.auth = targetAnonId ? { anonId: targetAnonId } : {};
+  gamesSock.auth = targetAnonId
+    ? { anonId: targetAnonId, ...signatureAuth() }
+    : {};
 
   // Apply anonId to Manager's query params and force a fresh transport
   if (gamesSock.io?.opts) {

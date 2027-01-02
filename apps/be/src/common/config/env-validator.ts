@@ -5,6 +5,8 @@
  * type-safe access to configuration values.
  */
 
+import { MIN_GUEST_SECRET_LENGTH } from '../../auth/guest/guest-id.util';
+
 export interface EnvConfig {
   // Database
   MONGODB_OCI_URI: string;
@@ -35,6 +37,9 @@ export interface EnvConfig {
   REDIS_HOST?: string;
   REDIS_PORT?: string;
   REDIS_PASSWORD?: string;
+
+  // Guest ids
+  ANONYMOUS_ID_SECRET?: string;
 
   // App
   NODE_ENV?: string;
@@ -82,6 +87,17 @@ export function validateEnv(): EnvConfig {
     if (!value || value.trim() === '') {
       warnings.push(
         `Optional variable ${key} not set - ${feature} will be disabled`,
+      );
+    }
+  }
+
+  // Guest ids are signed with ANONYMOUS_ID_SECRET. Production must not run
+  // with an empty or short secret (dev and test may).
+  if (process.env.NODE_ENV === 'production') {
+    const guestSecret = (process.env.ANONYMOUS_ID_SECRET ?? '').trim();
+    if (guestSecret.length < MIN_GUEST_SECRET_LENGTH) {
+      errors.push(
+        `ANONYMOUS_ID_SECRET must be set to at least ${MIN_GUEST_SECRET_LENGTH} random characters in production (guest ids are signed with it; generate one with: openssl rand -hex 32)`,
       );
     }
   }
@@ -141,6 +157,7 @@ export function validateEnv(): EnvConfig {
     REDIS_HOST: process.env.REDIS_HOST,
     REDIS_PORT: process.env.REDIS_PORT,
     REDIS_PASSWORD: process.env.REDIS_PASSWORD,
+    ANONYMOUS_ID_SECRET: process.env.ANONYMOUS_ID_SECRET,
     NODE_ENV: process.env.NODE_ENV,
     PORT: process.env.PORT,
   };

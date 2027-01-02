@@ -1,36 +1,13 @@
 import { AuthGuard } from '@nestjs/passport';
 import { ExecutionContext, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as crypto from 'crypto';
+import { GUEST_ID_REGEX, verifyGuestSignature } from '../guest/guest-id.util';
 import type { AuthenticatedUser } from './jwt.strategy';
 
 const ANON_ID_PREFIX_LENGTH = 5;
-const ANON_ID_REGEX = /^anon_[0-9a-f-]{4,64}$/;
-const ANON_SIGNATURE_REGEX = /^[0-9a-f]{64}$/;
 
 function normalizeHeader(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
-}
-
-/**
- * Always-executed verification: folds format validation and constant-time
- * MAC comparison into a single boolean so no request data can decide
- * whether the check itself runs.
- */
-function verifyAnonymousSignature(
-  id: string,
-  signature: string,
-  secret: string,
-): boolean {
-  const expected = crypto.createHmac('sha256', secret).update(id).digest('hex');
-  const idOk = ANON_ID_REGEX.test(id) ? 1 : 0;
-  const sigOk = ANON_SIGNATURE_REGEX.test(signature) ? 1 : 0;
-  let diff = (expected.length ^ signature.length) | (idOk ^ 1) | (sigOk ^ 1);
-  const n = Math.min(expected.length, signature.length);
-  for (let i = 0; i < n; i++) {
-    diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
-  }
-  return diff === 0;
 }
 
 @Injectable()
@@ -81,22 +58,17 @@ export class JwtOptionalAuthGuard extends AuthGuard('jwt') {
     const anonSig = normalizeHeader(req.headers['x-anonymous-signature']);
 
     const secret = this.configService.get<string>('ANONYMOUS_ID_SECRET') ?? '';
+    const enforce =
+      secret.length > 0 &&
+      this.configService.get<string>('ANONYMOUS_ID_ENFORCE') === 'true';
 
-    // Verification runs unconditionally — request data never decides
-    // whether the check executes.
-    //
-    // Anonymous identities are treated as UNPRIVILEGED guests. Clients do
-    // not sign anon ids anymore (a secret shipped to browsers is public),
-    // so a format-valid unsigned id still gets a stable guest identity for
-    // personalizing public read endpoints — but never a real user role.
-    // A validly signed id (legacy) keeps the legacy 'user' role.
-    // An empty secret means "signatures disabled": HMAC with an empty key is
-    // computable by anyone, so it must never upgrade a guest to role 'user'.
-    const signatureValid =
-      verifyAnonymousSignature(anonId, anonSig, secret) && secret.length > 0;
-    const idFormatValid = ANON_ID_REGEX.test(anonId);
-
-    if (!idFormatValid) {
+    // Guests are always unprivileged (role 'guest'). A valid server signature
+    // only proves the id was issued by this server (`guestVerified`). While
+    // old clients still send unsigned ids they keep a guest identity; with
+    // ANONYMOUS_ID_ENFORCE=true an unverified id gets no identity at all.
+    // An empty secret means signatures are disabled, never verified.
+    const guestVerified = verifyGuestSignature(anonId, anonSig, secret);
+    if (!GUEST_ID_REGEX.test(anonId) || (enforce && !guestVerified)) {
       return null as TUser;
     }
 
@@ -109,8 +81,9 @@ export class JwtOptionalAuthGuard extends AuthGuard('jwt') {
       email: 'anonymous@example.com',
       username: `Anonymous #${suffix}`,
       displayName: `Anonymous #${suffix}`,
-      role: signatureValid ? 'user' : 'guest',
+      role: 'guest',
       anonymous: true,
+      guestVerified,
     } as unknown as TUser;
   }
 }

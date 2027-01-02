@@ -330,6 +330,11 @@ export class AuthService {
     );
   }
 
+  /** Revokes the presented refresh token; never throws. */
+  async logout(rawToken: string): Promise<void> {
+    await this.refreshTokenService.revokeByRawToken(rawToken);
+  }
+
   searchUsers(params: UserSearchParams): Promise<UserSearchResult[]> {
     return searchUsers(this.userModel, this.agePolicy, params);
   }

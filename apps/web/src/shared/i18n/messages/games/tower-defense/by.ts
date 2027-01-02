@@ -9,6 +9,7 @@ export const byMessages = {
       quick: { name: 'Хуткая', description: '6 хваль' },
       classic: { name: 'Класіка', description: '12 хваль' },
       marathon: { name: 'Марафон', description: '20 хваль' },
+      endless: { name: 'Бясконцы', description: 'Пакуль база не ўпадзе' },
     },
     landing: {
       meta: {
@@ -34,7 +35,7 @@ export const byMessages = {
           body: 'Абараняйцеся адзін або разам з сябрамі і батамі',
         },
         towers: {
-          title: '4 тыпы вежаў',
+          title: '5 тыпаў вежаў',
           body: 'Стралковая, гармата, ледзяная і снайперская вежы з трыма ўзроўнямі паляпшэння',
         },
         waves: {
@@ -86,7 +87,7 @@ export const byMessages = {
         playersBadge: '1-4 гульцы',
         durationBadge: '10-25 хв',
         difficultyBadge: 'Сярэдняя',
-        chipTowers: '4 тыпы вежаў',
+        chipTowers: '5 тыпаў вежаў',
         chipWaves: 'Хвалі з босамі',
         chipCoop: 'Кааператыў',
         chipAiBots: 'Баты ШІ',
@@ -137,6 +138,17 @@ export const byMessages = {
       },
     },
     lobby: {
+      difficulty: {
+        easy: {
+          name: 'Лёгка',
+          description: 'Больш золата і здароўя базы, ворагі слабейшыя',
+        },
+        normal: { name: 'Звычайна', description: 'Стандартнае выпрабаванне' },
+        hard: {
+          name: 'Складана',
+          description: 'Менш золата і здароўя базы, ворагі мацнейшыя',
+        },
+      },
       mode: 'Працягласць гульні',
       modeHint: 'Колькі хваль павінна перажыць ваша каманда.',
       startWithBots: 'Пачаць з батамі',
@@ -149,6 +161,7 @@ export const byMessages = {
       yourTurn: 'Ваш ход: будуйце і паляпшайце, потым завяршыце ход',
       waiting: 'Чакаем, пакуль {{name}} скончыць будаваць',
       waveLabel: 'Хваля {{wave}} / {{total}}',
+      waveLabelEndless: 'Хваля {{wave}}',
       baseLabel: 'База',
       goldLabel: 'Золата',
       killsLabel: 'Забойствы',
@@ -161,6 +174,11 @@ export const byMessages = {
       bossIncoming: 'Ідзе бос',
       replaying: 'Ідзе хваля {{wave}}',
       skip: 'Прапусціць',
+      playback: 'Прайграванне',
+      pause: 'Паўза',
+      resume: 'Працягнуць',
+      speedAria: 'Хуткасць прайгравання {{speed}}x',
+      previewLabel: 'Ворагі хвалі {{wave}}',
       pickTower: 'Абярыце вежу і націсніце на вольную клетку',
       placing: 'Размяшчэнне: {{tower}}. Націсніце на вольную клетку.',
       cancelPlacing: 'Адмена',
@@ -223,12 +241,18 @@ export const byMessages = {
         name: 'Снайпер',
         description: 'Вялізная далёкасць і шкода, але павольная перазарадка.',
       },
+      tesla: {
+        name: 'Тэсла',
+        description: 'Ланцуговая маланка пераскоквае на бліжэйшых ворагаў.',
+      },
     },
     enemies: {
       grunt: 'Салдат',
       runner: 'Бегун',
       tank: 'Танк',
       boss: 'Бос',
+      armored: 'Браняваны',
+      flyer: 'Лётун',
     },
     rules: {
       title: 'Правілы Абароны вежаў',

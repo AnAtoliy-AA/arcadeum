@@ -138,7 +138,9 @@ export function ReplayBoard({ replay, snapshot, previous }: ReplayBoardProps) {
           labels={{
             player: playerLabel,
             wave: (wave, total) =>
-              t('games.tower_defense_v1.game.waveLabel', { wave, total }),
+              total > 0
+                ? t('games.tower_defense_v1.game.waveLabel', { wave, total })
+                : t('games.tower_defense_v1.game.waveLabelEndless', { wave }),
             base: t('games.tower_defense_v1.game.baseLabel'),
             gold: t('games.tower_defense_v1.game.goldLabel'),
             kills: t('games.tower_defense_v1.game.killsLabel'),

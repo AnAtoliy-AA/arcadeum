@@ -9,6 +9,7 @@ export const ruMessages = {
       quick: { name: 'Быстрая', description: '6 волн' },
       classic: { name: 'Классика', description: '12 волн' },
       marathon: { name: 'Марафон', description: '20 волн' },
+      endless: { name: 'Бесконечный', description: 'Пока база не падёт' },
     },
     landing: {
       meta: {
@@ -34,7 +35,7 @@ export const ruMessages = {
           body: 'Защищайтесь в одиночку или вместе с друзьями и ботами',
         },
         towers: {
-          title: '4 типа башен',
+          title: '5 типов башен',
           body: 'Стрелковая, пушка, ледяная и снайперская башни с тремя уровнями улучшения',
         },
         waves: {
@@ -87,7 +88,7 @@ export const ruMessages = {
         playersBadge: '1-4 игрока',
         durationBadge: '10-25 мин',
         difficultyBadge: 'Средняя',
-        chipTowers: '4 типа башен',
+        chipTowers: '5 типов башен',
         chipWaves: 'Волны с боссами',
         chipCoop: 'Кооператив',
         chipAiBots: 'Боты ИИ',
@@ -138,6 +139,17 @@ export const ruMessages = {
       },
     },
     lobby: {
+      difficulty: {
+        easy: {
+          name: 'Легко',
+          description: 'Больше золота и здоровья базы, враги слабее',
+        },
+        normal: { name: 'Обычно', description: 'Стандартное испытание' },
+        hard: {
+          name: 'Сложно',
+          description: 'Меньше золота и здоровья базы, враги крепче',
+        },
+      },
       mode: 'Длительность игры',
       modeHint: 'Сколько волн должна пережить ваша команда.',
       startWithBots: 'Начать с ботами',
@@ -150,6 +162,7 @@ export const ruMessages = {
       yourTurn: 'Ваш ход: стройте и улучшайте, затем завершите ход',
       waiting: 'Ждём, пока {{name}} закончит строить',
       waveLabel: 'Волна {{wave}} / {{total}}',
+      waveLabelEndless: 'Волна {{wave}}',
       baseLabel: 'База',
       goldLabel: 'Золото',
       killsLabel: 'Убийства',
@@ -162,6 +175,11 @@ export const ruMessages = {
       bossIncoming: 'Идёт босс',
       replaying: 'Идёт волна {{wave}}',
       skip: 'Пропустить',
+      playback: 'Воспроизведение',
+      pause: 'Пауза',
+      resume: 'Продолжить',
+      speedAria: 'Скорость воспроизведения {{speed}}x',
+      previewLabel: 'Враги волны {{wave}}',
       pickTower: 'Выберите башню и нажмите на свободную клетку',
       placing: 'Размещение: {{tower}}. Нажмите на свободную клетку.',
       cancelPlacing: 'Отмена',
@@ -224,12 +242,18 @@ export const ruMessages = {
         name: 'Снайпер',
         description: 'Огромная дальность и урон, но медленная перезарядка.',
       },
+      tesla: {
+        name: 'Тесла',
+        description: 'Цепная молния перескакивает на ближних врагов.',
+      },
     },
     enemies: {
       grunt: 'Солдат',
       runner: 'Бегун',
       tank: 'Танк',
       boss: 'Босс',
+      armored: 'Бронированный',
+      flyer: 'Летун',
     },
     rules: {
       title: 'Правила Защиты башен',

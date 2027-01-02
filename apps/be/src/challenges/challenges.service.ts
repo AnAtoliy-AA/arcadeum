@@ -420,6 +420,7 @@ export class ChallengesService {
       .lean()
       .exec();
     if (!challenge) throw new NotFoundException('Challenge not found');
+    // Lean documents carry the same fields; only Document methods are absent.
     return challenge;
   }
 

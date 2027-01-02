@@ -5,6 +5,8 @@ import type {
 import type { AiDifficulty } from '../../lib/ai-difficulty';
 import type {
   EnemyType,
+  TargetMode,
+  TowerDefenseDifficulty,
   GamePhase,
   TowerDefenseMode,
   TowerType,
@@ -15,6 +17,8 @@ export interface TowerDefenseOptions {
   /** Legacy alias of `theme`, kept for older room data. */
   variant?: string;
   mode: TowerDefenseMode;
+  /** Missing on older rooms: treated as `normal`. */
+  difficulty?: TowerDefenseDifficulty;
   aiDifficulty?: AiDifficulty;
 }
 
@@ -24,6 +28,8 @@ export interface TowerDefensePlayer extends GamePlayerState {
   gold: number;
   kills: number;
   towersBuilt: number;
+  /** Gold spent on towers and upgrades (missing on older games). */
+  goldSpent?: number;
 }
 
 export interface Tower {
@@ -35,6 +41,8 @@ export interface Tower {
   y: number;
   /** Total gold spent on this tower (drives the sell refund). */
   invested: number;
+  /** Which enemy the tower prefers; missing means `first`. */
+  target?: TargetMode;
 }
 
 export interface WaveReport {
@@ -43,6 +51,9 @@ export interface WaveReport {
   towers: Tower[];
   playerCount: number;
   mode: TowerDefenseMode;
+  /** Ruleset the wave was simulated with; missing means the original rules. */
+  rules?: number;
+  difficulty?: TowerDefenseDifficulty;
   enemiesTotal: number;
   killed: number;
   leaked: number;
@@ -75,6 +86,8 @@ export interface TowerDefenseState extends BaseGameState {
   nextTowerId: number;
   lastWave: WaveReport | null;
   result: TowerDefenseResult | null;
+  /** Total enemies defeated this game (missing on older games). */
+  enemiesDefeated?: number;
 }
 
 export interface PlaceTowerPayload {
@@ -85,6 +98,11 @@ export interface PlaceTowerPayload {
 
 export interface TowerIdPayload {
   towerId: number;
+}
+
+export interface SetTargetPayload {
+  towerId: number;
+  target: TargetMode;
 }
 
 export interface InitializeConfig {

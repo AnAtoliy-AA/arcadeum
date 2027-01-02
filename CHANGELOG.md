@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.4] - 2027-01-01
+
+### Added
+
+- replay pause, 1x/2x/4x speed and next wave enemy preview
+
 ## [1.34.3] - 2027-01-01
 
 ### Fixed

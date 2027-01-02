@@ -214,7 +214,7 @@ export class NotificationsService {
       .sort({ createdAt: -1 })
       .limit(limit)
       .lean()
-      .exec() as unknown as Promise<NotificationDocument[]>;
+      .exec();
   }
 
   async unreadCount(userId: string): Promise<number> {

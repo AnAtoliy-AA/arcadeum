@@ -147,7 +147,7 @@ export class GameReplayService {
 
     if (!replay) return null;
 
-    const detail = this.toDetail(replay as unknown as GameReplay);
+    const detail = this.toDetail(replay);
     const [withActors] = await this.attachActors([detail]);
     return withActors;
   }

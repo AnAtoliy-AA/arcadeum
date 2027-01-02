@@ -7,12 +7,13 @@ import type {
 } from '../../base/game-engine.interface';
 import { randomInt } from '../../lib/random';
 import {
-  BASE_HEALTH,
+  DIFFICULTY_SETTINGS,
+  ENDLESS_WIN_WAVES,
+  RULES_VERSION,
   DEFAULT_OPTIONS,
   GAME_PHASE,
   MAX_PLAYERS,
   MIN_PLAYERS,
-  START_GOLD,
   TOWER_STATS,
   WAVES_BY_MODE,
 } from './tower-defense.constants';
@@ -20,6 +21,7 @@ import { clearBonus, simulateWave } from './tower-defense.sim';
 import type {
   InitializeConfig,
   PlaceTowerPayload,
+  SetTargetPayload,
   TowerDefenseState,
   TowerIdPayload,
 } from './tower-defense.types';
@@ -32,6 +34,7 @@ import {
   validateForfeit,
   validatePlaceTower,
   validateSellTower,
+  validateSetTarget,
   validateUpgradeTower,
 } from './tower-defense.validators';
 
@@ -39,6 +42,7 @@ export const ACTION = {
   PLACE_TOWER: 'place_tower',
   UPGRADE_TOWER: 'upgrade_tower',
   SELL_TOWER: 'sell_tower',
+  SET_TARGET: 'set_target',
   END_TURN: 'end_turn',
   FORFEIT: 'forfeit',
 } as const;
@@ -68,6 +72,9 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
   ): TowerDefenseState {
     const options = { ...DEFAULT_OPTIONS, ...(config?.options ?? {}) };
     options.theme = options.theme ?? options.variant ?? DEFAULT_OPTIONS.theme;
+    const settings =
+      DIFFICULTY_SETTINGS[options.difficulty ?? 'normal'] ??
+      DIFFICULTY_SETTINGS.normal;
     // Fairness: a random player opens the first build round.
     const starter = playerIds.length > 0 ? randomInt(playerIds.length) : 0;
     return {
@@ -76,9 +83,10 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
       players: playerIds.map((id) => ({
         playerId: id,
         alive: true,
-        gold: START_GOLD,
+        gold: settings.startGold,
         kills: 0,
         towersBuilt: 0,
+        goldSpent: 0,
       })),
       playerOrder: [...playerIds],
       currentTurnIndex: starter,
@@ -86,12 +94,13 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
       endedThisRound: [],
       wave: 1,
       totalWaves: WAVES_BY_MODE[options.mode],
-      baseHealth: BASE_HEALTH,
-      maxBaseHealth: BASE_HEALTH,
+      baseHealth: settings.baseHealth,
+      maxBaseHealth: settings.baseHealth,
       towers: [],
       nextTowerId: 1,
       lastWave: null,
       result: null,
+      enemiesDefeated: 0,
       logs: [this.createLogEntry('system', 'Defend the base!')],
     };
   }
@@ -125,6 +134,12 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
           payload as TowerIdPayload,
           context.userId,
         ).ok;
+      case ACTION.SET_TARGET:
+        return validateSetTarget(
+          state,
+          payload as SetTargetPayload,
+          context.userId,
+        ).ok;
       case ACTION.END_TURN:
         return validateEndTurn(state, context.userId).ok;
       case ACTION.FORFEIT:
@@ -147,6 +162,8 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
         return this.upgradeTower(state, context, payload as TowerIdPayload);
       case ACTION.SELL_TOWER:
         return this.sellTower(state, context, payload as TowerIdPayload);
+      case ACTION.SET_TARGET:
+        return this.setTarget(state, context, payload as SetTargetPayload);
       case ACTION.END_TURN:
         return this.endTurn(state, context);
       case ACTION.FORFEIT:
@@ -184,6 +201,7 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
       ACTION.PLACE_TOWER,
       ACTION.UPGRADE_TOWER,
       ACTION.SELL_TOWER,
+      ACTION.SET_TARGET,
       ACTION.END_TURN,
       ACTION.FORFEIT,
     ];
@@ -200,6 +218,7 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
     const player = next.players.find((p) => p.playerId === context.userId)!;
     const cost = TOWER_STATS[payload.type].cost;
     player.gold -= cost;
+    player.goldSpent = (player.goldSpent ?? 0) + cost;
     player.towersBuilt++;
     next.towers.push({
       id: next.nextTowerId++,
@@ -233,6 +252,7 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
     const tower = next.towers.find((t) => t.id === payload.towerId)!;
     const cost = upgradeCost(tower);
     player.gold -= cost;
+    player.goldSpent = (player.goldSpent ?? 0) + cost;
     tower.invested += cost;
     tower.level++;
     this.addLog(
@@ -264,6 +284,19 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
         senderId: context.userId,
       }),
     );
+    return this.successResult(next);
+  }
+
+  private setTarget(
+    state: TowerDefenseState,
+    context: GameActionContext,
+    payload: SetTargetPayload,
+  ): GameActionResult<TowerDefenseState> {
+    const v = validateSetTarget(state, payload, context.userId);
+    if (!v.ok) return this.errorResult(v.error);
+    const next = this.cloneState(state);
+    const tower = next.towers.find((t) => t.id === payload.towerId)!;
+    tower.target = payload.target;
     return this.successResult(next);
   }
 
@@ -354,6 +387,8 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
     const sim = simulateWave(state.towers, wave, {
       mode: state.options.mode,
       playerCount,
+      difficulty: state.options.difficulty,
+      rules: RULES_VERSION,
     });
     const bonus = clearBonus(wave);
 
@@ -362,12 +397,15 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
       p.kills += sim.killsByPlayer[p.playerId] ?? 0;
       if (p.alive) p.gold += bonus;
     }
+    state.enemiesDefeated = (state.enemiesDefeated ?? 0) + sim.killed;
     state.baseHealth = Math.max(0, state.baseHealth - sim.baseDamage);
     state.lastWave = {
       wave,
       towers: structuredClone(state.towers),
       playerCount,
       mode: state.options.mode,
+      rules: RULES_VERSION,
+      difficulty: state.options.difficulty ?? 'normal',
       enemiesTotal: sim.enemiesTotal,
       killed: sim.killed,
       leaked: sim.leaked,
@@ -385,10 +423,15 @@ export class TowerDefenseEngine extends BaseGameEngine<TowerDefenseState> {
     );
 
     if (state.baseHealth <= 0) {
-      this.finish(state, 'defeat');
+      // Endless runs have no last wave: surviving long enough counts as a win.
+      const endless = state.options.mode === 'endless';
+      this.finish(
+        state,
+        endless && wave - 1 >= ENDLESS_WIN_WAVES ? 'victory' : 'defeat',
+      );
       return;
     }
-    if (wave >= state.totalWaves) {
+    if (state.totalWaves > 0 && wave >= state.totalWaves) {
       this.finish(state, 'victory');
       return;
     }

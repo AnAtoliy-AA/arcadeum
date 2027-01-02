@@ -191,7 +191,7 @@ function TowerDefenseGameImpl({
   const resultStats = useMemo(() => {
     if (!snapshot || !isGameOver) return undefined;
     const survived =
-      snapshot.result === 'victory'
+      snapshot.result === 'victory' && snapshot.totalWaves > 0
         ? snapshot.totalWaves
         : Math.max(0, (snapshot.lastWave?.wave ?? 1) - 1);
     return {
@@ -199,7 +199,10 @@ function TowerDefenseGameImpl({
         {
           id: 'waves',
           label: t('games.tower_defense_v1.game.stats.waves'),
-          value: `${survived} / ${snapshot.totalWaves}`,
+          value:
+            snapshot.totalWaves > 0
+              ? `${survived} / ${snapshot.totalWaves}`
+              : survived,
         },
         {
           id: 'towers',
@@ -270,6 +273,10 @@ function TowerDefenseGameImpl({
               endTurn();
             }}
             onSkipReplay={replay.skip}
+            speed={replay.speed}
+            paused={replay.paused}
+            onSetSpeed={replay.setSpeed}
+            onTogglePause={replay.togglePause}
           />
           {statusText ? (
             <p
@@ -292,6 +299,7 @@ function TowerDefenseGameImpl({
             placingType={activePlacing}
             ownerColors={ownerColors}
             disabled={!canBuild}
+            stepMs={replay.paused ? 0 : 100 / replay.speed}
             onCellClick={handleCellClick}
             onTowerClick={handleTowerClick}
             onDeselect={clearSelection}

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.9] - 2027-01-02
+
+### Fixed
+- stop challenge reward farming with alt accounts (M9)
+
+
 ## [1.34.8] - 2027-01-02
 
 ### Added

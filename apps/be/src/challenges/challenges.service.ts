@@ -17,9 +17,22 @@ import { WalletService } from '../wallet/wallet.service';
 import { EconomySettingsService } from '../economy/economy-settings.service';
 import { isBotId } from '../xp/lib/session-backfill';
 import { Challenge, type ChallengeSource } from './schemas/challenge.schema';
+import { ChallengeRewardDay } from './schemas/challenge-reward-day.schema';
+import {
+  MAX_REWARDS_PER_FRIEND_DAY,
+  MAX_REWARDS_PER_IP_DAY,
+  MAX_VISITORS,
+  PAIR_REPEAT_WINDOW_MS,
+  SUSPICIOUS_REASONS,
+  evaluateFriend,
+  isRegisteredId,
+  utcDayKey,
+  type ChallengeBlockReason,
+} from './challenge-reward-rules';
 import type {
   ChallengeAcceptView,
   ChallengeCreatedView,
+  ChallengeFlaggedView,
   ChallengePublicView,
   ChallengeStatsView,
   ChallengeStatus,
@@ -48,6 +61,8 @@ export class ChallengesService {
     private readonly userModel: Model<User>,
     private readonly wallet: WalletService,
     private readonly economy: EconomySettingsService,
+    @InjectModel(ChallengeRewardDay.name)
+    private readonly rewardDayModel: Model<ChallengeRewardDay>,
   ) {}
 
   /** Creates (or reuses) the challenge link for a room the caller sits in. */
@@ -55,6 +70,7 @@ export class ChallengesService {
     inviter: ChallengeInviter,
     roomId: string,
     source: ChallengeSource = 'share',
+    inviterIpHash: string | null = null,
   ): Promise<ChallengeCreatedView> {
     const room = await this.roomModel
       .findById(new Types.ObjectId(roomId))
@@ -103,6 +119,7 @@ export class ChallengesService {
       inviteCode: room.inviteCode,
       inviterId: inviter.userId,
       inviterIsGuest: inviter.anonymous,
+      inviterIpHash,
       source,
       expiresAt: new Date(now.getTime() + CHALLENGE_TTL_MS),
     });
@@ -124,6 +141,7 @@ export class ChallengesService {
   async accept(
     token: string,
     visitorId: string | null,
+    ipHash: string | null = null,
   ): Promise<ChallengeAcceptView> {
     const challenge = await this.findByToken(token);
     const status = await this.statusOf(challenge);
@@ -131,7 +149,19 @@ export class ChallengesService {
     if (visitorId !== challenge.inviterId) {
       await this.challengeModel.updateOne(
         { _id: challenge._id },
-        { $inc: { acceptCount: 1 } },
+        {
+          $inc: { acceptCount: 1 },
+          ...(ipHash
+            ? {
+                $push: {
+                  visitors: {
+                    $each: [{ userId: visitorId, ipHash }],
+                    $slice: -MAX_VISITORS,
+                  },
+                },
+              }
+            : {}),
+        },
       );
     }
     return {
@@ -149,6 +179,7 @@ export class ChallengesService {
   async onRoomGameCompleted(
     roomId: string,
     playerIds: string[],
+    durationMs?: number,
   ): Promise<void> {
     const humans = playerIds.filter((id) => !isBotId(id));
     const open = await this.challengeModel
@@ -164,7 +195,11 @@ export class ChallengesService {
       );
       if (!claimed) continue;
       try {
-        await this.rewardInviter(challenge);
+        await this.rewardInviter(
+          challenge,
+          humans.filter((id) => id !== challenge.inviterId),
+          durationMs,
+        );
       } catch (err) {
         this.logger.warn(
           `Challenge reward failed for ${String(challenge._id)}: ${(err as Error).message}`,
@@ -209,8 +244,15 @@ export class ChallengesService {
   private async rewardInviter(
     challenge: Pick<
       Challenge,
-      '_id' | 'inviterId' | 'inviterIsGuest' | 'gameId'
+      | '_id'
+      | 'inviterId'
+      | 'inviterIsGuest'
+      | 'gameId'
+      | 'inviterIpHash'
+      | 'visitors'
     >,
+    friendIds: string[],
+    durationMs?: number,
   ): Promise<void> {
     if (challenge.inviterIsGuest) return;
     const [amount, cap] = await Promise.all([
@@ -219,31 +261,154 @@ export class ChallengesService {
     ]);
     if (amount <= 0 || cap <= 0) return;
 
-    const dayStart = new Date();
-    dayStart.setUTCHours(0, 0, 0, 0);
-    const [today] = await this.challengeModel.aggregate<{ total: number }>([
-      {
-        $match: {
-          inviterId: challenge.inviterId,
-          rewardedAt: { $gte: dayStart },
-        },
-      },
-      { $group: { _id: null, total: { $sum: '$rewardCoins' } } },
-    ]);
-    if ((today?.total ?? 0) + amount > cap) return;
+    const verdict = evaluateFriend({
+      friendIds,
+      visitors: challenge.visitors ?? [],
+      inviterIpHash: challenge.inviterIpHash,
+      durationMs,
+    });
+    const friendId = friendIds.find(isRegisteredId) ?? null;
+    const friendIpHash = verdict.visitor?.ipHash ?? null;
+    if (verdict.reason) return this.block(challenge, verdict.reason, friendId);
 
-    await this.wallet.credit(
-      challenge.inviterId,
-      'coins',
-      amount,
-      'challenge_reward',
-      `challenge-${String(challenge._id)}-reward`,
-      { challengeId: String(challenge._id), gameId: challenge.gameId },
-    );
+    const now = new Date();
+    const dayStart = new Date(now);
+    dayStart.setUTCHours(0, 0, 0, 0);
+    const [ipToday, friendToday, pair] = await Promise.all([
+      friendIpHash
+        ? this.challengeModel.countDocuments({
+            friendIpHash: { $eq: friendIpHash },
+            rewardedAt: { $gte: dayStart },
+          })
+        : 0,
+      this.challengeModel.countDocuments({
+        friendId: { $eq: friendId },
+        rewardedAt: { $gte: dayStart },
+      }),
+      this.challengeModel.countDocuments({
+        inviterId: { $eq: challenge.inviterId },
+        friendId: { $eq: friendId },
+        rewardedAt: { $gte: new Date(now.getTime() - PAIR_REPEAT_WINDOW_MS) },
+      }),
+    ]);
+    if (ipToday >= MAX_REWARDS_PER_IP_DAY) {
+      return this.block(challenge, 'ip_cap', friendId);
+    }
+    if (friendToday >= MAX_REWARDS_PER_FRIEND_DAY) {
+      return this.block(challenge, 'friend_cap', friendId);
+    }
+    if (pair > 0) return this.block(challenge, 'pair_repeat', friendId);
+
+    if (!(await this.reserveDailyBudget(challenge.inviterId, amount, cap))) {
+      return this.block(challenge, 'daily_cap', friendId);
+    }
+    try {
+      await this.wallet.credit(
+        challenge.inviterId,
+        'coins',
+        amount,
+        'challenge_reward',
+        `challenge-${String(challenge._id)}-reward`,
+        { challengeId: String(challenge._id), gameId: challenge.gameId },
+      );
+    } catch (err) {
+      await this.releaseDailyBudget(challenge.inviterId, amount);
+      throw err;
+    }
     await this.challengeModel.updateOne(
       { _id: challenge._id },
-      { $set: { rewardedAt: new Date(), rewardCoins: amount } },
+      {
+        $set: {
+          rewardedAt: new Date(),
+          rewardCoins: amount,
+          friendId,
+          friendIpHash,
+        },
+      },
     );
+  }
+
+  /**
+   * Atomic per inviter and UTC day: the counter only grows while the new
+   * total stays within the cap, so parallel payouts cannot overshoot.
+   */
+  private async reserveDailyBudget(
+    inviterId: string,
+    amount: number,
+    cap: number,
+  ): Promise<boolean> {
+    if (amount > cap) return false;
+    const now = new Date();
+    try {
+      const doc = await this.rewardDayModel.findOneAndUpdate(
+        {
+          inviterId: { $eq: inviterId },
+          day: utcDayKey(now),
+          total: { $lte: cap - amount },
+        },
+        {
+          $inc: { total: amount },
+          $setOnInsert: {
+            expiresAt: new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000),
+          },
+        },
+        { upsert: true, new: true },
+      );
+      return Boolean(doc);
+    } catch (err) {
+      // Unique index hit: the day row exists but is over the cap.
+      if ((err as { code?: number }).code === 11000) return false;
+      throw err;
+    }
+  }
+
+  private async releaseDailyBudget(
+    inviterId: string,
+    amount: number,
+  ): Promise<void> {
+    await this.rewardDayModel
+      .updateOne(
+        { inviterId: { $eq: inviterId }, day: utcDayKey(new Date()) },
+        { $inc: { total: -amount } },
+      )
+      .catch(() => undefined);
+  }
+
+  /** Records why no reward was paid; suspicious patterns are flagged and logged. */
+  private async block(
+    challenge: Pick<Challenge, '_id' | 'inviterId'>,
+    reason: ChallengeBlockReason,
+    friendId: string | null,
+  ): Promise<void> {
+    const flagged = SUSPICIOUS_REASONS.has(reason);
+    await this.challengeModel.updateOne(
+      { _id: challenge._id },
+      { $set: { blockedReason: reason, flagged, friendId } },
+    );
+    if (flagged) {
+      this.logger.warn(
+        `Challenge ${String(challenge._id)} reward blocked (${reason}) inviter=${challenge.inviterId} friend=${friendId ?? 'none'}`,
+      );
+    }
+  }
+
+  /** Recent flagged challenges for the admin review list. */
+  async flagged(limit = 50): Promise<ChallengeFlaggedView[]> {
+    const rows = await this.challengeModel
+      .find({ flagged: true })
+      .sort({ completedAt: -1 })
+      .limit(Math.min(Math.max(limit, 1), 200))
+      .select('inviterId friendId blockedReason gameId completedAt')
+      .lean()
+      .exec();
+    return rows.map((r) => ({
+      id: String(r._id),
+      inviterId: r.inviterId,
+      friendId: r.friendId ?? null,
+      reason: r.blockedReason ?? 'unknown',
+      gameId: r.gameId,
+      completedAt: r.completedAt ? r.completedAt.toISOString() : null,
+    }));
   }
 
   private async findByToken(token: string): Promise<Challenge> {

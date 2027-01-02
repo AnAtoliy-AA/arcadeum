@@ -30,3 +30,13 @@ export interface ChallengeStatsView {
   /** Total reward currency paid out to inviters in the window. */
   payout: number;
 }
+
+/** Admin review row for a challenge whose reward was blocked as suspicious. */
+export interface ChallengeFlaggedView {
+  id: string;
+  inviterId: string;
+  friendId: string | null;
+  reason: string;
+  gameId: string;
+  completedAt: string | null;
+}

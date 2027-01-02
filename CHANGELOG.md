@@ -7,42 +7,80 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.6] - 2027-01-02
+
+### Added
+- difficulty and endless lobby options, tower target modes and enemy rules text
+
+
+## [1.34.5] - 2027-01-02
+
+### Fixed
+- harden workflows against script injection, pin third-party actions (M7)
+
+
+## [1.34.4] - 2027-01-01
+
+### Added
+- replay pause, 1x/2x/4x speed and next wave enemy preview
+
+
+## [1.34.3] - 2027-01-01
+
+### Fixed
+
+- point production health check at the real domain, retry and dedupe issues
+
+## [1.34.2] - 2027-01-01
+
+### Fixed
+
+- an empty ANONYMOUS_ID_SECRET no longer upgrades guests to users (ARC-000) (ARC-000)
+
+## [1.34.1] - 2027-01-01
+
+### Changed
+
+- Internal improvements and maintenance
+
 ## [1.34.0] - 2026-12-30
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.33.57] - 2026-12-29
 
 ### Changed
-- Internal improvements and maintenance
 
+- Internal improvements and maintenance
 
 ## [1.33.56] - 2026-12-28
 
 ### Fixed
-- type the gem refunds status filter for mongoose 9 (ARC-000) (ARC-000)
 
+- type the gem refunds status filter for mongoose 9 (ARC-000) (ARC-000)
 
 ## [1.33.55] - 2026-12-27
 
 ### Fixed
+
 - recognize driver 7's standalone message in the transaction fallback (ARC-000) (ARC-000)
 - fix the e2e job and the CodeQL alert on the mongoose 9 PR (ARC-000) (ARC-000)
 
 ### Refactored
-- use returnDocument instead of the deprecated new option (ARC-000) (ARC-000)
 
+- use returnDocument instead of the deprecated new option (ARC-000) (ARC-000)
 
 ## [1.33.54] - 2026-12-27
 
 ### Added
+
 - handle PayPal refund, reversal and dispute webhooks (ARC-000) (ARC-000)
 
 ### Fixed
-- harden the refund order lookup and type the spec mocks (ARC-000) (ARC-000)
 
+- harden the refund order lookup and type the spec mocks (ARC-000) (ARC-000)
 
 ## [1.33.53] - 2026-12-27
 

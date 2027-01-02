@@ -19,9 +19,10 @@ jobs:
 
       - name: Check if CHANGELOG.md was modified
         id: changelog
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          BASE=${{ github.event.pull_request.base.sha }}
-          HEAD=${{ github.event.pull_request.head.sha }}
 
           if git diff --name-only "$BASE" "$HEAD" | grep -q "^CHANGELOG.md$"; then
             echo "updated=true" >> $GITHUB_OUTPUT
@@ -33,9 +34,10 @@ jobs:
 
       - name: Check PR title for breaking/feature
         id: title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
         run: |
-          TITLE="${{ github.event.pull_request.title }}"
-          if echo "$TITLE" | grep -qE "^(feat|fix|breaking)"; then
+          if printf '%s\n' "$TITLE" | grep -qE "^(feat|fix|breaking)"; then
             echo "needs_changelog=true" >> $GITHUB_OUTPUT
             echo "PR title suggests user-facing change: $TITLE"
           else

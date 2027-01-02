@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.6] - 2027-01-02
+
+### Added
+- difficulty and endless lobby options, tower target modes and enemy rules text
+
+
 ## [1.34.5] - 2027-01-02
 
 ### Fixed

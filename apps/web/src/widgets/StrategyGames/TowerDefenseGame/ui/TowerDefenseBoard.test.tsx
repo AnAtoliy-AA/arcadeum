@@ -130,4 +130,46 @@ describe('TowerDefenseBoard', () => {
     fireEvent.mouseEnter(screen.getByTestId('td-tile-4-2'));
     expect(container.querySelector('svg circle')).not.toBeNull();
   });
+
+  it('shows damage numbers and a wave banner during a replay', () => {
+    const prev: WaveFrame = {
+      step: 1,
+      enemies: [[1, 0, 2, 30, 30]],
+      shots: [],
+    };
+    const cur: WaveFrame = { step: 2, enemies: [[1, 0, 3, 22, 30]], shots: [] };
+    render(
+      <TowerDefenseBoard
+        {...props}
+        prevFrame={prev}
+        frame={cur}
+        banner="Wave 3"
+      />,
+    );
+    expect(screen.getByTestId('td-hit')).toHaveTextContent('-8');
+    expect(screen.getByTestId('td-banner')).toHaveTextContent('Wave 3');
+  });
+
+  it('tells the player when they try to build on the enemy path', () => {
+    const onInvalidCell = vi.fn();
+    render(
+      <TowerDefenseBoard
+        {...props}
+        placingType="arrow"
+        onInvalidCell={onInvalidCell}
+      />,
+    );
+    const cell = PATH[1];
+    fireEvent.click(screen.getByTestId(`td-path-${cell.x}-${cell.y}`));
+    expect(onInvalidCell).toHaveBeenCalledWith(cell.x, cell.y);
+    expect(props.onCellClick).not.toHaveBeenCalled();
+  });
+
+  it('stays quiet when clicking the path while not placing', () => {
+    const onInvalidCell = vi.fn();
+    render(<TowerDefenseBoard {...props} onInvalidCell={onInvalidCell} />);
+    const cell = PATH[1];
+    fireEvent.click(screen.getByTestId(`td-path-${cell.x}-${cell.y}`));
+    expect(onInvalidCell).not.toHaveBeenCalled();
+  });
 });

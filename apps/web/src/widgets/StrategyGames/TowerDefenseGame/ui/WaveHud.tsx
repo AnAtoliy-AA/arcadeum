@@ -3,6 +3,7 @@
 import { memo, useMemo } from 'react';
 import { Button } from '@arcadeum/ui';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useSoundSetting } from '@/shared/hooks/useSoundSetting';
 import { ENEMY_TYPES } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import { waveComposition } from '@arcadeum/games-core/games/tower-defense/tower-defense.sim';
 import {
@@ -29,6 +30,10 @@ interface WaveHudProps {
   paused: boolean;
   onSetSpeed: (speed: ReplaySpeed) => void;
   onTogglePause: () => void;
+  autoStart: boolean;
+  onToggleAutoStart: () => void;
+  /** Seconds until the wave starts by itself; null when no countdown runs. */
+  autoStartLeft: number | null;
 }
 
 function WaveHudImpl({
@@ -47,8 +52,12 @@ function WaveHudImpl({
   paused,
   onSetSpeed,
   onTogglePause,
+  autoStart,
+  onToggleAutoStart,
+  autoStartLeft,
 }: WaveHudProps) {
   const { t } = useTranslation();
+  const { soundEnabled, setSoundEnabled } = useSoundSetting();
   const upcoming = useMemo(() => waveComposition(wave), [wave]);
   const hasBoss = upcoming.includes('boss');
   const preview = useMemo(
@@ -79,6 +88,16 @@ function WaveHudImpl({
               })
             : t('games.tower_defense_v1.game.waveLabelEndless', { wave })}
         </span>
+        <button
+          type="button"
+          data-testid="td-sound"
+          aria-pressed={soundEnabled}
+          aria-label={t('games.tower_defense_v1.game.sound')}
+          onClick={() => setSoundEnabled(!soundEnabled)}
+          className="min-h-[44px] min-w-[44px] rounded-lg border border-[var(--glassBorder)] text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        >
+          <span aria-hidden="true">{soundEnabled ? '🔊' : '🔇'}</span>
+        </button>
         <span
           data-testid="td-gold"
           className="font-bold text-[#facc15]"
@@ -103,7 +122,11 @@ function WaveHudImpl({
             className="h-full rounded-full transition-[width] duration-500"
             style={{
               width: `${healthPct}%`,
-              background: low ? '#ef4444' : '#22c55e',
+              background: low
+                ? '#ef4444'
+                : healthPct <= 60
+                  ? '#facc15'
+                  : '#22c55e',
             }}
           />
         </div>
@@ -167,17 +190,36 @@ function WaveHudImpl({
               </Button>
             </div>
           ) : (
-            <Button
-              variant="primary"
-              size="sm"
-              disabled={!canEndTurn}
-              onClick={onEndTurn}
-              data-testid="td-end-turn"
-            >
-              {endsRound
-                ? t('games.tower_defense_v1.game.startWave')
-                : t('games.tower_defense_v1.game.endTurn')}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              {canEndTurn && endsRound ? (
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs text-[var(--textSecondary)]">
+                  <input
+                    type="checkbox"
+                    checked={autoStart}
+                    onChange={onToggleAutoStart}
+                    data-testid="td-auto-start"
+                    className="h-5 w-5 accent-[var(--primary)]"
+                  />
+                  {autoStartLeft !== null
+                    ? t('games.tower_defense_v1.game.autoStartIn', {
+                        seconds: autoStartLeft,
+                      })
+                    : t('games.tower_defense_v1.game.autoStart')}
+                </label>
+              ) : null}
+              <Button
+                variant="primary"
+                size="sm"
+                className="min-h-[44px]"
+                disabled={!canEndTurn}
+                onClick={onEndTurn}
+                data-testid="td-end-turn"
+              >
+                {endsRound
+                  ? t('games.tower_defense_v1.game.startWave')
+                  : t('games.tower_defense_v1.game.endTurn')}
+              </Button>
+            </div>
           )}
         </div>
       ) : null}

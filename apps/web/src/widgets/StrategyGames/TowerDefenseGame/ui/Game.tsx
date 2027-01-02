@@ -12,7 +12,6 @@ import {
 } from '@/features/games/hooks';
 import { resolveDisplayName } from '@/features/games/lib/resolveDisplayName';
 import { useTranslation } from '@/shared/i18n/useTranslation';
-import { TOWER_STATS } from '@arcadeum/games-core/games/tower-defense/tower-defense.constants';
 import type { TowerDefenseGameProps, TowerType } from '../types';
 import { useTowerDefenseState } from '../hooks/useTowerDefenseState';
 import { useTowerDefenseActions } from '../hooks/useTowerDefenseActions';
@@ -30,6 +29,19 @@ import { WaveHud } from './WaveHud';
 import { PlayersStrip } from './PlayersStrip';
 import { WaveSummary } from './WaveSummary';
 import { RulesModal } from './RulesModal';
+import { FirstTimeHint } from './FirstTimeHint';
+import { useBuildSelection } from '../hooks/useBuildSelection';
+import { useCoarsePointer } from '../hooks/useCoarsePointer';
+import {
+  AUTO_START_STORAGE_KEY,
+  readAutoStart,
+  useAutoStart,
+} from '../hooks/useAutoStart';
+import { PlacementConfirm } from './PlacementConfirm';
+import { useBestRun } from '../hooks/useBestRun';
+import { buildResultStats } from '../lib/resultStats';
+import { useTowerDefenseFeel } from '../hooks/useTowerDefenseFeel';
+import { playTdSound } from '../lib/sfx';
 
 function TowerDefenseGameImpl({
   roomId,
@@ -77,6 +89,14 @@ function TowerDefenseGameImpl({
       if (action === 'start') setStartBusy(true);
     },
   });
+
+  const placeTowerSfx = useCallback(
+    (type: TowerType, x: number, y: number) => {
+      playTdSound('place');
+      placeTower(type, x, y);
+    },
+    [placeTower],
+  );
 
   const options = useMemo(
     () => resolveTowerDefenseOptions(room?.gameOptions),
@@ -137,19 +157,74 @@ function TowerDefenseGameImpl({
     lastWave.wave > dismissedWave &&
     !isGameOver;
 
-  // Build selection: a tower type to place, or a placed tower to inspect.
-  const [placingType, setPlacingType] = useState<TowerType | null>(null);
-  const [selectedTowerId, setSelectedTowerId] = useState<number | null>(null);
+  const feel = useTowerDefenseFeel({
+    replay,
+    result: snapshot?.result ?? null,
+    t,
+  });
+  const {
+    notice,
+    setNotice,
+    bannerText,
+    hintSeen,
+    dismissHint,
+    hintRulesOpen,
+    setHintRulesOpen,
+    handleInvalidCell,
+  } = feel;
 
   const towers = replay.towers ?? snapshot?.towers ?? [];
+  const canBuild = myTurn && !isGameOver && !replay.replaying;
+  const gold = me?.gold ?? 0;
+  const coarse = useCoarsePointer();
+  const [autoStart, setAutoStart] = useState(() =>
+    typeof window === 'undefined' ? false : readAutoStart(),
+  );
+  const toggleAutoStart = useCallback(() => {
+    setAutoStart((prev) => {
+      try {
+        window.localStorage.setItem(AUTO_START_STORAGE_KEY, prev ? '0' : '1');
+      } catch {
+        // Storage can be blocked; the choice still holds for this visit.
+      }
+      return !prev;
+    });
+  }, []);
+  const build = useBuildSelection({
+    canBuild,
+    gold,
+    confirmPlacement: coarse,
+    onPlace: placeTowerSfx,
+    onNotice: setNotice,
+    t,
+  });
+  const {
+    activePlacing,
+    pending,
+    selectedTowerId,
+    setSelectedTowerId,
+    clearSelection,
+    handleCellClick,
+    confirmPending,
+    cancelPending,
+    handleTowerClick,
+    handleSelectType,
+  } = build;
   const selectedTower =
     selectedTowerId !== null
       ? (snapshot?.towers.find((tw) => tw.id === selectedTowerId) ?? null)
       : null;
-  const canBuild = myTurn && !isGameOver && !replay.replaying;
-  // A pending placement is void the moment the viewer can no longer build.
-  const activePlacing = canBuild ? placingType : null;
-  const gold = me?.gold ?? 0;
+
+  const autoStartLeft = useAutoStart({
+    enabled: autoStart,
+    // Only between waves: the first wave always waits for the player.
+    ready: canBuild && pendingCount <= 1 && (snapshot?.wave ?? 1) > 1,
+    activityKey: `${towers.length}:${gold}`,
+    onStart: () => {
+      clearSelection();
+      endTurn();
+    },
+  });
 
   const ownerColors = useMemo(() => {
     const map: Record<string, string> = {};
@@ -159,70 +234,19 @@ function TowerDefenseGameImpl({
     return map;
   }, [snapshot?.players, theme.playerColors]);
 
-  const clearSelection = useCallback(() => {
-    setPlacingType(null);
-    setSelectedTowerId(null);
-  }, []);
-
-  const handleCellClick = useCallback(
-    (x: number, y: number) => {
-      if (!activePlacing) {
-        setSelectedTowerId(null);
-        return;
-      }
-      const cost = TOWER_STATS[activePlacing].cost;
-      if (gold < cost) return;
-      placeTower(activePlacing, x, y);
-      // Keep the type armed for quick repeat builds while gold lasts.
-      if (gold - cost < cost) setPlacingType(null);
-    },
-    [activePlacing, gold, placeTower],
-  );
-
-  const handleTowerClick = useCallback((id: number) => {
-    setPlacingType(null);
-    setSelectedTowerId((prev) => (prev === id ? null : id));
-  }, []);
-
-  const handleSelectType = useCallback((type: TowerType | null) => {
-    setSelectedTowerId(null);
-    setPlacingType(type);
-  }, []);
-
   const announcement = useTowerDefenseAnnouncement({
     snapshot,
     myTurn,
     currentUserId,
   });
-  const resultStats = useMemo(() => {
-    if (!snapshot || !isGameOver) return undefined;
-    const survived =
-      snapshot.result === 'victory' && snapshot.totalWaves > 0
-        ? snapshot.totalWaves
-        : Math.max(0, (snapshot.lastWave?.wave ?? 1) - 1);
-    return {
-      customStats: [
-        {
-          id: 'waves',
-          label: t('games.tower_defense_v1.game.stats.waves'),
-          value:
-            snapshot.totalWaves > 0
-              ? `${survived} / ${snapshot.totalWaves}`
-              : survived,
-        },
-        {
-          id: 'towers',
-          label: t('games.tower_defense_v1.game.stats.towers'),
-          value: me?.towersBuilt ?? 0,
-        },
-        {
-          id: 'kills',
-          label: t('games.tower_defense_v1.game.stats.kills'),
-          value: me?.kills ?? 0,
-        },
-      ],
-    };
-  }, [snapshot, isGameOver, me, t]);
+  const bestRun = useBestRun(snapshot, isGameOver);
+  const resultStats = useMemo(
+    () =>
+      snapshot && isGameOver
+        ? buildResultStats(snapshot, me, t, bestRun)
+        : undefined,
+    [snapshot, isGameOver, me, t, bestRun],
+  );
 
   if (!room) return null;
 
@@ -261,93 +285,133 @@ function TowerDefenseGameImpl({
       : t('games.tower_defense_v1.game.waiting', { name: currentName });
 
   const board = (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-3 p-3">
+    <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 gap-3 p-3 [@media(orientation:landscape)_and_(max-height:520px)]:max-w-none [@media(orientation:landscape)_and_(max-height:520px)]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       {snapshot ? (
         <>
-          <WaveHud
-            wave={snapshot.wave}
-            totalWaves={snapshot.totalWaves}
-            baseHealth={snapshot.baseHealth}
-            maxBaseHealth={snapshot.maxBaseHealth}
-            gold={gold}
-            replaying={replay.replaying}
-            endsRound={pendingCount <= 1}
-            canEndTurn={canBuild}
-            isGameOver={isGameOver}
-            onEndTurn={() => {
-              clearSelection();
-              endTurn();
-            }}
-            onSkipReplay={replay.skip}
-            speed={replay.speed}
-            paused={replay.paused}
-            onSetSpeed={replay.setSpeed}
-            onTogglePause={replay.togglePause}
-          />
-          {statusText ? (
-            <p
-              data-testid="td-status"
-              className="text-center text-xs text-[var(--textSecondary)]"
-            >
-              {activePlacing
-                ? t('games.tower_defense_v1.game.placing', {
-                    tower: t(
-                      `games.tower_defense_v1.towers.${activePlacing}.name`,
-                    ),
-                  })
-                : statusText}
-            </p>
-          ) : null}
-          <TowerDefenseBoard
-            towers={towers}
-            frame={replay.frame}
-            selectedTowerId={selectedTower?.id ?? null}
-            placingType={activePlacing}
-            ownerColors={ownerColors}
-            disabled={!canBuild}
-            stepMs={replay.paused ? 0 : 100 / replay.speed}
-            onCellClick={handleCellClick}
-            onTowerClick={handleTowerClick}
-            onDeselect={clearSelection}
-          />
-          {selectedTower ? (
-            <TowerInfoPanel
-              tower={selectedTower}
-              ownerName={resolveName(selectedTower.ownerId)}
-              isOwner={selectedTower.ownerId === currentUserId}
-              canManage={canBuild && selectedTower.ownerId === currentUserId}
+          <div className="flex min-w-0 flex-col gap-3 [@media(orientation:landscape)_and_(max-height:520px)]:col-start-2 [@media(orientation:landscape)_and_(max-height:520px)]:row-start-1">
+            <WaveHud
+              wave={snapshot.wave}
+              totalWaves={snapshot.totalWaves}
+              baseHealth={snapshot.baseHealth}
+              maxBaseHealth={snapshot.maxBaseHealth}
               gold={gold}
-              onUpgrade={() => upgradeTower(selectedTower.id)}
-              onSell={() => {
-                sellTower(selectedTower.id);
-                setSelectedTowerId(null);
+              replaying={replay.replaying}
+              endsRound={pendingCount <= 1}
+              canEndTurn={canBuild}
+              isGameOver={isGameOver}
+              onEndTurn={() => {
+                clearSelection();
+                endTurn();
               }}
-              onSetTarget={(target) => setTarget(selectedTower.id, target)}
-              onClose={clearSelection}
+              onSkipReplay={replay.skip}
+              autoStart={autoStart}
+              onToggleAutoStart={toggleAutoStart}
+              autoStartLeft={autoStartLeft}
+              speed={replay.speed}
+              paused={replay.paused}
+              onSetSpeed={replay.setSpeed}
+              onTogglePause={replay.togglePause}
             />
-          ) : (
-            <TowerPalette
-              gold={gold}
-              canBuild={canBuild}
-              selected={activePlacing}
-              onSelect={handleSelectType}
+            {statusText ? (
+              <p
+                data-testid="td-status"
+                role="status"
+                className={
+                  notice
+                    ? 'text-center text-xs font-semibold text-[#ef4444]'
+                    : 'text-center text-xs text-[var(--textSecondary)]'
+                }
+              >
+                {notice
+                  ? notice
+                  : activePlacing
+                    ? t('games.tower_defense_v1.game.placing', {
+                        tower: t(
+                          `games.tower_defense_v1.towers.${activePlacing}.name`,
+                        ),
+                      })
+                    : statusText}
+              </p>
+            ) : null}
+            {!hintSeen &&
+            canBuild &&
+            snapshot.wave === 1 &&
+            towers.length === 0 ? (
+              <FirstTimeHint
+                onOpenRules={() => setHintRulesOpen(true)}
+                onDismiss={dismissHint}
+              />
+            ) : null}
+          </div>
+          <div className="min-w-0 [@media(orientation:landscape)_and_(max-height:520px)]:col-start-1 [@media(orientation:landscape)_and_(max-height:520px)]:row-span-2 [@media(orientation:landscape)_and_(max-height:520px)]:row-start-1">
+            <TowerDefenseBoard
+              towers={towers}
+              frame={replay.frame}
+              prevFrame={replay.prevFrame}
+              banner={bannerText}
+              onInvalidCell={handleInvalidCell}
+              selectedTowerId={selectedTower?.id ?? null}
+              placingType={activePlacing}
+              pendingCell={pending}
+              ownerColors={ownerColors}
+              disabled={!canBuild}
+              stepMs={replay.paused ? 0 : 100 / replay.speed}
+              onCellClick={handleCellClick}
+              onTowerClick={handleTowerClick}
+              onDeselect={clearSelection}
             />
-          )}
-          {showSummary && lastWave ? (
-            <WaveSummary
-              report={lastWave}
+          </div>
+          <div className="flex min-w-0 flex-col gap-3 [@media(orientation:landscape)_and_(max-height:520px)]:col-start-2 [@media(orientation:landscape)_and_(max-height:520px)]:row-start-2">
+            {pending && activePlacing ? (
+              <PlacementConfirm
+                type={activePlacing}
+                onConfirm={confirmPending}
+                onCancel={cancelPending}
+              />
+            ) : null}
+            {selectedTower ? (
+              <TowerInfoPanel
+                tower={selectedTower}
+                ownerName={resolveName(selectedTower.ownerId)}
+                isOwner={selectedTower.ownerId === currentUserId}
+                canManage={canBuild && selectedTower.ownerId === currentUserId}
+                gold={gold}
+                onUpgrade={() => {
+                  playTdSound('upgrade');
+                  upgradeTower(selectedTower.id);
+                }}
+                onSell={() => {
+                  playTdSound('sell');
+                  sellTower(selectedTower.id);
+                  setSelectedTowerId(null);
+                }}
+                onSetTarget={(target) => setTarget(selectedTower.id, target)}
+                onClose={clearSelection}
+              />
+            ) : (
+              <TowerPalette
+                gold={gold}
+                canBuild={canBuild}
+                selected={activePlacing}
+                onSelect={handleSelectType}
+              />
+            )}
+            {showSummary && lastWave ? (
+              <WaveSummary
+                report={lastWave}
+                currentUserId={currentUserId}
+                onDismiss={() => setDismissedWave(lastWave.wave)}
+              />
+            ) : null}
+            <PlayersStrip
+              players={snapshot.players}
+              endedThisRound={snapshot.endedThisRound}
+              currentPlayerId={currentPlayerId}
               currentUserId={currentUserId}
-              onDismiss={() => setDismissedWave(lastWave.wave)}
+              colors={ownerColors}
+              resolveName={resolveName}
             />
-          ) : null}
-          <PlayersStrip
-            players={snapshot.players}
-            endedThisRound={snapshot.endedThisRound}
-            currentPlayerId={currentPlayerId}
-            currentUserId={currentUserId}
-            colors={ownerColors}
-            resolveName={resolveName}
-          />
+          </div>
         </>
       ) : null}
     </div>
@@ -369,8 +433,11 @@ function TowerDefenseGameImpl({
         t={t}
       />
       <RulesModal
-        open={!!showRulesOpen}
-        onClose={onShowRulesClose ?? (() => {})}
+        open={!!showRulesOpen || hintRulesOpen}
+        onClose={() => {
+          setHintRulesOpen(false);
+          onShowRulesClose?.();
+        }}
       />
     </>
   );

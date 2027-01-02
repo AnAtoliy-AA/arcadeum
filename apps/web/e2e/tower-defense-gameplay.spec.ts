@@ -43,6 +43,12 @@ function newGame(): TowerDefenseState {
   return { ...state, logs: [] } as TowerDefenseState;
 }
 
+/** On touch devices a placement asks for a second tap: confirm it when shown. */
+async function confirmIfAsked(page: Page) {
+  const confirm = page.getByTestId('td-confirm-build');
+  if (await confirm.isVisible().catch(() => false)) await confirm.click();
+}
+
 async function publish(page: Page, state: TowerDefenseState) {
   await page.evaluate(
     ({ roomId, state }) => {
@@ -128,6 +134,7 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
     // 1. Mouse: pick a tower, then a free tile.
     await page.getByTestId('td-palette-arrow').click();
     await page.getByTestId('td-tile-2-2').click();
+    await confirmIfAsked(page);
     await expect
       .poll(
         async () =>
@@ -169,6 +176,7 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
     await expect(next).toHaveAttribute('tabindex', '0');
     await expect(built).toHaveAttribute('tabindex', '-1');
     await page.keyboard.press('Enter');
+    await confirmIfAsked(page);
     await expect
       .poll(
         async () =>
@@ -240,6 +248,12 @@ test.describe('Tower Defense gameplay (solo vs bot)', () => {
     );
     await expect(page.getByTestId('game-result-modal')).toContainText(
       /towers built/i,
+    );
+    await expect(page.getByTestId('game-result-modal')).toContainText(
+      /enemies defeated/i,
+    );
+    await expect(page.getByTestId('game-result-modal')).toContainText(
+      /gold spent/i,
     );
     await authMe;
   });

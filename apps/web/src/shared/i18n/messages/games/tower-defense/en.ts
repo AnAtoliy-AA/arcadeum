@@ -35,7 +35,7 @@ export const enMessages = {
         },
         towers: {
           title: '5 tower types',
-          body: 'Arrow, cannon, frost and sniper towers with three upgrade levels',
+          body: 'Arrow, cannon, frost, sniper and tesla towers with three upgrade levels',
         },
         waves: {
           title: 'Escalating Waves',
@@ -49,7 +49,7 @@ export const enMessages = {
       steps: {
         create: {
           title: 'Create a room',
-          body: 'Pick a mode (6, 12 or 20 waves) and a theme.',
+          body: 'Pick a mode (6, 12, 20 or endless waves), a difficulty and a theme.',
         },
         join: {
           title: 'Invite your team',
@@ -113,7 +113,7 @@ export const enMessages = {
         towers: {
           question: 'What do the towers do?',
           answer:
-            'Arrow towers are cheap and fast. Cannons deal splash damage. Frost towers slow enemies. Snipers hit hard from far away. Each tower can be upgraded twice.',
+            'Arrow towers are cheap and fast. Cannons deal splash damage to ground enemies. Frost towers slow enemies. Snipers hit hard from far away. Tesla towers chain lightning between enemies, and you can set each tower to target the first, last, strongest or closest enemy. Each tower can be upgraded twice.',
         },
         gold: {
           question: 'How do I earn gold?',
@@ -123,7 +123,7 @@ export const enMessages = {
         modes: {
           question: 'How long is a game?',
           answer:
-            'Quick has 6 waves, Classic has 12 and Marathon has 20. Most games take 10 to 25 minutes.',
+            'Quick has 6 waves, Classic has 12, Marathon has 20 and Endless lasts until the base falls. Pick Easy, Normal or Hard. Most games take 10 to 25 minutes.',
         },
         offline: {
           question: 'Can I play offline?',
@@ -194,6 +194,24 @@ export const enMessages = {
         bonus: 'Wave bonus: +{{gold}} gold',
         dismiss: 'Continue',
       },
+      sound: 'Sound effects',
+      invalidTile: 'You can only build on grass tiles, not on the enemy path',
+      banner: 'Wave {{wave}}',
+      bannerBoss: 'Boss wave {{wave}}',
+      hint: {
+        title: 'How to start',
+        step1: 'Pick a tower below, then tap a grass tile to build it.',
+        step2: 'Corners where the path bends are the best spots.',
+        step3: 'Press Start wave when you are ready.',
+        rules: 'How to play',
+        dismiss: 'Got it',
+      },
+      autoStart: 'Auto-start waves',
+      autoStartIn: 'Next wave in {{seconds}}s',
+      confirm: {
+        label: 'Confirm placement',
+        build: 'Build {{tower}} ({{cost}})',
+      },
       target: {
         first: 'First',
         last: 'Last',
@@ -231,6 +249,11 @@ export const enMessages = {
         lost: 'Base fallen',
       },
       stats: {
+        defeated: 'Enemies defeated',
+        goldSpent: 'Gold spent',
+        newBest: 'New best run',
+        best: 'Best run',
+        bestValue: '{{waves}} waves on {{level}}',
         waves: 'Waves survived',
         towers: 'Towers built',
         kills: 'Kills',

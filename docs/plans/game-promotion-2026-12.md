@@ -90,7 +90,8 @@ status: 'experimental',  ->  status: 'beta',
   (`/stream/{roomId}`) renders the board inside the 16:9 capture. **Not verified**: a real shorts render (needs the
   bot account, ffmpeg and a running stack) and a real `stream-director` run; the stub director was not run.
 - Phone usability: board fits 390px with no horizontal scroll (e2e). A real-device pass is still owed.
-- Remaining before `active`: a manual phone pass, soak time and a look at balance by the owner (balance was not touched).
+- Gameplay upgrade (`docs/plans/td-gameplay-2026-12.md`): replay pause and speed, next wave preview, armored and flying enemies, Tesla tower, target modes, Easy/Normal/Hard, endless mode, damage numbers, wave banner, sound with mute, first-game hint, tap-then-confirm placement on phones, landscape layout, auto-start waves and a richer result screen with a personal best. Balance is now checked by simulated bot runs per difficulty. Landing copy (5 locales) mentions the new towers, modes and difficulties. The registry status stays `beta`.
+- Remaining before `active`: a manual phone pass (the tap-then-confirm flow and the landscape layout are unit tested but not run on a real device), soak time and a look at the new balance by the owner.
 
 ### Beta games, quick table
 

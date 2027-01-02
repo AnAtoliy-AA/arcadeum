@@ -38,8 +38,22 @@ The game is turn-based: players build, then the server resolves the wave and the
 
 ## Status
 
-| PR  | Scope                                                                            | State                           |
-| --- | -------------------------------------------------------------------------------- | ------------------------------- |
-| 1   | Replay pause and speed, next wave preview                                        | see PR list in the final report |
-| 2   | Engine: armored and flying enemies, Tesla, targeting, difficulty, endless, stats | see PR list                     |
-| 3   | Lobby difficulty and endless, target mode panel, rules text                      | this PR                         |
+| PR  | Scope                                                                                                                      | State                           |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 1   | Replay pause and speed, next wave preview                                                                                  | see PR list in the final report |
+| 2   | Engine: armored and flying enemies, Tesla, targeting, difficulty, endless, stats                                           | see PR list                     |
+| 3   | Lobby difficulty and endless, target mode panel, rules text                                                                | this PR                         |
+| 4   | Feel and clarity: damage numbers, health colors, wave banner, invalid placement feedback, sound with mute, first-game hint | this PR                         |
+| 5   | Phone play: tap then confirm placement, landscape layout, auto-start waves                                                 | this PR                         |
+
+## Adapted items
+
+- **Start next wave early for a gold bonus**: the game is turn-based and has no build timer, so there is no "early" to reward. The Start wave button already starts the wave as soon as every player is ready. Instead, **auto-start** (opt-in, remembered) starts each wave by itself 5 seconds after the previous one; any build, upgrade or sale restarts the countdown, and the first wave always waits.
+- **Speed control** applies to the wave replay (the simulation itself is resolved on the server).
+- **Volume**: effects are synthesized at one gentle fixed level and follow the global opt-in sound setting; the HUD toggle mutes them.
+- **Phone tile size**: 10 columns on a 360 px screen cannot reach 44 px tiles without horizontal scrolling, so placement needs a confirm tap and the confirm and playback buttons are 44 px or larger.
+  | 6 | Result screen: enemies defeated, gold spent, best run per mode and difficulty | this PR |
+
+## Not wired on purpose
+
+- **Leaderboard via solo score sync (#1863)**: that pipeline takes client-reported results for solo games and turns them into XP, rating and leaderboard rows after plausibility checks. Tower Defense rooms are server-authoritative (the engine decides the result and XP), so routing a second, client-attested score for the same game would add an XP and leaderboard path the server cannot verify. The personal best per mode and difficulty is therefore kept in the browser only, and the room result keeps feeding the existing leaderboards and post-match XP unchanged.

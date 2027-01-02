@@ -39,6 +39,7 @@ import { registerChatHandlers } from './games.gateway.chat-handlers';
 import { registerPresenceRefresh } from './games.gateway.presence';
 // prettier-ignore
 import { isSocketEncryptionEnabled, getEncryptionKeyHex } from '../common/utils/socket-encryption.util';
+import { resolveSocketGuestId } from '../auth/guest/resolve-socket-guest-id';
 import { corsOriginMatcher } from '../common/utils/cors.util';
 import { verifySocketJwt } from '../common/utils/socket-jwt.util';
 import type { GameMessageHandler } from './game-message-handler.interface';
@@ -136,11 +137,7 @@ export class GamesGateway {
       void this.realtime.trackSocket(authUserId, client.id);
     } else {
       const h = client.handshake;
-      const a = (h?.auth as Record<string, unknown> | undefined)?.anonId;
-      const q = (h?.query as Record<string, unknown> | undefined)?.anonId;
-      const anonId =
-        typeof a === 'string' ? a : typeof q === 'string' ? q : undefined;
-      const guestId = anonId || `guest_${client.id}`;
+      const guestId = resolveSocketGuestId(h, client.id, this.config);
       (client.data as Record<string, unknown>).anonId = guestId;
       void this.realtime.trackSocket(guestId, client.id);
       this.logger.verbose(

@@ -4,6 +4,10 @@ import {
   ANONYMOUS_ID_PATTERN,
 } from '@/shared/lib/api-client';
 import {
+  ANONYMOUS_SIGNATURE_COOKIE_NAME,
+  ANONYMOUS_SIGNATURE_PATTERN,
+} from '@/shared/lib/guest-session';
+import {
   ACCESS_COOKIE_NAMES,
   REFRESH_COOKIE_NAMES,
   findCookie,
@@ -28,6 +32,14 @@ export async function getServerAnonymousId(): Promise<string | null> {
   const cookieStore = await cookies();
   const raw = cookieStore.get(ANONYMOUS_ID_COOKIE_NAME)?.value;
   if (!raw || !ANONYMOUS_ID_PATTERN.test(raw)) return null;
+  return raw;
+}
+
+/** Server issued signature of the guest id, mirrored into a cookie. */
+export async function getServerAnonymousSignature(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const raw = cookieStore.get(ANONYMOUS_SIGNATURE_COOKIE_NAME)?.value;
+  if (!raw || !ANONYMOUS_SIGNATURE_PATTERN.test(raw)) return null;
   return raw;
 }
 

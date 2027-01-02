@@ -45,6 +45,12 @@ import { RateStateModule } from '../common/rate-state';
 import { GeoModule } from '../common/geo/geo.module';
 import { AgePolicyModule } from '../age-policy/age-policy.module';
 import { SessionsModule } from './sessions/sessions.module';
+import { GuestSessionController } from './guest/guest-session.controller';
+import { GuestSessionService } from './guest/guest-session.service';
+import {
+  GuestIdClaim,
+  GuestIdClaimSchema,
+} from './guest/schemas/guest-id-claim.schema';
 
 @Module({
   imports: [
@@ -71,6 +77,7 @@ import { SessionsModule } from './sessions/sessions.module';
       { name: PasswordResetToken.name, schema: PasswordResetTokenSchema },
       { name: Friendship.name, schema: FriendshipSchema },
       { name: MagicLink.name, schema: MagicLinkSchema },
+      { name: GuestIdClaim.name, schema: GuestIdClaimSchema },
     ]),
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
@@ -83,9 +90,10 @@ import { SessionsModule } from './sessions/sessions.module';
       }),
     }),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, GuestSessionController],
   providers: [
     AuthService,
+    GuestSessionService,
     JwtStrategy,
     OAuthClientService,
     RefreshTokenService,

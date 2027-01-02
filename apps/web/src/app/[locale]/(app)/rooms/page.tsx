@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import {
   getServerAccessToken,
   getServerAnonymousId,
+  getServerAnonymousSignature,
 } from '@/entities/session/api/serverTokens';
 import { gamesApi } from '@/features/games/api';
 import { SSR_TIMEOUT } from '@/shared/config/app-config';
@@ -73,6 +74,9 @@ async function RoomsDataFetcher({
   // Anonymous players: forward the cookie-mirrored anon id so SSR respects
   // participation filters (games they host/joined), same as client fetches.
   const anonymousId = accessToken ? null : await getServerAnonymousId();
+  const anonymousSignature = accessToken
+    ? null
+    : await getServerAnonymousSignature();
 
   const gameId =
     typeof searchParams.gameId === 'string' ? searchParams.gameId : undefined;
@@ -110,6 +114,7 @@ async function RoomsDataFetcher({
       {
         token: accessToken || undefined,
         anonymousId: anonymousId || undefined,
+        anonymousSignature: anonymousSignature || undefined,
         timeout: SSR_TIMEOUT,
       },
     );

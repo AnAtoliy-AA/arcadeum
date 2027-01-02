@@ -30,6 +30,7 @@ The Arcadeum Games backend is a **NestJS 11** microservice architecture designed
 - **Schemas**: `UserSchema`, `RefreshTokenSchema`
 - **Guards**: JwtAuthGuard, optional auth for anonymous users
 - **Features**: Anonymous user support (`anon_*` IDs), refresh token rotation, replay detection
+- **Guest ids (review M10)**: the server signs guest ids. `POST /auth/guest/session` (public, 10 per minute) returns `{ anonymousId, signature }`, the HMAC of the id with `ANONYMOUS_ID_SECRET` (domain separated, constant time check in `auth/guest/guest-id.util.ts`). A legacy unsigned id sent as `legacyAnonymousId` is adopted once (first claim wins in `guest_id_claims`, so existing guests keep their local data); an already claimed id gets a fresh one. Web keeps the signature in `localStorage` and a cookie and sends `x-anonymous-signature` (HTTP) and `anonSig` (games socket handshake). `JwtOptionalAuthGuard` always gives guests role `guest` and sets `guestVerified`; with `ANONYMOUS_ID_ENFORCE=true` unsigned or forged ids get no identity (HTTP) or a per connection id (sockets). Production startup fails when `ANONYMOUS_ID_SECRET` is shorter than 32 characters (`common/config/env-validator.ts`). Rollout: deploy, let clients migrate, then flip `ANONYMOUS_ID_ENFORCE`.
 
 ### 2. Chat Module (`src/chat/`)
 

@@ -38,6 +38,11 @@ export function RulesModal({ open, onClose, panel }: RulesModalProps) {
       title: t('games.tower_defense_v1.rules.towersTitle'),
       body: t('games.tower_defense_v1.rules.towersBody'),
     },
+    {
+      badge: '👾',
+      title: t('games.tower_defense_v1.rules.enemiesTitle'),
+      body: t('games.tower_defense_v1.rules.enemies'),
+    },
   ];
   return (
     <GameRulesModal

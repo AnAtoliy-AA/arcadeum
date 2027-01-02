@@ -37,6 +37,18 @@ pipeline: gateway, bot service, AI-vs-AI spectating, offline play, rematch.
 | Cannon | 75   | 2     | 22     | 2        | splash r=1    |
 | Frost  | 60   | 2     | 3      | 1        | slows 3 steps |
 | Sniper | 100  | 4     | 45     | 3        | long range    |
+| Tesla  | 90   | 2     | 14     | 2        | chains to 2   |
+
+## Gameplay upgrade (2026-12)
+
+- Enemies added: **armored** (from wave 4, flat armor 5, so weak hits do little) and **flyer** (from wave 6, fast, ignored by cannons). Frame enemy type indexes are append-only.
+- Tower added: **tesla** (cost 90, chain lightning to 2 extra enemies within 1.5 cells).
+- Targeting: each tower has an optional `target` (first, last, strongest, closest); the `set_target` action changes it on your turn.
+- Difficulty (`options.difficulty`): easy (150 gold, base 25, enemies x0.8), normal (unchanged), hard (110 gold, base 16, enemies x1.15).
+- Endless mode (`mode: endless`, `totalWaves` 0): play until the base falls; 10 or more waves survived counts as a win.
+- Stats: `goldSpent` per player and `enemiesDefeated` on the state (optional, for older games).
+- Compatibility: wave reports carry `rules` (2). A report without it replays with the original rules (no armored or flying enemies, first-target), so old games and replays stay consistent.
+- Balance is asserted by `tower-defense.balance.spec.ts` (bot runs per difficulty).
 
 ## Architecture
 
